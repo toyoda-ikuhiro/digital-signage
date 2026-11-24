@@ -1,0 +1,414 @@
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<?aid style="50" type="snippet" readerVersion="6.0" featureSet="513" product="22.0(104)" ?>
+<?aid SnippetType="InCopyInterchange"?>
+<Document DOMVersion="22.0" Self="d">
+	<Color Self="Color/Black" Model="Process" Space="CMYK" ColorValue="0 0 0 100" ColorOverride="Specialblack" ConvertToHsb="false" AlternateSpace="NoAlternateColor" AlternateColorValue="" Name="Black" ColorEditable="false" ColorRemovable="false" Visible="true" SwatchCreatorID="7937" SwatchColorGroupReference="u18ColorGroupSwatch3" />
+	<Color Self="Color/C=0 M=0 Y=100 K=0" Model="Process" Space="CMYK" ColorValue="0 0 100 0" ColorOverride="Normal" ConvertToHsb="false" AlternateSpace="NoAlternateColor" AlternateColorValue="" Name="C=0 M=0 Y=100 K=0" ColorEditable="true" ColorRemovable="true" Visible="true" SwatchCreatorID="7937" SwatchColorGroupReference="u18ColorGroupSwatch6" />
+	<Color Self="Color/C=0 M=100 Y=0 K=0" Model="Process" Space="CMYK" ColorValue="0 100 0 0" ColorOverride="Normal" ConvertToHsb="false" AlternateSpace="NoAlternateColor" AlternateColorValue="" Name="C=0 M=100 Y=0 K=0" ColorEditable="true" ColorRemovable="true" Visible="true" SwatchCreatorID="7937" SwatchColorGroupReference="u18ColorGroupSwatch5" />
+	<Color Self="Color/C=100 M=0 Y=0 K=0" Model="Process" Space="CMYK" ColorValue="100 0 0 0" ColorOverride="Normal" ConvertToHsb="false" AlternateSpace="NoAlternateColor" AlternateColorValue="" Name="C=100 M=0 Y=0 K=0" ColorEditable="true" ColorRemovable="true" Visible="true" SwatchCreatorID="7937" SwatchColorGroupReference="u18ColorGroupSwatch4" />
+	<Color Self="Color/C=100 M=90 Y=10 K=0" Model="Process" Space="CMYK" ColorValue="100 90 10 0" ColorOverride="Normal" ConvertToHsb="false" AlternateSpace="NoAlternateColor" AlternateColorValue="" Name="C=100 M=90 Y=10 K=0" ColorEditable="true" ColorRemovable="true" Visible="true" SwatchCreatorID="7937" SwatchColorGroupReference="u18ColorGroupSwatch9" />
+	<Color Self="Color/C=15 M=100 Y=100 K=0" Model="Process" Space="CMYK" ColorValue="15 100 100 0" ColorOverride="Normal" ConvertToHsb="false" AlternateSpace="NoAlternateColor" AlternateColorValue="" Name="C=15 M=100 Y=100 K=0" ColorEditable="true" ColorRemovable="true" Visible="true" SwatchCreatorID="7937" SwatchColorGroupReference="u18ColorGroupSwatch7" />
+	<Color Self="Color/C=75 M=5 Y=100 K=0" Model="Process" Space="CMYK" ColorValue="75 5 100 0" ColorOverride="Normal" ConvertToHsb="false" AlternateSpace="NoAlternateColor" AlternateColorValue="" Name="C=75 M=5 Y=100 K=0" ColorEditable="true" ColorRemovable="true" Visible="true" SwatchCreatorID="7937" SwatchColorGroupReference="u18ColorGroupSwatch8" />
+	<Color Self="Color/Cyan" Model="Process" Space="CMYK" ColorValue="100 0 0 0" ColorOverride="Hiddenreserved" ConvertToHsb="false" AlternateSpace="NoAlternateColor" AlternateColorValue="" Name="Cyan" ColorEditable="false" ColorRemovable="false" Visible="false" SwatchCreatorID="7937" SwatchColorGroupReference="n" />
+	<Color Self="Color/Magenta" Model="Process" Space="CMYK" ColorValue="0 100 0 0" ColorOverride="Hiddenreserved" ConvertToHsb="false" AlternateSpace="NoAlternateColor" AlternateColorValue="" Name="Magenta" ColorEditable="false" ColorRemovable="false" Visible="false" SwatchCreatorID="7937" SwatchColorGroupReference="n" />
+	<Color Self="Color/Paper" Model="Process" Space="CMYK" ColorValue="0 0 0 0" ColorOverride="Specialpaper" ConvertToHsb="false" AlternateSpace="NoAlternateColor" AlternateColorValue="" Name="Paper" ColorEditable="true" ColorRemovable="false" Visible="true" SwatchCreatorID="7937" SwatchColorGroupReference="u18ColorGroupSwatch2" />
+	<Color Self="Color/Registration" Model="Registration" Space="CMYK" ColorValue="100 100 100 100" ColorOverride="Specialregistration" ConvertToHsb="false" AlternateSpace="NoAlternateColor" AlternateColorValue="" Name="Registration" ColorEditable="false" ColorRemovable="false" Visible="true" SwatchCreatorID="7937" SwatchColorGroupReference="u18ColorGroupSwatch1" />
+	<Color Self="Color/Yellow" Model="Process" Space="CMYK" ColorValue="0 0 100 0" ColorOverride="Hiddenreserved" ConvertToHsb="false" AlternateSpace="NoAlternateColor" AlternateColorValue="" Name="Yellow" ColorEditable="false" ColorRemovable="false" Visible="false" SwatchCreatorID="7937" SwatchColorGroupReference="n" />
+	<Color Self="Color/文字" Model="Process" Space="RGB" ColorValue="26 35 64" ColorOverride="Normal" ConvertToHsb="false" AlternateSpace="NoAlternateColor" AlternateColorValue="" Name="文字" ColorEditable="true" ColorRemovable="true" Visible="true" SwatchCreatorID="7937" SwatchColorGroupReference="u18ColorGroupSwatcha" />
+	<Ink Self="Ink/$ID/Process Cyan" Name="$ID/Process Cyan" Angle="75" ConvertToProcess="false" Frequency="70" NeutralDensity="0.61" PrintInk="true" TrapOrder="1" InkType="Normal" />
+	<Ink Self="Ink/$ID/Process Magenta" Name="$ID/Process Magenta" Angle="15" ConvertToProcess="false" Frequency="70" NeutralDensity="0.76" PrintInk="true" TrapOrder="2" InkType="Normal" />
+	<Ink Self="Ink/$ID/Process Yellow" Name="$ID/Process Yellow" Angle="0" ConvertToProcess="false" Frequency="70" NeutralDensity="0.16" PrintInk="true" TrapOrder="3" InkType="Normal" />
+	<Ink Self="Ink/$ID/Process Black" Name="$ID/Process Black" Angle="45" ConvertToProcess="false" Frequency="70" NeutralDensity="1.7" PrintInk="true" TrapOrder="4" InkType="Normal" />
+	<Swatch Self="Swatch/None" Name="None" ColorEditable="false" ColorRemovable="false" Visible="true" SwatchCreatorID="7937" SwatchColorGroupReference="u18ColorGroupSwatch0" />
+	<StrokeStyle Self="StrokeStyle/$ID/Solid" StrokeStyleType="$ID/" Name="$ID/Solid" />
+	<FontFamily Self="di41" Name="小塚明朝 Pr6N">
+		<Font Self="di41Fontn小塚明朝 Pr6N R" FontFamily="小塚明朝 Pr6N" Name="小塚明朝 Pr6N R" PostScriptName="KozMinPr6N-Regular" Status="Installed" FontStyleName="R" FontType="OpenTypeCID" WritingScript="1" FullName="KozMinPr6N-Regular" FullNameNative="小塚明朝 Pr6N R" FontStyleNameNative="R" PlatformName="$ID/" Version="Version 7.001;hotconv 1.0.107;makeotfexe 2.5.65593" TypekitID="$ID/" />
+	</FontFamily>
+	<FontFamily Self="di9d" Name="Myriad Pro">
+		<Font Self="di9dFontnMyriad Pro Regular" FontFamily="Myriad Pro" Name="Myriad Pro Regular" PostScriptName="MyriadPro-Regular" Status="Installed" FontStyleName="Regular" FontType="OpenTypeCFF" WritingScript="0" FullName="Myriad Pro" FullNameNative="Myriad Pro" FontStyleNameNative="Regular" PlatformName="$ID/" Version="Version 2.115;PS 2.000;hotconv 1.0.81;makeotf.lib2.5.63406" TypekitID="TkD-6851-2d1dbef567c22fed69eb6b57cd08f2aa8cc23f1c" />
+		<Font Self="di9dFontnMyriad Pro Italic" FontFamily="Myriad Pro" Name="Myriad Pro Italic" PostScriptName="MyriadPro-It" Status="Installed" FontStyleName="Italic" FontType="OpenTypeCFF" WritingScript="0" FullName="Myriad Pro Italic" FullNameNative="Myriad Pro Italic" FontStyleNameNative="Italic" PlatformName="$ID/" Version="Version 2.106;PS 2.000;hotconv 1.0.70;makeotf.lib2.5.58329" TypekitID="$ID/" />
+		<Font Self="di9dFontnMyriad Pro Bold" FontFamily="Myriad Pro" Name="Myriad Pro Bold" PostScriptName="MyriadPro-Bold" Status="Installed" FontStyleName="Bold" FontType="OpenTypeCFF" WritingScript="0" FullName="Myriad Pro Bold" FullNameNative="Myriad Pro Bold" FontStyleNameNative="Bold" PlatformName="$ID/" Version="Version 2.106;PS 2.000;hotconv 1.0.70;makeotf.lib2.5.58329" TypekitID="$ID/" />
+		<Font Self="di9dFontnMyriad Pro Bold Italic" FontFamily="Myriad Pro" Name="Myriad Pro Bold Italic" PostScriptName="MyriadPro-BoldIt" Status="Installed" FontStyleName="Bold Italic" FontType="OpenTypeCFF" WritingScript="0" FullName="Myriad Pro Bold Italic" FullNameNative="Myriad Pro Bold Italic" FontStyleNameNative="Bold Italic" PlatformName="$ID/" Version="Version 2.106;PS 2.000;hotconv 1.0.70;makeotf.lib2.5.58329" TypekitID="$ID/" />
+	</FontFamily>
+	<FontFamily Self="di9e" Name="Minion Pro">
+		<Font Self="di9eFontnMinion Pro Regular" FontFamily="Minion Pro" Name="Minion Pro Regular" PostScriptName="MinionPro-Regular" Status="Installed" FontStyleName="Regular" FontType="OpenTypeCFF" WritingScript="0" FullName="Minion Pro" FullNameNative="Minion Pro" FontStyleNameNative="Regular" PlatformName="$ID/" Version="Version 2.112;PS 2.000;hotconv 1.0.70;makeotf.lib2.5.5900" TypekitID="$ID/" />
+	</FontFamily>
+	<FontFamily Self="di10d" Name="ヒラギノ角ゴシック">
+		<Font Self="di10dFontnヒラギノ角ゴシック W0" FontFamily="ヒラギノ角ゴシック" Name="ヒラギノ角ゴシック W0" PostScriptName="HiraginoSans-W0" Status="Installed" FontStyleName="W0" FontType="OpenTypeCID" WritingScript="1" FullName="Hiragino Sans W0" FullNameNative="ヒラギノ角ゴシック W0" FontStyleNameNative="W0" PlatformName="$ID/" Version="22.0d2e1" TypekitID="$ID/" />
+		<Font Self="di10dFontnヒラギノ角ゴシック W1" FontFamily="ヒラギノ角ゴシック" Name="ヒラギノ角ゴシック W1" PostScriptName="HiraginoSans-W1" Status="Installed" FontStyleName="W1" FontType="OpenTypeCID" WritingScript="1" FullName="Hiragino Sans W1" FullNameNative="ヒラギノ角ゴシック W1" FontStyleNameNative="W1" PlatformName="$ID/" Version="22.0d2e1" TypekitID="$ID/" />
+		<Font Self="di10dFontnヒラギノ角ゴシック W2" FontFamily="ヒラギノ角ゴシック" Name="ヒラギノ角ゴシック W2" PostScriptName="HiraginoSans-W2" Status="Installed" FontStyleName="W2" FontType="OpenTypeCID" WritingScript="1" FullName="Hiragino Sans W2" FullNameNative="ヒラギノ角ゴシック W2" FontStyleNameNative="W2" PlatformName="$ID/" Version="22.0d2e1" TypekitID="$ID/" />
+		<Font Self="di10dFontnヒラギノ角ゴシック W3" FontFamily="ヒラギノ角ゴシック" Name="ヒラギノ角ゴシック W3" PostScriptName="HiraginoSans-W3" Status="Installed" FontStyleName="W3" FontType="OpenTypeCID" WritingScript="1" FullName="Hiragino Sans W3" FullNameNative="ヒラギノ角ゴシック W3" FontStyleNameNative="W3" PlatformName="$ID/" Version="22.0d2e1" TypekitID="$ID/" />
+		<Font Self="di10dFontnヒラギノ角ゴシック W4" FontFamily="ヒラギノ角ゴシック" Name="ヒラギノ角ゴシック W4" PostScriptName="HiraginoSans-W4" Status="Installed" FontStyleName="W4" FontType="OpenTypeCID" WritingScript="1" FullName="Hiragino Sans W4" FullNameNative="ヒラギノ角ゴシック W4" FontStyleNameNative="W4" PlatformName="$ID/" Version="22.0d2e1" TypekitID="$ID/" />
+		<Font Self="di10dFontnヒラギノ角ゴシック W5" FontFamily="ヒラギノ角ゴシック" Name="ヒラギノ角ゴシック W5" PostScriptName="HiraginoSans-W5" Status="Installed" FontStyleName="W5" FontType="OpenTypeCID" WritingScript="1" FullName="Hiragino Sans W5" FullNameNative="ヒラギノ角ゴシック W5" FontStyleNameNative="W5" PlatformName="$ID/" Version="22.0d2e1" TypekitID="$ID/" />
+		<Font Self="di10dFontnヒラギノ角ゴシック W6" FontFamily="ヒラギノ角ゴシック" Name="ヒラギノ角ゴシック W6" PostScriptName="HiraginoSans-W6" Status="Installed" FontStyleName="W6" FontType="OpenTypeCID" WritingScript="1" FullName="Hiragino Sans W6" FullNameNative="ヒラギノ角ゴシック W6" FontStyleNameNative="W6" PlatformName="$ID/" Version="22.0d2e1" TypekitID="$ID/" />
+		<Font Self="di10dFontnヒラギノ角ゴシック W7" FontFamily="ヒラギノ角ゴシック" Name="ヒラギノ角ゴシック W7" PostScriptName="HiraginoSans-W7" Status="Installed" FontStyleName="W7" FontType="OpenTypeCID" WritingScript="1" FullName="Hiragino Sans W7" FullNameNative="ヒラギノ角ゴシック W7" FontStyleNameNative="W7" PlatformName="$ID/" Version="22.0d2e1" TypekitID="$ID/" />
+		<Font Self="di10dFontnヒラギノ角ゴシック W8" FontFamily="ヒラギノ角ゴシック" Name="ヒラギノ角ゴシック W8" PostScriptName="HiraginoSans-W8" Status="Installed" FontStyleName="W8" FontType="OpenTypeCID" WritingScript="1" FullName="Hiragino Sans W8" FullNameNative="ヒラギノ角ゴシック W8" FontStyleNameNative="W8" PlatformName="$ID/" Version="22.0d2e1" TypekitID="$ID/" />
+		<Font Self="di10dFontnヒラギノ角ゴシック W9" FontFamily="ヒラギノ角ゴシック" Name="ヒラギノ角ゴシック W9" PostScriptName="HiraginoSans-W9" Status="Installed" FontStyleName="W9" FontType="OpenTypeCID" WritingScript="1" FullName="Hiragino Sans W9" FullNameNative="ヒラギノ角ゴシック W9" FontStyleNameNative="W9" PlatformName="$ID/" Version="22.0d2e1" TypekitID="$ID/" />
+	</FontFamily>
+	<FontFamily Self="di10e" Name="Avenir Next">
+		<Font Self="di10eFontnAvenir Next Ultra Light" FontFamily="Avenir Next" Name="Avenir Next Ultra Light" PostScriptName="AvenirNext-UltraLight" Status="Installed" FontStyleName="Ultra Light" FontType="OpenTypeTT" WritingScript="0" FullName="AvenirNext-UltraLight" FullNameNative="AvenirNext-UltraLight" FontStyleNameNative="Ultra Light" PlatformName="$ID/" Version="22.0d2e1" TypekitID="$ID/" />
+		<Font Self="di10eFontnAvenir Next Ultra Light Italic" FontFamily="Avenir Next" Name="Avenir Next Ultra Light Italic" PostScriptName="AvenirNext-UltraLightItalic" Status="Installed" FontStyleName="Ultra Light Italic" FontType="OpenTypeTT" WritingScript="0" FullName="Avenir Next Ultra Light Italic" FullNameNative="Avenir Next Ultra Light Italic" FontStyleNameNative="Ultra Light Italic" PlatformName="$ID/" Version="22.0d2e1" TypekitID="$ID/" />
+		<Font Self="di10eFontnAvenir Next Regular" FontFamily="Avenir Next" Name="Avenir Next Regular" PostScriptName="AvenirNext-Regular" Status="Installed" FontStyleName="Regular" FontType="OpenTypeTT" WritingScript="0" FullName="Avenir Next Regular" FullNameNative="Avenir Next Regular" FontStyleNameNative="Regular" PlatformName="$ID/" Version="22.0d2e1" TypekitID="$ID/" />
+		<Font Self="di10eFontnAvenir Next Italic" FontFamily="Avenir Next" Name="Avenir Next Italic" PostScriptName="AvenirNext-Italic" Status="Installed" FontStyleName="Italic" FontType="OpenTypeTT" WritingScript="0" FullName="Avenir Next Italic" FullNameNative="Avenir Next Italic" FontStyleNameNative="Italic" PlatformName="$ID/" Version="22.0d2e1" TypekitID="$ID/" />
+		<Font Self="di10eFontnAvenir Next Medium" FontFamily="Avenir Next" Name="Avenir Next Medium" PostScriptName="AvenirNext-Medium" Status="Installed" FontStyleName="Medium" FontType="OpenTypeTT" WritingScript="0" FullName="Avenir Next Medium" FullNameNative="Avenir Next Medium" FontStyleNameNative="Medium" PlatformName="$ID/" Version="22.0d2e1" TypekitID="$ID/" />
+		<Font Self="di10eFontnAvenir Next Medium Italic" FontFamily="Avenir Next" Name="Avenir Next Medium Italic" PostScriptName="AvenirNext-MediumItalic" Status="Installed" FontStyleName="Medium Italic" FontType="OpenTypeTT" WritingScript="0" FullName="Avenir Next Medium Italic" FullNameNative="Avenir Next Medium Italic" FontStyleNameNative="Medium Italic" PlatformName="$ID/" Version="22.0d2e1" TypekitID="$ID/" />
+		<Font Self="di10eFontnAvenir Next Demi Bold" FontFamily="Avenir Next" Name="Avenir Next Demi Bold" PostScriptName="AvenirNext-DemiBold" Status="Installed" FontStyleName="Demi Bold" FontType="OpenTypeTT" WritingScript="0" FullName="Avenir Next Demi Bold" FullNameNative="Avenir Next Demi Bold" FontStyleNameNative="Demi Bold" PlatformName="$ID/" Version="22.0d2e1" TypekitID="$ID/" />
+		<Font Self="di10eFontnAvenir Next Demi Bold Italic" FontFamily="Avenir Next" Name="Avenir Next Demi Bold Italic" PostScriptName="AvenirNext-DemiBoldItalic" Status="Installed" FontStyleName="Demi Bold Italic" FontType="OpenTypeTT" WritingScript="0" FullName="Avenir Next Demi Bold Italic" FullNameNative="Avenir Next Demi Bold Italic" FontStyleNameNative="Demi Bold Italic" PlatformName="$ID/" Version="22.0d2e1" TypekitID="$ID/" />
+		<Font Self="di10eFontnAvenir Next Bold" FontFamily="Avenir Next" Name="Avenir Next Bold" PostScriptName="AvenirNext-Bold" Status="Installed" FontStyleName="Bold" FontType="OpenTypeTT" WritingScript="0" FullName="Avenir Next Bold" FullNameNative="Avenir Next Bold" FontStyleNameNative="Bold" PlatformName="$ID/" Version="22.0d2e1" TypekitID="$ID/" />
+		<Font Self="di10eFontnAvenir Next Bold Italic" FontFamily="Avenir Next" Name="Avenir Next Bold Italic" PostScriptName="AvenirNext-BoldItalic" Status="Installed" FontStyleName="Bold Italic" FontType="OpenTypeTT" WritingScript="0" FullName="Avenir Next Bold Italic" FullNameNative="Avenir Next Bold Italic" FontStyleNameNative="Bold Italic" PlatformName="$ID/" Version="22.0d2e1" TypekitID="$ID/" />
+		<Font Self="di10eFontnAvenir Next Heavy" FontFamily="Avenir Next" Name="Avenir Next Heavy" PostScriptName="AvenirNext-Heavy" Status="Installed" FontStyleName="Heavy" FontType="OpenTypeTT" WritingScript="0" FullName="Avenir Next Heavy" FullNameNative="Avenir Next Heavy" FontStyleNameNative="Heavy" PlatformName="$ID/" Version="22.0d2e1" TypekitID="$ID/" />
+		<Font Self="di10eFontnAvenir Next Heavy Italic" FontFamily="Avenir Next" Name="Avenir Next Heavy Italic" PostScriptName="AvenirNext-HeavyItalic" Status="Installed" FontStyleName="Heavy Italic" FontType="OpenTypeTT" WritingScript="0" FullName="Avenir Next Heavy Italic" FullNameNative="Avenir Next Heavy Italic" FontStyleNameNative="Heavy Italic" PlatformName="$ID/" Version="22.0d2e1" TypekitID="$ID/" />
+	</FontFamily>
+	<CompositeFont Self="CompositeFont/$ID/[No composite font]" Name="$ID/[No composite font]">
+		<CompositeFontEntry Self="uaa" Name="$ID/Kanji" FontStyle="$ID/R" RelativeSize="100" HorizontalScale="100" VerticalScale="100" Locked="true" ScaleOption="true" BaselineShift="0">
+			<Properties>
+				<AppliedFont type="string">小塚明朝 Pr6N</AppliedFont>
+			</Properties>
+		</CompositeFontEntry>
+		<CompositeFontEntry Self="uab" Name="$ID/Kana" FontStyle="$ID/R" RelativeSize="100" HorizontalScale="100" VerticalScale="100" CustomCharacters="ぁあぃいぅうぇえぉおかがきぎくぐけげこごさざしじすずせぜそぞただちぢっつづてでとどなにぬねのはばぱひびぴふぶぷへべぺほぼぽまみむめもゃやゅゆょよらりるれろゎわゐゑをんゔゕゖゝゞァアィイゥウェエォオカガキギクグケゲコゴサザシジスズセゼソゾタダチヂッツヅテデトドナニヌネノハバパヒビピフブプヘベペホボポマミムメモャヤュユョヨラリルレロヮワヰヱヲンヴヵヶヷヸヹヺーヽヾ" Locked="true" ScaleOption="true" BaselineShift="0">
+			<Properties>
+				<AppliedFont type="string">小塚明朝 Pr6N</AppliedFont>
+			</Properties>
+		</CompositeFontEntry>
+		<CompositeFontEntry Self="uac" Name="$ID/Punctuation" FontStyle="$ID/R" RelativeSize="100" HorizontalScale="100" VerticalScale="100" CustomCharacters="—―‖‘’“”‥…′″∥、。〈〉《》「」『』【】〔〕〜・！（），．／：；？［］｛｝～" Locked="true" ScaleOption="true" BaselineShift="0">
+			<Properties>
+				<AppliedFont type="string">小塚明朝 Pr6N</AppliedFont>
+			</Properties>
+		</CompositeFontEntry>
+		<CompositeFontEntry Self="uad" Name="$ID/Symbols" FontStyle="$ID/R" RelativeSize="100" HorizontalScale="100" VerticalScale="100" CustomCharacters="¢£§¨¬°±´¶×÷ΑΒΓΔΕΖΗΘΙΚΛΜΝΞΟΠΡΣΤΥΦΧΨΩαβγδεζηθικλμνξοπρστυφχψωЁАБВГДЕЖЗИЙКЛМНОПРСТУФХЦЧШЩЪЫЬЭЮЯабвгдежзийклмнопрстуфхцчшщъыьэюяё‐†‡‰※℃Å←↑→↓⇒⇔∀∂∃∇∈∋−√∝∞∠∧∨∩∪∫∬∴∵∽≒≠≡≦≧≪≫⊂⊃⊆⊇⊥⌒■□▲△▼▽◆◇○◎●◯★☆♀♂♪♭♯〃〆〇〒〓゛゜＃＄％＆＊＋－０１２３４５６７８９＜＝＞＠ＡＢＣＤＥＦＧＨＩＪＫＬＭＮＯＰＱＲＳＴＵＶＷＸＹＺ＼＾＿｀ａｂｃｄｅｆｇｈｉｊｋｌｍｎｏｐｑｒｓｔｕｖｗｘｙｚ｜￠￡￢￣￥" Locked="true" ScaleOption="true" BaselineShift="0">
+			<Properties>
+				<AppliedFont type="string">小塚明朝 Pr6N</AppliedFont>
+			</Properties>
+		</CompositeFontEntry>
+		<CompositeFontEntry Self="uae" Name="$ID/Alphabetic" FontStyle="$ID/Regular" RelativeSize="100" HorizontalScale="100" VerticalScale="100" CustomCharacters=" !&quot;#$%&amp;&apos;()*+,-./:;&lt;=&gt;?@ABCDEFGHIJKLMNOPQRSTUVWXYZ[\]^_`abcdefghijklmnopqrstuvwxyz{|}~ ¡¤¥¦©ª«­®¯²³µ·¸¹º»¼½¾¿ÀÁÂÃÄÅÆÇÈÉÊËÌÍÎÏÐÑÒÓÔÕÖØÙÚÛÜÝÞßàáâãäåæçèéêëìíîïðñòóôõöøùúûüýþÿıŒœŠšŸŽžƒˆˇ˘˙˚˛˜˝–‚„•‹›⁄€™∆∏∑≈≤≥◊ﬀﬁﬂﬃﬄﬅﬆ" Locked="true" ScaleOption="false" BaselineShift="0">
+			<Properties>
+				<AppliedFont type="string">Minion Pro</AppliedFont>
+			</Properties>
+		</CompositeFontEntry>
+		<CompositeFontEntry Self="uaf" Name="$ID/Numbers" FontStyle="$ID/Regular" RelativeSize="100" HorizontalScale="100" VerticalScale="100" CustomCharacters="0123456789" Locked="true" ScaleOption="false" BaselineShift="0">
+			<Properties>
+				<AppliedFont type="string">Minion Pro</AppliedFont>
+			</Properties>
+		</CompositeFontEntry>
+	</CompositeFont>
+	<KinsokuTable Self="KinsokuTable/$ID/kHardKinsokuName" Name="$ID/kHardKinsokuName" />
+	<KinsokuTable Self="KinsokuTable/$ID/kSoftKinsokuName" Name="$ID/kSoftKinsokuName" />
+	<KinsokuTable Self="KinsokuTable/$ID/kKoreanKinsokuName" Name="$ID/kKoreanKinsokuName" />
+	<KinsokuTable Self="KinsokuTable/$ID/kSimpChineseKinsokuName" Name="$ID/kSimpChineseKinsokuName" />
+	<KinsokuTable Self="KinsokuTable/$ID/kTradChineseKinsokuName" Name="$ID/kTradChineseKinsokuName" />
+	<MojikumiTable Self="MojikumiTable/$ID/kMojikumiDefaultName1" Name="$ID/kMojikumiDefaultName1" />
+	<MojikumiTable Self="MojikumiTable/$ID/kMojikumiDefaultName2" Name="$ID/kMojikumiDefaultName2" />
+	<MojikumiTable Self="MojikumiTable/$ID/kMojikumiDefaultName3" Name="$ID/kMojikumiDefaultName3" />
+	<MojikumiTable Self="MojikumiTable/$ID/kMojikumiDefaultName4" Name="$ID/kMojikumiDefaultName4" />
+	<MojikumiTable Self="MojikumiTable/$ID/kMojikumiDefaultName5" Name="$ID/kMojikumiDefaultName5" />
+	<MojikumiTable Self="MojikumiTable/$ID/kMojikumiDefaultName6" Name="$ID/kMojikumiDefaultName6" />
+	<MojikumiTable Self="MojikumiTable/$ID/kMojikumiDefaultName7" Name="$ID/kMojikumiDefaultName7" />
+	<MojikumiTable Self="MojikumiTable/$ID/kMojikumiDefaultName8" Name="$ID/kMojikumiDefaultName8" />
+	<MojikumiTable Self="MojikumiTable/$ID/kMojikumiDefaultName9" Name="$ID/kMojikumiDefaultName9" />
+	<MojikumiTable Self="MojikumiTable/$ID/kMojikumiDefaultName10" Name="$ID/kMojikumiDefaultName10" />
+	<MojikumiTable Self="MojikumiTable/$ID/kMojikumiDefaultName11" Name="$ID/kMojikumiDefaultName11" />
+	<MojikumiTable Self="MojikumiTable/$ID/kMojikumiDefaultName12" Name="$ID/kMojikumiDefaultName12" />
+	<MojikumiTable Self="MojikumiTable/$ID/kMojikumiDefaultName13" Name="$ID/kMojikumiDefaultName13" />
+	<MojikumiTable Self="MojikumiTable/$ID/kMojikumiDefaultName14" Name="$ID/kMojikumiDefaultName14" />
+	<MojikumiTable Self="MojikumiTable/$ID/kMojikumiDefaultName15" Name="$ID/kMojikumiDefaultName15" />
+	<MojikumiTable Self="MojikumiTable/$ID/kMojikumiDefaultName16" Name="$ID/kMojikumiDefaultName16" />
+	<RootCharacterStyleGroup Self="u89">
+		<CharacterStyle Self="CharacterStyle/$ID/[No character style]" Imported="false" SplitDocument="false" EmitCss="true" ExtendedKeyboardShortcut="0 0 0" Name="$ID/[No character style]" />
+	</RootCharacterStyleGroup>
+	<NumberingList Self="NumberingList/$ID/[Default]" Name="$ID/[Default]" ContinueNumbersAcrossStories="false" ContinueNumbersAcrossDocuments="false" />
+	<RootParagraphStyleGroup Self="u88">
+		<ParagraphStyle Self="ParagraphStyle/$ID/[No paragraph style]" Name="$ID/[No paragraph style]" Imported="false" SplitDocument="false" EmitCss="true" ExtendedKeyboardShortcut="0 0 0" EmptyNestedStyles="true" EmptyLineStyles="true" EmptyGrepStyles="true" FillColor="Color/Black" FontStyle="R" PointSize="9.21259842519685" HorizontalScale="100" KerningMethod="$ID/Metrics - Roman Only" Ligatures="true" PageNumberType="AutoPageNumber" StrokeWeight="0.7086614173228347" Tracking="0" Composer="HL Composer J" DropCapCharacters="0" DropCapLines="0" BaselineShift="0" Capitalization="Normal" StrokeColor="Swatch/None" HyphenateLadderLimit="3" VerticalScale="100" LeftIndent="0" RightIndent="0" FirstLineIndent="0" AutoLeading="175" AppliedLanguage="$ID/Japanese" Hyphenation="true" HyphenateAfterFirst="2" HyphenateBeforeLast="2" HyphenateCapitalizedWords="true" HyphenateWordsLongerThan="5" NoBreak="false" HyphenationZone="28.34645669291339" SpaceBefore="0" SpaceAfter="0" Underline="false" OTFFigureStyle="Default" DesiredWordSpacing="100" MaximumWordSpacing="133" MinimumWordSpacing="80" DesiredLetterSpacing="0" MaximumLetterSpacing="0" MinimumLetterSpacing="0" DesiredGlyphScaling="100" MaximumGlyphScaling="100" MinimumGlyphScaling="100" StartParagraph="Anywhere" KeepAllLinesTogether="false" KeepWithNext="0" KeepFirstLines="2" KeepLastLines="2" Position="Normal" StrikeThru="false" CharacterAlignment="AlignEmCenter" KeepLinesTogether="false" StrokeTint="-1" FillTint="-1" OverprintStroke="false" OverprintFill="false" GradientStrokeAngle="0" GradientFillAngle="0" GradientStrokeLength="-1" GradientFillLength="-1" GradientStrokeStart="0 0" GradientFillStart="0 0" Skew="0" RuleAboveLineWeight="0.7086614173228347" RuleAboveTint="-1" RuleAboveOffset="0" RuleAboveLeftIndent="0" RuleAboveRightIndent="0" RuleAboveWidth="ColumnWidth" RuleBelowLineWeight="0.7086614173228347" RuleBelowTint="-1" RuleBelowOffset="0" RuleBelowLeftIndent="0" RuleBelowRightIndent="0" RuleBelowWidth="ColumnWidth" RuleAboveOverprint="false" RuleBelowOverprint="false" RuleAbove="false" RuleBelow="false" LastLineIndent="0" HyphenateLastWord="true" ParagraphBreakType="Anywhere" SingleWordJustification="FullyJustified" OTFOrdinal="false" OTFFraction="false" OTFDiscretionaryLigature="false" OTFTitling="false" RuleAboveGapTint="-1" RuleAboveGapOverprint="false" RuleBelowGapTint="-1" RuleBelowGapOverprint="false" Justification="LeftJustified" DropcapDetail="0" PositionalForm="None" OTFMark="true" HyphenWeight="5" OTFLocale="true" HyphenateAcrossColumns="true" KeepRuleAboveInFrame="false" IgnoreEdgeAlignment="false" OTFSlashedZero="false" OTFStylisticSets="0" OTFHistorical="false" OTFContextualAlternate="true" UnderlineGapOverprint="false" UnderlineGapTint="-1" UnderlineOffset="-9999" UnderlineOverprint="false" UnderlineTint="-1" UnderlineWeight="-9999" StrikeThroughGapOverprint="false" StrikeThroughGapTint="-1" StrikeThroughOffset="-9999" StrikeThroughOverprint="false" StrikeThroughTint="-1" StrikeThroughWeight="-9999" MiterLimit="4" StrokeAlignment="OutsideAlignment" EndJoin="MiterEndJoin" SpanColumnType="SingleColumn" SplitColumnInsideGutter="6" SplitColumnOutsideGutter="0" KeepWithPrevious="false" SpanColumnMinSpaceBefore="0" SpanColumnMinSpaceAfter="0" OTFSwash="false" ParagraphShadingTint="20" ParagraphShadingOverprint="false" ParagraphShadingWidth="ColumnWidth" ParagraphShadingOn="false" ParagraphShadingClipToFrame="false" ParagraphShadingSuppressPrinting="false" ParagraphShadingLeftOffset="0" ParagraphShadingRightOffset="0" ParagraphShadingTopOffset="0" ParagraphShadingBottomOffset="0" ParagraphShadingTopOrigin="EmBoxTopOrigin" ParagraphShadingBottomOrigin="EmBoxBottomOrigin" ParagraphBorderTint="-1" ParagraphBorderOverprint="false" ParagraphBorderOn="false" ParagraphBorderGapTint="-1" ParagraphBorderGapOverprint="false" Tsume="0" LeadingAki="-1" TrailingAki="-1" KinsokuType="KinsokuPushInFirst" KinsokuHangType="None" BunriKinshi="true" RubyOpenTypePro="true" RubyFontSize="-1" RubyAlignment="RubyJIS" RubyType="PerCharacterRuby" RubyParentSpacing="RubyParent121Aki" RubyXScale="100" RubyYScale="100" RubyXOffset="0" RubyYOffset="0" RubyPosition="AboveRight" RubyAutoAlign="true" RubyParentOverhangAmount="RubyOverhangOneRuby" RubyOverhang="false" RubyAutoScaling="false" RubyParentScalingPercent="66" RubyTint="-1" RubyOverprintFill="Auto" RubyStrokeTint="-1" RubyOverprintStroke="Auto" RubyWeight="-1" KentenKind="None" KentenFontSize="-1" KentenXScale="100" KentenYScale="100" KentenPlacement="0" KentenAlignment="AlignKentenCenter" KentenPosition="AboveRight" KentenCustomCharacter="" KentenCharacterSet="CharacterInput" KentenTint="-1" KentenOverprintFill="Auto" KentenStrokeTint="-1" KentenOverprintStroke="Auto" KentenWeight="-1" Tatechuyoko="false" TatechuyokoXOffset="0" TatechuyokoYOffset="0" AutoTcy="0" AutoTcyIncludeRoman="false" Jidori="0" GridGyoudori="0" GridAlignFirstLineOnly="false" GridAlignment="None" CharacterRotation="0" RotateSingleByteCharacters="false" Rensuuji="true" ShataiMagnification="0" ShataiDegreeAngle="4500" ShataiAdjustTsume="true" ShataiAdjustRotation="false" Warichu="false" WarichuLines="2" WarichuSize="50" WarichuLineSpacing="0" WarichuAlignment="Auto" WarichuCharsBeforeBreak="2" WarichuCharsAfterBreak="2" OTFHVKana="false" OTFProportionalMetrics="false" OTFRomanItalics="false" LeadingModel="LeadingModelAkiBelow" ScaleAffectsLineHeight="false" ParagraphGyoudori="false" CjkGridTracking="false" GlyphForm="None" RubyAutoTcyDigits="0" RubyAutoTcyIncludeRoman="false" RubyAutoTcyAutoScale="true" TreatIdeographicSpaceAsSpace="true" AllowArbitraryHyphenation="false" BulletsAndNumberingListType="NoList" NumberingStartAt="1" NumberingLevel="1" NumberingContinue="true" NumberingApplyRestartPolicy="true" BulletsAlignment="LeftAlign" NumberingAlignment="LeftAlign" NumberingExpression="^#.^t" BulletsTextAfter="^t" ParagraphBorderLeftOffset="0" ParagraphBorderRightOffset="0" ParagraphBorderTopOffset="0" ParagraphBorderBottomOffset="0" ParagraphBorderStrokeEndJoin="MiterEndJoin" ParagraphBorderTopLeftCornerOption="None" ParagraphBorderTopRightCornerOption="None" ParagraphBorderBottomLeftCornerOption="None" ParagraphBorderBottomRightCornerOption="None" ParagraphBorderTopLeftCornerRadius="12" ParagraphBorderTopRightCornerRadius="12" ParagraphBorderBottomLeftCornerRadius="12" ParagraphBorderBottomRightCornerRadius="12" ParagraphShadingTopLeftCornerOption="None" ParagraphShadingTopRightCornerOption="None" ParagraphShadingBottomLeftCornerOption="None" ParagraphShadingBottomRightCornerOption="None" ParagraphShadingTopLeftCornerRadius="12" ParagraphShadingTopRightCornerRadius="12" ParagraphShadingBottomLeftCornerRadius="12" ParagraphShadingBottomRightCornerRadius="12" ParagraphBorderStrokeEndCap="ButtEndCap" ParagraphBorderWidth="ColumnWidth" ParagraphBorderTopOrigin="EmBoxTopOrigin" ParagraphBorderBottomOrigin="EmBoxBottomOrigin" ParagraphBorderTopLineWeight="1" ParagraphBorderBottomLineWeight="1" ParagraphBorderLeftLineWeight="1" ParagraphBorderRightLineWeight="1" ParagraphBorderDisplayIfSplits="false" MergeConsecutiveParaBorders="true" ProviderHyphenationStyle="HyphAll" DigitsType="DefaultDigits" Kashidas="DefaultKashidas" DiacriticPosition="OpentypePositionFromBaseline" CharacterDirection="DefaultDirection" ParagraphDirection="LeftToRightDirection" ParagraphJustification="DefaultJustification" ParagraphKashidaWidth="2" XOffsetDiacritic="0" YOffsetDiacritic="0" OTFOverlapSwash="false" OTFStylisticAlternate="false" OTFJustificationAlternate="false" OTFStretchedAlternate="false" KeyboardDirection="DefaultDirection">
+			<Properties>
+				<Leading type="enumeration">Auto</Leading>
+				<TabList type="list">
+				</TabList>
+				<AppliedFont type="string">小塚明朝 Pr6N</AppliedFont>
+				<RuleAboveColor type="string">Text Color</RuleAboveColor>
+				<RuleBelowColor type="string">Text Color</RuleBelowColor>
+				<RuleAboveType type="object">StrokeStyle/$ID/Solid</RuleAboveType>
+				<RuleBelowType type="object">StrokeStyle/$ID/Solid</RuleBelowType>
+				<BalanceRaggedLines type="enumeration">NoBalancing</BalanceRaggedLines>
+				<RuleAboveGapColor type="object">Swatch/None</RuleAboveGapColor>
+				<RuleBelowGapColor type="object">Swatch/None</RuleBelowGapColor>
+				<UnderlineColor type="string">Text Color</UnderlineColor>
+				<UnderlineGapColor type="object">Swatch/None</UnderlineGapColor>
+				<UnderlineType type="object">StrokeStyle/$ID/Solid</UnderlineType>
+				<StrikeThroughColor type="string">Text Color</StrikeThroughColor>
+				<StrikeThroughGapColor type="object">Swatch/None</StrikeThroughGapColor>
+				<StrikeThroughType type="object">StrokeStyle/$ID/Solid</StrikeThroughType>
+				<SpanSplitColumnCount type="enumeration">All</SpanSplitColumnCount>
+				<ParagraphShadingColor type="object">Color/Black</ParagraphShadingColor>
+				<ParagraphBorderColor type="object">Color/Black</ParagraphBorderColor>
+				<ParagraphBorderGapColor type="object">Swatch/None</ParagraphBorderGapColor>
+				<ParagraphBorderType type="object">StrokeStyle/$ID/Solid</ParagraphBorderType>
+				<Mojikumi type="enumeration">LineEndAllOneHalfEmEnum</Mojikumi>
+				<KinsokuSet type="enumeration">HardKinsoku</KinsokuSet>
+				<RubyFont type="string">$ID/</RubyFont>
+				<RubyFontStyle type="enumeration">Nothing</RubyFontStyle>
+				<RubyFill type="string">Text Color</RubyFill>
+				<RubyStroke type="string">Text Color</RubyStroke>
+				<KentenFont type="string">$ID/</KentenFont>
+				<KentenFontStyle type="enumeration">Nothing</KentenFontStyle>
+				<KentenFillColor type="string">Text Color</KentenFillColor>
+				<KentenStrokeColor type="string">Text Color</KentenStrokeColor>
+				<BulletChar BulletCharacterType="UnicodeOnly" BulletCharacterValue="8226" />
+				<NumberingFormat type="string">1, 2, 3, 4...</NumberingFormat>
+				<BulletsFont type="string">$ID/</BulletsFont>
+				<BulletsFontStyle type="enumeration">Nothing</BulletsFontStyle>
+				<AppliedNumberingList type="object">NumberingList/$ID/[Default]</AppliedNumberingList>
+				<NumberingRestartPolicies RestartPolicy="AnyPreviousLevel" LowerLevel="0" UpperLevel="0" />
+				<BulletsCharacterStyle type="object">CharacterStyle/$ID/[No character style]</BulletsCharacterStyle>
+				<NumberingCharacterStyle type="object">CharacterStyle/$ID/[No character style]</NumberingCharacterStyle>
+				<SameParaStyleSpacing type="enumeration">SetIgnore</SameParaStyleSpacing>
+			</Properties>
+		</ParagraphStyle>
+		<ParagraphStyle Self="ParagraphStyle/$ID/NormalParagraphStyle" Name="$ID/NormalParagraphStyle" Imported="false" NextStyle="ParagraphStyle/$ID/NormalParagraphStyle" SplitDocument="false" EmitCss="true" ExtendedKeyboardShortcut="0 0 0" EmptyNestedStyles="true" EmptyLineStyles="true" EmptyGrepStyles="true" KeyboardShortcut="0 0">
+			<Properties>
+				<BasedOn type="string">$ID/[No paragraph style]</BasedOn>
+				<PreviewColor type="enumeration">Nothing</PreviewColor>
+			</Properties>
+		</ParagraphStyle>
+	</RootParagraphStyleGroup>
+	<RootCellStyleGroup Self="u8e">
+		<CellStyle Self="CellStyle/$ID/[None]" AppliedParagraphStyle="ParagraphStyle/$ID/[No paragraph style]" Name="$ID/[None]" />
+	</RootCellStyleGroup>
+	<RootTableStyleGroup Self="u90">
+		<TableStyle Self="TableStyle/$ID/[No table style]" CaptionParagraphCount="0" CaptionPosition="BeforeTable" HeaderColumnCellStyle="n" TableSummary="" GraphicLeftInset="0" GraphicTopInset="0" GraphicRightInset="0" GraphicBottomInset="0" ClipContentToGraphicCell="false" TextTopInset="1.4173228346456694" TextLeftInset="1.4173228346456694" TextBottomInset="1.4173228346456694" TextRightInset="1.4173228346456694" ClipContentToTextCell="false" Name="$ID/[No table style]" StrokeOrder="BestJoins" TopBorderStrokeWeight="0.7086614173228347" TopBorderStrokeType="StrokeStyle/$ID/Solid" TopBorderStrokeColor="Color/Black" TopBorderStrokeTint="100" TopBorderStrokeOverprint="false" TopBorderStrokeGapColor="Color/Paper" TopBorderStrokeGapTint="100" TopBorderStrokeGapOverprint="false" LeftBorderStrokeWeight="0.7086614173228347" LeftBorderStrokeType="StrokeStyle/$ID/Solid" LeftBorderStrokeColor="Color/Black" LeftBorderStrokeTint="100" LeftBorderStrokeOverprint="false" LeftBorderStrokeGapColor="Color/Paper" LeftBorderStrokeGapTint="100" LeftBorderStrokeGapOverprint="false" BottomBorderStrokeWeight="0.7086614173228347" BottomBorderStrokeType="StrokeStyle/$ID/Solid" BottomBorderStrokeColor="Color/Black" BottomBorderStrokeTint="100" BottomBorderStrokeOverprint="false" BottomBorderStrokeGapColor="Color/Paper" BottomBorderStrokeGapTint="100" BottomBorderStrokeGapOverprint="false" RightBorderStrokeWeight="0.7086614173228347" RightBorderStrokeType="StrokeStyle/$ID/Solid" RightBorderStrokeColor="Color/Black" RightBorderStrokeTint="100" RightBorderStrokeOverprint="false" RightBorderStrokeGapColor="Color/Paper" RightBorderStrokeGapTint="100" RightBorderStrokeGapOverprint="false" SpaceBefore="2.834645669291339" SpaceAfter="2.834645669291339" SkipFirstAlternatingStrokeRows="0" SkipLastAlternatingStrokeRows="0" StartRowStrokeCount="0" StartRowStrokeColor="Color/Black" StartRowStrokeWeight="0.7086614173228347" StartRowStrokeType="StrokeStyle/$ID/Solid" StartRowStrokeTint="100" StartRowStrokeGapOverprint="false" StartRowStrokeGapColor="Color/Paper" StartRowStrokeGapTint="100" StartRowStrokeOverprint="false" EndRowStrokeCount="0" EndRowStrokeColor="Color/Black" EndRowStrokeWeight="0.7086614173228347" EndRowStrokeType="StrokeStyle/$ID/Solid" EndRowStrokeTint="50" EndRowStrokeOverprint="false" EndRowStrokeGapColor="Color/Paper" EndRowStrokeGapTint="100" EndRowStrokeGapOverprint="false" SkipFirstAlternatingStrokeColumns="0" SkipLastAlternatingStrokeColumns="0" StartColumnStrokeCount="0" StartColumnStrokeColor="Color/Black" StartColumnStrokeWeight="0.7086614173228347" StartColumnStrokeType="StrokeStyle/$ID/Solid" StartColumnStrokeTint="100" StartColumnStrokeOverprint="false" StartColumnStrokeGapColor="Color/Paper" StartColumnStrokeGapTint="100" StartColumnStrokeGapOverprint="false" EndColumnStrokeCount="0" EndColumnStrokeColor="Color/Black" EndColumnStrokeWeight="0.7086614173228347" EndColumnLineStyle="StrokeStyle/$ID/Solid" EndColumnStrokeTint="50" EndColumnStrokeOverprint="false" EndColumnStrokeGapColor="Color/Paper" EndColumnStrokeGapTint="100" EndColumnStrokeGapOverprint="false" ColumnFillsPriority="false" SkipFirstAlternatingFillRows="0" SkipLastAlternatingFillRows="0" StartRowFillColor="Color/Black" StartRowFillCount="0" StartRowFillTint="20" StartRowFillOverprint="false" EndRowFillCount="0" EndRowFillColor="Swatch/None" EndRowFillTint="100" EndRowFillOverprint="false" SkipFirstAlternatingFillColumns="0" SkipLastAlternatingFillColumns="0" StartColumnFillCount="0" StartColumnFillColor="Color/Black" StartColumnFillTint="20" StartColumnFillOverprint="false" EndColumnFillCount="0" EndColumnFillColor="Swatch/None" EndColumnFillTint="100" EndColumnFillOverprint="false" HeaderRegionSameAsBodyRegion="true" FooterRegionSameAsBodyRegion="true" LeftColumnRegionSameAsBodyRegion="true" RightColumnRegionSameAsBodyRegion="true" HeaderRegionCellStyle="n" FooterRegionCellStyle="n" LeftColumnRegionCellStyle="n" RightColumnRegionCellStyle="n" BodyRegionCellStyle="CellStyle/$ID/[None]" />
+		<TableStyle Self="TableStyle/$ID/[Basic Table]" CaptionPosition="AfterTable" ExtendedKeyboardShortcut="0 0 0" Name="$ID/[Basic Table]" KeyboardShortcut="0 0">
+			<Properties>
+				<BasedOn type="string">$ID/[No table style]</BasedOn>
+			</Properties>
+		</TableStyle>
+	</RootTableStyleGroup>
+	<TinDocumentDataObject>
+		<Properties>
+			<GaijiRefMaps><![CDATA[/////wAAAAAAAAAA]]></GaijiRefMaps>
+		</Properties>
+	</TinDocumentDataObject>
+	<FootnoteOption EnableStraddling="true" StartAt="1" Prefix="" Suffix="" FootnoteTextStyle="ParagraphStyle/$ID/NormalParagraphStyle" FootnoteMarkerStyle="CharacterStyle/$ID/[No character style]" SeparatorText="　" SpaceBetween="0" Spacer="0" FootnoteFirstBaselineOffset="LeadingOffset" FootnoteMinimumFirstBaselineOffset="0" EosPlacement="false" NoSplitting="false" RuleOn="true" RuleLineWeight="1" RuleTint="100" RuleGapTint="100" RuleGapOverprint="false" RuleOverprint="false" RuleLeftIndent="0" RuleWidth="72" RuleOffset="0" ContinuingRuleOn="true" ContinuingRuleLineWeight="1" ContinuingRuleTint="100" ContinuingRuleGapTint="100" ContinuingRuleOverprint="false" ContinuingRuleGapOverprint="false" ContinuingRuleLeftIndent="0" ContinuingRuleWidth="288" ContinuingRuleOffset="0">
+		<Properties>
+			<FootnoteNumberingStyle type="enumeration">Arabic</FootnoteNumberingStyle>
+			<RestartNumbering type="enumeration">DontRestart</RestartNumbering>
+			<ShowPrefixSuffix type="enumeration">NoPrefixSuffix</ShowPrefixSuffix>
+			<MarkerPositioning type="enumeration">RubyMarker</MarkerPositioning>
+			<RuleType type="object">StrokeStyle/$ID/Solid</RuleType>
+			<RuleColor type="object">Color/Black</RuleColor>
+			<RuleGapColor type="object">Swatch/None</RuleGapColor>
+			<ContinuingRuleType type="object">StrokeStyle/$ID/Solid</ContinuingRuleType>
+			<ContinuingRuleColor type="object">Color/Black</ContinuingRuleColor>
+			<ContinuingRuleGapColor type="object">Swatch/None</ContinuingRuleGapColor>
+		</Properties>
+	</FootnoteOption>
+	<ConditionalTextPreference ShowConditionIndicators="ShowIndicators" ActiveConditionSet="n" />
+	<EndnoteOption EndnoteTitle="後注" EndnoteTitleStyle="ParagraphStyle/$ID/NormalParagraphStyle" StartEndnoteNumberAt="1" EndnoteMarkerStyle="CharacterStyle/$ID/[No character style]" EndnoteTextStyle="ParagraphStyle/$ID/NormalParagraphStyle" EndnoteSeparatorText="　" EndnotePrefix="" EndnoteSuffix="">
+		<Properties>
+			<EndnoteNumberingStyle type="enumeration">Arabic</EndnoteNumberingStyle>
+			<RestartEndnoteNumbering type="enumeration">Continuous</RestartEndnoteNumbering>
+			<EndnoteMarkerPositioning type="enumeration">RubyMarker</EndnoteMarkerPositioning>
+			<ScopeValue type="enumeration">EndnoteDocumentScope</ScopeValue>
+			<FrameCreateOption type="enumeration">NewPage</FrameCreateOption>
+			<ShowEndnotePrefixSuffix type="enumeration">NoPrefixSuffix</ShowEndnotePrefixSuffix>
+		</Properties>
+	</EndnoteOption>
+	<XMLTag Self="XMLTag/Root" Name="Root">
+		<Properties>
+			<TagColor type="enumeration">LightBlue</TagColor>
+		</Properties>
+	</XMLTag>
+	<CrossReferenceFormat Self="u9f" Name="段落全体とページ番号" AppliedCharacterStyle="n">
+		<BuildingBlock Self="u9fBuildingBlock0" BlockType="PageNumberBuildingBlock" AppliedCharacterStyle="n" CustomText="$ID/" AppliedDelimiter="$ID/" IncludeDelimiter="false" />
+		<BuildingBlock Self="u9fBuildingBlock1" BlockType="CustomStringBuildingBlock" AppliedCharacterStyle="n" CustomText=" ページの「" AppliedDelimiter="$ID/" IncludeDelimiter="false" />
+		<BuildingBlock Self="u9fBuildingBlock2" BlockType="FullParagraphBuildingBlock" AppliedCharacterStyle="n" CustomText="$ID/" AppliedDelimiter="$ID/" IncludeDelimiter="false" />
+		<BuildingBlock Self="u9fBuildingBlock3" BlockType="CustomStringBuildingBlock" AppliedCharacterStyle="n" CustomText="」" AppliedDelimiter="$ID/" IncludeDelimiter="false" />
+	</CrossReferenceFormat>
+	<CrossReferenceFormat Self="ua0" Name="段落全体" AppliedCharacterStyle="n">
+		<BuildingBlock Self="ua0BuildingBlock0" BlockType="CustomStringBuildingBlock" AppliedCharacterStyle="n" CustomText="「" AppliedDelimiter="$ID/" IncludeDelimiter="false" />
+		<BuildingBlock Self="ua0BuildingBlock1" BlockType="FullParagraphBuildingBlock" AppliedCharacterStyle="n" CustomText="$ID/" AppliedDelimiter="$ID/" IncludeDelimiter="false" />
+		<BuildingBlock Self="ua0BuildingBlock2" BlockType="CustomStringBuildingBlock" AppliedCharacterStyle="n" CustomText="」" AppliedDelimiter="$ID/" IncludeDelimiter="false" />
+	</CrossReferenceFormat>
+	<CrossReferenceFormat Self="ua1" Name="段落テキストとページ番号" AppliedCharacterStyle="n">
+		<BuildingBlock Self="ua1BuildingBlock0" BlockType="PageNumberBuildingBlock" AppliedCharacterStyle="n" CustomText="$ID/" AppliedDelimiter="$ID/" IncludeDelimiter="false" />
+		<BuildingBlock Self="ua1BuildingBlock1" BlockType="CustomStringBuildingBlock" AppliedCharacterStyle="n" CustomText=" ページの「" AppliedDelimiter="$ID/" IncludeDelimiter="false" />
+		<BuildingBlock Self="ua1BuildingBlock2" BlockType="ParagraphTextBuildingBlock" AppliedCharacterStyle="n" CustomText="$ID/" AppliedDelimiter="$ID/" IncludeDelimiter="false" />
+		<BuildingBlock Self="ua1BuildingBlock3" BlockType="CustomStringBuildingBlock" AppliedCharacterStyle="n" CustomText="」" AppliedDelimiter="$ID/" IncludeDelimiter="false" />
+	</CrossReferenceFormat>
+	<CrossReferenceFormat Self="ua2" Name="段落テキスト" AppliedCharacterStyle="n">
+		<BuildingBlock Self="ua2BuildingBlock0" BlockType="CustomStringBuildingBlock" AppliedCharacterStyle="n" CustomText="「" AppliedDelimiter="$ID/" IncludeDelimiter="false" />
+		<BuildingBlock Self="ua2BuildingBlock1" BlockType="ParagraphTextBuildingBlock" AppliedCharacterStyle="n" CustomText="$ID/" AppliedDelimiter="$ID/" IncludeDelimiter="false" />
+		<BuildingBlock Self="ua2BuildingBlock2" BlockType="CustomStringBuildingBlock" AppliedCharacterStyle="n" CustomText="」" AppliedDelimiter="$ID/" IncludeDelimiter="false" />
+	</CrossReferenceFormat>
+	<CrossReferenceFormat Self="ua3" Name="段落番号とページ番号" AppliedCharacterStyle="n">
+		<BuildingBlock Self="ua3BuildingBlock0" BlockType="PageNumberBuildingBlock" AppliedCharacterStyle="n" CustomText="$ID/" AppliedDelimiter="$ID/" IncludeDelimiter="false" />
+		<BuildingBlock Self="ua3BuildingBlock1" BlockType="CustomStringBuildingBlock" AppliedCharacterStyle="n" CustomText=" ページの " AppliedDelimiter="$ID/" IncludeDelimiter="false" />
+		<BuildingBlock Self="ua3BuildingBlock2" BlockType="ParagraphNumberBuildingBlock" AppliedCharacterStyle="n" CustomText="$ID/" AppliedDelimiter="$ID/" IncludeDelimiter="false" />
+	</CrossReferenceFormat>
+	<CrossReferenceFormat Self="ua4" Name="段落番号" AppliedCharacterStyle="n">
+		<BuildingBlock Self="ua4BuildingBlock0" BlockType="ParagraphNumberBuildingBlock" AppliedCharacterStyle="n" CustomText="$ID/" AppliedDelimiter="$ID/" IncludeDelimiter="false" />
+	</CrossReferenceFormat>
+	<CrossReferenceFormat Self="ua5" Name="テキストアンカー名とページ番号" AppliedCharacterStyle="n">
+		<BuildingBlock Self="ua5BuildingBlock0" BlockType="PageNumberBuildingBlock" AppliedCharacterStyle="n" CustomText="$ID/" AppliedDelimiter="$ID/" IncludeDelimiter="false" />
+		<BuildingBlock Self="ua5BuildingBlock1" BlockType="CustomStringBuildingBlock" AppliedCharacterStyle="n" CustomText=" ページの「" AppliedDelimiter="$ID/" IncludeDelimiter="false" />
+		<BuildingBlock Self="ua5BuildingBlock2" BlockType="BookmarkNameBuildingBlock" AppliedCharacterStyle="n" CustomText="$ID/" AppliedDelimiter="$ID/" IncludeDelimiter="false" />
+		<BuildingBlock Self="ua5BuildingBlock3" BlockType="CustomStringBuildingBlock" AppliedCharacterStyle="n" CustomText="」" AppliedDelimiter="$ID/" IncludeDelimiter="false" />
+	</CrossReferenceFormat>
+	<CrossReferenceFormat Self="ua6" Name="テキストアンカー名" AppliedCharacterStyle="n">
+		<BuildingBlock Self="ua6BuildingBlock0" BlockType="CustomStringBuildingBlock" AppliedCharacterStyle="n" CustomText="「" AppliedDelimiter="$ID/" IncludeDelimiter="false" />
+		<BuildingBlock Self="ua6BuildingBlock1" BlockType="BookmarkNameBuildingBlock" AppliedCharacterStyle="n" CustomText="$ID/" AppliedDelimiter="$ID/" IncludeDelimiter="false" />
+		<BuildingBlock Self="ua6BuildingBlock2" BlockType="CustomStringBuildingBlock" AppliedCharacterStyle="n" CustomText="」" AppliedDelimiter="$ID/" IncludeDelimiter="false" />
+	</CrossReferenceFormat>
+	<CrossReferenceFormat Self="ua7" Name="ページ番号" AppliedCharacterStyle="n">
+		<BuildingBlock Self="ua7BuildingBlock0" BlockType="PageNumberBuildingBlock" AppliedCharacterStyle="n" CustomText="$ID/" AppliedDelimiter="$ID/" IncludeDelimiter="false" />
+		<BuildingBlock Self="ua7BuildingBlock1" BlockType="CustomStringBuildingBlock" AppliedCharacterStyle="n" CustomText=" ページ" AppliedDelimiter="$ID/" IncludeDelimiter="false" />
+	</CrossReferenceFormat>
+	<Story Self="uf5" IsEndnoteStory="false" TrackChanges="false" StoryTitle="p1_007_この画面は、編集画面で " AppliedNamedGrid="n">
+		<Properties>
+			<AppliedIndexInstance type="enumeration">Nothing</AppliedIndexInstance>
+		</Properties>
+		<StoryPreference OpticalMarginAlignment="false" OpticalMarginSize="9.2125984251969" FrameType="TextFrameType" StoryOrientation="Horizontal" StoryDirection="LeftToRightDirection" />
+		<MetadataPacketPreference>
+			<Properties>
+				<Contents><![CDATA[<?xpacket begin="﻿" id="W5M0MpCehiHzreSzNTczkc9d"?>
+<x:xmpmeta xmlns:x="adobe:ns:meta/" x:xmptk="Adobe XMP Core 10.0-c000 1.000000, 0000/00/00-00:00:00        ">
+   <rdf:RDF xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
+      <rdf:Description rdf:about=""
+            xmlns:xmp="http://ns.adobe.com/xap/1.0/"
+            xmlns:xmpTPg="http://ns.adobe.com/xap/1.0/t/pg/"
+            xmlns:xmpGImg="http://ns.adobe.com/xap/1.0/g/img/"
+            xmlns:xmpMM="http://ns.adobe.com/xap/1.0/mm/"
+            xmlns:stEvt="http://ns.adobe.com/xap/1.0/sType/ResourceEvent#"
+            xmlns:dc="http://purl.org/dc/elements/1.1/"
+            xmlns:xmpG="http://ns.adobe.com/xap/1.0/g/"
+            xmlns:stFnt="http://ns.adobe.com/xap/1.0/sType/Font#">
+         <xmp:CreateDate>2026-11-23T12:37:35+09:00</xmp:CreateDate>
+         <xmp:MetadataDate>2026-11-23T12:37:35+09:00</xmp:MetadataDate>
+         <xmp:ModifyDate>2026-11-23T12:37:35+09:00</xmp:ModifyDate>
+         <xmp:CreatorTool>Adobe InDesign 22.0 (Macintosh)</xmp:CreatorTool>
+         <xmp:PageInfo>
+            <rdf:Seq>
+               <rdf:li rdf:parseType="Resource">
+                  <xmpTPg:PageNumber>1</xmpTPg:PageNumber>
+                  <xmpGImg:format>JPEG</xmpGImg:format>
+                  <xmpGImg:width>512</xmpGImg:width>
+                  <xmpGImg:height>512</xmpGImg:height>
+                  <xmpGImg:image>/9j/4AAQSkZJRgABAgEASABIAAD/7QAsUGhvdG9zaG9wIDMuMAA4QklNA+0AAAAAABAASAAAAAEA&#xA;AQBIAAAAAQAB/+4AE0Fkb2JlAGSAAAAAAQUAAklE/9sAhAAKBwcHBwcKBwcKDgkJCQ4RDAsLDBEU&#xA;EBAQEBAUEQ8RERERDxERFxoaGhcRHyEhISEfKy0tLSsyMjIyMjIyMjIyAQsJCQ4MDh8XFx8rIx0j&#xA;KzIrKysrMjIyMjIyMjIyMjIyMjIyMjI+Pj4+PjJAQEBAQEBAQEBAQEBAQEBAQEBAQED/wAARCAIA&#xA;AWoDAREAAhEBAxEB/8QBogAAAAcBAQEBAQAAAAAAAAAABAUDAgYBAAcICQoLAQACAgMBAQEBAQAA&#xA;AAAAAAABAAIDBAUGBwgJCgsQAAIBAwMCBAIGBwMEAgYCcwECAxEEAAUhEjFBUQYTYSJxgRQykaEH&#xA;FbFCI8FS0eEzFmLwJHKC8SVDNFOSorJjc8I1RCeTo7M2F1RkdMPS4ggmgwkKGBmElEVGpLRW01Uo&#xA;GvLj88TU5PRldYWVpbXF1eX1ZnaGlqa2xtbm9jdHV2d3h5ent8fX5/c4SFhoeIiYqLjI2Oj4KTlJ&#xA;WWl5iZmpucnZ6fkqOkpaanqKmqq6ytrq+hEAAgIBAgMFBQQFBgQIAwNtAQACEQMEIRIxQQVRE2Ei&#xA;BnGBkTKhsfAUwdHhI0IVUmJy8TMkNEOCFpJTJaJjssIHc9I14kSDF1STCAkKGBkmNkUaJ2R0VTfy&#xA;o7PDKCnT4/OElKS0xNTk9GV1hZWltcXV5fVGVmZ2hpamtsbW5vZHV2d3h5ent8fX5/c4SFhoeIiY&#xA;qLjI2Oj4OUlZaXmJmam5ydnp+So6SlpqeoqaqrrK2ur6/9oADAMBAAIRAxEAPwDs2KuxV2KuxV2K&#xA;uxV2KuxV2KuxV2KuxV2KuxV2KuxV2KuxV2KuxV2KuxV2KuxV2KuxV2KuxV2KuxV2KuxV2KuxV2Ku&#xA;xV2KuxV2KuxV2KuxV2KuxV2KuxV2KuxV2KuxV2KuxV2KuxV2KuxV2KuxV2KuxV2KuxV2KuxV2Kux&#xA;V2KuxV2KuxV2KuxV2KuxV2KuxV2KuxV2KuxV2KuxV2KuxV2KuxV2KuxV2KuxV2KuxV2KuxV2KuxV&#xA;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&#xA;7JaI0+n0hk/GLHhCdeXfy68veWr1NRsTcS3MYZVknkBoHBU/CiIOh8MEshkkCmVE0BJ7eG+QS8F8&#xA;t+T/ADTJHP8A865BcUZd9VWaBhsf7setb1Hj1y+Ux3sACnf+C/NP/Uq6L/yNm/7LsHGO9NFKfMXk&#xA;7zTHZRn/AA3a2/70DlpYmnmPwvsy+vP8HiePWm+GMx3oIL2jREePRdPSRWjdbWFWRwVZSI1BDK1C&#xA;CPDKTzZpD578jx+cLWFoZRbX9pyEMjAlGVqVR6b022PbJQnwoIth8Ok/nPo8a2lhcfWIYxwQ+pbS&#xA;AKKUAN3RqeGTvGUbtv5d/N/WV9PUNQ+qI/2gZ0jFD1qLNTg4oBaLPvJ2g3PlvQotKu51upI3kf1E&#xA;BA/eMXp8W/U5CUrKQKRPmTSrnW9FutLtLo2Ul0nAzBeXwn7SEVGzDY+2CJopLGvL35fPpnlDUNCu&#xA;JY1vtVDiedAXReqxU/uyQBv8zkpTuVoA2Yw/5Reabh47S61iKTT42qAzzOV7VWFl4Vp/lZPxR3I4&#xA;S9V0vTbbSNOttMtARDaxrGlepp1J9ydzlRNlki8CvPfOH5fap5n8y2t3JfM2kkUljYgNbhaclhWl&#xA;D6nj9/bLITEQxIss407TrLSbKLT9PiWC2gXiiL+s+JPc5Am2TAfPfkjzDe6/D5n8sOpukVA0fMRy&#xA;LJHUK6GSiEFdiCcnCYAosSEvOnfnVqKmK5uvqinbkJLaI/8ABWgLYbxhd3p2lxXMGmWcF6Q11FBE&#xA;k7KSwMioochm3PxZWebJFYFdirsVdirsVdirsVdirsVdirsVdirsVdirsVdirsVdirsVdirsVdir&#xA;sVdirsVdirsVdirsVdirsVdirsVdirsVdirsVdirsVdirsVdirsVdirsVdirsVdirsVdirsVdirs&#xA;VdirsVdirsVdirsVdirsVdirsVdirsVdirsVdirsVdirsVdirsVdirsVdirsVdirsVdirsVdirsV&#xA;dirsVdirsVdirsVdirsVdirsVdirsVdirsVdirsVdirsVdirsVdirsVdirsVdirsVdirsVdirsVd&#xA;irsVdirsVdirsVdirsVdirsVdirsVdirsVdirsVdirsVdirsVdirsVdirsVdirsVdirsVdirsVdi&#xA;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&#xA;zJUAMlyKVO2trezhW3tIkghSvGOMBVFSWNAPc4qq4qx/zP5M0jzYbVtS9RDaMxDQkKzKw3RmKttU&#xA;A5KMzFBFphpGh6ToNt9U0m1S1iJq3GpZj4u7VZj8zgJJTSYYFQup6bZ6vYTabqEYltrheMidPcEH&#xA;sQRUYQaVhaflTanhaXWs39xpUTck09pKIKbgdeP3KMn4nkjhZ1BBDawR21ugjhhURxouwVVFFA+Q&#xA;ytKpirsVdirsVdirsVdirsVdirsVdirsVdirsVdirsVdirsVdirsVdirsVdirsVdirsVdirsVdir&#xA;sVdirsVdirsVdirsVdirsVdirsVdirsVdirsVdirsVdirsVdirsVdirsVdirsVdirsVdirsVdirs&#xA;VdirsVdirsVdirsVdirsVdirsVdirsVdirsVdirsVdirsVdirsVdirsVdirsVdirsVdirsVdirsV&#xA;dirsVdirsVdirsVdirsVdirsVdirsVdirsVdirsVdirsVdirsVdirsVdirsVdirsVdirsVdirsVd&#xA;irsVdirsVdirsVdirsVdirsVdirsVdirsVdirsVdirsVdirsVdirsVdirsVdirsVdirsVdirsVdi&#xA;rsVdirsVdirsVdirsVdirsVdirsVdirsVdirsVdirsVdirsVdirsVdirsVdirsVdirsVdirsVdir&#xA;sVdirsVdirsVdirsVdirsVdirsVdirsVdirsVdirsVdirsVdirsVdirsVdirsVdirsVdirsVdirs&#xA;VdirsVdirsVdirsVdirsVdirsVdirsVdirsVdirsVdirsVdirsVdirsVdirsVdirsVdirsVdirsV&#xA;dirsVdirsVdirsVdirsVdirsVdirsVdirsVdirsVdirsVdirsVdirsVdirsVdirsVdirsVdirsVd&#xA;irsVdirsVdirsVdirsVdirsVdirsVdirsVdirsVdirsVdirsVdirsVdirsVdirsVdirsVdirsVdi&#xA;rsVdirsVdirsVdirsVdirsVdirsVdirsVdirsVdirsVdirsVdirsVdirsVdirsVdirsVdirsVdir&#xA;sVdirsVdirsVdirsVdirsVdirsVdirsVdirsVdirsVdirsVdirsVdirsVdirsVdirsVdirsVdirs&#xA;VdirsVdirsVdirsVdirsVdirsVdirsVdirsVdirsVdirsVdirsVdirsVdirsVdirsVdirsVdirsV&#xA;dirsVdirsVdirsVdirsVdirsVdirsVdirsVdirsVdirsVdirsVdirsVdirsVdirsVdirsVdirsVd&#xA;irsVdirsVdirsVdirsVdirsVdirsVdirsVdirsVdirsVdirsVdirsVdirsVdirsVdirsVdirsVdi&#xA;rsVdirsVdirsVdirsVdirsVdirsVdirsVdirsVdirsVdirsVdirsVdirsVdirsVdirsVdirsVdir&#xA;sVdirsVdirsVdirsVdirsVdirsVdirsVdirsVdirsVdirsVdirsVdirsVdirsVdirsVdirsVdirs&#xA;VdirsVdirsVdirsVdirsVdirsVdirsVdirsVdirsVdirsVdirsVdirsVdirsVdirsVdirsVdirsV&#xA;dirsVdirsVdirsVdirsVdirsVdirsVdirsVdirsVdirsVdirsVdirsVdirsVdirsVdirsVdirsVd&#xA;irsVdirsVdirsVdirsVdirsVdirsVdirsVdirsVdirsVdirsVdirsVdirsVdirsVdirsVdirsVdi&#xA;rsVdirsVdirsVdirsVdirsVdirsVdirsVdirsVdirsVdirsVdirsVdirsVdirsVdirsVdirsVdir&#xA;sVdirsVdirsVdirsVdirsVdirsVdirsVdirsVdirsVdirsVdirsVdirsVdirsVdirsVdirsVdirs&#xA;VdirsVdirsVdirsVdirsVdirsVdirsVdirsVdirsVdirsVdirsVdirsVdirsVdirsVdirsVdirsV&#xA;dirsVdirsVdirsVdirsVdirsVdirsVdirsVdirsVdirsVdirsVdirsVdirsVdirsVdirsVdirsVd&#xA;irsVdirsVdirsVdirsVdirsVdirsVdirsVdirsVdirsVdirsVdirsVdirsVdirsVdirsVdirsVdi&#xA;rsVdirsVdirsVdirsVdirsVdirsVdirsVdirsVdirsVdirsVdirsVdirsVdirsVdirsVdirsVdir&#xA;sVdirsVdirsVdirsVdirsVdirsVdirsVdirsVdirsVdirsVdirsVdirsVdirsVdirsVdirsVdirs&#xA;VdirsVdirsVdirsVdirsVdirsVdirsVdirsVdirsVdirsVdirsVdirsVdirsVdirsVdirsVdirsV&#xA;dirsVdirsVdirsVdirsVdirsVdirsVdirsVdirsVdirsVdirsVdirsVdirsVdirsVdirsVdirsVd&#xA;irsVdirsVdirsVdirsVdirsVdirsVdirsVdirsVdirsVdirsVdirsVdirsVdirsVdirsVdirsVdi&#xA;rsVdirsVdirsVdirsVdirsVdirsVdirsVdirsVdirsVdirsVdirsVdirsVdirsVdirsVdirsVdir&#xA;sVdirsVdirsVdirsVdirsVdirsVdirsVdirsVdirsVdirsVdirsVdirsVdirsVdirsVdirsVdirs&#xA;VdirsVdirsVdirsVdirsVdirsVdirsVdirsVdirsVdirsVdirsVdirsVdirsVdirsVdirsVdirsV&#xA;dirsVdirsVdirsVdirsVdirsVdirsVdirsVdirsVdirsVdirsVdirsVdirsVdirsVdirsVdirsVd&#xA;irsVdirsVdirsVdirsVdirsVdirsVdirsVdirsVdirsVdirsVdirsVdirsVdirsVdirsVdirsVdi&#xA;rsVdirsVdirsVdirsVdirsVdirsVdirsVdirsVdirsVdirsVdirsVdirsVdirsVdirsVdirsVdir&#xA;sVdirsVdirsVdirsVdirsVdirsVdirsVdirsVdirsVdirsVdirsVdirsVdirsVdirsVdirsVdirs&#xA;VdirsVdirsVdirsVdirsVdirsVdirsVdirsVdirsVdirsVdirsVdirsVdirsVdirsVdirsVdirsV&#xA;dirsVdirsVdirsVdirsVdirsVdirsVdirsVdirsVdirsVdirsVdirsVdirsVdirsVdirsVdirsVd&#xA;irsVdirsVdirsVdirsVdirsVdirsVdirsVdirsVdirsVdirsVdirsVdirsVdirsVdirsVdirsVdi&#xA;rsVdirsVdirsVdirsVdirsVdirsVdirsVdirsVdirsVdirsVdirsVdirsVdirsVdirsVdirsVdir&#xA;sVdirsVdirsVdirsVdirsVdirsVdirsVdirsVdirsVdirsVdirsVdirsVdirsVdirsVdirsVdirs&#xA;VdirsVdirsVdirsVdirsVdirsVdirsVdirsVdirsVdirsVdirsVdirsVdirsVdirsVdirsVdirsV&#xA;dirsVdirsVdirsVdirsVdirsVdirsVdirsVdirsVdirsVdirsVdirsVdirsVdirsVdirsVdirsVd&#xA;irsVdirsVdirsVdirsVdirsVdirsVdirsVdirsVdirsVdirsVdirsVdirsVdirsVdirsVdirsVdi&#xA;rsVdirsVdirsVdirsVdirsVdirsVdirsVdirsVdirsVdirsVdirsVdirsVdirsVdirsVdirsVdir&#xA;sVdirsVdirsVdirsVdirsVdirsVdirsVdirsVdirsVdirsVdirsVdirsVdirsVdirsVdirsVdirs&#xA;VdirsVdirsVdirsVdirsVdirsVdirsVdirsVdirsVdirsVdirsVdirsVdirsVdirsVdirsVdirsV&#xA;dirsVdirsVdirsVdirsVdirsVdirsVdirsVdirsVdirsVdirsVdirsVdirsVdirsVdir/9k=</xmpGImg:image>
+               </rdf:li>
+            </rdf:Seq>
+         </xmp:PageInfo>
+         <xmpMM:InstanceID>xmp.iid:11b08ad4-8c7f-41d2-93f4-027c1002bcef</xmpMM:InstanceID>
+         <xmpMM:DocumentID>xmp.did:e6e13257-6671-49ec-b80e-374267dcd031</xmpMM:DocumentID>
+         <xmpMM:OriginalDocumentID>xmp.did:e6e13257-6671-49ec-b80e-374267dcd031</xmpMM:OriginalDocumentID>
+         <xmpMM:History>
+            <rdf:Seq>
+               <rdf:li rdf:parseType="Resource">
+                  <stEvt:action>created</stEvt:action>
+                  <stEvt:instanceID>xmp.iid:e6e13257-6671-49ec-b80e-374267dcd031</stEvt:instanceID>
+                  <stEvt:when>2026-11-23T12:37:35+09:00</stEvt:when>
+                  <stEvt:softwareAgent>Adobe InDesign 22.0 (Macintosh)</stEvt:softwareAgent>
+               </rdf:li>
+               <rdf:li rdf:parseType="Resource">
+                  <stEvt:action>saved</stEvt:action>
+                  <stEvt:instanceID>xmp.iid:11b08ad4-8c7f-41d2-93f4-027c1002bcef</stEvt:instanceID>
+                  <stEvt:when>2026-11-23T12:37:35+09:00</stEvt:when>
+                  <stEvt:softwareAgent>Adobe InDesign 22.0 (Macintosh)</stEvt:softwareAgent>
+                  <stEvt:changed>/</stEvt:changed>
+               </rdf:li>
+               <rdf:li rdf:parseType="Resource">
+                  <stEvt:action>converted</stEvt:action>
+                  <stEvt:parameters>from application/x-indesign to application/x-incopy</stEvt:parameters>
+               </rdf:li>
+               <rdf:li rdf:parseType="Resource">
+                  <stEvt:action>converted</stEvt:action>
+                  <stEvt:parameters>from application/x-indesign to application/x-incopy</stEvt:parameters>
+               </rdf:li>
+            </rdf:Seq>
+         </xmpMM:History>
+         <dc:format>application/x-indesign</dc:format>
+         <dc:title>
+            <rdf:Alt>
+               <rdf:li xml:lang="x-default">p1_007_この画面は、編集画面で </rdf:li>
+            </rdf:Alt>
+         </dc:title>
+         <xmpTPg:Colorants>
+            <rdf:Seq>
+               <rdf:li rdf:parseType="Resource">
+                  <xmpG:swatchName>黒</xmpG:swatchName>
+                  <xmpG:mode>CMYK</xmpG:mode>
+                  <xmpG:type>Process</xmpG:type>
+                  <xmpG:cyan>0</xmpG:cyan>
+                  <xmpG:magenta>0</xmpG:magenta>
+                  <xmpG:yellow>0</xmpG:yellow>
+                  <xmpG:black>100</xmpG:black>
+               </rdf:li>
+               <rdf:li rdf:parseType="Resource">
+                  <xmpG:swatchName>紙色</xmpG:swatchName>
+                  <xmpG:mode>CMYK</xmpG:mode>
+                  <xmpG:type>Process</xmpG:type>
+                  <xmpG:cyan>0</xmpG:cyan>
+                  <xmpG:magenta>0</xmpG:magenta>
+                  <xmpG:yellow>0</xmpG:yellow>
+                  <xmpG:black>0</xmpG:black>
+               </rdf:li>
+               <rdf:li rdf:parseType="Resource">
+                  <xmpG:swatchName>レジストレーション</xmpG:swatchName>
+                  <xmpG:mode>CMYK</xmpG:mode>
+                  <xmpG:type>Process</xmpG:type>
+                  <xmpG:cyan>100</xmpG:cyan>
+                  <xmpG:magenta>100</xmpG:magenta>
+                  <xmpG:yellow>100</xmpG:yellow>
+                  <xmpG:black>100</xmpG:black>
+               </rdf:li>
+               <rdf:li rdf:parseType="Resource">
+                  <xmpG:swatchName>文字</xmpG:swatchName>
+                  <xmpG:mode>RGB</xmpG:mode>
+                  <xmpG:type>Process</xmpG:type>
+                  <xmpG:red>26</xmpG:red>
+                  <xmpG:green>35</xmpG:green>
+                  <xmpG:blue>64</xmpG:blue>
+               </rdf:li>
+            </rdf:Seq>
+         </xmpTPg:Colorants>
+         <xmpTPg:Fonts>
+            <rdf:Bag>
+               <rdf:li rdf:parseType="Resource">
+                  <stFnt:fontName>HiraginoSans-W6</stFnt:fontName>
+                  <stFnt:fontFamily>Hiragino Sans</stFnt:fontFamily>
+                  <stFnt:fontFace>W6</stFnt:fontFace>
+                  <stFnt:fontType>OpenTypeCID</stFnt:fontType>
+                  <stFnt:versionString>HiraginoSans-W622.0d2e1</stFnt:versionString>
+                  <stFnt:composite>false</stFnt:composite>
+                  <stFnt:fontFileName>ヒラギノ角ゴシック W6.ttc</stFnt:fontFileName>
+               </rdf:li>
+            </rdf:Bag>
+         </xmpTPg:Fonts>
+      </rdf:Description>
+   </rdf:RDF>
+</x:xmpmeta>
+<?xpacket end="r"?>]]></Contents>
+			</Properties>
+		</MetadataPacketPreference>
+		<StandaloneDocumentPreference PageHeight="841.889763778" PageWidth="595.275590551" TextAreaWidth="481.8897637793465" TextAreaDepth="0" TextAreaDepthUnit="DepthColumnInches" FrameType="TextFrameType" StoryOrientation="Horizontal" CharacterAki="0" LineAki="6.909448818897637" HorizontalScale="100" VerticalScale="100" TextAreaCharPerLine="52" FacingPages="true" />
+		<InCopyExportOption IncludeGraphicProxies="true" IncludeAllResources="false" />
+		<ParagraphStyleRange AppliedParagraphStyle="ParagraphStyle/$ID/NormalParagraphStyle" Hyphenation="false" Justification="CenterAlign">
+			<CharacterStyleRange AppliedCharacterStyle="CharacterStyle/$ID/[No character style]" FillColor="Color/文字" FontStyle="W6" PointSize="60" OTFContextualAlternate="false">
+				<Properties>
+					<Leading type="unit">100</Leading>
+					<AppliedFont type="string">ヒラギノ角ゴシック</AppliedFont>
+				</Properties>
+				<Content>この画面は、編集画面で 自由に書きかえられます。</Content>
+			</CharacterStyleRange>
+		</ParagraphStyleRange>
+	</Story>
+	<ColorGroup Self="ColorGroup/[Root Color Group]" Name="[Root Color Group]" IsRootColorGroup="true">
+		<ColorGroupSwatch Self="u18ColorGroupSwatch3" SwatchItemRef="Color/Black" />
+		<ColorGroupSwatch Self="u18ColorGroupSwatch6" SwatchItemRef="Color/C=0 M=0 Y=100 K=0" />
+		<ColorGroupSwatch Self="u18ColorGroupSwatch5" SwatchItemRef="Color/C=0 M=100 Y=0 K=0" />
+		<ColorGroupSwatch Self="u18ColorGroupSwatch4" SwatchItemRef="Color/C=100 M=0 Y=0 K=0" />
+		<ColorGroupSwatch Self="u18ColorGroupSwatch9" SwatchItemRef="Color/C=100 M=90 Y=10 K=0" />
+		<ColorGroupSwatch Self="u18ColorGroupSwatch7" SwatchItemRef="Color/C=15 M=100 Y=100 K=0" />
+		<ColorGroupSwatch Self="u18ColorGroupSwatch8" SwatchItemRef="Color/C=75 M=5 Y=100 K=0" />
+		<ColorGroupSwatch Self="u18ColorGroupSwatch0" SwatchItemRef="Swatch/None" />
+		<ColorGroupSwatch Self="u18ColorGroupSwatch2" SwatchItemRef="Color/Paper" />
+		<ColorGroupSwatch Self="u18ColorGroupSwatch1" SwatchItemRef="Color/Registration" />
+		<ColorGroupSwatch Self="u18ColorGroupSwatcha" SwatchItemRef="Color/文字" />
+	</ColorGroup>
+</Document>

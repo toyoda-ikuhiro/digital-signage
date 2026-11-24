@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg id="_レイヤー_1" data-name="レイヤー_1" xmlns="http://www.w3.org/2000/svg" version="1.1" viewBox="0 0 1760 300">
+  <!-- Generator: Adobe Illustrator 31.0.0, SVG Export Plug-In . SVG Version: 2.1.5 Build 84)  -->
+  <circle cx="1180" cy="80" r="40" fill="#f0f"/>
+  <circle cx="380" cy="60" r="19.8" fill="aqua"/>
+  <circle cx="403.4" cy="49.2" r="25.2" fill="aqua"/>
+  <circle cx="430.4" cy="60" r="19.8" fill="aqua"/>
+  <rect x="380" y="60" width="50.4" height="19.8" fill="aqua"/>
+  <polygon points="-40 300 260 70 560 300 -40 300" fill="aqua"/>
+  <polygon points="360 300 620 120 880 300 360 300" fill="aqua"/>
+  <polygon points="1100 300 1420 60 1760 300 1100 300" fill="aqua"/>
+  <polygon points="260 70 214 105 240 100 262 116 284 98 306 105 260 70" fill="#f0f"/>
+  <polygon points="1420 60 1372 97 1398 92 1422 108 1446 90 1470 97 1420 60" fill="#f0f"/>
+  <path d="M-60,380c-313.33-23.33-39.17-115,0-140s156.67-11.67,235-10,156.67,15.67,235,20,156.67,8.33,235,6,156.67-15,235-20,156.67-10.67,235-10,156.67,9.67,235,14,156.67,12,235,12,195.83-33.33,235-12,313.33,116.67,0,140S253.33,403.33-60,380Z" fill="lime"/>
+  <path d="M760,300c-23.33-6.33,23.33-29.67,40-38s33.33-9.33,60-12,76.67-6,100-4,43.33,7,40,16-20,31.67-60,38S783.33,306.33,760,300Z" fill="aqua"/>
+  <rect x="144.5" y="250" width="11" height="27.5" fill="lime"/>
+  <polygon points="112.6 255.5 150 211.5 187.4 255.5 112.6 255.5" fill="lime"/>
+  <polygon points="120.3 231.3 150 187.3 179.7 231.3 120.3 231.3" fill="lime"/>
+  <polygon points="128 207.1 150 163.1 172 207.1 128 207.1" fill="lime"/>
+  <rect x="246" y="260" width="8" height="20" fill="lime"/>
+  <polygon points="222.8 264 250 232 277.2 264 222.8 264" fill="lime"/>
+  <polygon points="228.4 246.4 250 214.4 271.6 246.4 228.4 246.4" fill="lime"/>
+  <polygon points="234 228.8 250 196.8 266 228.8 234 228.8" fill="lime"/>
+  <rect x="1554" y="248" width="12" height="30" fill="lime"/>
+  <polygon points="1519.2 254 1560 206 1600.8 254 1519.2 254" fill="lime"/>
+  <polygon points="1527.6 227.6 1560 179.6 1592.4 227.6 1527.6 227.6" fill="lime"/>
+  <polygon points="1536 201.2 1560 153.2 1584 201.2 1536 201.2" fill="lime"/>
+  <rect x="1645.7" y="260.8" width="8.6" height="21.5" fill="lime"/>
+  <polygon points="1620.76 265.1 1650 230.7 1679.24 265.1 1620.76 265.1" fill="lime"/>
+  <polygon points="1626.78 246.18 1650 211.78 1673.22 246.18 1626.78 246.18" fill="lime"/>
+  <polygon points="1632.8 227.26 1650 192.86 1667.2 227.26 1632.8 227.26" fill="lime"/>
+</svg>

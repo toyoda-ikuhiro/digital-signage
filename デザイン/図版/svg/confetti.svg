@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg id="_レイヤー_1" data-name="レイヤー_1" xmlns="http://www.w3.org/2000/svg" version="1.1" viewBox="0 0 600 400">
+  <!-- Generator: Adobe Illustrator 31.0.0, SVG Export Plug-In . SVG Version: 2.1.5 Build 84)  -->
+  <circle cx="60" cy="70" r="22" fill="lime"/>
+  <circle cx="520" cy="90" r="14" fill="#f0f"/>
+  <circle cx="300" cy="40" r="10" fill="#f0f"/>
+  <circle cx="180" cy="330" r="16" fill="#f0f"/>
+  <circle cx="450" cy="320" r="24" fill="lime"/>
+  <polygon points="120 200 160 180 150 225 120 200" fill="#f0f"/>
+  <polygon points="400 180 440 205 395 222 400 180" fill="lime"/>
+  <polygon points="560 250 585 285 545 290 560 250" fill="#f0f"/>
+  <polygon points="257.68 195.16 258.84 215.33 274.84 227.68 254.67 228.84 242.32 244.84 241.16 224.67 225.16 212.32 245.33 211.16 257.68 195.16" fill="lime"/>
+  <polygon points="90 282 94.95 295.05 108 300 94.95 304.95 90 318 85.05 304.95 72 300 85.05 295.05 90 282" fill="#f0f"/>
+  <polygon points="509.59 182.45 507.68 197.75 517.55 209.59 502.25 207.68 490.41 217.55 492.32 202.25 482.45 190.41 497.75 192.32 509.59 182.45" fill="#f0f"/>
+  <polyline points="200 100 225 85 250 100 275 85" fill="none" stroke="lime" stroke-linecap="round" stroke-linejoin="round" stroke-width="8"/>
+  <polyline points="330 330 352 318 374 330 396 318" fill="none" stroke="#f0f" stroke-linecap="round" stroke-linejoin="round" stroke-width="8"/>
+  <line x1="30" y1="160" x2="52" y2="172" fill="none" stroke="lime" stroke-linecap="round" stroke-linejoin="round" stroke-width="8"/>
+  <line x1="470" y1="40" x2="492" y2="28" fill="none" stroke="lime" stroke-linecap="round" stroke-linejoin="round" stroke-width="8"/>
+</svg>

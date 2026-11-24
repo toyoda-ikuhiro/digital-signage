@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg id="_レイヤー_1" data-name="レイヤー_1" xmlns="http://www.w3.org/2000/svg" version="1.1" viewBox="0 0 1760 300">
+  <!-- Generator: Adobe Illustrator 31.0.0, SVG Export Plug-In . SVG Version: 2.1.5 Build 84)  -->
+  <polyline points="80 40 180 47.02 280 53.78 380 60 480 65.46 580 69.93 680 73.26 780 75.31 880 76 980 75.31 1080 73.26 1180 69.93 1280 65.46 1380 60 1480 53.78 1580 47.02 1680 40" fill="none" stroke="lime" stroke-linecap="round" stroke-linejoin="round" stroke-width="3"/>
+  <polygon points="98 42 162 49.02 130 81.51 98 42" fill="#f0f"/>
+  <polygon points="198 49.02 262 55.78 230 88.4 198 49.02" fill="lime"/>
+  <polygon points="298 55.78 362 62 330 94.89 298 55.78" fill="#f0f"/>
+  <polygon points="398 62 462 67.46 430 100.73 398 62" fill="lime"/>
+  <polygon points="498 67.46 562 71.93 530 105.69 498 67.46" fill="#f0f"/>
+  <polygon points="598 71.93 662 75.26 630 109.6 598 71.93" fill="lime"/>
+  <polygon points="698 75.26 762 77.31 730 112.28 698 75.26" fill="#f0f"/>
+  <polygon points="798 77.31 862 78 830 113.65 798 77.31" fill="lime"/>
+  <polygon points="898 78 962 77.31 930 113.65 898 78" fill="#f0f"/>
+  <polygon points="998 77.31 1062 75.26 1030 112.28 998 77.31" fill="lime"/>
+  <polygon points="1098 75.26 1162 71.93 1130 109.6 1098 75.26" fill="#f0f"/>
+  <polygon points="1198 71.93 1262 67.46 1230 105.69 1198 71.93" fill="lime"/>
+  <polygon points="1298 67.46 1362 62 1330 100.73 1298 67.46" fill="#f0f"/>
+  <polygon points="1398 62 1462 55.78 1430 94.89 1398 62" fill="lime"/>
+  <polygon points="1498 55.78 1562 49.02 1530 88.4 1498 55.78" fill="#f0f"/>
+  <polygon points="1598 49.02 1662 42 1630 81.51 1598 49.02" fill="lime"/>
+  <rect x="-20" y="210" width="1800" height="120" fill="aqua"/>
+  <line x1="-20" y1="236" x2="1780" y2="236" fill="none" stroke="#f0f" stroke-linecap="round" stroke-linejoin="round" stroke-width="5"/>
+  <line x1="-20" y1="262" x2="1780" y2="262" fill="none" stroke="#f0f" stroke-linecap="round" stroke-linejoin="round" stroke-width="5"/>
+  <rect x="115.92" y="169.2" width="8.16" height="47.6" rx="3" ry="3" fill="lime"/>
+  <circle cx="120" cy="152.2" r="34" fill="#f0f"/>
+  <rect x="1645.68" y="166.8" width="8.64" height="50.4" rx="3" ry="3" fill="lime"/>
+  <circle cx="1650" cy="148.8" r="36" fill="#f0f"/>
+  <circle cx="360" cy="190" r="22" fill="#f0f"/>
+  <circle cx="1420" cy="186" r="26" fill="lime"/>
+  <rect x="860" y="150" width="8" height="70" fill="lime"/>
+  <polygon points="868 150 930 166 868 182 868 150" fill="#f0f"/>
+</svg>

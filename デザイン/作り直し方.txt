@@ -1,0 +1,59 @@
+デジタルサイネージ　表示デザインの作り直し方
+
+【できあがり】
+・../デジタルサイネージ.html …… サイネージ本体。下の図版が中に埋め込まれていて、このファイルだけで動きます
+・図版/svg/*.svg …… Illustrator で描いた飾り（まるい形・点々・筆の線・紙吹雪・校章代わりの星）とアイコン7種
+                     背景イラスト12種（scene_hills 丘と雲／scene_school 学校／scene_spring 桜／scene_summer ひまわりと海／scene_autumn 紅葉／scene_winter 雪
+                     ／scene_town 町並み／scene_sea 海とヨット／scene_mountain 山と湖／scene_flower 花畑／scene_sports 運動会／scene_space 星と月）
+・図版/*.ai …… 同じ図版を青テーマの色で保存したもの（InDesign に配置）
+・サイネージ画面デザイン.indd …… InDesign で組んだ画面デザイン（1920×1080px・6画面）。文章は InCopy原稿 にリンク
+・デザイン見本/*.jpg …… 上の6画面の書き出し。サイネージの「画像」スライドにそのまま使えます
+・InCopy原稿/*.icml と 校正レポート.txt …… 画面の文言と、InCopy での校正結果
+
+【図版の色について】
+図版は目印の2色（明るい緑＝主役の色、赤紫＝さし色）で描いてあります。
+サイネージが表示するときに、選んだテーマの色へ自動で置きかえるので、6つのテーマすべてで同じ図版を使えます。
+背景イラストは3色目（水色＝いちばん淡い色）も使います。春夏秋冬の絵は季節の色（桜の桃色・ひまわりの黄色・紅葉の赤・雪の水色）で、
+丘と雲・学校はテーマの色で、どれも白に寄せたうすい色で表示します。
+
+【背景イラストの使い方（サイネージ本体）】
+・「設定」→「背景のイラスト」で絵がらと大きさを選びます。初めは「季節で自動」（3〜5月 春／6〜8月 夏／9〜11月 秋／12〜2月 冬）。
+・スライドごとに「背景のイラスト」で別の絵がら（例：運動会のお知らせに「運動会」）や「なし」を選べます。画像スライドには出ません。
+・項目の多いスライドでは、絵の上のほうが文字の枠に隠れます。絵を全部見せたいときは文章スライドに使うか、大きさを「大きめ」にします。
+・背景色を変えたスライドでは、イラストをさらにうすくして文字を読みやすくしています。
+
+【背景画カタログ（InDesign・InCopy）】
+・背景画カタログ.indd …… 背景イラスト12種の一覧（1920×1080px・2ページ）。名前と説明は InCopy原稿_背景画/*.icml にリンク
+・デザイン見本/背景画カタログ_1.jpg・_2.jpg・背景画カタログ.pdf …… 書き出し（印刷して配る、画像スライドで映す、などに）
+・名前と説明は、サイネージの「設定」と各スライドの「背景のイラスト」の選択肢・説明にそのまま入ります
+作り直すとき（このフォルダで）：
+  osascript run_indesign.applescript "$PWD/背景画カタログ_InDesign.jsx"      …… 組版と InCopy 原稿の書き出し（名前と説明はこのファイルの D）
+  osascript run_incopy.applescript "$PWD/文言校正_背景画_InCopy.jsx"         …… InCopy で校正（InCopy原稿_背景画/校正レポート.txt）
+  osascript run_indesign.applescript "$PWD/背景画カタログ反映_InDesign.jsx"  …… 反映・JPG/PDF 書き出し・build/scene_labels.json
+  node build/scene_labels.js                                                 …… 名前と説明をサイネージ本体へ
+・InCopy で名前や説明を直したときは、下の2行（反映 → scene_labels.js）だけで本体まで届きます。
+
+【作る順番（ターミナルでこのフォルダに移動して実行）】
+1. 図版（Illustrator）
+   osascript run_illustrator.applescript "$PWD/図版_Illustrator.jsx"
+2. 図版をサイネージ本体に入れる
+   export PATH=$HOME/.local/node/bin:$PATH
+   node build/apply.js
+3. 画面デザイン（InDesign）…… 見本の文章はこのファイルの先頭の C に書いてあります
+   osascript run_indesign.applescript "$PWD/画面デザイン_InDesign.jsx"
+4. 文章を InCopy 原稿として書き出す（InDesign）
+   osascript run_indesign.applescript "$PWD/InCopy原稿書き出し_InDesign.jsx"
+5. 文言の校正（InCopy）…… 全角英数字、余分なスペース、「出来る」「下さい」、長すぎる行の点検
+   osascript run_incopy.applescript "$PWD/文言校正_InCopy.jsx"
+6. 反映して見本を書き出す（InDesign）
+   osascript run_indesign.applescript "$PWD/反映と見本書き出し_InDesign.jsx"
+
+【自分でデザインした画面を流すとき】
+サイネージ画面デザイン.indd を InDesign で開いてページを作り替え、JPEG（72ppi）で書き出します。
+できた画像をサイネージの「＋ スライドを追加 → 画像」に入れ、表示のしかたを「画面いっぱい」にしてください。
+
+【注意】
+・サイネージ本体の配置や文字の大きさ（CSS）は、InDesign の見本に合わせて手で書いてあります。.indd を変えても本体は自動では変わりません。
+・図版だけを直したときは 1 と 2 で本体に反映されます。
+・3 を実行し直すと .indd が作り直され、InCopy で直した文章は消えます。
+・InDesign の見本では数字と日本語の間が少し広く見えます（文字組みの自動アキ）。本体の表示には影響しません。

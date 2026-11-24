@@ -1,0 +1,44 @@
+背景画カタログの名前と説明　InCopy 校正レポート（Wednesday, November 25 2026 06:31:55）
+原稿 24 本・合計 346 字・直した原稿 0 本
+
+【ルール別】
+全角数字→半角：0 か所
+全角英字→半角：0 か所
+和文と英数字の間のスペース：0 か所
+英数字と和文の間のスペース：0 か所
+出来る→できる：0 か所
+下さい→ください：0 か所
+全て→すべて：0 か所
+半角の！？→全角：0 か所
+
+【直した文】
+なし
+
+【点検：1行が 34 字より長い文】
+なし
+
+【原稿別】
+desc_autumn.icml	26字	直しなし
+desc_flower.icml	23字	直しなし
+desc_hills.icml	34字	直しなし
+desc_mountain.icml	20字	直しなし
+desc_school.icml	22字	直しなし
+desc_sea.icml	23字	直しなし
+desc_space.icml	19字	直しなし
+desc_sports.icml	20字	直しなし
+desc_spring.icml	23字	直しなし
+desc_summer.icml	27字	直しなし
+desc_town.icml	23字	直しなし
+desc_winter.icml	29字	直しなし
+name_autumn.icml	5字	直しなし
+name_flower.icml	8字	直しなし
+name_hills.icml	3字	直しなし
+name_mountain.icml	3字	直しなし
+name_school.icml	2字	直しなし
+name_sea.icml	5字	直しなし
+name_space.icml	3字	直しなし
+name_sports.icml	8字	直しなし
+name_spring.icml	4字	直しなし
+name_summer.icml	9字	直しなし
+name_town.icml	3字	直しなし
+name_winter.icml	4字	直しなし

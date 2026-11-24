@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg id="_レイヤー_1" data-name="レイヤー_1" xmlns="http://www.w3.org/2000/svg" version="1.1" viewBox="0 0 1760 300">
+  <!-- Generator: Adobe Illustrator 31.0.0, SVG Export Plug-In . SVG Version: 2.1.5 Build 84)  -->
+  <circle cx="1480" cy="78" r="48" fill="#f0f"/>
+  <circle cx="220" cy="64" r="22" fill="aqua"/>
+  <circle cx="246" cy="52" r="28" fill="aqua"/>
+  <circle cx="276" cy="64" r="22" fill="aqua"/>
+  <rect x="220" y="64" width="56" height="22" fill="aqua"/>
+  <circle cx="1000" cy="44" r="17.6" fill="aqua"/>
+  <circle cx="1020.8" cy="34.4" r="22.4" fill="aqua"/>
+  <circle cx="1044.8" cy="44" r="17.6" fill="aqua"/>
+  <rect x="1000" y="44" width="44.8" height="17.6" fill="aqua"/>
+  <polyline points="578.4 62.8 590.4 70 600 65.2 609.6 70 621.6 62.8" fill="none" stroke="lime" stroke-linecap="round" stroke-linejoin="round" stroke-width="4"/>
+  <polyline points="663.8 94.6 672.8 100 680 96.4 687.2 100 696.2 94.6" fill="none" stroke="lime" stroke-linecap="round" stroke-linejoin="round" stroke-width="4"/>
+  <polyline points="1222 54 1232 60 1240 56 1248 60 1258 54" fill="none" stroke="lime" stroke-linecap="round" stroke-linejoin="round" stroke-width="4"/>
+  <path d="M-60,380c-313.33-32.33-26.11-165,0-194s104.44,20,156.67,20,104.44-20,156.66-20,104.45,20,156.67,20,104.44-20,156.67-20,104.44,20,156.66,20,104.45-20,156.67-20,104.44,20,156.67,20,104.44-20,156.66-20,104.45,20,156.67,20,104.44-20,156.67-20,104.44,20,156.66,20,130.56-49,156.67-20,313.33,161.67,0,194S253.33,412.33-60,380Z" fill="aqua"/>
+  <polygon points="410 190 410 80 480 190 410 190" fill="#f0f"/>
+  <polygon points="400 92 400 190 350 190 400 92" fill="aqua"/>
+  <polygon points="340 196 500 196 476 224 364 224 340 196" fill="lime"/>
+  <polygon points="1300 200 1300 140 1340 200 1300 200" fill="#f0f"/>
+  <polygon points="1280 204 1360 204 1348 220 1292 220 1280 204" fill="lime"/>
+  <path d="M-60,380c-313.33-24.67-26.11-127.33,0-148s104.44,24,156.67,24,104.44-24,156.66-24,104.45,24,156.67,24,104.44-24,156.67-24,104.44,24,156.66,24,104.45-24,156.67-24,104.44,24,156.67,24,104.44-24,156.66-24,104.45,24,156.67,24,104.44-24,156.67-24,104.44,24,156.66,24,130.56-44.67,156.67-24,313.33,123.33,0,148S253.33,404.67-60,380Z" fill="lime"/>
+</svg>
