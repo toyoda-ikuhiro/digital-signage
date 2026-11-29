@@ -34,5 +34,6 @@
 | `typing-bunsho/index.html` | 文書タイピングソフト（約1200字の長文入力練習）。公開ページ：https://toyoda-ikuhiro.github.io/digital-signage/typing-bunsho/ |
 | `excel-kansu/index.html` | Excel関数 段階学習ドリル。公開ページ：https://toyoda-ikuhiro.github.io/digital-signage/excel-kansu/ |
 | `scratch/index.html` | はじめてのプログラミング ― Scratchで学ぶ。公開ページ：https://toyoda-ikuhiro.github.io/digital-signage/scratch/ |
+| `eibunpo-ko2/index.html` | 高2英文法 難易度別問題集（準動詞・関係詞・仮定法＋入試頻出）。公開ページ：https://toyoda-ikuhiro.github.io/digital-signage/eibunpo-ko2/ |
 
 デザインの作り直しには Adobe Illustrator・InDesign・InCopy と Node.js（Mac）が必要です。ソフトを使うだけなら要りません。
