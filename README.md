@@ -31,5 +31,6 @@
 | `デザイン/` | 画面デザインの元データ。Illustrator（図版）・InDesign（画面見本・背景画カタログ）・InCopy（文言の校正）とその作り直し用スクリプト |
 | `デザイン/デザイン見本/` | 画面見本と背景画カタログの JPG・PDF |
 | `デザイン/作り直し方.txt` | 図版やデザインを作り直す手順 |
+| `typing-bunsho/index.html` | 文書タイピングソフト（約1200字の長文入力練習）。公開ページ：https://toyoda-ikuhiro.github.io/digital-signage/typing-bunsho/ |
 
 デザインの作り直しには Adobe Illustrator・InDesign・InCopy と Node.js（Mac）が必要です。ソフトを使うだけなら要りません。

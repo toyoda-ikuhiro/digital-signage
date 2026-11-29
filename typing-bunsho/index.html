@@ -1,0 +1,1750 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>文書タイピングソフト3_1103</title>
+<style>
+:root{
+  --desk:#e4e8ec; --paper:#ffffff; --paper2:#f6f8fa; --ink:#1f2a36; --sub:#56657a; --dim:#8a97a8;
+  --rule:#cfd6de; --grid:#d5dde6; --grid5:#aebbc9; --grid10:#71839a; --cur:#fff4c2; --blue:#2c5a8c; --blue2:#e5eef8; --red:#c8321e; --red2:#fbe9e6;
+  --ok:#2e7d5b; --ok2:#e4f3ec; --amber:#a86a00; --amber2:#fff3d6;
+  --src:"BIZ UDMincho","BIZ UD明朝","Hiragino Mincho ProN","Yu Mincho","Noto Serif CJK JP",serif;
+  --ui:"BIZ UDPGothic","BIZ UDPゴシック","Hiragino Kaku Gothic ProN","Yu Gothic","Meiryo",sans-serif;
+  --mono:"BIZ UDGothic","BIZ UDゴシック","MS Gothic","ＭＳ ゴシック","Hiragino Kaku Gothic ProN","Osaka-Mono","Noto Sans CJK JP",monospace;
+  color-scheme:light;
+}
+[hidden]{display:none !important}
+*{box-sizing:border-box}
+body{--fs:clamp(17px, min(calc((100vw - 76px) / 47.6), calc((100vh - 282px) / 15.75)), 48px);--cell:calc(var(--fs) * 1.15);--rowh:calc(var(--fs) * 1.75);--rulerh:24px;margin:0;background:var(--desk);color:var(--ink);font-family:var(--ui);font-size:15px;line-height:1.7;-webkit-font-smoothing:antialiased}
+body.big{--fs:clamp(20px, calc((100vw - 76px) / 47.6), 54px)}
+body.working header{display:none}
+body.working .wrap{max-width:none;padding:10px 18px 24px}
+body.working .desk .pane{overflow-x:auto}
+.wrap{max-width:1180px;margin:0 auto;padding:20px 18px 60px}
+header{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-bottom:18px}
+h1{margin:0;font-size:26px;letter-spacing:.04em;font-weight:700}
+h1 small{display:block;font-size:13px;color:var(--sub);font-weight:400;letter-spacing:.02em}
+.stamp{border:2px solid var(--red);color:var(--red);border-radius:6px;padding:2px 10px;font-weight:700;font-size:13px;transform:rotate(-3deg);display:inline-block}
+.sheet{background:var(--paper);border:1px solid var(--rule);border-radius:4px;padding:20px 24px;margin-bottom:16px;box-shadow:0 1px 0 #c3cbd4}
+.sheet h2{margin:0 0 12px;font-size:17px;border-left:5px solid var(--blue);padding-left:10px}
+.sheet h3{margin:16px 0 6px;font-size:15px;color:var(--blue)}
+p{margin:6px 0}
+.note{color:var(--sub);font-size:13px}
+kbd{font-family:var(--ui);border:1px solid var(--rule);border-bottom-width:2px;border-radius:4px;padding:0 6px;background:var(--paper2);font-size:12.5px}
+ul{margin:6px 0;padding-left:1.3em}
+li{margin:3px 0}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.three{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:16px}
+.three h3{margin-top:4px}
+@media (max-width:1000px){.three{grid-template-columns:1fr 1fr}}
+@media (max-width:640px){.three{grid-template-columns:1fr}}
+.alert{background:var(--amber2);border:1px solid #e3c47a;border-radius:4px;padding:10px 14px;margin-bottom:14px}
+
+/* 設定 */
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:10px 0}
+.row>b{min-width:88px;font-size:13.5px;color:var(--sub)}
+.nameIn{font-family:var(--ui);font-size:15px;padding:6px 10px;border:1px solid var(--rule);border-radius:4px;width:16em;max-width:100%}
+.save{background:#f3f8fd;border-color:#a9c4e3}
+.save ol{margin:6px 0;padding-left:1.4em;font-size:14px}
+.save ol li{margin:4px 0}
+#saveMsg{min-height:1.6em;font-size:14px;font-weight:700}
+#saveMsg.ok{color:var(--ok)} #saveMsg.ng{color:var(--red)}
+details.lists{margin-top:16px;border-top:1px dashed var(--rule);padding-top:12px}
+details.lists>summary{cursor:pointer;font-weight:700;color:var(--blue);font-size:15px}
+details.lists .how{margin-top:10px;font-size:13.5px}
+details.lists .how summary{cursor:pointer;color:var(--sub)}
+details.lists .how p{margin:6px 0}
+#listMsg{min-height:1.6em;font-size:14px;font-weight:700;margin-top:6px}
+#listMsg.ok{color:var(--ok)} #listMsg.ng{color:var(--red)}
+#listFallback{width:100%;font-size:12px;margin-top:6px}
+a.btnlink{display:inline-block;font-size:15px;border-radius:4px;border:1px solid var(--rule);background:var(--paper2);color:var(--ink);padding:10px 20px;text-decoration:none}
+a.btnlink:hover{border-color:var(--blue)}
+.row .opts{display:flex;flex-wrap:wrap;gap:8px;flex:1;min-width:0}
+.opt{position:relative}
+.opt input{position:absolute;opacity:0}
+.opt span{display:inline-block;border:1px solid var(--rule);background:var(--paper2);border-radius:4px;padding:7px 14px;cursor:pointer;font-size:14px}
+.opt input:checked+span{background:var(--blue);border-color:var(--blue);color:#fff;font-weight:700}
+.opt input:focus-visible+span{outline:3px solid #8fb3dc;outline-offset:1px}
+.opt input:disabled+span{opacity:.45;cursor:default}
+.optdesc{font-size:12.5px;color:var(--sub);margin:-4px 0 6px 96px}
+label.chk{display:inline-flex;gap:6px;align-items:center;font-size:14px;cursor:pointer;margin-right:14px}
+select{font-family:var(--ui);font-size:14px;padding:6px;max-width:100%}
+button{font-family:var(--ui);font-size:15px;border-radius:4px;border:1px solid var(--rule);background:var(--paper2);color:var(--ink);padding:10px 20px;cursor:pointer}
+button:hover{border-color:var(--blue)}
+button:focus-visible{outline:3px solid #8fb3dc}
+button.main{background:var(--blue);border-color:var(--blue);color:#fff;font-weight:700;padding:12px 30px;font-size:16px}
+.btns{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}
+.prog{display:grid;grid-template-columns:auto 1fr auto;gap:4px 10px;align-items:center;font-size:13.5px}
+.prog .abar i{background:var(--blue)}
+.prog .gh{grid-column:1 / -1;font-weight:700;color:var(--blue);margin-top:6px;font-size:13px}
+
+/* 作業画面 */
+.bar{display:grid;grid-template-columns:repeat(4,1fr) auto;gap:8px;margin-bottom:8px}
+.bar .barBtns{background:none;border:0;padding:0;gap:6px;align-items:stretch}
+.bar .barBtns button{padding:6px 14px;font-size:14px}
+.bar .barBtns button[data-act="finish"]{background:var(--blue);border-color:var(--blue);color:#fff;font-weight:700}
+.bar div{background:var(--paper);border:1px solid var(--rule);border-radius:6px;padding:4px 10px;display:flex;align-items:baseline;justify-content:center;gap:10px}
+.bar small{font-size:13px;color:var(--sub)}
+.bar b{font-size:24px;font-variant-numeric:tabular-nums}
+#tNum.warn{color:var(--red)}
+.timeline{height:6px;background:#cdd5de;border-radius:3px;overflow:hidden;margin-bottom:10px}
+.timeline i{display:block;height:100%;width:100%;background:var(--blue);transition:width .2s linear}
+.desk{display:grid;grid-template-columns:1fr;gap:12px;align-items:start}
+.desk .pane{overflow-x:auto}
+.pane{background:var(--paper);border:1px solid var(--rule);border-radius:4px;overflow:hidden}
+.pane .ph{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;background:var(--paper2);border-bottom:1px solid var(--rule);padding:6px 14px;font-size:14px;color:var(--sub)}
+.pane .ph b{font-size:15px}
+.pane .ph b{color:var(--ink)}
+.pbar{height:4px;background:#dfe5ec}
+.pbar i{display:block;height:100%;width:0;background:var(--ok);transition:width .2s}
+
+/* 原稿（1行40マス） */
+#src{position:relative;width:max-content;min-width:100%;height:max(calc(var(--rowh) * 5 + var(--rulerh) + 2px), calc(100vh - 266px - var(--rowh) * 4));overflow-y:auto;padding:0 14px 10px;font-family:var(--src);font-size:var(--fs)}
+.ruler{position:sticky;top:0;z-index:3;display:flex;align-items:flex-end;height:var(--rulerh);box-sizing:border-box;background:var(--paper);padding-bottom:2px;font-family:var(--ui);font-size:12px;color:var(--dim);border-bottom:1px solid var(--grid)}
+.ruler .no{flex:0 0 calc(var(--fs) * 1.6)}
+.ruler i{font-style:normal;flex:0 0 var(--cell);text-align:center}
+.ruler i.k{color:var(--blue);font-weight:700;font-size:13px}
+.phead{font-family:var(--ui);font-size:13px;color:var(--blue);font-weight:700;padding:10px 0 4px}
+.phead small{color:var(--sub);font-weight:400;margin-left:6px}
+.mark{font-family:var(--ui);font-size:12px;color:var(--red);font-weight:700;padding:4px 0 2px calc(var(--fs) * 1.6)}
+.ln{display:flex;height:var(--rowh)}
+.ln .no{flex:0 0 calc(var(--fs) * 1.6);text-align:right;padding-right:8px;color:var(--dim);font-family:var(--ui);font-size:12px;line-height:var(--rowh);font-variant-numeric:tabular-nums}
+.cells{display:flex;border-left:1px solid var(--grid)}
+.cells i{font-style:normal;flex:0 0 var(--cell);width:var(--cell);height:var(--rowh);line-height:var(--rowh);text-align:center;border-right:1px solid var(--grid);border-bottom:1px solid var(--grid)}
+.cells i:nth-child(5n){border-right-color:var(--grid5)}
+.cells i:nth-child(10n){border-right:2px solid var(--grid10)}
+.ln:first-of-type .cells i,.phead+.ln .cells i,.mark+.ln .cells i{border-top:1px solid var(--grid)}
+.ln.cur .cells{background:var(--cur);box-shadow:0 0 0 3px var(--blue);position:relative;z-index:2;color:#000}
+.ln.cur .no{color:#fff;background:var(--blue);border-radius:4px 0 0 4px;font-weight:700;font-size:13px;margin-right:3px;padding-right:6px}
+.ln.past{color:#8a96a5}
+.ln.past .cells{background:#f7f9fb}
+.noguide .ln.cur .cells{background:none;box-shadow:none}
+.noguide .ln.cur .no{color:var(--dim);background:none;font-weight:400;font-size:12px;margin-right:0;padding-right:8px}
+.noguide .ln.past .cells{background:none}
+.noguide .ln.past{color:inherit}
+.noguide .pbar i{visibility:hidden}
+.ln.pre,.ln.out{color:#b3bcc7}
+.ln.pre .cells,.ln.out .cells{background:#fafbfc}
+
+/* いま打つところ */
+.strip{display:flex;gap:6px 0;align-items:center;padding:8px 14px 6px;background:#fffbea;border-bottom:1px solid var(--rule);flex-wrap:wrap}
+.strip .lb{flex:0 0 calc(var(--fs) * 1.6);text-align:right;padding-right:6px;box-sizing:border-box;white-space:nowrap}
+.strip .lb b{color:var(--blue);font-size:11.5px}
+.strip .cells{font-family:var(--src);font-size:var(--fs);background:var(--cur);box-shadow:0 0 0 2px var(--blue)}
+.strip .cells i{border-top:1px solid var(--grid)}
+/* マス目なし */
+body.nogrid #src .cells,body.nogrid #src .cells i,body.nogrid .strip .cells,body.nogrid .strip .cells i{border-color:transparent !important}
+body.nogrid #src .ln.past .cells{background:none}
+body.noigrid #inp{background-image:none}
+.tgl{margin-left:12px;padding:2px 12px;font-size:13px;border-radius:14px;border:1px solid var(--blue);background:var(--blue2);color:var(--blue);font-weight:700;vertical-align:middle}
+.tgl[aria-pressed="false"]{background:#fff;color:var(--sub);border-color:var(--rule)}
+.strip .nx{flex-basis:100%;font-family:var(--src);font-size:14px;line-height:1.5;color:var(--sub);padding-left:calc(var(--fs) * 1.6)}
+
+/* 入力欄（40字で折り返す） */
+#inp{display:block;margin:8px 0 8px calc(14px + var(--fs) * 1.6 + 4px);box-sizing:content-box;width:calc(var(--cell) * 40 + 2px);padding:0 0 0 calc(var(--fs) * .075);border:0;resize:none;overflow:hidden;
+  font-family:var(--mono);font-size:var(--fs);letter-spacing:calc(var(--fs) * .15);line-height:var(--rowh);height:calc(var(--rowh) * 3);color:var(--ink);
+  white-space:pre-wrap;line-break:anywhere;word-break:break-all;overflow-wrap:anywhere;font-kerning:none;font-feature-settings:normal;
+  background-color:#fff;
+  background-image:repeating-linear-gradient(to bottom,transparent 0,transparent calc(var(--rowh) - 1px),#d5dde6 calc(var(--rowh) - 1px),#d5dde6 var(--rowh)),
+    repeating-linear-gradient(to right,transparent 0,transparent calc(var(--cell) - 1px),#f0f3f6 calc(var(--cell) - 1px),#f0f3f6 var(--cell));
+  background-attachment:local,local;outline:1px solid var(--grid)}
+#inp:focus{outline:1px solid var(--grid)}
+.pane:focus-within{border-color:var(--blue);box-shadow:0 0 0 2px #a9c4e3}
+#imeBadge{font-weight:700;border-radius:3px;padding:0 6px}
+#imeBadge.on{background:var(--ok2);color:var(--ok)}
+#imeBadge.conv{background:var(--amber2);color:var(--amber)}
+#msg{min-height:1.7em;margin:8px 2px;font-size:14px}
+body.working #msg{position:fixed;left:50%;bottom:14px;transform:translateX(-50%);z-index:20;margin:0;min-height:0;background:#fff;border:2px solid var(--blue);border-radius:8px;padding:8px 18px;box-shadow:0 4px 16px rgba(0,0,0,.18);font-size:15px;max-width:90vw}
+body.working #msg:empty{display:none}
+body.working #msg.ng{border-color:var(--red)}
+#lineCheck{font-size:13px;color:var(--sub)}
+#lineCheck kbd{font-size:11.5px}
+#msg.ng{color:var(--red)} #msg.ok{color:var(--ok)}
+
+/* 結果 */
+.rankline{display:flex;gap:26px;align-items:center;flex-wrap:wrap}
+.rank{font-size:84px;font-weight:700;line-height:1;width:120px;height:120px;border:4px solid var(--red);color:var(--red);border-radius:50%;display:flex;align-items:center;justify-content:center;transform:rotate(-8deg)}
+.big{font-size:44px;font-weight:700;font-variant-numeric:tabular-nums;line-height:1.1}
+.big small{font-size:16px;color:var(--sub);font-weight:400}
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:14px}
+.grid div{border:1px solid var(--rule);border-radius:4px;padding:8px 10px;background:var(--paper2)}
+.grid small{display:block;font-size:12px;color:var(--sub)}
+.grid b{font-size:20px;font-variant-numeric:tabular-nums}
+table{border-collapse:collapse;width:100%;font-size:14px}
+th,td{border:1px solid var(--rule);padding:6px 9px;text-align:left;vertical-align:top}
+th{background:var(--paper2);white-space:nowrap;font-weight:700}
+.ladder{display:flex;gap:6px;flex-wrap:wrap;margin-top:6px}
+.ladder span{border:1px solid var(--rule);border-radius:4px;padding:4px 10px;font-size:13px;background:var(--paper2)}
+.ladder span.me{background:var(--red);border-color:var(--red);color:#fff;font-weight:700}
+canvas{width:100%;display:block;background:var(--paper2);border:1px solid var(--rule);border-radius:4px}
+.adv li{margin:6px 0}
+.empty{color:var(--sub);padding:8px 0}
+table.an td{vertical-align:middle}
+.abar{height:12px;background:#d9dfe6;border-radius:6px;overflow:hidden;min-width:90px}
+.abar i{display:block;height:100%;background:var(--ok)}
+.abar i.mid{background:var(--amber)} .abar i.low{background:var(--red)}
+.cause{display:grid;grid-template-columns:1fr auto;gap:4px 10px;align-items:center;font-size:14px}
+.cause .abar{grid-column:1 / -1;margin-bottom:6px}
+.cause .abar i{background:var(--blue)}
+.up{color:var(--ok);font-weight:700} .dn{color:var(--red);font-weight:700}
+.ladder span.hit{background:var(--red2);border-color:#e6b0a8;font-family:var(--src);font-size:15px}
+.ladder span.hit small{font-family:var(--ui);color:var(--sub);font-size:12px}
+
+/* まちがえた行の一覧 */
+.msum{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:8px}
+.msum div{border:1px solid var(--rule);border-radius:4px;padding:10px 14px;background:var(--paper2)}
+.msum small{display:block;font-size:12.5px;color:var(--sub)}
+.msum b{font-size:30px;font-variant-numeric:tabular-nums;line-height:1.25}
+.msum b span{font-size:14px;font-weight:400;color:var(--sub);margin-left:3px}
+.msum em{display:block;font-style:normal;font-size:12.5px;color:var(--sub)}
+.msum .ms-err b{color:var(--red)}
+.msum .ms-ok b{color:var(--ok)}
+.allok{background:var(--ok2);border:1px solid #a9d6c0;color:var(--ok);border-radius:4px;padding:10px 14px;font-weight:700;margin:10px 0 0}
+.legend{font-size:12.5px;color:var(--sub);margin:10px 0 8px;line-height:2}
+.legend>span{margin-right:12px;white-space:nowrap}
+#anHist,#histTable,#mList{overflow-x:auto}
+table.mt th:nth-child(2){width:56%}
+table.mt td.no{white-space:nowrap;text-align:right;font-variant-numeric:tabular-nums}
+table.mt td.no small{display:block;color:var(--amber);font-size:11px}
+table.mt td.cnt{white-space:nowrap;text-align:right;color:var(--red);font-weight:700}
+.pair{display:flex;gap:8px;align-items:baseline;font-family:var(--src);font-size:17px;line-height:1.9;word-break:break-all}
+.pair+.pair{border-top:1px dashed var(--rule)}
+.pair .lb{flex:0 0 auto;font-family:var(--ui);font-size:11.5px;line-height:1.6;border-radius:3px;padding:0 6px;background:var(--blue2);color:var(--blue);font-weight:700}
+.pair .lb.in{background:#eef0f3;color:var(--sub)}
+.pair .tx{flex:1;min-width:0}
+.mt .blk{font-family:var(--ui);font-size:12px;color:var(--blue);font-weight:700}
+.fix{margin:0;padding-left:1.1em;font-size:13.5px}
+.fix li{margin:3px 0}
+.fix b,.fix .dn{font-family:var(--src);font-size:15px}
+.c-ng{color:var(--red);background:var(--red2);text-decoration:underline wavy var(--red);text-underline-offset:4px}
+.c-w{color:var(--amber);background:var(--amber2);text-decoration:underline dotted var(--amber);text-underline-offset:4px}
+.c-del{color:var(--red);outline:1.5px dashed var(--red);outline-offset:-1px;border-radius:2px;background:var(--red2)}
+.c-extra{color:var(--red);text-decoration:line-through;text-decoration-thickness:2px;background:var(--red2)}
+.ins{color:var(--red);font-size:.6em;vertical-align:super;font-family:var(--ui);font-weight:700}
+.caret{color:var(--red);font-family:var(--ui);font-weight:700;font-size:.75em;vertical-align:sub;margin:0 1px}
+.rest{color:var(--dim)}
+.sp{color:var(--dim);font-family:var(--ui);font-size:.8em}
+@media (max-width:640px){
+  .msum{grid-template-columns:1fr}
+  table.mt,table.mt tbody,table.mt tr,table.mt td{display:block}
+  table.mt tr:first-child{display:none}
+  table.mt tr{border:1px solid var(--rule);border-radius:4px;margin-bottom:10px;padding:6px 12px;position:relative}
+  table.mt td{border:0;padding:3px 0}
+  table.mt td.no{text-align:left;font-weight:700}
+  table.mt td.no::before{content:"行 "}
+  table.mt td.no small{display:inline;margin-left:6px}
+  table.mt td.cnt{position:absolute;top:8px;right:12px}
+}
+
+/* ===== 縦書き（1行20字・原稿用紙） ===== */
+body.tate{--fs:clamp(16px, min(calc((100vh - 200px) / 24.8), calc((100vw - 90px) / 2 / 12)), 32px)}
+body.tate .desk{grid-template-columns:1fr 1fr;align-items:stretch}
+body.tate .desk>.pane:first-child{order:2}
+body.tate .desk .pane{overflow:hidden;display:flex;flex-direction:column}
+body.tate #src{writing-mode:vertical-rl;width:auto;min-width:0;height:calc(var(--cell) * 20 + var(--fs) * 1.6 + 18px);overflow-x:auto;overflow-y:hidden;padding:8px 0 10px 0}
+body.tate .ruler{position:sticky;top:auto;right:0;z-index:4;box-shadow:-6px 0 6px -4px rgba(0,0,0,.12);width:var(--rulerh);height:auto;padding:0 2px 0 0;border-bottom:0;border-left:1px solid var(--grid);align-items:center}
+body.tate .ruler .no{flex:0 0 calc(var(--fs) * 1.6)}
+body.tate .ruler i{flex:0 0 var(--cell);text-combine-upright:all}
+body.tate .phead{padding:0 6px 0 4px}
+body.tate .mark{padding:calc(var(--fs) * 1.6) 2px 0 2px}
+body.tate .ln{height:auto;width:var(--rowh)}
+body.tate .ln .no{text-align:end;padding:0 0 6px 0;line-height:var(--rowh);text-combine-upright:all}
+body.tate .cells{border-left:0;border-top:1px solid var(--grid)}
+body.tate .cells i{width:var(--rowh);height:var(--cell);line-height:var(--rowh);border:0;border-bottom:1px solid var(--grid);border-left:1px solid var(--grid)}
+body.tate .cells i:nth-child(5n){border-bottom-color:var(--grid5)}
+body.tate .cells i:nth-child(10n){border-bottom:2px solid var(--grid10)}
+body.tate .ln:first-of-type .cells i,body.tate .phead+.ln .cells i,body.tate .mark+.ln .cells i{border-top:0;border-right:1px solid var(--grid)}
+body.tate .ln.cur .no{border-radius:4px 4px 0 0;margin:0 0 3px 0;padding:0 0 6px 0}
+body.tate .inbody{display:flex;flex-direction:row-reverse;align-items:flex-start;flex:1;min-height:0}
+body.tate .strip{writing-mode:vertical-rl;border-bottom:0;border-left:1px solid var(--rule);padding:8px 8px 8px 6px;align-self:flex-start;flex-wrap:nowrap;gap:0}
+body.tate .strip .lb{flex:0 0 calc(var(--fs) * 1.6);text-align:end;padding:0 0 6px 0}
+body.tate .strip .cells{writing-mode:vertical-rl}
+body.tate .strip .cells i{border-top:0;border-right:1px solid var(--grid)}
+body.tate .strip .nx{display:none}
+body.tate #inp{writing-mode:vertical-rl;flex:1;min-width:0;width:auto;margin:8px 8px 8px 8px;height:calc(var(--cell) * 20 + 2px);padding:calc(var(--fs) * .075) 0 0 0;
+  background-position:right top,right top;
+  background-image:repeating-linear-gradient(to left,transparent 0,transparent calc(var(--rowh) - 1px),#d5dde6 calc(var(--rowh) - 1px),#d5dde6 var(--rowh)),
+    repeating-linear-gradient(to bottom,transparent 0,transparent calc(var(--cell) - 1px),#f0f3f6 calc(var(--cell) - 1px),#f0f3f6 var(--cell))}
+body.tate.noigrid #inp{background-image:none}
+@media (max-width:980px){
+  .desk,.two{grid-template-columns:1fr}
+  .bar{grid-template-columns:repeat(2,1fr)}
+  .grid{grid-template-columns:repeat(2,1fr)}
+  .optdesc{margin-left:0}
+  #src{overflow-x:auto}
+}
+
+/* 図版と設定のまとまり */
+.fig{margin:0 0 16px;background:var(--paper);border:1px solid var(--rule);border-radius:4px;padding:14px 16px}
+.fig svg{display:block;width:100%;height:auto}
+.fig .scroll{overflow-x:auto}
+.fig-flow svg{min-width:600px}
+.fig figcaption,.sfig figcaption{font-size:12.5px;color:var(--sub);margin-top:6px}
+.sfig{margin:12px 0 4px}
+.sfig svg{display:block;width:100%;max-width:560px;height:auto}
+fieldset.grp{border:1px solid var(--rule);border-radius:6px;padding:2px 14px 6px;margin:0 0 12px;min-width:0}
+fieldset.grp legend{font-weight:700;font-size:14.5px;color:var(--blue);padding:0 6px;display:flex;align-items:center;gap:6px}
+@media (max-width:640px){.sheet{padding:16px 14px}.row>b{min-width:0;flex-basis:100%}}
+.two>*,.three>*{min-width:0}
+fieldset.grp legend i{font-style:normal;display:inline-grid;place-items:center;width:22px;height:22px;border-radius:50%;background:var(--blue);color:#fff;font-size:12.5px}
+@media (prefers-reduced-motion:reduce){*{transition:none !important;scroll-behavior:auto !important}}
+@media print{
+  body{background:#fff}
+  #sStart,#sWork,.noprint{display:none !important}
+  .sheet{box-shadow:none;break-inside:avoid}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header>
+  <h1>文書タイピングソフト<small>事務・情報 ／ 約1200字の文章を、1行40字の原稿を見ながら正確に入力する</small></h1>
+  <span class="stamp">日本語入力 ON</span>
+</header>
+
+<!-- ================= スタート ================= -->
+<section id="sStart">
+  <figure class="fig fig-flow"><div class="scroll"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 896 128" role="img" aria-label="練習の流れ：1 設定をえらぶ、2 原稿を見て入力、3 終了して採点、4 データを送信、の順に進む" font-family="'BIZ UDPGothic','BIZ UDPゴシック','Hiragino Kaku Gothic ProN','Yu Gothic','Meiryo',sans-serif"><title>練習の流れ</title><rect x="8" y="14" width="190" height="100" rx="10" fill="#e5eef8" stroke="#2c5a8c" stroke-width="2"/><circle cx="38" cy="48" r="17" fill="#2c5a8c"/><text x="38" y="55" font-size="20" fill="#fff" font-weight="700" text-anchor="middle">1</text><text x="64" y="55" font-size="18" fill="#1f2a36" font-weight="700" text-anchor="start">設定をえらぶ</text><text x="103.0" y="94" font-size="14.5" fill="#56657a" font-weight="400" text-anchor="middle">名前・文章・時間</text><path d="M204 64.0 h24" stroke="#8a97a8" stroke-width="3"/><path d="M226 56.0 l10 8 l-10 8 z" fill="#8a97a8"/><rect x="238" y="14" width="190" height="100" rx="10" fill="#e5eef8" stroke="#2c5a8c" stroke-width="2"/><circle cx="268" cy="48" r="17" fill="#2c5a8c"/><text x="268" y="55" font-size="20" fill="#fff" font-weight="700" text-anchor="middle">2</text><text x="294" y="55" font-size="18" fill="#1f2a36" font-weight="700" text-anchor="start">原稿を見て入力</text><text x="333.0" y="94" font-size="14.5" fill="#56657a" font-weight="400" text-anchor="middle">改行はいらない</text><path d="M434 64.0 h24" stroke="#8a97a8" stroke-width="3"/><path d="M456 56.0 l10 8 l-10 8 z" fill="#8a97a8"/><rect x="468" y="14" width="190" height="100" rx="10" fill="#e5eef8" stroke="#2c5a8c" stroke-width="2"/><circle cx="498" cy="48" r="17" fill="#2c5a8c"/><text x="498" y="55" font-size="20" fill="#fff" font-weight="700" text-anchor="middle">3</text><text x="524" y="55" font-size="18" fill="#1f2a36" font-weight="700" text-anchor="start">終了して採点</text><text x="563.0" y="94" font-size="14.5" fill="#56657a" font-weight="400" text-anchor="middle">まちがえた行を見る</text><path d="M664 64.0 h24" stroke="#8a97a8" stroke-width="3"/><path d="M686 56.0 l10 8 l-10 8 z" fill="#8a97a8"/><rect x="698" y="14" width="190" height="100" rx="10" fill="#e4f3ec" stroke="#2e7d5b" stroke-width="2"/><circle cx="728" cy="48" r="17" fill="#2e7d5b"/><text x="728" y="55" font-size="20" fill="#fff" font-weight="700" text-anchor="middle">4</text><text x="754" y="55" font-size="18" fill="#1f2a36" font-weight="700" text-anchor="start">データを送信</text><text x="793.0" y="94" font-size="14.5" fill="#56657a" font-weight="400" text-anchor="middle">先生に記録が届く</text></svg></div></figure>
+  <div class="alert"><b>「１５文字文早打ち」との違い：</b>短い文を1つずつではなく、<b>約1200字（全30行）の文章</b>（8つの種類・全26題）を、<b>横書き1行40字</b>または<b>縦書き1行20字（原稿用紙）</b>のマス目に区切って表示します。文章全体の中で、<b>いま打つ行</b>に色をつけるガイドも使えます（設定で外せます）。改行（<kbd>Enter</kbd>）はいりません。文章を続けて入力します。</div>
+
+  <div class="two">
+    <div class="sheet">
+      <h2>設定</h2>
+      <fieldset class="grp"><legend><i>1</i>名前と文章</legend>
+      <div class="row"><b>名前</b>
+        <input type="text" id="stuName" class="nameIn" maxlength="30" placeholder="例：2Aアダチ（2年Ａ組）" aria-label="名前"><span class="note">クラスと名前を「2Aアダチ」のように書きます（2年Ａ組のアダチさん）</span>
+      </div>
+      <div class="row" id="genreRow"><b>種類</b></div>
+      <p class="optdesc" id="genreDesc"></p>
+      <div class="row"><b>書き方</b>
+        <label class="opt"><input type="radio" name="dir" value="h" checked><span>横書き（1行40字）</span></label>
+        <label class="opt"><input type="radio" name="dir" value="v"><span>縦書き（1行20字・原稿用紙）</span></label>
+      </div>
+      <p class="optdesc" id="dirDesc"></p>
+      <div class="row"><b>文章</b>
+        <select id="psSel" aria-label="文章の選択"></select>
+      </div>
+      <div class="row"><b>はじめる所</b>
+        <label class="opt"><input type="radio" name="from" value="top" checked><span>最初から</span></label>
+        <label class="opt"><input type="radio" name="from" value="cont"><span>前回の続きから</span></label>
+      </div>
+      <p class="optdesc" id="fromDesc"></p>
+      </fieldset>
+      <fieldset class="grp"><legend><i>2</i>時間と採点</legend>
+      <div class="row"><b>時間</b>
+        <label class="opt"><input type="radio" name="tm" value="60"><span>1分</span></label>
+        <label class="opt"><input type="radio" name="tm" value="180"><span>3分</span></label>
+        <label class="opt"><input type="radio" name="tm" value="300" checked><span>5分</span></label>
+        <label class="opt"><input type="radio" name="tm" value="600"><span>10分</span></label>
+        <label class="opt"><input type="radio" name="tm" value="0"><span>時間なし</span></label>
+      </div>
+      <div class="row" id="amtRow"><b>打つ量</b>
+        <label class="opt"><input type="radio" name="amt" value="10" checked><span>400字</span></label>
+        <label class="opt"><input type="radio" name="amt" value="15"><span>600字</span></label>
+        <label class="opt"><input type="radio" name="amt" value="30"><span>全文（1200字）</span></label>
+      </div>
+      <p class="optdesc" id="tmDesc"></p>
+      <div class="row"><b>採点</b>
+        <label class="chk"><input type="checkbox" id="strict" checked> 全角・半角のちがいもミスにする</label>
+      </div>
+      </fieldset>
+      <fieldset class="grp"><legend><i>3</i>表示とガイド</legend>
+      <div class="row"><b>表示</b>
+        <label class="chk"><input type="checkbox" id="bigFont"> 文字を大きくする</label>
+        <label class="chk"><input type="checkbox" id="showGrid" checked> 原稿にマス目を表示する</label>
+        <label class="chk"><input type="checkbox" id="showIGrid" checked> 入力欄にマス目を表示する</label><span class="note">（どちらも入力中に「マス目」ボタンで切りかえられます）</span>
+      </div>
+      <div class="row"><b>入力ガイド</b>
+        <span class="opts"><label class="chk"><input type="checkbox" id="guideRow" checked> 原稿のいま打つ行に色をつける</label>
+        <label class="chk"><input type="checkbox" id="showStrip" checked> いま打つ1行を入力欄の上にも出す</label></span>
+      </div>
+      <p class="optdesc">ガイドをすべて外すと、どこまで打ったかを自分で原稿から探す、実務・検定に近い練習になります（原稿は5行ずつめくれます）。</p>
+      <div class="row"><b>まちがい</b>
+        <span class="note">入力中は<b>まちがいを知らせません</b>。終了したときに、ミスの数と<b>まちがえた行の一覧</b>を表示します。</span>
+      </div>
+      </fieldset>
+      <div class="btns">
+        <button class="main" id="btnStart" data-act="start">入力をはじめる</button>
+      </div>
+      <p class="note" style="margin-top:10px">時間は<b>最初の1文字を入力した瞬間</b>から計ります。貼り付け（コピー＆ペースト）はできません。<br>「時間なし」は、最後の行を打ち終えて <kbd>Enter</kbd> をおすと終了します。</p>
+    </div>
+
+    <div class="sheet">
+      <h2>長文入力のポイント</h2>
+      <ul>
+        <li><b>1行は40字</b>：原稿は40マスずつの行に区切ってあります。入力欄も40字で自動的に折り返すので、原稿と同じ形になります。マス目の10字ごとの太い線を目印にしましょう。</li>
+        <li><b>改行はしない</b>：行の終わりで <kbd>Enter</kbd> をおす必要はありません。続けて打ちます（変換確定の <kbd>Enter</kbd> は使います）。</li>
+        <li><b>行のさかい目の言葉</b>：言葉が2行にまたがっていても、ふつうに続けて打ち、まとめて変換してかまいません。</li>
+        <li><b>原稿を見て打つ</b>：目は原稿、指はキーボード。1行打ったら、入力欄の行と原稿の行を見比べます。</li>
+        <li><b>まちがいは自分で見つける</b>：入力中は、まちがえても画面には表示されません。気づいたら <kbd>BackSpace</kbd> で直します。</li>
+        <li><b>変換は文節ごとにこまめに</b>：長く打ってから一度に変換すると誤変換が増えます。</li>
+        <li><b>記号の出し方</b>（下の図）：「・」は <kbd>/</kbd> キー、「」は <kbd>[</kbd> <kbd>]</kbd> キー、「、」「。」は <kbd>,</kbd> <kbd>.</kbd> キーです。</li>
+        <li><b>変換キーを使い分ける</b>：<kbd>F7</kbd> 全角カタカナ ／ <kbd>F8</kbd> 半角カタカナ ／ <kbd>F9</kbd> 全角英数 ／ <kbd>F10</kbd> 半角英数。</li>
+      </ul>
+      <figure class="sfig"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 180" role="img" aria-label="記号の出し方：日本語入力オンのまま、読点はカンマキー、句点はピリオドキー、中点はスラッシュキー、かぎかっこは角かっこキーで出す" font-family="'BIZ UDPGothic','BIZ UDPゴシック','Hiragino Kaku Gothic ProN','Yu Gothic','Meiryo',sans-serif"><title>記号の出し方</title><text x="280.0" y="20" font-size="14.5" fill="#56657a" font-weight="400" text-anchor="middle">日本語入力オンのまま、このキーを押す</text><rect x="15" y="38" width="88" height="88" rx="10" fill="#c9d1da"/><rect x="15" y="34" width="88" height="88" rx="10" fill="#f6f8fa" stroke="#8a97a8" stroke-width="1.5"/><text x="29" y="68" font-size="28" fill="#1f2a36" font-weight="700" text-anchor="start">,</text><text x="89" y="108" font-size="14" fill="#8a97a8" font-weight="400" text-anchor="end">ね</text><rect x="25" y="136" width="68" height="30" rx="15" fill="#2c5a8c"/><text x="59.0" y="158" font-size="20" fill="#fff" font-weight="700" text-anchor="middle">、</text><rect x="121" y="38" width="88" height="88" rx="10" fill="#c9d1da"/><rect x="121" y="34" width="88" height="88" rx="10" fill="#f6f8fa" stroke="#8a97a8" stroke-width="1.5"/><text x="135" y="68" font-size="28" fill="#1f2a36" font-weight="700" text-anchor="start">.</text><text x="195" y="108" font-size="14" fill="#8a97a8" font-weight="400" text-anchor="end">る</text><rect x="131" y="136" width="68" height="30" rx="15" fill="#2c5a8c"/><text x="165.0" y="158" font-size="20" fill="#fff" font-weight="700" text-anchor="middle">。</text><rect x="227" y="38" width="88" height="88" rx="10" fill="#c9d1da"/><rect x="227" y="34" width="88" height="88" rx="10" fill="#f6f8fa" stroke="#8a97a8" stroke-width="1.5"/><text x="241" y="68" font-size="28" fill="#1f2a36" font-weight="700" text-anchor="start">/</text><text x="301" y="108" font-size="14" fill="#8a97a8" font-weight="400" text-anchor="end">め</text><rect x="237" y="136" width="68" height="30" rx="15" fill="#2c5a8c"/><text x="271.0" y="158" font-size="20" fill="#fff" font-weight="700" text-anchor="middle">・</text><rect x="333" y="38" width="88" height="88" rx="10" fill="#c9d1da"/><rect x="333" y="34" width="88" height="88" rx="10" fill="#f6f8fa" stroke="#8a97a8" stroke-width="1.5"/><text x="347" y="68" font-size="28" fill="#1f2a36" font-weight="700" text-anchor="start">[</text><text x="407" y="108" font-size="14" fill="#8a97a8" font-weight="400" text-anchor="end">゜</text><rect x="343" y="136" width="68" height="30" rx="15" fill="#2c5a8c"/><text x="377.0" y="158" font-size="20" fill="#fff" font-weight="700" text-anchor="middle">「</text><rect x="439" y="38" width="88" height="88" rx="10" fill="#c9d1da"/><rect x="439" y="34" width="88" height="88" rx="10" fill="#f6f8fa" stroke="#8a97a8" stroke-width="1.5"/><text x="453" y="68" font-size="28" fill="#1f2a36" font-weight="700" text-anchor="start">]</text><text x="513" y="108" font-size="14" fill="#8a97a8" font-weight="400" text-anchor="end">む</text><rect x="449" y="136" width="68" height="30" rx="15" fill="#2c5a8c"/><text x="483.0" y="158" font-size="20" fill="#fff" font-weight="700" text-anchor="middle">」</text></svg><figcaption>記号の出し方。キーの右下の小さいかなは、かな入力のときの文字です。</figcaption></figure>
+      <h3>採点のしかた</h3>
+      <figure class="sfig"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 306" role="img" aria-label="ミスの3種類：原稿「報告します」に対して、誤字は「報国します」、脱字は「報します」、余分は「報告しします」。どれも1字のミス。" font-family="'BIZ UDPGothic','BIZ UDPゴシック','Hiragino Kaku Gothic ProN','Yu Gothic','Meiryo',sans-serif"><title>ミスの3種類</title><text x="10" y="37" font-size="17" fill="#2c5a8c" font-weight="700" text-anchor="start">原稿</text><rect x="118" y="12" width="38" height="38" fill="#fff" stroke="#cfd6de" stroke-width="1"/><text x="137.0" y="39" font-size="21" fill="#1f2a36" font-weight="400" text-anchor="middle">報</text><rect x="156" y="12" width="38" height="38" fill="#fff" stroke="#cfd6de" stroke-width="1"/><text x="175.0" y="39" font-size="21" fill="#1f2a36" font-weight="400" text-anchor="middle">告</text><rect x="194" y="12" width="38" height="38" fill="#fff" stroke="#cfd6de" stroke-width="1"/><text x="213.0" y="39" font-size="21" fill="#1f2a36" font-weight="400" text-anchor="middle">し</text><rect x="232" y="12" width="38" height="38" fill="#fff" stroke="#cfd6de" stroke-width="1"/><text x="251.0" y="39" font-size="21" fill="#1f2a36" font-weight="400" text-anchor="middle">ま</text><rect x="270" y="12" width="38" height="38" fill="#fff" stroke="#cfd6de" stroke-width="1"/><text x="289.0" y="39" font-size="21" fill="#1f2a36" font-weight="400" text-anchor="middle">す</text><path d="M10 59 H550" stroke="#cfd6de" stroke-width="1"/><text x="10" y="101" font-size="17" fill="#c8321e" font-weight="700" text-anchor="start">誤字</text><text x="10" y="120" font-size="12" fill="#56657a" font-weight="400" text-anchor="start">ちがう文字</text><rect x="118" y="76" width="38" height="38" fill="#fff" stroke="#cfd6de" stroke-width="1"/><text x="137.0" y="103" font-size="21" fill="#1f2a36" font-weight="400" text-anchor="middle">報</text><rect x="156" y="76" width="38" height="38" fill="#fbe9e6" stroke="#c8321e" stroke-width="2"/><text x="175.0" y="103" font-size="21" fill="#c8321e" font-weight="700" text-anchor="middle">国</text><rect x="194" y="76" width="38" height="38" fill="#fff" stroke="#cfd6de" stroke-width="1"/><text x="213.0" y="103" font-size="21" fill="#1f2a36" font-weight="400" text-anchor="middle">し</text><rect x="232" y="76" width="38" height="38" fill="#fff" stroke="#cfd6de" stroke-width="1"/><text x="251.0" y="103" font-size="21" fill="#1f2a36" font-weight="400" text-anchor="middle">ま</text><rect x="270" y="76" width="38" height="38" fill="#fff" stroke="#cfd6de" stroke-width="1"/><text x="289.0" y="103" font-size="21" fill="#1f2a36" font-weight="400" text-anchor="middle">す</text><text x="364" y="101" font-size="14.5" fill="#1f2a36" font-weight="400" text-anchor="start">「告」を「国」と打った</text><text x="364" y="120" font-size="13" fill="#c8321e" font-weight="700" text-anchor="start">ミス 1字</text><text x="10" y="161" font-size="17" fill="#c8321e" font-weight="700" text-anchor="start">脱字</text><text x="10" y="180" font-size="12" fill="#56657a" font-weight="400" text-anchor="start">ぬけた文字</text><rect x="118" y="136" width="38" height="38" fill="#fff" stroke="#cfd6de" stroke-width="1"/><text x="137.0" y="163" font-size="21" fill="#1f2a36" font-weight="400" text-anchor="middle">報</text><rect x="156" y="136" width="38" height="38" fill="#fff" stroke="#c8321e" stroke-width="2" stroke-dasharray="4 3"/><text x="175.0" y="163" font-size="21" fill="#e3a79d" font-weight="700" text-anchor="middle">告</text><rect x="194" y="136" width="38" height="38" fill="#fff" stroke="#cfd6de" stroke-width="1"/><text x="213.0" y="163" font-size="21" fill="#1f2a36" font-weight="400" text-anchor="middle">し</text><rect x="232" y="136" width="38" height="38" fill="#fff" stroke="#cfd6de" stroke-width="1"/><text x="251.0" y="163" font-size="21" fill="#1f2a36" font-weight="400" text-anchor="middle">ま</text><rect x="270" y="136" width="38" height="38" fill="#fff" stroke="#cfd6de" stroke-width="1"/><text x="289.0" y="163" font-size="21" fill="#1f2a36" font-weight="400" text-anchor="middle">す</text><text x="364" y="161" font-size="14.5" fill="#1f2a36" font-weight="400" text-anchor="start">「告」を打っていない</text><text x="364" y="180" font-size="13" fill="#c8321e" font-weight="700" text-anchor="start">ミス 1字</text><text x="10" y="221" font-size="17" fill="#c8321e" font-weight="700" text-anchor="start">余分</text><text x="10" y="240" font-size="12" fill="#56657a" font-weight="400" text-anchor="start">多く打った文字</text><rect x="118" y="196" width="38" height="38" fill="#fff" stroke="#cfd6de" stroke-width="1"/><text x="137.0" y="223" font-size="21" fill="#1f2a36" font-weight="400" text-anchor="middle">報</text><rect x="156" y="196" width="38" height="38" fill="#fff" stroke="#cfd6de" stroke-width="1"/><text x="175.0" y="223" font-size="21" fill="#1f2a36" font-weight="400" text-anchor="middle">告</text><rect x="194" y="196" width="38" height="38" fill="#fff" stroke="#cfd6de" stroke-width="1"/><text x="213.0" y="223" font-size="21" fill="#1f2a36" font-weight="400" text-anchor="middle">し</text><rect x="232" y="196" width="38" height="38" fill="#fbe9e6" stroke="#c8321e" stroke-width="2"/><text x="251.0" y="223" font-size="21" fill="#c8321e" font-weight="700" text-anchor="middle">し</text><path d="M237 215.0 h28" stroke="#c8321e" stroke-width="2.5"/><rect x="270" y="196" width="38" height="38" fill="#fff" stroke="#cfd6de" stroke-width="1"/><text x="289.0" y="223" font-size="21" fill="#1f2a36" font-weight="400" text-anchor="middle">ま</text><rect x="308" y="196" width="38" height="38" fill="#fff" stroke="#cfd6de" stroke-width="1"/><text x="327.0" y="223" font-size="21" fill="#1f2a36" font-weight="400" text-anchor="middle">す</text><text x="364" y="221" font-size="14.5" fill="#1f2a36" font-weight="400" text-anchor="start">「し」を2回打った</text><text x="364" y="240" font-size="13" fill="#c8321e" font-weight="700" text-anchor="start">ミス 1字</text><rect x="10" y="258" width="540" height="40" rx="6" fill="#e5eef8"/><text x="280.0" y="284" font-size="15" fill="#2c5a8c" font-weight="700" text-anchor="middle">純字数 ＝ 入力した字数 − ミスの数　　速さ ＝ 1分あたりの純字数</text></svg><figcaption>ミスは3種類。どれも1字につき1つ数えます。</figcaption></figure>
+      <p class="note">入力中は採点せず、<b>終了したときにまとめて</b>採点します。原稿と入力を1字ずつ比べ、<b>誤字（ちがう文字）・脱字（ぬけた文字）・余分な文字</b>を1字ずつミスとして数えます。結果は<b>40字の行ごと</b>に表示します。<br><b>純字数 ＝ 入力した字数 − ミスの数</b>、速さは <b>1分あたりの純字数</b> です。</p>
+      <div class="ladder" id="ladderStart"></div>
+    </div>
+  </div>
+
+  <div class="sheet">
+    <h2>これまでの記録</h2>
+    <canvas id="histCanvas" height="220"></canvas>
+    <div id="histTable" style="margin-top:10px"></div>
+    <h3>文章ごとの進み具合</h3>
+    <div class="prog" id="progList"></div>
+    <div class="btns noprint"><button data-act="clearHist">記録を消す</button></div>
+    <p class="note" id="copyAllMsg"></p>
+  </div>
+</section>
+
+<!-- ================= 作業 ================= -->
+<section id="sWork" hidden>
+  <div class="bar">
+    <div><small id="tLabel">のこり時間</small><b id="tNum">5:00</b></div>
+    <div><small>入力字数</small><b id="cNum">0</b></div>
+    <div><small>打ち終えた行</small><b id="lNum">0</b></div>
+    <div><small>入力の速さ（字／分）</small><b id="sNum">―</b></div>
+    <div class="barBtns"><button data-act="finish" title="Esc キーでも終了できます">終了して採点</button><button data-act="abort">やめる</button></div>
+  </div>
+  <div class="timeline"><i id="tBar"></i></div>
+  <div class="desk">
+    <div class="pane">
+      <div class="ph"><span><b>原稿</b>（<span id="pTitle"></span>）<button class="tgl" data-act="toggleGrid" id="btnGrid" aria-pressed="true">マス目 あり</button></span><span>全 <b id="pRows">80</b> 行<span id="lineNoWrap">中 <b id="lineNo">1</b> 行目</span></span></div>
+      <div class="pbar"><i id="pBar"></i></div>
+      <div id="src" aria-label="原稿"></div>
+    </div>
+    <div class="pane">
+      <div class="ph"><span><b>入力欄</b>（<span class="rl">40</span>字で折り返し）　入力：<span id="imeBadge" class="on">待機中</span><button class="tgl" data-act="toggleIGrid" id="btnIGrid" aria-pressed="true">マス目 あり</button></span><span id="lineCheck" aria-live="polite"></span></div>
+      <div class="inbody">
+      <div class="strip" id="strip"><span class="lb"><b id="stripNo">1行目</b></span><span class="cells" id="stripCells"></span><span class="nx" id="stripNext"></span></div>
+      <textarea id="inp" lang="ja" spellcheck="false" autocomplete="off" autocorrect="off" autocapitalize="off" aria-label="入力欄"></textarea>
+      </div>
+    </div>
+  </div>
+  <div id="msg" aria-live="polite"></div>
+</section>
+
+<!-- ================= 結果 ================= -->
+<section id="sResult" hidden>
+  <div class="sheet">
+    <h2>採点結果</h2>
+    <div class="rankline">
+      <div class="rank" id="rRank">A</div>
+      <div>
+        <div class="big"><span id="rSpeed">0</span><small> 字／分（純字数）</small></div>
+        <div class="note" id="rTen"></div>
+        <div class="note" id="rInfo"></div>
+        <div class="note" id="rRange"></div>
+      </div>
+    </div>
+    <div class="ladder" id="ladderRes"></div>
+    <div class="grid">
+      <div><small>入力した字数</small><b id="rTyped">0</b></div>
+      <div><small>ミスの数</small><b id="rErr" style="color:var(--red)">0</b></div>
+      <div><small>純字数</small><b id="rNet">0</b></div>
+      <div><small>正確さ</small><b id="rAcc">0</b></div>
+      <div><small>誤字（ちがう文字）</small><b id="rSub">0</b></div>
+      <div><small>脱字（ぬけ）</small><b id="rDel">0</b></div>
+      <div><small>余分な文字</small><b id="rIns">0</b></div>
+      <div><small>全角・半角のちがい</small><b id="rW">0</b></div>
+    </div>
+  </div>
+
+  <div class="sheet save noprint" id="saveSheet">
+    <h2>データを送信する</h2>
+    <div class="row"><b>名前</b><input type="text" id="stuName2" class="nameIn" maxlength="30" placeholder="例：2Aアダチ（2年Ａ組）" aria-label="名前（保存用）"></div>
+    <ol>
+      <li>タイピングが終わったら、<b>「データを送信」</b>をおします（結果が入った送信画面が開きます）。</li>
+      <li>開いた画面のいちばん下の <b>「送信」</b> をおします。先生のところに記録が届きます。</li>
+    </ol>
+    <div class="btns" style="margin-top:6px"><button class="main" data-act="sendOne">データを送信</button></div>
+    <div id="saveMsg" aria-live="polite"></div>
+
+    <details class="lists" id="listsBox">
+      <summary>Microsoft Lists に記録を入れる（コピー・CSV）</summary>
+      <p class="note">先生が Microsoft Lists で作ったリスト（「自分のリスト」）に、記録を1回1行で入れます。列の順番は「名前・日時・種類・文章・範囲・時間・字／分・正確さ（％）・入力字数・ミス・純字数・誤字・脱字・余分・まちがえた行・ランク」です。</p>
+      <div class="row"><b>入れる記録</b><span class="opts">
+        <label class="opt"><input type="radio" name="lscope" value="one" checked><span>今回の結果（1行）</span></label>
+        <label class="opt"><input type="radio" name="lscope" value="all"><span>これまでの全記録</span></label>
+      </span></div>
+      <div class="row"><label class="chk"><input type="checkbox" id="lHead"> 見出しの行をつける（リストを新しく作るとき）</label></div>
+      <div class="btns" style="margin-top:4px"><button data-act="listCopy">Lists 用にコピー</button><button data-act="listCsv">CSV ファイルを保存</button></div>
+      <div id="listMsg" aria-live="polite"></div>
+      <textarea id="listFallback" rows="4" readonly aria-label="コピーする内容" hidden></textarea>
+      <details class="how">
+        <summary>リストへの入れ方</summary>
+        <p><b>はじめて（先生）</b>：Microsoft Lists（Microsoft 365 のアプリ一覧の「Lists」）→「新しいリスト」→「CSV から」→ 保存した CSV を選ぶ → 列の種類を確かめる（「文章」「範囲」「まちがえた行」は「1行テキスト」のまま）→ 名前をつけ、保存先を<b>「自分のリスト」</b>にして「作成」。</p>
+        <p><b>2回目から</b>：Lists でリストを開く →「グリッド ビューで編集」→ いちばん下の空いた行の「名前」のマスをクリック → Ctrl＋V で貼り付け →「グリッド ビューを終了」。列の順番は変えないでください。</p>
+        <p><b>生徒が自分で貼り付けるとき</b>：先生がリストの「共有」で、学校のアカウント向けに「編集可」のリンクを配ります。共有しないときは、生徒は CSV を先生に提出し、先生が貼り付けます。</p>
+      </details>
+    </details>
+  </div>
+
+  <div class="sheet" id="missSheet">
+    <h2>まちがえた行（<span class="rl">40</span>字）の一覧</h2>
+    <div class="msum" id="mSum"></div>
+    <p class="note" id="mNote"></p>
+    <div id="mList"></div>
+    <details class="noprint" style="margin-top:10px"><summary style="cursor:pointer;color:var(--blue);font-weight:700">ミスの3種類（図）</summary><figure class="sfig"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 306" role="img" aria-label="ミスの3種類：原稿「報告します」に対して、誤字は「報国します」、脱字は「報します」、余分は「報告しします」。どれも1字のミス。" font-family="'BIZ UDPGothic','BIZ UDPゴシック','Hiragino Kaku Gothic ProN','Yu Gothic','Meiryo',sans-serif"><title>ミスの3種類</title><text x="10" y="37" font-size="17" fill="#2c5a8c" font-weight="700" text-anchor="start">原稿</text><rect x="118" y="12" width="38" height="38" fill="#fff" stroke="#cfd6de" stroke-width="1"/><text x="137.0" y="39" font-size="21" fill="#1f2a36" font-weight="400" text-anchor="middle">報</text><rect x="156" y="12" width="38" height="38" fill="#fff" stroke="#cfd6de" stroke-width="1"/><text x="175.0" y="39" font-size="21" fill="#1f2a36" font-weight="400" text-anchor="middle">告</text><rect x="194" y="12" width="38" height="38" fill="#fff" stroke="#cfd6de" stroke-width="1"/><text x="213.0" y="39" font-size="21" fill="#1f2a36" font-weight="400" text-anchor="middle">し</text><rect x="232" y="12" width="38" height="38" fill="#fff" stroke="#cfd6de" stroke-width="1"/><text x="251.0" y="39" font-size="21" fill="#1f2a36" font-weight="400" text-anchor="middle">ま</text><rect x="270" y="12" width="38" height="38" fill="#fff" stroke="#cfd6de" stroke-width="1"/><text x="289.0" y="39" font-size="21" fill="#1f2a36" font-weight="400" text-anchor="middle">す</text><path d="M10 59 H550" stroke="#cfd6de" stroke-width="1"/><text x="10" y="101" font-size="17" fill="#c8321e" font-weight="700" text-anchor="start">誤字</text><text x="10" y="120" font-size="12" fill="#56657a" font-weight="400" text-anchor="start">ちがう文字</text><rect x="118" y="76" width="38" height="38" fill="#fff" stroke="#cfd6de" stroke-width="1"/><text x="137.0" y="103" font-size="21" fill="#1f2a36" font-weight="400" text-anchor="middle">報</text><rect x="156" y="76" width="38" height="38" fill="#fbe9e6" stroke="#c8321e" stroke-width="2"/><text x="175.0" y="103" font-size="21" fill="#c8321e" font-weight="700" text-anchor="middle">国</text><rect x="194" y="76" width="38" height="38" fill="#fff" stroke="#cfd6de" stroke-width="1"/><text x="213.0" y="103" font-size="21" fill="#1f2a36" font-weight="400" text-anchor="middle">し</text><rect x="232" y="76" width="38" height="38" fill="#fff" stroke="#cfd6de" stroke-width="1"/><text x="251.0" y="103" font-size="21" fill="#1f2a36" font-weight="400" text-anchor="middle">ま</text><rect x="270" y="76" width="38" height="38" fill="#fff" stroke="#cfd6de" stroke-width="1"/><text x="289.0" y="103" font-size="21" fill="#1f2a36" font-weight="400" text-anchor="middle">す</text><text x="364" y="101" font-size="14.5" fill="#1f2a36" font-weight="400" text-anchor="start">「告」を「国」と打った</text><text x="364" y="120" font-size="13" fill="#c8321e" font-weight="700" text-anchor="start">ミス 1字</text><text x="10" y="161" font-size="17" fill="#c8321e" font-weight="700" text-anchor="start">脱字</text><text x="10" y="180" font-size="12" fill="#56657a" font-weight="400" text-anchor="start">ぬけた文字</text><rect x="118" y="136" width="38" height="38" fill="#fff" stroke="#cfd6de" stroke-width="1"/><text x="137.0" y="163" font-size="21" fill="#1f2a36" font-weight="400" text-anchor="middle">報</text><rect x="156" y="136" width="38" height="38" fill="#fff" stroke="#c8321e" stroke-width="2" stroke-dasharray="4 3"/><text x="175.0" y="163" font-size="21" fill="#e3a79d" font-weight="700" text-anchor="middle">告</text><rect x="194" y="136" width="38" height="38" fill="#fff" stroke="#cfd6de" stroke-width="1"/><text x="213.0" y="163" font-size="21" fill="#1f2a36" font-weight="400" text-anchor="middle">し</text><rect x="232" y="136" width="38" height="38" fill="#fff" stroke="#cfd6de" stroke-width="1"/><text x="251.0" y="163" font-size="21" fill="#1f2a36" font-weight="400" text-anchor="middle">ま</text><rect x="270" y="136" width="38" height="38" fill="#fff" stroke="#cfd6de" stroke-width="1"/><text x="289.0" y="163" font-size="21" fill="#1f2a36" font-weight="400" text-anchor="middle">す</text><text x="364" y="161" font-size="14.5" fill="#1f2a36" font-weight="400" text-anchor="start">「告」を打っていない</text><text x="364" y="180" font-size="13" fill="#c8321e" font-weight="700" text-anchor="start">ミス 1字</text><text x="10" y="221" font-size="17" fill="#c8321e" font-weight="700" text-anchor="start">余分</text><text x="10" y="240" font-size="12" fill="#56657a" font-weight="400" text-anchor="start">多く打った文字</text><rect x="118" y="196" width="38" height="38" fill="#fff" stroke="#cfd6de" stroke-width="1"/><text x="137.0" y="223" font-size="21" fill="#1f2a36" font-weight="400" text-anchor="middle">報</text><rect x="156" y="196" width="38" height="38" fill="#fff" stroke="#cfd6de" stroke-width="1"/><text x="175.0" y="223" font-size="21" fill="#1f2a36" font-weight="400" text-anchor="middle">告</text><rect x="194" y="196" width="38" height="38" fill="#fff" stroke="#cfd6de" stroke-width="1"/><text x="213.0" y="223" font-size="21" fill="#1f2a36" font-weight="400" text-anchor="middle">し</text><rect x="232" y="196" width="38" height="38" fill="#fbe9e6" stroke="#c8321e" stroke-width="2"/><text x="251.0" y="223" font-size="21" fill="#c8321e" font-weight="700" text-anchor="middle">し</text><path d="M237 215.0 h28" stroke="#c8321e" stroke-width="2.5"/><rect x="270" y="196" width="38" height="38" fill="#fff" stroke="#cfd6de" stroke-width="1"/><text x="289.0" y="223" font-size="21" fill="#1f2a36" font-weight="400" text-anchor="middle">ま</text><rect x="308" y="196" width="38" height="38" fill="#fff" stroke="#cfd6de" stroke-width="1"/><text x="327.0" y="223" font-size="21" fill="#1f2a36" font-weight="400" text-anchor="middle">す</text><text x="364" y="221" font-size="14.5" fill="#1f2a36" font-weight="400" text-anchor="start">「し」を2回打った</text><text x="364" y="240" font-size="13" fill="#c8321e" font-weight="700" text-anchor="start">ミス 1字</text><rect x="10" y="258" width="540" height="40" rx="6" fill="#e5eef8"/><text x="280.0" y="284" font-size="15" fill="#2c5a8c" font-weight="700" text-anchor="middle">純字数 ＝ 入力した字数 − ミスの数　　速さ ＝ 1分あたりの純字数</text></svg></figure></details>
+  </div>
+
+  <div class="sheet">
+    <h2>結果グラフ</h2>
+    <div class="three">
+      <div><h3>速さと正確さの推移（直近10回）</h3><canvas id="gTrend" height="200"></canvas><p class="note">棒＝字／分、折れ線＝正確さ（％）。右端が今回です。</p></div>
+      <div><h3>ミスの内訳</h3><canvas id="gErr" height="200"></canvas></div>
+      <div><h3>文字の種類別の正確さ（％）</h3><canvas id="gType" height="200"></canvas></div>
+    </div>
+  </div>
+
+  <div class="sheet">
+    <h2>アドバイス</h2>
+    <ul class="adv" id="rAdv"></ul>
+  </div>
+
+  <div class="sheet">
+    <h2>結果の分析</h2>
+    <div class="two">
+      <div>
+        <h3>文字の種類別の正確さ</h3>
+        <p class="note">どの種類の文字でミスが出やすいかを示します。</p>
+        <div id="anType"></div>
+      </div>
+      <div>
+        <h3>ミスの原因分析</h3>
+        <div id="anCause"></div>
+        <h3>よくまちがえた文字</h3>
+        <div class="ladder" id="anChars"></div>
+      </div>
+    </div>
+    <h3>行ごとの速さ（字／分）</h3>
+    <canvas id="lineCanvas" height="180"></canvas>
+    <p class="note" id="anLine"></p>
+    <h3>これまでの記録との比較</h3>
+    <div id="anHist"></div>
+  </div>
+
+  <div class="sheet">
+    <h2>30秒ごとの入力量（純字数）</h2>
+    <canvas id="paceCanvas" height="200"></canvas>
+    <p class="note">棒の高さがそろっているほど、一定のペースで入力できています。後半に下がる場合は、姿勢や目の動かし方を見直しましょう。</p>
+  </div>
+
+  <div class="btns noprint">
+    <button class="main" data-act="retry">同じ設定でもう一度</button>
+    <button data-act="cont" id="btnCont">続きを打つ</button>
+    <button data-act="back">設定にもどる</button>
+    <button data-act="print">結果を印刷</button>
+  </div>
+</section>
+
+</div>
+
+<script>
+/* ============================================================
+   比較エンジン（DOM なし・Node でテスト可能）
+   ============================================================ */
+var ROW_LEN = 40;
+function nk(c){ return c && c.normalize ? c.normalize("NFKC") : c; }
+
+/* 文章を ROW_LEN 字ずつの行に分ける */
+function splitRows(text, len){
+  len = len || ROW_LEN;
+  var out = [];
+  for (var i = 0; i < text.length; i += len) out.push(text.slice(i, i + len));
+  return out;
+}
+
+/* 入力 t と原稿 s を1字単位で比べる。
+   done=true なら原稿の最後までの脱字もミスに数える。
+   done=false なら、入力が止まった位置（jEnd）までだけを比べる。 */
+function alignText(t, s, done){
+  var m = t.length, n = s.length, W = n + 1, i, j;
+  var tn = new Array(m), sn = new Array(n);
+  for (i = 0; i < m; i++) tn[i] = nk(t.charAt(i));
+  for (j = 0; j < n; j++) sn[j] = nk(s.charAt(j));
+  var dp = new Uint16Array((m + 1) * W);
+  for (j = 0; j <= n; j++) dp[j] = j;
+  for (i = 1; i <= m; i++) {
+    var row = i * W, prev = (i - 1) * W, tc = tn[i - 1];
+    dp[row] = i;
+    for (j = 1; j <= n; j++) {
+      var c = dp[prev + j - 1] + (tc === sn[j - 1] ? 0 : 1);
+      var a = dp[prev + j] + 1, b = dp[row + j - 1] + 1;
+      dp[row + j] = c < a ? (c < b ? c : b) : (a < b ? a : b);
+    }
+  }
+  var jEnd = n;
+  if (!done) {
+    var best = 1e9;
+    for (j = 0; j <= n; j++) { var v = dp[m * W + j]; if (v <= best) { best = v; jEnd = j; } }
+  }
+  var ops = []; i = m; j = jEnd;
+  while (i > 0 || j > 0) {
+    if (i > 0 && j > 0) {
+      var same = tn[i - 1] === sn[j - 1];
+      if (dp[i * W + j] === dp[(i - 1) * W + j - 1] + (same ? 0 : 1)) {
+        var tch = t.charAt(i - 1), sch = s.charAt(j - 1);
+        ops.push(same ? {k: tch === sch ? "eq" : "w", s: sch, t: tch} : {k: "sub", s: sch, t: tch});
+        i--; j--; continue;
+      }
+    }
+    if (i > 0 && dp[i * W + j] === dp[(i - 1) * W + j] + 1) { ops.push({k: "ins", t: t.charAt(i - 1)}); i--; continue; }
+    ops.push({k: "del", s: s.charAt(j - 1)}); j--;
+  }
+  ops.reverse();
+  var r = {ops: ops, jEnd: jEnd, eq: 0, w: 0, sub: 0, ins: 0, del: 0, typed: m};
+  for (i = 0; i < ops.length; i++) r[ops[i].k]++;
+  return r;
+}
+
+/* 全体の比較結果を ROW_LEN 字の行ごとに分ける。
+   lens：各行の字数（原稿のつながった順）。
+   行のさかい目にある余分な文字は、前の行に入れる（打ち終えた行の最後に打ちすぎた、とみなす）。 */
+function mapToSegments(r, lens){
+  var starts = [], acc = 0, k;
+  for (k = 0; k < lens.length; k++) { starts.push(acc); acc += lens[k]; }
+  var total = acc;
+  function segOf(pos){
+    /* pos は原稿の位置（0 始まり） */
+    var lo = 0, hi = lens.length - 1;
+    if (hi < 0) return 0;
+    if (pos >= total) return hi;
+    while (lo < hi) { var mid = (lo + hi + 1) >> 1; if (starts[mid] <= pos) lo = mid; else hi = mid - 1; }
+    return lo;
+  }
+  var rows = {}, order = [], pos = 0;
+  function get(idx){
+    if (!rows[idx]) {
+      rows[idx] = {i: idx, t: "", r: {ops: [], eq: 0, w: 0, sub: 0, ins: 0, del: 0, typed: 0, jEnd: 0}};
+      order.push(idx);
+    }
+    return rows[idx];
+  }
+  for (var q = 0; q < r.ops.length; q++) {
+    var o = r.ops[q], idx;
+    if (o.k === "ins") {
+      idx = (pos > 0 && (pos >= total || starts[segOf(pos)] === pos)) ? segOf(pos - 1) : segOf(pos);
+      var g = get(idx); g.r.ops.push(o); g.r.ins++; g.r.typed++; g.t += o.t;
+      continue;
+    }
+    idx = segOf(pos);
+    var h = get(idx);
+    h.r.ops.push(o); h.r[o.k]++;
+    if (o.k !== "del") { h.r.typed++; h.t += o.t; }
+    pos++;
+  }
+  order.sort(function(a, b){ return a - b; });
+  /* 間の行で操作がない行は無い（原稿位置は連続して進む）が、念のため埋める */
+  var out = [];
+  for (k = 0; k < order.length; k++) {
+    var row = rows[order[k]], st = starts[row.i], ln = lens[row.i];
+    var local = Math.max(0, Math.min(ln, r.jEnd - st));
+    row.r.jEnd = local;
+    row.done = r.jEnd >= st + ln;
+    out.push(row);
+  }
+  return out;
+}
+
+/* 打った字数（キャレットまで）が何行目にあたるか。lens の合計以上なら lens.length */
+function rowAtCount(count, lens){
+  var acc = 0;
+  for (var k = 0; k < lens.length; k++) { acc += lens[k]; if (count < acc) return k; }
+  return lens.length;
+}
+
+function lineErrors(r, strict){ return r.sub + r.ins + r.del + (strict ? r.w : 0); }
+function lineCorrect(r, strict){ return r.eq + (strict ? 0 : r.w); }
+
+if (typeof module !== "undefined" && module.exports) {
+  module.exports = {splitRows: splitRows, alignText: alignText, mapToSegments: mapToSegments,
+    rowAtCount: rowAtCount, lineErrors: lineErrors, lineCorrect: lineCorrect, ROW_LEN: ROW_LEN};
+}
+
+
+/* ============================================================
+   課題データ（約1200字＝40字×30行の文章）
+   ============================================================ */
+var PASSAGES = [{"g": "manner", "t": "報告・連絡・相談の大切さ", "b": "職場で仕事を進めるうえで、とても大切なことに「報告・連絡・相談」があります。この三つは、それぞれの頭の文字をとって「ほうれんそう」とよばれています。どの会社でも、新しく入った社員が最初に教わる基本の一つです。まず、報告とは、上司からたのまれた仕事の進み具合や結果を伝えることです。仕事が終わったときだけでなく、とちゅうでも「今ここまで進んでいます」と伝えることが大切です。報告をするときは、結論から先に話し、そのあとで理由やくわしい内容を説明すると、相手にわかりやすく伝わります。また、よくない知らせほど早く報告しなければなりません。失敗をかくしていると、あとで大きな問題になることがあるからです。次に、連絡とは、仕事に関係する情報を、関係する人たちに知らせることです。たとえば、会議の時間が変わったときや、お客様から電話があったときには、すぐに担当の人に伝えます。連絡をするときは、自分の考えをまぜずに、事実をそのまま正確に伝えることがポイントです。口で伝えるだけでなく、メモやメールを使うと、伝えた内容が残るので安心です。最後に、相談とは、仕事をしていて迷ったときや困ったときに、上司や先輩に意見を聞くことです。わからないことをそのままにして自分だけで進めると、まちがった方法で仕事をしてしまうことがあります。相談をするときは、「何に困っているのか」「自分はどうしたいと考えているのか」をまとめてから話すと、短い時間で的確なアドバイスがもらえます。ほうれんそうを行うときには、相手の都合を考えることも大切です。相手が忙しそうなときは、「今、お時間よろしいでしょうか」と声をかけてから話し始めます。急ぎの用件なのか、あとでもよい用件なのかを最初に伝えると、相手も予定を立てやすくなります。ほうれんそうがしっかりできる人は、まわりから信頼されます。信頼されると、より大切な仕事をまかせてもらえるようになり、仕事のやりがいも大きくなります。反対に、ほうれんそうができていないと、同じ仕事を二人で進めてしまったり、お客様にご迷惑をおかけしたりすることにつながります。ほうれんそうは、特別な力が必要なものではありません。毎日の仕事の中で、少しずつ心がけることで、だれでも身につけることができます。はじめのうちは、何をどこまで伝えればよいのか迷うかもしれません。そのようなときは、「こんなことまで伝えてよいのかな」と思うことでも、えんりょせずに伝えてみましょう。伝えすぎて困ることは、ほとんどありません。また、ほうれんそうでは、伝える相手と順番をまちがえないことも大切です。まずは直接の上司に伝え、ほかの人にも知らせる必要があるかどうかは、上司の指示にしたがいます。順番を守ることで、情報が正しく行きわたります。今日から、一つ一つの仕事のあとに「だれに、何を、いつ伝えるか」を考える習慣をつけていきましょう。"}, {"g": "manner", "t": "電話応対の基本", "b": "会社にかかってくる電話は、お客様や取引先と会社をつなぐ大切な窓口です。電話に出た人の話し方や声の調子によって、相手はその会社全体の印象を決めてしまいます。そのため、電話を受けるときは、自分が会社の代表であるという気持ちで応対することが大切です。電話が鳴ったら、できるだけ早く受話器を取ります。目安は三回鳴るまでです。それより長く待たせてしまったときは、「お待たせいたしました」と一言そえてから名乗ります。電話に出たら、明るくはっきりした声で、会社の名前と自分の名前を伝えます。顔が見えない電話では、声だけが頼りです。笑顔で話すと、声も自然と明るくなります。相手が名乗ったら、「いつもお世話になっております」とあいさつをします。相手の会社名と名前は、聞きまちがいのないように、必ずメモに書き取ります。聞き取れなかったときは、そのままにせず、「恐れ入りますが、もう一度お名前を伺えますか」とていねいに聞き直します。電話の相手が話したい人が席にいないときは、そのことを伝えたうえで、相手の希望を確認します。「戻りましたら、こちらからお電話いたしましょうか」とたずね、折り返しを希望されたら、相手の電話番号を聞いて、読み上げて確認します。伝言をたのまれたときは、内容を復唱して、まちがいがないか確かめます。電話の内容は、電話メモにまとめて、担当の人の机の上に置いておきます。電話メモには、受けた日時、相手の会社名と名前、用件、折り返しが必要かどうか、そして受けた人の名前を書きます。だれが読んでもわかるように、ていねいな字で、短くまとめることがポイントです。担当の人が戻ってきたら、メモを置いたことを口でも伝えると、より確実です。電話を切るときは、「失礼いたします」とあいさつをして、相手が電話を切ったのを確かめてから、静かに受話器を置きます。こちらから先に切ると、相手に冷たい印象をあたえてしまうことがあるからです。こちらから電話をかけるときにも、気をつけることがあります。かける前に、話す内容を紙に書き出しておくと、言いわすれを防ぐことができます。相手が出たら、まず会社の名前と自分の名前を名乗り、相手の都合を確かめてから用件に入ります。朝早い時間や昼休み、仕事が終わるまぎわの時間は、相手が忙しいことが多いので、なるべくさけるようにします。用件が終わったら、お礼を言ってから電話を切ります。はじめは電話に出ることがこわいと感じる人も多いでしょう。しかし、よく使う言葉は決まっているので、くり返し練習すれば必ず上手になります。会社の名前の言い方や、取り次ぎのときの言葉を紙に書いて、電話の近くにはっておくのもよい方法です。メモ用紙とペンは、いつも電話のそばに用意しておきましょう。ていねいな電話応対は、お客様の安心につながります。一本一本の電話を大切にして、相手の立場に立った応対を心がけていきましょう。"}, {"g": "manner", "t": "職場のあいさつと身だしなみ", "b": "働き始めた人が、最初に身につけたい大切なことは、あいさつと身だしなみです。この二つは、仕事の内容を覚えることと同じくらい大切だといわれています。なぜなら、どちらも相手が最初に目にするものであり、その人の印象を大きく左右するからです。あいさつは、人と人との関係をつくる第一歩です。朝、職場に着いたら、自分から先に「おはようございます」と声をかけましょう。相手の目を見て、明るい声で言うことがポイントです。あいさつをしたあとに軽くおじぎをすると、よりていねいな印象になります。一日の中には、さまざまなあいさつの場面があります。外出するときは「行ってまいります」、戻ったときは「ただいま戻りました」と伝えます。残っている人は「行ってらっしゃい」「お帰りなさい」と答えます。仕事を先に終えて帰るときは、「お先に失礼します」と言い、まだ仕事をしている人へ気配りを示します。何かをしてもらったときの「ありがとうございます」と、迷惑をかけたときの「申し訳ありません」も、すぐに言えるようにしておきたい言葉です。あいさつの声の大きさにも気を配りましょう。小さすぎる声では相手に届かず、あいさつをしていないと思われてしまうことがあります。反対に、静かな部屋や電話中の人の近くでは、大きな声はさけ、軽く頭を下げる会釈だけにするなど、その場に合わせることも大切です。廊下ですれちがうお客様にも、会釈をわすれないようにしましょう。次に、身だしなみについて考えてみましょう。身だしなみとおしゃれは、似ているようでちがいます。おしゃれは自分が楽しむためのものですが、身だしなみは、まわりの人に不快な思いをさせないためのものです。大切なのは、清潔であること、仕事がしやすいこと、そして職場に合っていることの三つです。服は、しわやよごれがないかを、家を出る前に鏡で確かめます。つめは短く切り、かみの毛はねぐせを直して、顔にかからないように整えます。においにも気をつけましょう。強すぎる香水は、まわりの人の迷惑になることがあります。くつも意外とよく見られているので、よごれていたらふいておきます。制服や作業服がある職場では、決められた着方をきちんと守ることが大切です。シャツのすそを出したり、名札をつけわすれたりしないように気をつけます。作業服の着方には、けがを防ぐという意味もあります。そでのボタンをとめることや、ひもを長くたらさないことも、安全のための身だしなみです。あいさつも身だしなみも、一日だけがんばればよいというものではありません。毎日続けることで、まわりの人から「あの人はきちんとしている」と信頼されるようになります。信頼は、仕事をするうえで何よりも大きな力になります。朝の準備の時間に、鏡の前で身だしなみを確かめ、笑顔のあいさつを練習してから出かける。そんな小さな習慣が、働く毎日を気持ちのよいものにしてくれるのです。"}, {"g": "manner", "t": "情報を守るために", "b": "パソコンやインターネットは、今ではどの職場でも欠かせない道具になりました。書類の作成や、お客様とのメールのやりとり、売上の計算など、多くの仕事がパソコンを使って行われています。とても便利な道具ですが、使い方をまちがえると、会社の大切な情報が外にもれてしまうおそれがあります。会社には、お客様の名前や住所、電話番号などの個人情報がたくさん保管されています。これらの情報がもれてしまうと、お客様に大きな迷惑をかけるだけでなく、会社の信用も失ってしまいます。一度失った信用を取りもどすには、長い時間と努力が必要です。情報を守ることは、働く人全員の大切な役目なのです。情報を守るために、まず気をつけたいのはパスワードの管理です。パスワードは、自分だけが知っている家のかぎのようなものです。誕生日や名前など、ほかの人に予想されやすいものは使わないようにします。また、パスワードを紙に書いて、パソコンにはっておくのはやめましょう。だれかに聞かれても、家族であっても、教えてはいけません。次に気をつけたいのは、あやしいメールです。知らない相手から届いたメールや、急いで手続きをするようにせかすメールには注意が必要です。そのようなメールにある添付ファイルを開いたり、書かれているアドレスにアクセスしたりすると、パソコンがウイルスに感染することがあります。少しでもおかしいと感じたら、開かずに上司やパソコンの担当者に相談しましょう。席をはなれるときにも注意が必要です。パソコンの画面をそのままにしておくと、ほかの人に情報を見られたり、勝手に操作されたりするかもしれません。短い時間であっても、画面にロックをかけてから席を立つ習慣をつけましょう。お客様の情報が書かれた紙の書類も、机の上に出しっぱなしにせず、決められた場所にしまいます。外に持ち出すものにも気をつけます。会社の書類やデータが入った記録メディアを、許可なく持ち帰ってはいけません。電車の中にわすれたり、道で落としたりすると、だれが拾うかわかりません。また、電車の中や飲食店など、ほかの人がいる場所で仕事の話をすることもさけましょう。インターネットに写真や文章をのせるときにも注意が必要です。職場の中の写真には、書類や画面など、外に出してはいけない情報が写っていることがあります。何気なくのせた一枚の写真から、大きな問題が起きることもあるのです。もし、情報がもれたかもしれないと気づいたときは、すぐに上司に報告します。しかられるのがこわいからといってだまっていると、被害がどんどん広がってしまいます。早く知らせることが、被害を小さくするための一番の方法です。情報を守るための決まりは、一つ一つは小さなことばかりです。しかし、その小さなことを全員が毎日守ることで、会社とお客様の安心が守られます。自分は大丈夫と思わずに、いつも気をつけて仕事をしていきましょう。"}, {"g": "manner", "t": "整理・整頓で仕事が変わる", "b": "仕事を正確に、そして速く進めるために欠かせないのが、整理・整頓です。机の上や棚の中がきれいに片づいている職場では、必要なものをすぐに取り出すことができ、まちがいも少なくなります。反対に、ものが散らかっている職場では、探しものに時間がかかり、大切な書類をなくしてしまうこともあります。整理と整頓は、よく一つの言葉として使われますが、意味はちがいます。整理とは、いるものといらないものを分けて、いらないものを処分することです。整頓とは、残したものを、だれでもすぐに取り出せるように、決まった場所に置くことです。まず整理をして、ものの量を減らしてから整頓をすると、うまく片づけることができます。整理をするときは、思い切りが大切です。「いつか使うかもしれない」と思って取っておいたものの多くは、実際には使われないままになります。半年以上使っていないものは、本当に必要かどうか考えてみましょう。ただし、会社の書類には、決められた期間保管しなければならないものもあります。勝手に捨てずに、上司に確認してから処分します。整頓をするときのポイントは、置き場所を決めて、その場所がだれにでもわかるようにすることです。棚や引き出しにラベルをはって、何が入っているかを書いておきます。よく使うものは手の届きやすい近くに、あまり使わないものは遠くや高い場所に置きます。使ったものは、必ず元の場所にもどします。この「元にもどす」ということが、整頓を続けるための一番のこつです。書類の整頓では、ファイルの使い方がポイントになります。書類は種類ごとにファイルに分け、背表紙に内容と日付を書いておきます。ファイルを並べる順番を、五十音順や日付順などに決めておくと、探すときに迷いません。パソコンの中のデータも同じです。フォルダの名前をわかりやすくつけ、決められた場所に保存するようにします。整理・整頓をすると、仕事の効率が上がるだけでなく、安全にもつながります。通路にものが置いてあると、つまずいてけがをするおそれがあります。棚の上に重いものをのせておくと、地震のときに落ちてきて危険です。きれいに片づいた職場は、働く人を事故から守ってくれるのです。整理・整頓は、自分の机だけでなく、みんなで使う場所でも大切です。共用の文房具や備品は、使い終わったらすぐに元の場所にもどし、残りが少なくなったときは担当の人に伝えます。次に使う人のことを考えて動きましょう。整理・整頓は、一度やれば終わりというものではありません。毎日の仕事の終わりに、五分間だけでも机の上を片づける時間をとりましょう。次の日の朝、片づいた机で仕事を始めると、気持ちよく一日をスタートすることができます。身のまわりをきれいにすることは、自分のためだけでなく、いっしょに働く仲間のためでもあります。みんなが気持ちよく働ける職場を、一人一人の心がけでつくっていきましょう。"}, {"g": "biz", "t": "新製品発表会のご案内", "b": "拝啓、秋冷の候、貴社ますますご清栄のこととお喜び申し上げます。平素は格別のご高配を賜り、厚く御礼申し上げます。さて、このたび弊社では、事務作業の負担を大きく減らすことのできる新しい書類整理システムを開発いたしました。つきましては、日ごろお世話になっております皆様に、いち早くご覧いただきたく、新製品発表会を下記のとおり開催いたします。今回の新製品は、紙の書類を読み取って自動で分類し、必要なときにすぐに探し出せるようにするものです。これまで多くの時間がかかっていた書類の仕分けや保管の作業が、短い時間で正確にできるようになります。また、画面の文字を大きくしたり、操作の手順を音声で案内したりする機能もそなえており、どなたにも使いやすいように工夫いたしました。発表会では、開発を担当した社員が製品の特長をわかりやすくご説明するほか、実際に機械を操作していただける体験コーナーも設けております。ふだんの業務でお困りのことや、ご意見、ご要望などがございましたら、どうぞお気軽に担当者にお声がけください。皆様からいただいたご意見は、今後の製品づくりに生かしてまいります。当日の予定は、次のとおりです。午後一時から受付を始め、午後一時半から開会のあいさつ、続いて新製品の説明を行います。説明のあとには、質問の時間を設けております。午後三時からは体験コーナーを開き、午後四時半に終了する予定です。途中からのご参加や、途中でのご退出もできますので、ご都合に合わせてお越しください。また、ご来場いただいた皆様には、新製品の資料と、ささやかな記念品をご用意しております。資料には、製品の使い方や価格、導入までの流れなどをくわしくまとめております。会社にお持ち帰りいただき、ご検討の際にお役立てください。発表会の当日にお申し込みいただいたお客様には、特別な価格でご提供いたします。さらに、発表会にお越しになれない方のために、後日、担当者が貴社にうかがって、製品をご紹介することもできます。ご希望の方は、同封のはがきの該当する欄に印をつけてお送りください。会場は、弊社本社ビルの一階にある大会議室です。最寄りの駅から歩いて五分ほどの所にございます。お車でお越しの場合は、近くの有料駐車場をご利用くださいますよう、お願い申し上げます。当日は受付で、同封の招待状をご提示ください。なお、会場の準備の都合上、ご出席いただけるかどうかを、今月の末日までに、同封のはがきにてお知らせいただければ幸いです。ご都合により代理の方がお越しになる場合は、そのお名前もあわせてご記入ください。ご多忙の折、誠に恐縮ではございますが、万障お繰り合わせのうえ、ぜひご来場くださいますよう、心よりお願い申し上げます。社員一同、皆様のお越しをお待ちしております。ご不明な点は、担当までお問い合わせください。まずは略儀ながら、書中をもちましてご案内申し上げます。敬具"}, {"g": "biz", "t": "工場見学のお礼状", "b": "拝啓、新緑の候、貴社ますますご発展のこととお喜び申し上げます。先日は、お忙しい中にもかかわらず、本校生徒十二名の工場見学を快くお引き受けいただき、誠にありがとうございました。工場長様をはじめ、社員の皆様には、ていねいなご案内とご説明をいただき、心より感謝申し上げます。見学では、製品が材料から形になり、検査を受けて箱につめられ、出荷されるまでの流れを、間近で見せていただきました。一つ一つの作業に決まった手順があり、社員の皆様がその手順を正確に守っておられる姿が、とても印象に残りました。特に、検査の担当の方が、小さな傷も見のがさないように、明るいライトの下で製品を一つずつ確かめておられる様子には、生徒たちも真剣な表情で見入っておりました。また、休憩室でお話をうかがった際には、仕事で大切にしていることとして、あいさつ、時間を守ること、わからないことはすぐに聞くことの三つを教えていただきました。どれも学校で学んでいることですが、実際に働いている方から直接うかがうことで、その大切さをあらためて実感することができました。学校にもどってから、生徒たちは見学で学んだことをまとめ、発表会を行いました。「自分も正確に作業ができる人になりたい」「あいさつを毎日きちんとしたい」など、それぞれが自分の目標を見つけることができたようです。このような貴重な機会をいただけたことに、重ねてお礼申し上げます。見学の最後には、社員食堂で昼食までご用意いただき、ありがとうございました。社員の皆様と同じテーブルで食事をしながら、入社したころのお話や、仕事のやりがいなどをうかがうことができ、生徒たちにとって忘れられない時間となりました。「最初は失敗も多かったけれど、先輩にていねいに教えてもらって、できるようになった」というお話は、これから社会に出る生徒たちにとって、大きなはげみになったことと思います。また、帰りぎわには、工場で作られている製品の見本と、会社の案内のパンフレットまでいただきました。生徒たちは、学校にもどってからも、そのパンフレットを何度も読み返しておりました。将来、貴社のような会社で働きたいと話す生徒も多く、進路を考えるうえでも、たいへんよいきっかけとなりました。生徒たちが書いた感想文は、後日あらためてお送りいたしますので、お読みいただければ幸いです。今回学んだことを、今後の学習や実習に生かしていけるよう、教職員一同、生徒たちをしっかりと指導してまいります。生徒たちは、皆様から教えていただいたことを胸に、毎日の実習に一生けんめい取り組んでおります。今後とも、変わらぬご指導を賜りますよう、よろしくお願い申し上げます。末筆ながら、貴社のますますのご発展と、社員の皆様のご健康を心よりお祈り申し上げます。まずは略儀ながら、書中にてお礼申し上げます。敬具"}, {"g": "biz", "t": "年末大掃除のお知らせ（社内通知）", "b": "社員各位。年末の大掃除の実施について。今年も残りわずかとなりました。皆様には、日ごろから業務にご尽力いただき、ありがとうございます。さて、恒例となっております年末の大掃除を、今年も全社で実施いたします。一年間の汚れを落とし、気持ちよく新しい年をむかえるために、皆様のご協力をお願いいたします。大掃除は、年内最後の出勤日の午後に行います。当日の午前中に急ぎの仕事を終わらせ、午後からは掃除に取り組めるよう、計画的に業務を進めてください。お客様との約束がある場合は、事前に上司に相談してください。掃除の分担は、部署ごとに決めております。各部署の担当場所は、来週中に掲示板でお知らせしますので、必ず確認してください。自分の机のまわりは、それぞれが責任をもって片づけます。引き出しの中の不要な書類は処分し、必要な書類はファイルに整理して、決められた棚にもどしてください。共用の場所としては、会議室、休憩室、給湯室、廊下、階段などがあります。特に給湯室は、冷蔵庫の中に古い食品が残っていることが多いため、各自で持ち主を確認し、不要なものは処分してください。持ち主のわからないものは、総務部でまとめて処分いたします。掃除用具は、総務部で用意いたします。雑巾、洗剤、ごみ袋などが必要な場合は、当日の朝までに総務部の窓口で受け取ってください。高い場所の掃除をするときは、脚立を使い、二人一組で作業してください。重い物を動かすときも、無理をせず、まわりの人に声をかけて協力しましょう。ごみは、燃えるごみ、燃えないごみ、資源ごみに分けて、指定の場所に出してください。個人情報が書かれた書類は、ごみ箱に捨てずに、必ずシュレッダーにかけてください。量が多い場合は、専用の回収箱を利用してください。当日の服装は、動きやすく、よごれてもよい服にしてください。作業服がある部署は、作業服を着用してください。手袋やマスクも、必要に応じて使用しましょう。薬品の入った洗剤を使うときは、換気をよくし、ほかの洗剤とまぜないように注意してください。また、パソコンや電話などの機器を掃除するときは、電源を切ってから、かわいた布でふいてください。水や洗剤を直接かけると、故障の原因になります。机の上の書類は、掃除を始める前に片づけておき、風で飛ばされたり、ぬれたりしないようにしましょう。大掃除の終了後は、各部署で机の配置や書類の置き場所を確認し、年明けの業務がすぐに始められるようにしておいてください。掃除が終わった部署は、責任者が確認したあとで、総務部に報告してください。全部署の報告がそろったところで、大掃除を終了とします。なお、昼食は十二時から一時までの間にすませてください。大掃除の時間中は、電話の受付を総務部でまとめて行います。ご不明な点がありましたら、総務部までお問い合わせください。皆様のご協力をよろしくお願いいたします。以上"}, {"g": "life", "t": "ごみの分別とリサイクル", "b": "私たちは、毎日の生活の中で、たくさんのごみを出しています。食べ物の包み紙やペットボトル、読み終わった新聞や雑誌など、身のまわりはごみになるものであふれています。こうしたごみを正しく分けて出すことを、ごみの分別といいます。ごみの分け方は、住んでいる地域によって少しずつちがいますが、多くの地域では、燃えるごみ、燃えないごみ、資源ごみ、粗大ごみなどに分けて出すことになっています。燃えるごみには、生ごみや紙くず、よごれた紙などがふくまれます。燃えないごみには、割れた食器やガラス、金属でできた小さな道具などがあります。資源ごみは、もう一度原料として使うことのできるもので、空き缶やびん、ペットボトル、新聞紙、段ボールなどがこれにあたります。資源ごみを出すときには、いくつかの注意があります。缶やびん、ペットボトルは、中を水で軽くすすいでから出します。ペットボトルのキャップとラベルは、本体とは別に分けることが多いので、地域の決まりを確認しましょう。段ボールや新聞紙は、ひもでしばってまとめると、回収する人が運びやすくなります。ごみを出す日や時間も、地域ごとに決められています。決められた日以外にごみを出すと、からすや猫にごみ袋をやぶられて、まわりが散らかってしまうことがあります。また、においの原因にもなり、近所の人に迷惑をかけてしまいます。ごみの収集日は、カレンダーに書いておくなどして、わすれないようにしましょう。また、乾電池やスプレー缶、ライターなどは、ほかのごみとまぜて出すと、ごみ収集車の中で火事が起きる原因になることがあります。これらは、地域で決められた方法で、別に出すようにしましょう。どう出せばよいかわからないごみがあるときは、区役所や市役所の窓口に問い合わせるか、地域で配られている分別の案内を確認しましょう。分別されたごみのうち、資源ごみは工場に運ばれ、新しい製品に生まれ変わります。たとえば、ペットボトルは細かくくだかれて、服の生地や新しい容器の材料になります。アルミ缶は、とかしてもう一度アルミ缶に作り直されます。古紙は、トイレットペーパーやノートなどに再生されます。ごみを正しく分けることは、限りある資源を大切にし、ごみを燃やすときに出る二酸化炭素を減らすことにもつながります。さらに、ごみそのものを減らす工夫も大切です。買い物のときにはマイバッグを持っていく、使い捨ての物をなるべく選ばない、物を長く大切に使うなど、一人一人ができることはたくさんあります。ごみの分別のルールは、引っこしをしたときなどに変わることがあるので、新しい地域の決まりを必ず確かめましょう。また、外出先で出たごみは、持ち帰って分別するのがマナーです。一人が減らすごみの量は小さくても、みんなが取り組めば大きな力になります。毎日の小さな心がけで、住みよい町と美しい地球を守っていきましょう。"}, {"g": "life", "t": "地震に備える", "b": "日本は、世界の中でも地震の多い国です。大きな地震は、いつ、どこで起きるかを前もって知ることができません。だからこそ、ふだんから地震に備えておくことが大切です。備えがあれば、いざというときにあわてずに行動し、自分や家族の命を守ることができます。まず、家の中の安全を確かめましょう。大きな地震では、たんすや本棚、冷蔵庫などの重い家具がたおれてくることがあります。家具は、金具を使って壁にしっかりと固定しておきます。寝る場所の近くには、たおれやすい物や、落ちてくると危ない物を置かないようにしましょう。窓ガラスには、割れたときに破片が飛び散らないようにするフィルムをはっておくと安心です。次に、非常持ち出し袋を用意しておきます。中には、飲み水、すぐに食べられる食料、懐中電灯、携帯ラジオ、電池、救急用品、着がえ、タオル、マスクなどを入れておきます。ふだん飲んでいる薬がある人は、その薬もわすれずに入れておきましょう。袋は、すぐに持ち出せるように、玄関の近くなどに置いておきます。食料や水には期限があるので、年に一、二回は中身を確かめて、新しいものと入れかえます。地震が起きたときは、まず自分の身を守ることを第一に考えます。家の中にいるときは、机の下にもぐって頭を守り、ゆれがおさまるのを待ちます。机がない場合は、クッションやかばんで頭を守ります。ゆれている間は、あわてて外に飛び出してはいけません。上から看板やガラスが落ちてくることがあり、とても危険です。マンションの高い階では、ゆれが大きくなることがあります。エレベーターは、地震のときに止まってしまうことがあるので、ゆれを感じたらすべての階のボタンを押して、止まった階で降りるようにします。外にいるときは、ビルや塀から離れ、かばんなどで頭を守りながら、広い場所に移動しましょう。海の近くにいるときは、津波のおそれがあるので、すぐに高い場所へ避難します。ゆれがおさまったら、火の元を確認し、出口を確保します。ドアがゆがんで開かなくなることがあるので、早めに開けておきましょう。そのあとは、テレビやラジオで正しい情報を集め、必要があれば近くの避難場所に移動します。家族がばらばらの場所にいるときに地震が起きることもあります。電話がつながりにくくなることも多いため、ふだんから家族で集合場所や連絡の方法を話し合っておきましょう。災害用の伝言サービスの使い方を、一度試しておくのもよい方法です。地震のあとには、停電や断水が起きることもあります。持ち出し袋とは別に、水や食料を数日分たくわえておくと安心です。近所の人とあいさつを交わし、いざというときに助け合える関係をつくっておくことも、大切な備えの一つです。また、地域の防災訓練には、すすんで参加しましょう。訓練で実際に体を動かしておくと、本当に地震が起きたときにも、落ち着いて行動することができます。備えは、今日からすぐに始められます。"}, {"g": "life", "t": "お金の上手な使い方", "b": "働き始めると、自分で得たお給料を、自分で管理するようになります。お金を上手に使えるようになることは、安心して生活を続けていくために、とても大切な力です。ここでは、お金と上手につきあうための基本を考えてみましょう。まず大切なのは、毎月、何にどれくらいのお金を使っているかを知ることです。そのために役立つのが、家計簿やおこづかい帳です。買い物をしたら、その日のうちに、日付、買った物、金額を記録します。レシートをとっておき、あとでまとめて書くのもよい方法です。最近は、スマートフォンのアプリで手軽に記録することもできます。記録を続けると、自分のお金の使い方のくせが見えてきます。次に、お給料をもらったら、使う前に予算を立てます。予算とは、何にいくら使うかを前もって決めておくことです。家賃や電気代、水道代、携帯電話の料金など、毎月必ずかかるお金を先に分けておきます。残ったお金の中から、食費や日用品、趣味や交際に使うお金を決めていきます。そして、予算の中に、貯金をする分も入れておきましょう。余ったら貯金をしようと考えていると、なかなかお金はたまりません。お給料が入ったら、はじめに決まった金額を貯金に回すようにすると、少しずつでも確実にためることができます。貯金は、急な病気やけが、家電の故障など、思いがけない出費があったときに、自分を助けてくれます。買い物をするときには、それが本当に必要な物かどうかを考える習慣をつけましょう。お店で見て、ほしいと思っても、その場ですぐに買わずに、一度家に帰って考えてみると、むだな買い物を減らすことができます。また、安いからといって、使わない物まで買ってしまっては、かえってお金のむだになります。クレジットカードやスマートフォンでの支払いは、とても便利ですが、手元からお金が減る感覚がつかみにくいという面があります。使いすぎてしまうと、あとで大きな金額を支払わなければならなくなります。使った金額は、こまめに確認しましょう。お金の使い方は、人によってちがいます。大切なのは、自分の収入に合った生活をすることです。友だちが持っているからといって、無理をして同じ物を買う必要はありません。自分にとって何が大切かを考え、お金を使う順番を決めておくと、満足できるお金の使い方ができます。また、月の終わりには、予算と実際に使った金額を比べて、次の月の計画に生かしましょう。さらに、うまい話にも気をつけましょう。かんたんにお金がもうかるという話や、無料と言われて申し込んだのに、あとからお金を請求されるという被害が増えています。少しでもおかしいと思ったら、一人で決めずに、家族や信頼できる人に相談することが大切です。お金のことで困ったときは、家族のほかに、学校の先生や職場の上司などに相談することもできます。早めに話してみることが、問題を大きくしないためのいちばんの近道です。"}, {"g": "sci", "t": "日本の四季と気象", "b": "日本には、春、夏、秋、冬の四つの季節があります。季節によって気温や天気が大きく変わり、それぞれの季節にしか見られない景色や行事があります。このように季節の変化がはっきりしているのは、日本の位置や、まわりの海、季節ごとにふく風と深い関係があります。春になると、あたたかい日と寒い日がくり返しながら、だんだんと気温が上がっていきます。三月から四月にかけては、各地で桜の花がさき、多くの人がお花見を楽しみます。春は天気が変わりやすく、晴れの日が続いたかと思うと、雨の日が続くこともあります。春の終わりから夏の始まりにかけては、梅雨の季節になります。梅雨の時期には、雨やくもりの日が多くなり、空気がじめじめとしてむし暑く感じられます。この時期の雨は、田んぼの稲を育てたり、夏に使う水をたくわえたりするために、大切な役目をはたしています。梅雨が明けると、本格的な夏がやってきます。夏は、南の海からあたたかくしめった空気が流れこみ、気温が三十度をこえる日が続きます。熱中症にならないよう、こまめに水分をとり、すずしい場所で休むことが大切です。夏から秋にかけては、台風が近づくことも多く、大雨や強い風に注意が必要です。秋になると、暑さがやわらぎ、すごしやすい日が多くなります。空気がすんで、晴れた日には空が高く見えます。山の木々の葉が赤や黄色に色づき、紅葉を楽しむことができます。また、米や果物などがたくさん実る、実りの季節でもあります。冬は、北の大陸から冷たい風がふいてきます。この風が日本海の上を通るときに、海から水分をもらって雲をつくり、山にぶつかって、日本海側の地方にたくさんの雪をふらせます。一方で、太平洋側の地方では、晴れて空気のかわいた日が多くなります。同じ冬でも、住んでいる地域によって天気が大きくちがうのです。日本では、季節ごとにさまざまな行事も行われてきました。春のお花見、夏の花火大会やお祭り、秋のお月見、冬のお正月などは、季節の変化を楽しむ行事です。昔の人々は、季節の移り変わりを暮らしの中で大切にし、行事や食べ物を通して、季節を感じてきたのです。季節の変化は、私たちの体にも影響をあたえます。季節の変わり目には、朝と昼の気温の差が大きくなり、体調をくずしやすくなります。上着を一枚持ち歩いて、暑いときにはぬぎ、寒いときには着るなど、服装で調節しましょう。また、冬は空気がかわいて、かぜやインフルエンザがはやりやすい季節です。手洗いやうがいを心がけ、部屋の湿度にも気を配りましょう。毎日の天気を知るためには、天気予報が役に立ちます。天気予報は、気象衛星や各地の観測所から集めた情報をもとに、コンピューターで計算して作られています。出かける前に天気予報を確かめて、かさを持っていくかどうかや、着ていく服を決める習慣をつけましょう。季節の変化に目を向けると、毎日の生活が少し楽しくなります。"}, {"g": "sci", "t": "植物が育つしくみ", "b": "道ばたの草花から、山の大きな木まで、植物は私たちのまわりのあらゆる場所で生きています。植物は、動物のように食べ物を食べることはありません。それでは、植物はどのようにして、生きるための養分を手に入れているのでしょうか。植物は、自分で養分をつくり出すことができます。そのしくみを光合成といいます。光合成は、主に葉の中で行われます。葉の中には、緑色をした小さなつぶがたくさんあり、ここで太陽の光のエネルギーを使って、養分がつくられます。植物の葉が緑色に見えるのは、このつぶのためです。光合成に必要なものは、光のほかに、水と二酸化炭素です。水は、根から吸い上げられ、くきの中の細い管を通って、葉まで運ばれます。二酸化炭素は、空気の中から、葉の裏側にある小さな穴を通って取りこまれます。これらを材料にして、植物はでんぷんなどの養分をつくり、同時に酸素を空気の中に出しています。つくられた養分は、植物の体のすみずみまで運ばれ、くきをのばしたり、新しい葉や花をつけたりするために使われます。また、使いきれなかった養分は、根やくき、実や種などにたくわえられます。私たちがふだん食べているじゃがいもや米、果物などは、植物がたくわえた養分なのです。光合成によって出される酸素は、人間や動物が呼吸をするために欠かせないものです。つまり、私たちは植物のはたらきのおかげで生きているといえます。また、植物は二酸化炭素を取りこむので、地球の温暖化をおさえるうえでも、大切な役目をはたしています。植物の中には、光合成のほかにも、おもしろいはたらきを持つものがあります。たとえば、アサガオは朝早くに花を開き、ヒマワリはつぼみのころ、太陽の動きに合わせて向きを変えます。また、ある種の植物は、虫を引きよせるために、あまいみつやよいかおりを出します。虫が花から花へと移動することで花粉が運ばれ、植物は種をつくることができるのです。このように、植物はまわりの生き物と助け合いながら生きています。植物を元気に育てるためには、光、水、温度、そして土の中の肥料が大切です。日当たりのよい場所に置き、土がかわいたらたっぷりと水をあげます。ただし、水をあげすぎると、根がくさってしまうことがあるので注意が必要です。植物の種類によって、好む日当たりや水の量はちがうので、育てる前に調べておくとよいでしょう。また、植物はとても長い時間をかけて生きることもできます。日本には、何千年も生きているといわれる大きな杉の木があります。雨や風、雪にたえながら、毎年少しずつ大きくなってきたのです。教室や家で植物を育ててみると、毎日少しずつ変化していく様子を観察することができます。葉が光のある方向に向かってのびていく様子や、つぼみがふくらんで花がさく様子を記録してみましょう。小さな植物の中にも、生きるためのすばらしいしくみがかくされていることに気づくはずです。"}, {"g": "sci", "t": "月と地球", "b": "夜空を見上げると、明るくかがやく月を見ることができます。月は、地球のまわりを回っている、地球にいちばん近い天体です。昔から人々は、月の形の変化をもとにこよみをつくったり、月を見て季節を感じたりしてきました。月は、自分で光を出しているわけではありません。太陽の光を反射して、明るくかがやいて見えるのです。月が地球のまわりを回るにつれて、太陽と月と地球の位置の関係が変わり、月の光って見える部分の形が変わっていきます。これが、月の満ち欠けです。月の形は、新月から始まり、三日月、上弦の月、満月、下弦の月と変わっていき、また新月にもどります。新月のときは、月の光っている面が地球からはほとんど見えないため、月を見ることができません。この満ち欠けは、約二十九日半でひと回りします。昔のこよみでは、新月の日を月の始まりとしていました。月には、空気も水もほとんどありません。そのため、昼と夜の温度の差がとても大きく、昼はとても熱く、夜はとても冷たくなります。月の表面には、クレーターとよばれる、丸くくぼんだ地形がたくさんあります。これは、宇宙から飛んできた岩などがぶつかってできたものです。空気がないため、風や雨でけずられることがなく、大昔にできたクレーターが今もそのまま残っています。月は、いつも地球に同じ面を向けています。これは、月が地球のまわりを一回まわる間に、月自身もちょうど一回まわっているためです。そのため、私たちは地球から月の裏側を直接見ることはできません。月の裏側のすがたがわかったのは、宇宙に探査機を送ることができるようになってからのことです。また、月はほんの少しずつですが、毎年地球から遠ざかっていることもわかっています。月は、地球の海にも大きな影響をあたえています。海の水面が、一日のうちに高くなったり低くなったりすることを、潮の満ち引きといいます。これは、主に月が地球の海の水を引っぱる力によって起こります。潮の満ち引きは、漁業や船の運航などにも関係しており、人々の暮らしと深く結びついています。人類がはじめて月に降り立ったのは、今から半世紀以上も前のことです。宇宙飛行士は、月の石や砂を地球に持ち帰り、月がどのようにしてできたのかを調べる手がかりとなりました。現在も、世界の国々が協力して月の調査を進めており、将来は月に人が住むための基地をつくる計画もあります。月は、昔から多くの物語や歌にも登場してきました。日本では、月の表面のもようが、うさぎがもちをついている姿に見えるといわれてきました。一方で、外国では、カニや女の人の横顔に見えるという国もあります。晴れた夜には、ぜひ月を観察してみましょう。毎日同じ時刻に月の位置と形を記録していくと、月が少しずつ形を変えながら、見える位置を変えていく様子がよくわかります。身近な月にも、たくさんのふしぎがつまっています。"}, {"g": "num", "t": "会社の一年", "b": "株式会社みどり商事は、事務用品の販売を中心とする会社で、社員は全部で４８名です。ここでは、この会社の一年間の主な出来事を、月ごとに紹介します。４月には、新しく入社した社員６名をむかえて、入社式を行いました。新入社員は、４月３日から４月２８日までの約４週間、電話応対や書類の作成、パソコンの操作などの研修を受けました。研修のあと、新入社員はそれぞれ営業部、総務部、経理部に配属されました。６月には、全社員を対象にした健康診断を行いました。健康診断は６月１０日から６月１２日までの３日間に分けて実施し、受診率は１００％でした。また、同じ月に、防災訓練も行い、全員が本社ビルの７階から１階まで、階段を使って避難する練習をしました。避難にかかった時間は、約８分でした。８月は、会社の夏休みがあります。８月１３日から８月１６日までの４日間を休業とし、その前後に交代で休みを取れるようにしました。休業中も、お客様からの注文はインターネットで受け付け、８月１７日から順番に発送しました。１０月には、新製品の発表会を開催しました。当日は、取引先の会社から約１２０名のお客様が来場され、新しいファイルや文房具など、合わせて１５種類の商品を紹介しました。発表会のあと、１か月間で約２５０件の注文をいただきました。１２月には、年末の大掃除と、一年をふり返る会議を行いました。会議では、今年度の売上が、前の年と比べて約１０８％にのびたことが報告されました。特に、インターネットでの注文が増え、全体の売上の約３０％をしめるようになりました。年が明けた１月には、新年のあいさつ回りを行い、営業部の社員が手分けして、約８０社の取引先を訪問しました。２月には、来年度の目標を決める会議を開き、売上を今年度より５％のばすこと、残業時間を一人あたり月１０時間以内にすることなどを目標にしました。３月は、一年の締めくくりの月です。３月３１日に、一年間の売上や費用をまとめる決算の作業を行いました。経理部の社員は、伝票や領収書を一枚ずつ確認し、数字にまちがいがないかを何度も見直しました。このほか、５月には社員旅行、９月には地域の清掃活動への参加、１１月には取引先を招いた勉強会など、毎月のように行事が行われました。なお、この会社では、毎月の第１月曜日に全体朝礼を行い、前の月の売上や、その月の予定を全社員に伝えています。朝礼は午前８時４５分から約１５分間で、司会は各部署が交代で担当しています。また、毎週金曜日の午後５時からは、各部署で１週間の仕事をふり返る会議を開いています。このように、会社では一年を通して、さまざまな行事や仕事があります。日付や数字を正確に記録し、関係する人に伝えることは、どの部署で働く人にとっても大切な仕事の一つです。数字を書くときや入力するときは、一つ一つ確認する習慣をつけましょう。"}, {"g": "num", "t": "コミュニティバスの利用案内", "b": "区内を走るコミュニティバスの利用について、ご案内します。このバスは、区内の駅や病院、区役所、図書館などを結んでおり、だれでも気軽に利用することができます。運行時間は、平日が朝６時３０分から夜９時まで、土曜日、日曜日、祝日は朝７時から夜８時までです。平日の朝７時から９時までは、通勤や通学の人が多いため、約１０分ごとに運行しています。それ以外の時間は、約２０分ごとの運行となります。運賃は、大人が１回１８０円、子どもが１回９０円です。６５歳以上の方や、障害者手帳をお持ちの方は、運転手に手帳などを見せると、割引の運賃で乗ることができます。小学校に入る前の子どもは、大人１人につき２人まで無料です。運賃は、乗るときに、運転席の横にある運賃箱に入れて支払います。交通系のＩＣカードも使うことができます。カードで支払う場合は、乗るときに読み取り機にカードをタッチしてください。おつりの出ない運賃箱もありますので、なるべく小銭を用意してください。また、１日に何回でも乗ることのできる１日乗車券も販売しています。値段は、大人が５００円、子どもが２５０円です。１日に３回以上乗る予定がある場合は、１日乗車券を買ったほうがお得になります。１日乗車券は、バスの車内や区役所の窓口で買うことができます。バス停は、全部で３２か所あります。始発の駅前バス停から終点の総合病院前バス停までは、約４５分かかります。道路が混雑している場合は、時刻表どおりに運行できないことがありますので、時間に余裕をもってご利用ください。車内では、ほかのお客様の迷惑にならないよう、携帯電話での通話はひかえてください。また、お年寄りや体の不自由な方、妊娠している方、小さな子どもを連れた方には、すすんで席をゆずりましょう。降りるバス停が近づいたら、窓のそばなどにある降車ボタンを押して、運転手に知らせてください。バスが完全に止まるまでは、席を立たないようにしましょう。車内でのわすれ物は、バスの営業所で１か月間保管しています。わすれ物に気づいた場合は、乗ったバス停と時間、わすれた物の特徴を、営業所までお知らせください。お問い合わせの受付時間は、平日の朝９時から夕方５時までです。なお、大雨や大雪などの悪天候のときや、道路工事が行われるときは、運行を一部取りやめたり、運行の経路を変えたりすることがあります。その場合は、各バス停へのはり紙や、区のホームページでお知らせします。お出かけ前に、最新の運行情報をご確認ください。運行情報は、電話の自動音声でも聞くことができます。車いすやベビーカーをご利用の方も、そのまま乗ることができます。乗り降りのときは、運転手がスロープを出しますので、お声がけください。バスの時刻表や路線図は、区役所や駅の案内所で配布しているほか、区のホームページでも見ることができます。みなさまのご利用をお待ちしております。"}, {"g": "num", "t": "事務用品の在庫確認の報告", "b": "総務部では、毎月の最終日に、事務用品の在庫を確認しています。ここでは、１０月３１日に行った在庫確認の結果を報告します。今回の在庫確認は、総務部の社員３名で、午後２時から午後４時３０分までの約２時間半をかけて行いました。倉庫の棚にある品物を一つずつ数え、在庫表に記録されている数と、実際の数が合っているかどうかを確かめました。まず、コピー用紙についてです。Ａ４サイズのコピー用紙は、在庫表では２５箱となっていましたが、実際に数えたところ２３箱でした。調べたところ、１０月２９日に営業部へ２箱を出したときの記録がもれていたことがわかりました。記録を直し、在庫表の数を２３箱に修正しました。Ａ３サイズのコピー用紙は８箱で、在庫表と同じでした。次に、筆記用具です。黒のボールペンは１２０本、赤のボールペンは４５本、蛍光ペンは６０本でした。どれも在庫表の数と一致していました。ただし、黒のボールペンは、先月の使用数が約８０本と多かったため、来月の初めに１００本を追加で注文する予定です。ファイル類については、クリアファイルが３５０枚、二つ穴のファイルが７５冊でした。クリアファイルは、在庫表より１０枚多くなっていました。これは、返品された品物を棚にもどしたときに、記録をしていなかったためです。こちらも、在庫表を正しい数に直しました。封筒は、長形３号が４００枚、角形２号が１５０枚でした。来月は、年末のあいさつ状を送るため、長形３号の封筒を多く使う予定です。そのため、５００枚を追加で注文することにしました。このほか、のりは２５本、はさみは１２本、ホッチキスは１８個、ホッチキスの針は４０箱でした。のりは使用期限があるため、古い物から順番に使うよう、棚の手前に並べかえました。また、プリンターのインクは、黒が６本、カラーが各色３本ずつ残っており、来月中は足りる見込みです。今回の在庫確認では、記録のもれが２件見つかりました。どちらも、品物を出し入れしたときに、すぐに記録をしなかったことが原因です。今後は、品物を出し入れしたときには、その場で在庫表に記入することを徹底します。また、在庫表には、日付、品名、数量、担当者の名前を必ず書くようにします。在庫表は、紙の表とパソコンの表の２種類で管理しています。今回の確認の結果は両方の表に記入し、数字が同じになっているかどうかを、２人で読み合わせて確かめました。読み合わせには、約１５分かかりました。次回の在庫確認は、１１月３０日の午後２時から行う予定です。各部署で必要な事務用品がある場合は、１１月２０日までに、総務部へ申し込みをしてください。申し込みの用紙は、総務部の窓口に用意してあります。在庫の数を正しく管理することは、むだな買い物を防ぎ、必要な物が足りなくなることを防ぐために、とても大切です。皆様のご協力をよろしくお願いいたします。以上、報告いたします。"}, {"g": "health", "t": "睡眠の大切さ", "b": "私たちは、一日のうちおよそ三分の一の時間を眠ってすごしています。眠っている間は何もしていないように思えますが、実は体と心にとって、とても大切なはたらきが行われています。よい睡眠をとることは、毎日を元気にすごすための基本です。眠っている間に、体は昼間の活動でつかれた筋肉や内臓を休ませ、傷ついた部分を修復しています。また、成長や体の修復に関係する物質も、主に眠っている間に出されます。しっかり眠ることは、体を強くし、病気にかかりにくくすることにつながります。睡眠は、頭のはたらきにも大きく関係しています。眠っている間に、脳はその日に覚えたことを整理し、記憶としてしっかり残そうとします。そのため、勉強や仕事で新しいことを覚えたときほど、十分に眠ることが大切です。反対に、睡眠が足りないと、集中力が下がったり、ミスが増えたりします。いらいらしやすくなるなど、気持ちが不安定になることもあります。よい睡眠をとるためには、毎日の生活のしかたが大切です。まず、寝る時刻と起きる時刻をなるべく毎日同じにしましょう。休みの日に昼まで寝ていると、体のリズムがくずれて、次の日の朝に起きるのがつらくなります。朝起きたら、カーテンを開けて太陽の光をあびると、体が目を覚まし、夜には自然と眠くなるリズムが整います。寝る前のすごし方にも気をつけましょう。スマートフォンやゲーム機の画面から出る光は、脳を目覚めさせるはたらきがあります。寝る一時間くらい前には画面を見るのをやめて、ゆったりとした時間をすごすのがおすすめです。ぬるめのお湯につかったり、静かな音楽を聞いたりするのもよい方法です。また、夕方以降にコーヒーや緑茶などを飲むと、ふくまれている成分のために眠りが浅くなることがあります。夜おそくにたくさん食べることも、眠りをさまたげる原因になります。夕食は寝る時刻の二、三時間前までにすませるようにしましょう。昼間に体を動かすことも、よい睡眠につながります。散歩や軽い運動をすると、夜にはほどよくつかれて、ぐっすり眠ることができます。ただし、寝る直前のはげしい運動は、かえって目がさえてしまうので注意が必要です。寝る部屋の環境も整えましょう。部屋を暗くし、暑すぎず寒すぎない温度にすると、眠りやすくなります。まくらやふとんを自分に合ったものにすることも大切です。眠りの長さは、年齢によって必要な量がちがいます。成長期の中学生や高校生は、大人よりも長い睡眠が必要だといわれています。毎晩八時間以上を目安に、早めにふとんに入る習慣をつけましょう。睡眠は、昼間の自分を支える大切な時間なのです。よく眠れない日が長く続くときは、一人でなやまずに、家族や先生、医師に相談しましょう。毎日の小さな心がけで、ぐっすり眠って、すっきり目覚める生活を目指しましょう。"}, {"g": "health", "t": "かぜやインフルエンザを防ぐ", "b": "空気がかわいて寒くなる季節には、かぜやインフルエンザにかかる人が増えます。学校や職場では、一人が病気になると、まわりの人にもうつってしまうことがあります。自分の健康を守ることは、まわりの人の健康を守ることにもつながります。かぜやインフルエンザの原因となるウイルスは、主に二つの道すじで体の中に入ってきます。一つは、せきやくしゃみをしたときに飛び散る、小さなしぶきを吸いこむことです。もう一つは、ウイルスがついた手で、目や鼻、口にさわることです。病気を防ぐためには、この二つの道すじを断つことが大切です。まず、いちばん基本となるのが手洗いです。外から帰ったときや、食事の前、トイレのあとには、必ず石けんを使って手を洗いましょう。手のひらだけでなく、手の甲、指の間、つめの先、手首までていねいに洗います。洗う時間の目安は、三十秒くらいです。洗ったあとは、清潔なタオルやハンカチでしっかりふきます。タオルを家族で共有するのはさけましょう。次に、せきやくしゃみが出るときのエチケットです。せきやくしゃみが出そうになったら、ティッシュやハンカチで口と鼻をおおいます。とっさのときは、手のひらではなく、服のそでや、ひじの内側でおおいます。せきが続くときは、マスクをつけて、まわりの人にうつさないようにしましょう。使ったティッシュは、すぐにごみ箱に捨てて、手を洗います。部屋の空気にも気を配りましょう。ウイルスは、かわいた空気の中で長く生きのびるといわれています。加湿器を使ったり、ぬれたタオルを部屋にほしたりして、湿度をほどよく保つようにします。また、一時間に一回くらいは窓を開けて、部屋の空気を入れかえましょう。体の抵抗力を高めることも大切です。好ききらいをせずに、いろいろな食べ物をバランスよく食べましょう。十分な睡眠をとり、つかれをためないようにすることも、病気を防ぐ力になります。インフルエンザについては、予防接種を受けることで、かかりにくくしたり、かかっても重くなりにくくしたりすることができます。それでも、熱が出たり、のどが痛くなったりしたときは、無理をして学校や職場に行かずに、家でゆっくり休みましょう。早めに病院で診てもらうことも大切です。休むときは、学校や職場にきちんと連絡を入れます。熱が下がっても、すぐには登校や出勤をせず、決められた日数を守って休むようにします。また、学校や職場では、多くの人がさわるドアノブや手すり、机の上などを、決まった時間にふいて消毒することも効果があります。給食や昼食の前には、机の上をきれいにしてから食事をしましょう。マスクは、鼻とあごをしっかりおおうようにつけ、外したあとは表面にさわらないように注意します。一人一人が手洗いやせきエチケットを心がけることで、病気が広がるのを防ぐことができます。みんなで協力して、元気に冬をのりきりましょう。"}, {"g": "health", "t": "毎日の食事を考える", "b": "私たちの体は、毎日食べているものからできています。食事は、体を動かすエネルギーになるだけでなく、骨や筋肉、血液などをつくる材料にもなります。元気に勉強したり働いたりするためには、毎日の食事について考えることが大切です。食べ物にふくまれている栄養には、いくつかの種類があります。ごはんやパン、めん類などにふくまれる炭水化物は、体や脳を動かすエネルギーのもとになります。肉や魚、卵、大豆などにふくまれるたんぱく質は、筋肉や血液をつくる材料になります。牛乳や小魚にふくまれるカルシウムは、じょうぶな骨や歯をつくります。野菜や果物には、体の調子を整えるビタミンや、おなかの調子をよくする食物せんいが多くふくまれています。これらの栄養は、どれか一つだけをとればよいというものではありません。いろいろな食べ物を組み合わせて、バランスよく食べることが大切です。その目安となるのが、主食、主菜、副菜をそろえることです。主食はごはんやパンなど、主菜は肉や魚、卵などを使ったおかず、副菜は野菜やきのこ、海そうなどを使ったおかずです。これに、みそしるなどのしる物を加えると、日本の伝統的な食事の形になります。一日三回の食事を、決まった時間に食べることも大切です。特に朝ごはんは、一日を元気に始めるために欠かせません。朝ごはんを食べると、眠っている間に下がっていた体温が上がり、脳にもエネルギーが届いて、午前中から集中して活動することができます。時間がない朝でも、ごはんとみそしる、パンと牛乳など、かんたんなものでよいので、何か食べるようにしましょう。おやつやジュースのとり方にも気をつけましょう。あまいおやつやジュースには、さとうが多くふくまれています。とりすぎると、むし歯の原因になったり、食事が食べられなくなったりします。おやつは時間と量を決めて食べ、のどがかわいたときは、水やお茶を飲むようにしましょう。食事をするときは、よくかんで、ゆっくり食べることを心がけます。よくかむと、食べ物の消化を助けるだけでなく、あごが発達し、食べすぎを防ぐことにもつながります。また、家族や友だちといっしょに、会話を楽しみながら食べると、食事がよりおいしく感じられます。水分をとることも忘れてはいけません。私たちの体の半分以上は水でできています。のどがかわく前に、こまめに水やお茶を飲むようにしましょう。特に、暑い日や運動をしたあとは、汗で多くの水分が失われます。熱中症を防ぐためにも、意識して水分をとることが大切です。食事の中のしる物や、野菜や果物からも水分をとることができます。自分で食事を用意する力を身につけることも大切です。買い物のときに食品の表示を見る、かんたんな料理を作ってみる、などから始めてみましょう。毎日の食事を大切にすることは、これからの自分の体を大切にすることなのです。"}, {"g": "culture", "t": "日本の年中行事", "b": "日本には、一年を通してさまざまな行事があります。毎年決まった時期に行われる行事を、年中行事といいます。年中行事の多くは、季節の移り変わりや、家族の健康、作物の実りなどへの願いと深く結びついています。ここでは、代表的な年中行事を、月の順に見ていきましょう。一月の初めは、お正月です。お正月には、新しい年の神様をむかえるために、門松やしめかざりをかざります。家族でおせち料理やおぞうにを食べ、神社やお寺に初もうでに出かけて、一年の幸せを願います。子どもたちは、お年玉をもらうのを楽しみにしています。二月の初めには、節分があります。節分は、季節の分かれ目という意味で、もとは立春の前の日をさします。この日には、「鬼は外、福は内」と言いながら豆をまき、悪いものを追いはらいます。そして、自分の年の数だけ豆を食べて、一年の健康を願います。三月三日は、ひなまつりです。女の子のすこやかな成長を願って、ひな人形をかざり、ひしもちやひなあられを食べます。五月五日は、こどもの日です。もとは端午の節句とよばれ、男の子の成長を願う日でした。こいのぼりを立てたり、五月人形をかざったりして、かしわもちやちまきを食べます。七月七日は、七夕です。天の川をはさんではなればなれになった、おりひめとひこぼしが、一年に一度だけ会うことができるという言い伝えがあります。この日には、願いごとを書いた短冊を、ささにかざります。八月の中ごろには、お盆があります。お盆は、亡くなった家族やご先祖様の魂が、家に帰ってくると考えられている期間です。家族が集まってお墓参りをしたり、各地で盆おどりが行われたりします。秋には、お月見があります。昔のこよみの八月十五日の夜の月は、中秋の名月とよばれ、一年でいちばん美しい月とされてきました。すすきをかざり、月見だんごをそなえて、月をながめます。十一月十五日は、七五三です。三歳、五歳、七歳の子どもの成長を祝って、神社にお参りをします。千歳あめを持って記念写真をとる家族も多く見られます。そして十二月の終わりには、大掃除をして一年の汚れを落とし、大みそかには年こしそばを食べて、新しい年をむかえる準備をします。このほかにも、春と秋のお彼岸にはお墓参りをしてご先祖様をうやまい、十二月の冬至にはゆず湯に入ったり、かぼちゃを食べたりして、寒い冬を元気にすごせるように願います。また、地域ごとに受けつがれてきたお祭りもたくさんあります。神社のお祭りでは、みこしをかついだり、山車を引いたりして、町の人々が一体となって祭りをもり上げます。こうした行事は、家族や地域の人々のつながりを深める役割もはたしてきました。年中行事には、昔の人々の願いや知恵がこめられています。行事の意味を知ると、季節の移り変わりをより身近に感じることができます。"}, {"g": "culture", "t": "和食の魅力", "b": "和食とは、日本で古くから食べられてきた料理のことです。和食は、日本人の伝統的な食文化として、ユネスコの無形文化遺産に登録されています。それでは、和食にはどのような魅力があるのでしょうか。和食の大きな特徴の一つは、季節を大切にすることです。日本には、はっきりとした四季があり、季節ごとにさまざまな食材がとれます。春には、たけのこや菜の花、夏には、きゅうりやなす、秋には、さんまやくり、きのこ、冬には、だいこんやはくさい、ぶりなどがおいしくなります。それぞれの季節にもっともおいしくなる時期のことを旬といい、旬の食材は、味がよく、栄養も多いといわれています。もう一つの特徴は、だしのうま味を生かしていることです。だしは、こんぶやかつおぶし、にぼし、干ししいたけなどを水でにだして作ります。だしのうま味を上手に使うことで、塩や油を多く使わなくても、おいしい料理を作ることができます。みそしるやにもの、おすいものなど、和食の多くはだしをもとに作られています。和食は、健康によい食事としても知られています。ごはんを中心に、魚や野菜、大豆を使ったおかずを組み合わせることで、栄養のバランスがとりやすくなります。とうふやなっとう、みそ、しょうゆなど、大豆から作られる食品が多いことも特徴です。また、和食は見た目の美しさも大切にしています。料理に合わせて、器の形や色、もようを選び、季節の花や葉をそえて、季節感を表します。料理をきれいにもりつけることで、目でも食事を楽しむことができます。和食には、食事のマナーもあります。食べる前には「いただきます」、食べ終わったら「ごちそうさまでした」とあいさつをします。これには、食べ物の命や、料理を作ってくれた人への感謝の気持ちがこめられています。はしの正しい持ち方や使い方を身につけることも、大切なマナーの一つです。さらに、和食は年中行事とも深く結びついています。お正月のおせち料理には、一つ一つの料理に、家族の健康や幸せを願う意味がこめられています。そのほかにも、ひなまつりのちらしずしや、冬至のかぼちゃなど、行事と結びついた料理がたくさんあります。地域ごとに、さまざまな郷土料理があることも和食の魅力です。北海道のいしかりなべ、秋田のきりたんぽ、名古屋のみそにこみうどん、広島のかきの土手なべなど、その土地でとれる食材や気候に合わせた料理が、昔から受けつがれてきました。旅行に出かけたときに、その土地の郷土料理を味わってみるのも楽しいものです。料理を通して、それぞれの地域の歴史や暮らしにふれることができます。最近は、家庭で和食を作る機会が少なくなっているといわれています。しかし、みそしるを作る、ごはんをたく、魚を焼くなど、かんたんな料理から始めてみることで、和食の魅力をより身近に感じることができます。季節の食材を使った料理を、ぜひ自分でも作ってみましょう。"}, {"g": "culture", "t": "江戸から東京へ", "b": "私たちが住んでいる東京は、昔は江戸とよばれていました。江戸は、今からおよそ四百年前に、徳川家康が幕府を開いたことで、日本の政治の中心として大きく発展しました。ここでは、江戸から東京への町の移り変わりを見ていきましょう。徳川家康が江戸に来たころ、このあたりには、海や湿地が広がっていました。家康は、山をけずって海をうめ立てたり、川の流れを変えたりして、新しい町をつくっていきました。また、人々の暮らしに必要な水を引くために、上水とよばれる水道もつくられました。江戸の町には、全国から多くの大名とその家来たちが集まりました。大名は、一年ごとに自分の領地と江戸を行き来することが決められていたからです。これを参勤交代といいます。たくさんの人が集まるようになると、その人々の暮らしを支えるために、商人や職人も集まってきました。江戸は、やがて人口がおよそ百万人の、世界でも有数の大きな町になりました。江戸の町では、人々の暮らしの中から、さまざまな文化が生まれました。歌舞伎や落語などの芸能が人気を集め、浮世絵とよばれる版画も多くの人に親しまれました。また、すしやそば、てんぷらなど、今も私たちが食べている料理の多くは、江戸の町で屋台の食べ物として広まったといわれています。江戸の町は、火事が多いことでも知られていました。家の多くが木でつくられていたため、一度火事が起きると、またたく間に燃え広がりました。そのため、町火消しとよばれる消防の組織がつくられ、人々は協力して火事と戦いました。およそ二百六十年続いた江戸幕府は、やがて終わりをむかえ、新しい政府がつくられました。そして、江戸は東京と名前を変え、天皇が京都から東京に移りました。これが、今から百五十年あまり前のことです。東京になってからは、町のようすが大きく変わりました。れんがづくりの建物が建てられ、鉄道が開通し、ガス灯が町を照らすようになりました。人々の服装や食べ物にも、西洋の文化が取り入れられるようになりました。その後、東京は大きな地震や戦争によって、何度も大きな被害を受けました。しかし、そのたびに人々の努力によって立ち直り、今では世界でも有数の大都市になっています。私たちの住む足立区も、江戸時代には、日光街道の最初の宿場町として千住の宿がおかれ、多くの旅人でにぎわいました。荒川や隅田川の水運を生かして、野菜や米などが江戸の町へ運ばれ、人々の暮らしを支えていました。千住のあたりには、今も宿場町の面影を残す古い建物や、歴史を伝える石碑などが残っています。身近な町の歴史を調べてみるのもおもしろいでしょう。東京の町を歩いてみると、今も江戸の名残を見つけることができます。古い地名や神社、お寺、川や橋などに目を向けてみると、四百年の歴史を身近に感じることができるでしょう。"}, {"g": "jobs", "t": "物流センターの仕事", "b": "私たちがインターネットで注文した商品や、お店にならんでいる商品は、どのようにして届けられているのでしょうか。その流れの中で大切な役割をはたしているのが、物流センターです。物流センターは、たくさんの商品を一時的に保管し、注文に合わせて仕分けをして、それぞれの届け先に送り出す場所です。物流センターの仕事には、大きく分けると、入荷、保管、ピッキング、検品、こんぽう、出荷の六つの作業があります。まず、入荷では、工場や問屋からトラックで運ばれてきた商品を受け取ります。届いた商品の種類と数が、伝票に書かれているとおりかどうかを確認します。数がちがっていたり、箱がこわれていたりした場合は、すぐに担当者に報告します。次に、保管では、受け取った商品を、決められた棚にしまいます。棚には番号がつけられていて、どの商品がどこにあるかが、コンピューターで管理されています。商品を決められた場所に正しくしまうことは、あとの作業をスムーズに進めるために、とても大切です。ピッキングは、注文の内容に合わせて、棚から商品を取り出す作業です。ピッキングリストや、ハンディターミナルとよばれる小型の機械を使って、商品の場所と数を確かめながら作業します。にた商品をまちがえないように、商品名や品番をよく確認することがポイントです。取り出した商品は、検品で、注文の内容と合っているかどうかをもう一度確認します。バーコードを読み取って確認することも多くなっています。この作業で、まちがいを見つけることができれば、お客様に正しい商品を届けることができます。こんぽうでは、商品がこわれないように、箱や袋につめます。商品の大きさに合った箱を選び、すき間には緩衝材を入れます。最後に、送り状をはって、出荷の準備をします。出荷では、こんぽうした荷物を、届け先の地域ごとに分けて、トラックに積みこみます。トラックが出発する時刻は決まっているため、時間を守って作業を進めることが求められます。物流センターの仕事では、正確さと速さの両方が大切です。しかし、急ぐあまりにまちがえてしまっては、お客様に迷惑をかけてしまいます。まずは正確に作業することを第一に考え、慣れてきたら少しずつ速さを上げていきましょう。物流センターで働く人は、チームで協力して作業を進めます。自分の作業が終わったら、まわりの人の作業を手伝ったり、次の作業の準備をしたりすることが求められます。わからないことがあれば、そのままにせずに、すぐにリーダーにたずねましょう。また、作業のとちゅうで手を止めるときや、持ち場をはなれるときは、必ずまわりの人に声をかけます。さらに、重い荷物を運んだり、台車やフォークリフトが行き来したりする現場では、安全への注意も欠かせません。決められた通路を歩く、荷物は正しい姿勢で持ち上げる、などの安全のルールを必ず守りましょう。"}, {"g": "jobs", "t": "清掃の仕事", "b": "駅やビル、病院、学校など、たくさんの人が集まる場所がいつもきれいに保たれているのは、清掃の仕事をしている人たちのおかげです。清掃の仕事は、建物を清潔に保つだけでなく、そこを利用する人々が安全で気持ちよくすごせるようにするための、大切な仕事です。清掃の仕事には、毎日決まった時間に行う日常清掃と、月に一回や年に数回など、決まった時期に行う定期清掃があります。日常清掃では、床のごみを取りのぞいたり、トイレや洗面所をみがいたり、ごみ箱の中身を集めたりします。定期清掃では、機械を使って床をみがき、ワックスをぬったり、窓ガラスをふいたりします。清掃の仕事でまず大切なのは、作業の手順を守ることです。たとえば、部屋を掃除するときは、高いところから低いところへ、奥から手前へと進めるのが基本です。高いところのほこりを先に落としてから床を掃除すれば、二度手間になりません。また、奥から手前へ進めることで、きれいにした場所を歩かずにすみます。次に大切なのは、道具や洗剤を正しく使うことです。清掃では、ほうきやモップ、掃除機、ポリッシャーなど、さまざまな道具を使います。場所やよごれの種類に合わせて、正しい道具を選びます。洗剤には、強い成分がふくまれているものもあります。決められた量を守って使い、ちがう種類の洗剤をまぜないように注意します。まぜると、体に害のあるガスが出ることがあるからです。安全への気配りも欠かせません。床をぬらしたまま作業するときは、まわりの人がすべって転ばないように、注意をうながす看板を置きます。通路に道具を出しっぱなしにしないことも大切です。また、作業をする人自身も、手袋をしたり、すべりにくいくつをはいたりして、けがを防ぎます。清掃の仕事では、建物を利用する人とすれちがうことも多くあります。そのようなときは、作業の手を止めて、「おはようございます」「失礼します」と、明るくあいさつをしましょう。利用する人のじゃまにならないよう、通り道をゆずることも大切です。気持ちのよいあいさつは、建物全体の印象をよくすることにもつながります。作業が終わったら、やり残しがないかを確認し、使った道具をきれいにしてから、決められた場所にもどします。そして、作業の内容や、気づいたことを、責任者に報告します。こわれている設備や、いつもとちがうところを見つけたときは、小さなことでも必ず報告しましょう。清掃の仕事では、時間の管理も大切です。決められた時間の中で、決められた場所をすべて掃除しなければなりません。そのため、作業の順番や、一つ一つの作業にかかる時間をあらかじめ考えておきます。また、利用する人が少ない時間帯に作業をするなどの工夫も必要です。清掃の仕事は、目立たないけれど、多くの人の毎日を支えている仕事です。ていねいな作業で、気持ちのよい環境をつくっていきましょう。"}, {"g": "jobs", "t": "図書館の仕事", "b": "図書館には、たくさんの本や雑誌、新聞などがそろっています。だれもが自由に利用でき、調べものをしたり、読書を楽しんだりすることができる場所です。この図書館を支えているのが、図書館で働く人たちです。図書館の仕事には、どのようなものがあるのでしょうか。まず、図書館の仕事の中心となるのが、本の貸し出しと返却です。カウンターでは、利用する人が借りたい本を受け付けて、利用カードと本のバーコードを読み取り、貸し出しの手続きをします。返却された本は、こわれたところやよごれがないかを確認してから、受け付けます。受け付けた本は、もとの棚にもどします。この作業を配架といいます。図書館の本には、背の部分にラベルがはられています。ラベルには、本の内容によって分けられた番号や記号が書かれています。この番号の順番にしたがって、本を正しい位置にもどします。本が一冊でもまちがった場所に置かれると、ほかの人が探すときに見つけられなくなってしまいます。そのため、番号をよく確かめながら、ていねいに作業することが大切です。また、棚の本は、利用する人が手に取ったあと、順番がばらばらになっていることがあります。そこで、定期的に棚を見回り、本の順番を整えます。この作業を書架整理といいます。本の背表紙を棚の手前にそろえると、見た目もきれいになり、本も探しやすくなります。新しい本が図書館に届いたときにも、さまざまな作業があります。本の内容を調べて分類の番号を決め、ラベルやバーコードをはります。本がいたまないように、表紙に透明なフィルムをはることもあります。そして、本の題名や作者などの情報をコンピューターに登録してから、棚に並べます。いたんだ本の修理も、図書館の大切な仕事です。ページがやぶれたり、とれてしまったりした本は、専用ののりやテープを使って直します。ていねいに修理することで、一冊の本を長く、多くの人に読んでもらうことができます。図書館で働く人は、利用する人の調べものの手伝いもします。どの本を読めばよいかわからない人に、本の探し方を教えたり、目的に合った本を紹介したりします。図書館で働くときには、静かな環境を守ることにも気を配ります。話すときは小さな声で話し、本を運ぶときも、音を立てないように注意します。また、利用する人がどんな本を借りたかという情報は、ほかの人に話してはいけません。利用する人のプライバシーを守ることも、大切な決まりです。さらに、図書館では、季節や行事に合わせて、おすすめの本を集めて展示することもあります。たとえば、夏休みには自由研究に役立つ本を、冬には年中行事にかかわる本を集めて、目立つ場所に並べます。利用する人が、新しい本と出会うきっかけをつくっているのです。本を正しく管理し、利用する人に気持ちよく使ってもらえるように支えることが、図書館の仕事なのです。"}];
+var GENRES = [["manner", "職場のマナー"], ["biz", "ビジネス文書"], ["life", "くらしと社会"], ["sci", "自然と科学"], ["num", "数字の入った文章"], ["health", "健康とくらし"], ["culture", "日本の文化と歴史"], ["jobs", "いろいろな仕事"]];
+var GENRE_DESC = {
+  all: "すべての種類の文章から選びます。",
+  manner: "報告・連絡・相談、電話応対、あいさつなど、働くときの基本をまとめた文章です。",
+  biz: "案内状・お礼状・社内通知など、会社で使う改まった文書です。「拝啓」「敬具」などの言葉づかいにも慣れましょう。",
+  life: "ごみの分別、防災、お金の使い方など、くらしに役立つ文章です。",
+  sci: "季節と天気、植物、月など、自然や科学についての説明文です。",
+  num: "日付・時刻・金額などの<b>数字が多い文章</b>です。数字とアルファベットは<b>全角</b>で入力します（日本語入力オンのまま打つと全角になります）。",
+  health: "睡眠、かぜの予防、食事など、元気にすごすための知識をまとめた文章です。",
+  culture: "年中行事、和食、江戸から東京への歴史など、日本の文化や歴史についての文章です。",
+  jobs: "物流センター、清掃、図書館など、実際の仕事の内容や心がけを紹介する文章です。"
+};
+
+var RANKS = [
+  {r:"S", cpm:80, acc:99, label:"S 80字／分・正確さ99%"},
+  {r:"A", cpm:60, acc:97, label:"A 60字／分・97%"},
+  {r:"B", cpm:45, acc:95, label:"B 45字／分・95%"},
+  {r:"C", cpm:30, acc:93, label:"C 30字／分・93%"},
+  {r:"D", cpm:15, acc:0,  label:"D 15字／分"},
+  {r:"E", cpm:0,  acc:0,  label:"E それ未満"}
+];
+var HIST_KEY = "chouBunHayauchiHistoryV1";
+var NAME_KEY = "chouBunHayauchiNameV1";
+var FORM_URL = "https://forms.cloud.microsoft/Pages/ResponsePage.aspx?id=07VbxZj7okm9Yto1xwcA4sY6QtxlY8pNrb2IC1RJwsNUMjRJRERXMDFGT1EzWDlWWjAxVUpaRUY2US4u";
+var FORM_QIDS = ["r594258c8deca4ef387279f4ff581f36d", "rec70622fe4114cb7954956e445342698", "r9c147435b9044861944500aa8a004776", "r5c2745dd118045c38bc484428a4747da", "rf4ddee4e41b64f7bb080f8157260c92b", "ra07ed979a5ea4447992ec9ebc29f84b9", "rd54ea2ecb7f446ed9b31d86abd1e9306", "rae4aac5a2b9f400aacf28be2541a63b9", "r0bce6249863149d8a095ab73dc2f9317", "rb647b202044e4234aa1a3f2d24144371", "r87af3a5a5ae6496c9b291526af47ed28", "ra5494d39fb0d493990b9563b4069e76e", "r727fbf84a77642e39409c4a91e54aac6", "r12dafc34c65241d9b6aa93ba95f59d74", "rc7ae19d3180741099832423c11aa876b", "ra3807bb287484374b4abbd516077425e"];
+var LIST_COLS = ["名前", "日時", "種類", "文章", "範囲", "時間", "字／分", "正確さ（％）", "入力字数", "ミス", "純字数", "誤字", "脱字", "余分", "まちがえた行", "ランク"];
+var PROG_KEY = "chouBunHayauchiProgressV2";
+var PROG_KEY_H = "chouBunHayauchiProgressV2", PROG_KEY_V = "chouBunHayauchiProgressTateV1", DIR = "h";
+/* 書き方を切りかえる（横書き40字／縦書き20字） */
+function setDir(d){ DIR = d === "v" ? "v" : "h"; ROW_LEN = DIR === "v" ? 20 : 40; PROG_KEY = DIR === "v" ? PROG_KEY_V : PROG_KEY_H;
+  var els = document.querySelectorAll(".rl"); for (var i = 0; i < els.length; i++) els[i].textContent = ROW_LEN; }
+var OLD_KEYS = ["chouBunHayauchiProgressV1"]; /* 1行15字のときの進み具合（行番号が合わないため削除） */
+
+/* ============================================================
+   状態
+   ============================================================ */
+var S = null, lastSet = null;
+function $(id){ return document.getElementById(id); }
+function radio(name){ var e = document.querySelector('input[name="' + name + '"]:checked'); return e ? e.value : ""; }
+function esc(s){ return String(s).replace(/[&<>"]/g, function(c){ return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]; }); }
+function fmtTime(sec){ sec = Math.max(0, Math.ceil(sec)); return Math.floor(sec / 60) + ":" + ("0" + sec % 60).slice(-2); }
+function rowsOf(p){ var k = "rows" + ROW_LEN; if (!PASSAGES[p][k]) PASSAGES[p][k] = splitRows(PASSAGES[p].b, ROW_LEN); return PASSAGES[p][k]; }
+
+/* ---------- 進み具合（続きから） ---------- */
+function loadProg(){ try { var o = JSON.parse(localStorage.getItem(PROG_KEY) || "{}"); return o && typeof o === "object" ? o : {}; } catch (e) { return {}; } }
+function saveProg(o){ try { localStorage.setItem(PROG_KEY, JSON.stringify(o)); } catch (e) {} }
+function progOf(p){ var o = loadProg()[p]; return o && o.row ? o.row : 0; }
+
+function readSettings(){
+  return {
+    dir: radio("dir") === "v" ? "v" : "h", g: radio("genre") || "all", p: +$("psSel").value, time: +radio("tm"), amt: +radio("amt"), from: radio("from"),
+    strict: $("strict").checked
+  };
+}
+
+/* 原稿の行を足す（p 番目の文章の from 行目から、count 行） */
+function addPassage(p, from, count){
+  var rows = rowsOf(p), to = count ? Math.min(rows.length, from + count) : rows.length;
+  var base = S.segs.length;
+  for (var r = from; r < to; r++) {
+    var seg = {s: rows[r], p: p, row: r, start: S.src.length};
+    S.segs.push(seg); S.lens.push(rows[r].length); S.src += rows[r];
+  }
+  S.blocks.push({p: p, from: from, to: to, base: base});
+  renderBlock(S.blocks[S.blocks.length - 1]);
+}
+function fillSegs(minCount){
+  while (!S.fixed && S.segs.length < minCount) {
+    var last = S.blocks[S.blocks.length - 1].p, pool = poolOf(S.set.g), at = pool.indexOf(last);
+    var nx = pool[(at + 1) % pool.length];
+    addPassage(nx, 0, 0);
+  }
+}
+
+function cellsHTML(s){
+  var h = "";
+  for (var k = 0; k < ROW_LEN; k++) h += "<i>" + (k < s.length ? esc(s.charAt(k)) : "") + "</i>";
+  return h;
+}
+function renderBlock(b){
+  var rows = rowsOf(b.p), h = '<div class="phead">■ ' + esc(PASSAGES[b.p].t) + '<small>全' + rows.length + '行・' + PASSAGES[b.p].b.length + '字</small></div>';
+  for (var r = 0; r < rows.length; r++) {
+    if (r === b.from && b.from > 0) h += '<div class="mark">▼ ここから入力（' + (r + 1) + '行目）</div>';
+    var inRange = r >= b.from && r < b.to, cls = "ln" + (inRange ? "" : (r < b.from ? " pre" : " out"));
+    h += '<div class="' + cls + '"' + (inRange ? ' data-seg="' + (b.base + r - b.from) + '"' : '') + '><span class="no">' + (r + 1) + '</span><span class="cells">' + cellsHTML(rows[r]) + '</span></div>';
+    if (r === b.to - 1 && b.to < rows.length && S.fixed) h += '<div class="mark" style="color:var(--sub)">▲ ここまで（' + (r + 1) + '行目）</div>';
+  }
+  var div = document.createElement("div");
+  div.innerHTML = h;
+  $("src").appendChild(div);
+  var els = div.querySelectorAll("[data-seg]");
+  for (var i = 0; i < els.length; i++) S.segEls[+els[i].getAttribute("data-seg")] = els[i];
+}
+
+function startSession(set){
+  lastSet = set;
+  setDir(set.dir);
+  var pool = poolOf(set.g);
+  var p = set.p >= 0 ? set.p : pool[Math.floor(Math.random() * pool.length)];
+  var from = set.from === "cont" ? progOf(p) : 0;
+  if (from >= rowsOf(p).length) from = 0;
+  S = {set: set, p: p, from: from, segs: [], lens: [], src: "", blocks: [], segEls: [], fixed: set.time === 0,
+       started: 0, ended: false, composing: false, pace: [], timer: null, cur: 0, shownCur: -1, maxCur: 0, lineEnd: [],
+       committed: "", reachedEnd: false};
+  var r0 = '<div class="ruler" aria-hidden="true"><span class="no"></span>';
+  for (var k = 1; k <= ROW_LEN; k++) r0 += '<i' + (k % 10 ? '' : ' class="k"') + '>' + (k % 10 ? (k % 5 ? '' : '·') : k) + '</i>';
+  $("src").innerHTML = r0 + '</div>';
+  $("src").scrollTop = 0; $("src").scrollLeft = 0;
+  addPassage(p, from, S.fixed ? Math.ceil(set.amt * 40 / ROW_LEN) : 0);
+  fillSegs(12);
+  $("tLabel").textContent = set.time > 0 ? "のこり時間" : "経過時間";
+  $("tNum").textContent = set.time > 0 ? fmtTime(set.time) : "0:00";
+  $("tNum").className = ""; $("tBar").style.width = "100%";
+  $("inp").value = ""; $("inp").disabled = false; $("inp").scrollTop = 0; $("inp").scrollLeft = 0;
+  $("strip").hidden = !$("showStrip").checked;
+  S.guide = $("guideRow").checked;
+  if (S.guide) $("sWork").classList.remove("noguide"); else $("sWork").classList.add("noguide");
+  $("lineNoWrap").hidden = !S.guide;
+  $("msg").textContent = "最初の1文字を入力すると時間がスタートします。入力中はまちがいを表示しません。改行（Enter）はいりません。" + (S.fixed ? "最後の行を打ち終えたら Enter で終了します。" : ""); $("msg").className = "";
+  show("sWork");
+  update();
+  setTimeout(function(){ $("inp").focus(); }, 30);
+}
+
+function show(id){
+  ["sStart", "sWork", "sResult"].forEach(function(x){ $(x).hidden = x !== id; });
+  if (id === "sWork") document.body.classList.add("working"); else document.body.classList.remove("working");
+  if (id === "sWork" && DIR === "v") document.body.classList.add("tate"); else document.body.classList.remove("tate");
+  window.scrollTo(0, 0);
+}
+
+/* 全体を集計（final=true は終了時） */
+function tally(final, value){
+  var typed = (value != null ? value : $("inp").value).replace(/\n/g, "");
+  var st = S.set.strict, done = !!(final && S.fixed && S.reachedEnd);
+  var n = done ? S.src.length : Math.min(S.src.length, typed.length + 40);
+  var r = alignText(typed, S.src.slice(0, n), done);
+  var rows = mapToSegments(r, S.lens.slice(0));
+  var tot = {typed: 0, err: 0, correct: 0, eq: 0, w: 0, sub: 0, ins: 0, del: 0, rows: [], jEnd: r.jEnd};
+  for (var k = 0; k < rows.length; k++) {
+    var row = rows[k], seg = S.segs[row.i];
+    row.s = seg.s; row.p = seg.p; row.row = seg.row;
+    tot.rows.push(row);
+    tot.typed += row.r.typed; tot.err += lineErrors(row.r, st); tot.correct += lineCorrect(row.r, st);
+    tot.eq += row.r.eq; tot.w += row.r.w; tot.sub += row.r.sub; tot.ins += row.r.ins; tot.del += row.r.del;
+  }
+  tot.net = Math.max(0, tot.typed - tot.err);
+  tot.acc = tot.correct + tot.err > 0 ? tot.correct / (tot.correct + tot.err) * 100 : 100;
+  return tot;
+}
+
+function elapsed(){ return S.started ? Math.min((performance.now() - S.started) / 1000, S.set.time > 0 ? S.set.time : 1e9) : 0; }
+
+/* いま打っている行の表示（正誤は出さない） */
+function setCur(cur){
+  var old = S.shownCur;
+  if (cur === old) return;
+  var a = Math.max(0, Math.min(old < 0 ? 0 : old, cur)), b = Math.min(S.segEls.length - 1, Math.max(old, cur));
+  for (var k = (old < 0 ? 0 : a); k <= b; k++) {
+    var el = S.segEls[k]; if (!el) continue;
+    el.className = "ln" + (k === cur ? " cur" : (k < cur ? " past" : ""));
+  }
+  S.shownCur = cur;
+  var box = $("src"), target = S.segEls[Math.min(cur, S.segEls.length - 1)];
+  if (target) {
+    /* ガイドなしは5行ずつめくる（いまの行を示さない） */
+    var page = S.guide ? null : S.segEls[Math.max(0, Math.floor(Math.min(cur, S.segEls.length - 1) / 5) * 5)];
+    if (DIR === "v") {
+      /* 縦書き：いまの行が右から3列目に来るように横へスクロール（vertical-rl は scrollLeft が負に進むので差分で動かす） */
+      var el2 = S.guide ? target : page, tr = el2.getBoundingClientRect(), br = box.getBoundingClientRect();
+      var colW = tr.width || 35, rul = box.querySelector(".ruler"), rw = rul ? rul.getBoundingClientRect().width : 25;
+      var delta = tr.right - (br.right - rw - colW * (S.guide ? 2 : 1));
+      if (Math.abs(delta) > 2) box.scrollLeft += delta;
+    } else {
+    var rowH = target.offsetHeight || 35, rh = 25, want = S.guide ? target.offsetTop - rh - rowH * 2 : page.offsetTop - rh - rowH;
+    if (Math.abs(box.scrollTop - want) > 2) box.scrollTop = Math.max(0, want);
+    }
+  }
+  /* いま打つところ */
+  var seg = S.segs[cur];
+  if (seg) {
+    $("stripNo").textContent = (seg.row + 1) + "行目";
+    $("stripCells").innerHTML = cellsHTML(seg.s);
+    var nx = S.segs[cur + 1];
+    $("stripNext").textContent = nx ? "つぎ：" + nx.s + (nx.p !== seg.p ? "（次の文章）" : "") : "（これが最後の行です）";
+    $("lineNo").textContent = seg.row + 1;
+    $("pRows").textContent = rowsOf(seg.p).length;
+    $("pTitle").textContent = PASSAGES[seg.p].t;
+    $("pBar").style.width = ((seg.row) / rowsOf(seg.p).length * 100) + "%";
+  } else {
+    $("stripNo").textContent = "おわり";
+    $("stripCells").innerHTML = cellsHTML("");
+    $("stripNext").textContent = "原稿はここで終わりです。Enter で終了します。";
+    var ls = S.segs[S.segs.length - 1];
+    if (ls) { $("lineNo").textContent = ls.row + 1; $("pBar").style.width = ((ls.row + 1) / rowsOf(ls.p).length * 100) + "%"; }
+  }
+}
+
+function update(){
+  if (!S) return;
+  var ta = $("inp"), v = ta.value;
+  var caret = v.slice(0, ta.selectionStart).replace(/\n/g, "").length;
+  var total = v.replace(/\n/g, "").length;
+  if (!S.fixed) fillSegs(Math.max(caret, total) / ROW_LEN + 10);
+  S.cur = rowAtCount(caret, S.lens);
+  /* 入力欄は1行ずつきっちりスクロール（いま打つ行を3行のうち下の行に） */
+  var lh = parseFloat(getComputedStyle(ta).lineHeight) || 35;
+  if (DIR === "v") {
+    var vis = Math.max(2, Math.floor(ta.clientWidth / lh)), wantL = -Math.max(0, Math.floor(caret / ROW_LEN) - vis + 2) * lh;
+    if (Math.abs(ta.scrollLeft - wantL) > 1) ta.scrollLeft = wantL;
+  } else {
+    var wantTop = Math.max(0, Math.floor(caret / ROW_LEN) - 2) * lh;
+    if (Math.abs(ta.scrollTop - wantTop) > 1) ta.scrollTop = wantTop;
+  }
+  /* 行を打ち終えた時刻（行ごとの速さの分析用） */
+  var reach = rowAtCount(total, S.lens);
+  if (S.started && reach > S.maxCur) {
+    var elNow = elapsed();
+    for (var q = S.maxCur; q < reach; q++) if (S.lineEnd[q] == null) S.lineEnd[q] = elNow;
+    S.maxCur = reach;
+  }
+  setCur(S.cur);
+
+  var chk;
+  if (S.cur >= S.segs.length) chk = '原稿の終わりです。見直したら <kbd>Enter</kbd> で終了';
+  else if (S.fixed && S.cur === S.segs.length - 1) chk = '<b>最後の行</b>です。打ち終えたら <kbd>Enter</kbd> で終了';
+  else if (!S.guide) chk = ROW_LEN + '字で自動的に次の行へ（<kbd>Enter</kbd> は不要）・<kbd>Esc</kbd> で終了';
+  else chk = '<b>' + (S.segs[S.cur].row + 1) + '</b> 行目を入力中（<kbd>Enter</kbd> は不要）・<kbd>Esc</kbd> で終了';
+  if (chk !== S.chkHTML) { $("lineCheck").innerHTML = chk; S.chkHTML = chk; }
+
+  var el = elapsed();
+  S.lastTyped = total;
+  $("cNum").textContent = total;
+  $("lNum").textContent = S.guide ? Math.min(reach, S.segs.length) + (S.fixed ? "／" + S.segs.length : "") : "―";
+  $("sNum").textContent = el >= 5 ? Math.round(total / el * 60) : "―";
+}
+
+function tick(){
+  if (!S || S.ended || !S.started) return;
+  var el = elapsed(), T = S.set.time;
+  if (T > 0) {
+    var left = T - el;
+    $("tNum").textContent = fmtTime(left);
+    $("tNum").className = left <= 10 ? "warn" : "";
+    $("tBar").style.width = Math.max(0, left / T * 100) + "%";
+  } else $("tNum").textContent = fmtTime(el);
+  if (el >= 5) $("sNum").textContent = Math.round((S.lastTyped || 0) / el * 60);
+  /* 30秒ごとに純字数を記録（変換中の文字は数えない） */
+  while (el >= (S.pace.length + 1) * 30) S.pace.push(tally(false, S.committed).net);
+  if (T > 0 && el >= T) finish();
+}
+
+function finish(){
+  if (!S || S.ended) return;
+  if (!S.started) { $("msg").textContent = "まだ1文字も入力していません。"; $("msg").className = "ng"; return; }
+  S.ended = true; S.endAt = Date.now(); clearInterval(S.timer);
+  var el = elapsed();
+  $("inp").disabled = true;
+  var tot = tally(true);
+  var tail = S.pace.length ? el - S.pace.length * 30 : el;
+  var pace = S.pace.slice();
+  if (tail >= 3) pace.push(tot.net);
+  var paceSeg = pace.map(function(v, k){ return k ? v - pace[k - 1] : v; });
+  var cpm = el > 0 ? tot.net / el * 60 : 0;
+  var rank = RANKS[RANKS.length - 1];
+  for (var i = 0; i < RANKS.length; i++) { if (cpm >= RANKS[i].cpm && tot.acc >= RANKS[i].acc) { rank = RANKS[i]; break; } }
+  var lineEnd = S.lineEnd.slice();
+  var lastRow = tot.rows.length ? tot.rows[tot.rows.length - 1].i : -1;
+  for (var q = 0; q <= lastRow; q++) if (lineEnd[q] == null) lineEnd[q] = el;
+  var res = {tot: tot, el: el, cpm: cpm, rank: rank, paceSeg: paceSeg, set: S.set, p: S.p, from: S.from,
+    lineEnd: lineEnd, prior: loadHist(), segs: S.segs.slice(), total: S.fixed ? S.segs.length : 0,
+    bad: tot.rows.filter(function(x){ return lineErrors(x.r, S.set.strict) > 0; })};
+  res.prog = saveProgress(res);
+  S.res = res;
+  saveHist(res);
+  showResult(res);
+  showAnalysis(res);
+}
+
+/* 進み具合を保存：打ち終えた行の次から「続き」にする */
+function saveProgress(res){
+  var o = loadProg(), jEnd = res.tot.jEnd, touched = {}, info = null;
+  res.segs.forEach(function(seg){
+    if (!(seg.p in touched)) touched[seg.p] = -1;
+    if (seg.start + seg.s.length <= jEnd) touched[seg.p] = seg.row;
+  });
+  var endP = res.tot.rows.length ? res.tot.rows[res.tot.rows.length - 1].p : res.p;
+  Object.keys(touched).forEach(function(k){
+    var p = +k, rows = rowsOf(p).length, lastDone = touched[k], cur = o[p] || {row: 0, done: 0}, one;
+    if (lastDone < 0) { if (p === endP) info = {p: p, row: cur.row || 0, fin: false}; return; }
+    var next = lastDone + 1;
+    if (next >= rows) { cur.done = (cur.done || 0) + 1; cur.row = 0; one = {p: p, row: 0, fin: true}; }
+    else { cur.row = next; one = {p: p, row: next, fin: false}; }
+    if (p === endP || !info) info = one;
+    o[p] = cur;
+  });
+  saveProg(o);
+  return info;
+}
+
+/* ============================================================
+   まちがえた行の一覧
+   ============================================================ */
+function visChars(x){ return esc(x).replace(/ /g, '<span class="sp">␣</span>').replace(/　/g, '<span class="sp">□</span>'); }
+function srcMarked(s, r, done, st){
+  var h = "", pend = "";
+  function flush(){ if (pend) { h += '<span class="ins" title="余分：' + esc(pend) + '">＋</span>'; pend = ""; } }
+  r.ops.forEach(function(o){
+    if (o.k === "ins") { pend += o.t; return; }
+    flush();
+    if (o.k === "eq" || (o.k === "w" && !st)) h += esc(o.s);
+    else if (o.k === "w") h += '<span class="c-w" title="入力：' + esc(o.t) + '">' + visChars(o.s) + '</span>';
+    else if (o.k === "sub") h += '<span class="c-ng" title="入力：' + esc(o.t) + '">' + visChars(o.s) + '</span>';
+    else h += '<span class="c-del" title="ぬけた文字">' + visChars(o.s) + '</span>';
+  });
+  flush();
+  if (!done && r.jEnd < s.length) h += '<span class="rest">' + esc(s.slice(r.jEnd)) + '</span>';
+  return h.split('</span><span class="c-del" title="ぬけた文字">').join("");
+}
+function typedMarked(r, st){
+  var h = "", prev = "";
+  r.ops.forEach(function(o){
+    if (o.k === "del") { if (prev !== "del") h += '<span class="caret" title="ここに文字がぬけています">∧</span>'; prev = "del"; return; }
+    prev = o.k;
+    if (o.k === "eq" || (o.k === "w" && !st)) h += esc(o.t);
+    else if (o.k === "w") h += '<span class="c-w">' + visChars(o.t) + '</span>';
+    else if (o.k === "sub") h += '<span class="c-ng">' + visChars(o.t) + '</span>';
+    else h += '<span class="c-extra" title="余分な文字">' + visChars(o.t) + '</span>';
+  });
+  h = h.split('</span><span class="c-extra" title="余分な文字">').join("");
+  return h || '<span class="rest">（入力なし）</span>';
+}
+function fixItems(r, st){
+  var out = [], cur = null;
+  r.ops.forEach(function(o){
+    if (o.k === "eq" || (o.k === "w" && !st)) { cur = null; return; }
+    if (cur && cur.k === o.k) { cur.s += o.s || ""; cur.t += o.t || ""; return; }
+    cur = {k: o.k, s: o.s || "", t: o.t || ""}; out.push(cur);
+  });
+  return out.map(function(x){
+    if (x.k === "sub") return '「<b>' + visChars(x.s) + '</b>」を「<span class="dn">' + visChars(x.t) + '</span>」と入力';
+    if (x.k === "del") return '「<b>' + visChars(x.s) + '</b>」がぬけている';
+    if (x.k === "ins") return '「<span class="dn">' + visChars(x.t) + '</span>」が余分';
+    return '「<b>' + visChars(x.s) + '</b>」の全角・半角がちがう';
+  });
+}
+function renderMissList(res){
+  var t = res.tot, st = res.set.strict, bad = res.bad, n = t.rows.length, okN = n - bad.length, h;
+  h = '<div class="ms-err"><small>ミスの合計</small><b>' + t.err + '<span>字</span></b><em>誤字 ' + t.sub + '・脱字 ' + t.del + '・余分 ' + t.ins + (st ? '・全角半角 ' + t.w : '') + '</em></div>' +
+    '<div><small>まちがえた行</small><b>' + bad.length + '<span>行</span></b><em>入力した ' + n + ' 行のうち</em></div>' +
+    '<div class="ms-ok"><small>原稿どおりに打てた行</small><b>' + okN + '<span>行</span></b><em>' + (n ? Math.round(okN / n * 100) : 0) + '%</em></div>';
+  $("mSum").innerHTML = h;
+  var note = '行番号は文章の中の行（1行＝' + ROW_LEN + '字' + (DIR === "v" ? '・縦書き' : '') + '）です。入力中に自分で気づいて直したまちがいは数えません。';
+  if (res.total && n < res.total) note += '　入力しなかった行が ' + (res.total - n) + ' 行あります（採点に入りません）。';
+  $("mNote").innerHTML = note;
+  if (!bad.length) {
+    $("mList").innerHTML = n ? '<p class="allok">まちがえた行はありません。すべて原稿どおりに入力できました。</p>' : '<p class="empty">入力した行がありません。</p>';
+    return;
+  }
+  h = '<p class="legend"><span><b>原稿</b>　<span class="c-ng">赤</span>＝ちがう文字を入力</span><span><span class="c-del">点線の囲み</span>＝ぬけた文字</span><span><span class="ins">＋</span>＝この位置に余分な文字</span>' +
+    (st ? '<span><span class="c-w">黄</span>＝全角・半角のちがい</span>' : '') +
+    '<br><span><b>入力</b>　<span class="c-ng">赤</span>＝まちがえた文字</span><span><span class="c-extra">取り消し線</span>＝余分な文字（消す）</span><span><span class="caret">∧</span>＝ここに文字がぬけている</span></p>';
+  h += '<table class="mt"><tr><th>行</th><th>原稿 と あなたの入力</th><th>直すところ</th><th>ミス</th></tr>';
+  var lastP = -1;
+  bad.forEach(function(x){
+    var head = x.p !== lastP && res.tot.rows[0] && (lastP >= 0 || x.p !== res.p) ? '<div class="blk">■ ' + esc(PASSAGES[x.p].t) + '</div>' : "";
+    lastP = x.p;
+    h += '<tr><td class="no">' + (x.row + 1) + (x.done ? '' : '<small>とちゅう</small>') + '</td><td>' + head +
+      '<div class="pair"><span class="lb">原稿</span><span class="tx">' + srcMarked(x.s, x.r, x.done, st) + '</span></div>' +
+      '<div class="pair"><span class="lb in">入力</span><span class="tx">' + typedMarked(x.r, st) + '</span></div></td>' +
+      '<td><ul class="fix">' + fixItems(x.r, st).map(function(f){ return '<li>' + f + '</li>'; }).join("") + '</ul></td>' +
+      '<td class="cnt">' + lineErrors(x.r, st) + '字</td></tr>';
+  });
+  h += '</table>';
+  if (h.indexOf('class="sp"') >= 0) h += '<p class="note">␣＝半角の空白、□＝全角の空白</p>';
+  $("mList").innerHTML = h;
+}
+
+/* ============================================================
+   結果表示
+   ============================================================ */
+function ladderHTML(me){
+  return RANKS.map(function(x){ return '<span class="' + (x.r === me ? "me" : "") + '">' + x.label + '</span>'; }).join("");
+}
+function rangeText(res){
+  var rows = res.tot.rows;
+  if (!rows.length) return "";
+  var a = rows[0], b = rows[rows.length - 1];
+  var s = "入力した範囲：「" + PASSAGES[a.p].t + "」" + (a.row + 1) + "行目";
+  s += a.p === b.p ? "～" + (b.row + 1) + "行目" : "～「" + PASSAGES[b.p].t + "」" + (b.row + 1) + "行目";
+  if (res.prog) s += res.prog.fin ? "　／　この文章を最後まで打ち終えました（次回の「続きから」は1行目から）" : "　／　「" + PASSAGES[res.prog.p].t + "」の次回の「続きから」は " + (res.prog.row + 1) + " 行目から";
+  return s;
+}
+function showResult(res){
+  var t = res.tot, st = res.set.strict;
+  $("rRank").textContent = res.rank.r;
+  $("rSpeed").textContent = Math.round(res.cpm);
+  $("rTen").textContent = "10分間に換算すると 約 " + Math.round(res.cpm * 10) + " 字";
+  $("rInfo").textContent = (DIR === "v" ? "縦書き・" : "横書き・") + PASSAGES[res.p].t + "／" + (res.set.time ? fmtTime(res.set.time) + "の課題" : "時間なし・" + (res.set.amt * 40) + "字（" + fmtTime(res.el) + " で完了）") +
+    "／全角・半角の区別 " + (st ? "あり" : "なし");
+  $("rRange").textContent = rangeText(res);
+  $("ladderRes").innerHTML = ladderHTML(res.rank.r);
+  $("rTyped").textContent = t.typed + " 字";
+  $("rErr").textContent = t.err + " 字";
+  $("rNet").textContent = t.net + " 字";
+  $("rAcc").textContent = t.acc.toFixed(1) + "%";
+  $("rSub").textContent = t.sub; $("rDel").textContent = t.del; $("rIns").textContent = t.ins;
+  $("rW").textContent = t.w + (st ? "" : "（ミスに数えない）");
+
+  renderMissList(res);
+
+  /* アドバイス */
+  var adv = [];
+  if (t.typed === 0) adv.push("入力がありませんでした。原稿の色のついた行から入力してみましょう。");
+  if (t.acc < 95 && t.typed) adv.push("<b>正確さを最優先に。</b>正確さが " + t.acc.toFixed(1) + "% です。実務では1字のまちがいが書類のやり直しにつながります。1行（" + ROW_LEN + "字）打つごとに、入力欄の行と原稿の行を見比べましょう。");
+  if (t.sub >= 3 && t.sub >= t.del) adv.push("<b>誤字が多め（" + t.sub + "字）。</b>変換候補を確定する前に一度見る習慣をつけましょう。同じ読みの別の漢字（例：「保証・保障」「以上・異常」）に注意。");
+  if (t.del >= 3) adv.push("<b>脱字が多め（" + t.del + "字）。</b>長い文章では、原稿のどこまで打ったか見失いやすくなります。色のついた行と、入力欄の最後の文字をこまめに見比べましょう。");
+  if (t.ins >= 3) adv.push("<b>余分な文字が多め（" + t.ins + "字）。</b>「、」「。」や空白の打ちすぎ、変換確定前の文字の残りがないか確認しましょう。");
+  if (t.w >= 1) adv.push("<b>全角・半角のちがいが " + t.w + " 字。</b>この文章はすべて全角です。日本語入力がオフになっていないか確認しましょう。");
+  if (t.acc >= 97 && res.cpm < 45 && t.typed) adv.push("<b>正確さは十分です。次は速さ。</b>文節ごとに区切って変換すると、変換の手戻りが減り速くなります。原稿を「意味のかたまり」で読んでから打ちましょう。");
+  if (res.paceSeg.length >= 3) {
+    var a = res.paceSeg[0], b = res.paceSeg[res.paceSeg.length - (res.el % 30 >= 3 ? 2 : 1)];
+    if (b < a * 0.7) adv.push("<b>後半にペースが落ちています。</b>長文では集中が続くかどうかが大切です。肩や手首に力が入っていないか確認し、画面ではなく原稿を見る時間を増やしましょう。");
+  }
+  if (res.rank.r === "S") adv.push("<b>Sランクです。</b>時間を10分にのばしても同じペースが保てるか挑戦してみましょう。");
+  var idx = RANKS.indexOf(res.rank);
+  if (idx > 0) {
+    var nx = RANKS[idx - 1], needC = Math.max(0, Math.ceil(nx.cpm - res.cpm)), needA = Math.max(0, nx.acc - t.acc);
+    adv.push("<b>次の " + nx.r + " ランクまで：</b>" + (needC ? "1分あたりあと " + needC + " 字" : "速さは達成") +
+      (needA > 0 ? "、正確さをあと " + needA.toFixed(1) + " ポイント" : (nx.acc ? "、正確さは達成" : "")) + "。");
+  }
+  if (!adv.length) adv.push("よく入力できています。この調子で続けましょう。");
+  $("rAdv").innerHTML = adv.map(function(x){ return "<li>" + x + "</li>"; }).join("");
+
+  $("btnCont").hidden = !res.prog || res.prog.fin;
+  $("saveMsg").textContent = ""; $("saveMsg").className = ""; $("listMsg").textContent = ""; $("listFallback").hidden = true;
+  show("sResult");
+  drawBars($("paceCanvas"), res.paceSeg.map(function(v, k){ return {x: ((k + 1) * 30 > res.el ? fmtTime(res.el) : fmtTime((k + 1) * 30)), y: v}; }));
+}
+
+/* ============================================================
+   結果の分析
+   ============================================================ */
+var CTYPES = [["kanji", "漢字"], ["hira", "ひらがな"], ["kata", "カタカナ"], ["num", "数字"], ["alpha", "英字"], ["sym", "記号・句読点"]];
+function ctype(c){
+  if (!c) return "sym";
+  if (/[一-鿿㐀-䶿々〆]/.test(c)) return "kanji";
+  if (/[ぁ-ゟ]/.test(c)) return "hira";
+  if (/[゠-ヿｦ-ﾟ]/.test(c)) return "kata";
+  if (/[0-9０-９]/.test(c)) return "num";
+  if (/[A-Za-zＡ-Ｚａ-ｚ]/.test(c)) return "alpha";
+  return "sym";
+}
+function barHTML(pct, cls){
+  var lv = cls || (pct >= 97 ? "" : pct >= 90 ? "mid" : "low");
+  return '<div class="abar"><i class="' + lv + '" style="width:' + Math.max(0, Math.min(100, pct)) + '%"></i></div>';
+}
+function analyzeOps(res){
+  var st = res.set.strict, byType = {}, cause = {conv: 0, kana: 0, num: 0, sym: 0, alpha: 0, wide: 0, del: 0, ins: 0};
+  var missChars = {}, pos = {front: 0, back: 0}, badLines = 0;
+  CTYPES.forEach(function(x){ byType[x[0]] = {total: 0, err: 0}; });
+  res.tot.rows.forEach(function(row){
+    var ops = row.r.ops, n = row.s.length, srcIdx = 0, lineErr = 0;
+    ops.forEach(function(o){
+      var isErr = false, key;
+      if (o.k === "ins") {
+        byType[ctype(o.t)].err++; cause.ins++; isErr = true;
+      } else {
+        var ct = ctype(o.s);
+        byType[ct].total++;
+        if (o.k === "sub") {
+          byType[ct].err++; isErr = true;
+          var tt = ctype(o.t);
+          if (ct === "kanji") cause.conv++;
+          else if (ct === "hira" || ct === "kata") cause.kana++;
+          else if (ct === "num") cause.num++;
+          else if (ct === "alpha") cause.alpha++;
+          else cause.sym++;
+          key = o.s + "→" + o.t;
+          missChars[key] = (missChars[key] || 0) + 1;
+        } else if (o.k === "del") {
+          byType[ct].err++; cause.del++; isErr = true;
+          key = o.s + "（ぬけ）";
+          missChars[key] = (missChars[key] || 0) + 1;
+        } else if (o.k === "w") {
+          if (st) { byType[ct].err++; isErr = true; }
+          cause.wide++;
+        }
+        if (isErr) { if (n && srcIdx < n / 2) pos.front++; else pos.back++; }
+        srcIdx++;
+      }
+      if (isErr) lineErr++;
+    });
+    if (lineErr) badLines++;
+  });
+  var top = Object.keys(missChars).map(function(k){ return {k: k, n: missChars[k]}; }).sort(function(a, b){ return b.n - a.n; }).slice(0, 8);
+  return {byType: byType, cause: cause, top: top, pos: pos, badLines: badLines, lines: res.tot.rows.length};
+}
+function showAnalysis(res){
+  var an = analyzeOps(res), t = res.tot, st = res.set.strict, h;
+
+  h = '<table class="an"><tr><th>種類</th><th>字数</th><th>ミス</th><th style="width:45%">正確さ</th></tr>';
+  var worst = null;
+  CTYPES.forEach(function(x){
+    var d = an.byType[x[0]]; if (!d.total && !d.err) return;
+    var acc = d.total ? Math.max(0, (d.total - d.err) / d.total * 100) : 0;
+    if (d.total >= 5 && (!worst || acc < worst.acc)) worst = {name: x[1], acc: acc, err: d.err};
+    h += '<tr><td>' + x[1] + '</td><td>' + d.total + '</td><td>' + (d.err ? '<span class="dn">' + d.err + '</span>' : 0) + '</td><td>' +
+      barHTML(acc) + '<small class="note">' + acc.toFixed(1) + '%</small></td></tr>';
+  });
+  h += '</table>';
+  if (worst && worst.err) h += '<p class="note">いちばんミスが出やすいのは<b>' + worst.name + '</b>です（正確さ ' + worst.acc.toFixed(1) + '%）。</p>';
+  else if (t.typed) h += '<p class="note">どの種類の文字も正確に入力できています。</p>';
+  $("anType").innerHTML = h;
+
+  var c = an.cause, items = [
+    ["誤変換（漢字のまちがい）", c.conv, "変換候補を確定する前に、原稿の漢字と見比べる"],
+    ["打ちまちがい（かなの誤字）", c.kana, "ローマ字の打鍵ミス。指の位置（ホームポジション）を確認"],
+    ["数字の誤り", c.num, "数字は1桁ずつ読み合わせる"],
+    ["英字の誤り", c.alpha, "大文字・小文字と全角・半角を確認"],
+    ["記号・句読点の誤り", c.sym, "「、」「。」「・」やかぎかっこの打ちわすれや打ちまちがいに注意"],
+    ["脱字（打ちもれ）", c.del, "原稿の色のついた行を見て、どこまで打ったか見失わない"],
+    ["余分な文字", c.ins, "句読点や空白の打ちすぎ、確定前の文字残りに注意"],
+    ["全角・半角のちがい" + (st ? "" : "（ミスに数えない）"), c.wide, "この文章はすべて全角で入力する"]
+  ];
+  var total = 0; items.forEach(function(x){ total += x[1]; });
+  if (!total) h = '<p class="empty">ミスがないため、原因分析はありません。</p>';
+  else {
+    items.sort(function(a, b){ return b[1] - a[1]; });
+    h = '<div class="cause">';
+    items.forEach(function(x){
+      if (!x[1]) return;
+      var p = Math.round(x[1] / total * 100);
+      h += '<span><b>' + x[0] + '</b>　<span class="note">' + x[2] + '</span></span><span>' + x[1] + '字（' + p + '%）</span>' +
+        '<div class="abar"><i style="width:' + p + '%"></i></div>';
+    });
+    h += '</div>';
+    var errTotal = an.pos.front + an.pos.back;
+    if (errTotal >= 4) {
+      var backR = an.pos.back / errTotal;
+      if (backR >= 0.7) h += '<p class="note">ミスの ' + Math.round(backR * 100) + '% が<b>行の後半（' + (Math.floor(ROW_LEN / 2) + 1) + '字目以降）</b>に出ています。行の終わりで原稿を見失っている可能性があります。</p>';
+      else if (backR <= 0.3) h += '<p class="note">ミスの ' + Math.round((1 - backR) * 100) + '% が<b>行の前半</b>に出ています。次の行に移ったとき、原稿の目の位置をしっかり合わせましょう。</p>';
+    }
+    if (an.lines) h += '<p class="note">ミスのあった行：' + an.badLines + ' 行／' + an.lines + ' 行（' + Math.round(an.badLines / an.lines * 100) + '%）' +
+      (an.badLines && errTotal / an.badLines >= 3 ? '　― 1行に複数のミスが集中しています。1行ごとに確認する習慣を。' : '') + '</p>';
+  }
+  $("anCause").innerHTML = h;
+
+  $("anChars").innerHTML = an.top.length ? an.top.map(function(x){
+    return '<span class="hit">' + esc(x.k) + (x.n > 1 ? ' <small>×' + x.n + '</small>' : '') + '</span>';
+  }).join("") : '<span>なし</span>';
+
+  /* 行ごとの速さ */
+  var ld = [], slow = null, fast = null;
+  t.rows.forEach(function(row){
+    var k = row.i;
+    if (!row.t) return;
+    var s0 = k > 0 ? (res.lineEnd[k - 1] || 0) : 0, s1 = res.lineEnd[k] != null ? res.lineEnd[k] : res.el;
+    var dur = s1 - s0; if (dur < 0.3) return;
+    var net = Math.max(0, row.t.length - lineErrors(row.r, st)), v = Math.round(net / dur * 60);
+    ld.push({x: String(row.row + 1), y: v});
+    if (row.t.length >= 8 && (!slow || v < slow.v)) slow = {v: v, row: row.row, s: row.s, dur: dur};
+    if (row.t.length >= 8 && (!fast || v > fast.v)) fast = {v: v, row: row.row};
+  });
+  if (ld.length > 40) ld = ld.slice(-40);
+  drawBars($("lineCanvas"), ld, "1行以上入力すると表示されます");
+  h = ld.length >= 40 && t.rows.length > 40 ? "（最後の40行を表示）" : "";
+  if (slow && fast && slow.row !== fast.row) {
+    h += '最も時間がかかった行は <b>' + (slow.row + 1) + ' 行目</b>（' + slow.v + ' 字／分、' + Math.round(slow.dur) + ' 秒）：<span style="font-family:var(--src)">' + esc(slow.s) + '</span><br>' +
+      '最も速かった行は ' + (fast.row + 1) + ' 行目（' + fast.v + ' 字／分）。';
+    if (slow.v < fast.v * 0.5) h += ' 速さの差が大きいため、<b>変換しにくい語や、行のさかい目で切れた言葉</b>が含まれる行で止まっている可能性があります。';
+  }
+  $("anLine").innerHTML = h;
+
+  /* 履歴との比較 */
+  var same = res.prior;
+  if (!same.length) h = '<p class="empty">今回が初めての記録です。次回から比較を表示します。</p>';
+  else {
+    var prev = same[same.length - 1], last5 = same.slice(-5);
+    var avg = function(key){ var s = 0; last5.forEach(function(x){ s += x[key]; }); return s / last5.length; };
+    var best = {cpm: 0, acc: 0}; same.forEach(function(x){ if (x.cpm > best.cpm) best.cpm = x.cpm; if (x.acc > best.acc) best.acc = x.acc; });
+    var now = {cpm: Math.round(res.cpm), acc: +t.acc.toFixed(1)};
+    var diff = function(a, b, unit, digits){ var d = a - b; if (Math.abs(d) < (digits ? 0.05 : 0.5)) return '<span class="note">±0</span>'; return '<span class="' + (d > 0 ? "up" : "dn") + '">' + (d > 0 ? "＋" : "−") + Math.abs(d).toFixed(digits || 0) + unit + '</span>'; };
+    h = '<table><tr><th></th><th>今回</th><th>前回</th><th>直近' + last5.length + '回の平均</th><th>自己ベスト</th></tr>';
+    h += '<tr><td>字／分</td><td><b>' + now.cpm + '</b></td><td>' + prev.cpm + '　' + diff(now.cpm, prev.cpm, "") + '</td><td>' + avg("cpm").toFixed(1) + '　' + diff(now.cpm, avg("cpm"), "") + '</td><td>' + best.cpm + (now.cpm >= best.cpm ? '　<span class="up">更新！</span>' : "") + '</td></tr>';
+    h += '<tr><td>正確さ</td><td><b>' + now.acc + '%</b></td><td>' + prev.acc + '%　' + diff(now.acc, prev.acc, "pt", 1) + '</td><td>' + avg("acc").toFixed(1) + '%　' + diff(now.acc, avg("acc"), "pt", 1) + '</td><td>' + best.acc + '%' + (now.acc >= best.acc ? '　<span class="up">更新！</span>' : "") + '</td></tr>';
+    h += '</table>';
+    var msgs = [];
+    if (now.cpm > prev.cpm && now.acc >= prev.acc) msgs.push("前回より速く、正確さも保てています。よい伸び方です。");
+    else if (now.cpm > prev.cpm && now.acc < prev.acc - 1) msgs.push("速くなりましたが正確さが下がっています。実務では正確さが優先。少しペースを落として確実に。");
+    else if (now.cpm < prev.cpm && now.acc > prev.acc) msgs.push("丁寧に入力できています。正確さが安定したら、文節ごとの変換で速さを上げましょう。");
+    if (same.length >= 3) {
+      var old3 = same.slice(-3), s3 = 0; old3.forEach(function(x){ s3 += x.cpm; });
+      if (now.cpm > s3 / 3 * 1.1) msgs.push("直近3回の平均を10%以上上回りました。力がついています。");
+    }
+    if (msgs.length) h += '<p class="note">' + msgs.join("<br>") + '</p>';
+  }
+  $("anHist").innerHTML = h;
+
+  drawTrend($("gTrend"), same.slice(-9).concat([{cpm: Math.round(res.cpm), acc: +t.acc.toFixed(1), now: true}]));
+  drawDonut($("gErr"), [
+    {n: "誤字", v: t.sub, c: "#c8321e"}, {n: "脱字", v: t.del, c: "#a86a00"},
+    {n: "余分", v: t.ins, c: "#7b4fa0"}, {n: "全角半角", v: st ? t.w : 0, c: "#d4a017"}
+  ]);
+  drawHBars($("gType"), CTYPES.map(function(x){
+    var d = an.byType[x[0]]; if (!d.total) return null;
+    return {n: x[1].replace("・句読点", ""), v: Math.max(0, (d.total - d.err) / d.total * 100), sub: d.total + "字"};
+  }).filter(function(x){ return x; }));
+}
+
+/* ============================================================
+   グラフ
+   ============================================================ */
+function prepCanvas(cv){
+  var r = window.devicePixelRatio || 1, w = cv.clientWidth || 600, h = +cv.getAttribute("height");
+  cv.width = w * r; cv.height = h * r; cv.style.height = h + "px";
+  var g = cv.getContext("2d"); g.setTransform(r, 0, 0, r, 0, 0);
+  g.font = "12px " + getComputedStyle(document.body).fontFamily;
+  return {g: g, w: w, h: h};
+}
+function drawTrend(cv, pts){
+  var c = prepCanvas(cv), g = c.g, L = 38, R = 38, T = 14, B = 26;
+  g.clearRect(0, 0, c.w, c.h);
+  var maxC = Math.max(20, Math.ceil(Math.max.apply(null, pts.map(function(p){ return p.cpm; })) / 20) * 20);
+  var minA = Math.min(80, Math.floor(Math.min.apply(null, pts.map(function(p){ return p.acc; })) / 5) * 5);
+  var H = c.h - T - B, W = c.w - L - R, bw = W / pts.length;
+  g.strokeStyle = "#cfd6de"; g.fillStyle = "#56657a"; g.textAlign = "right";
+  for (var k = 0; k <= 4; k++) {
+    var y = c.h - B - H * k / 4;
+    g.beginPath(); g.moveTo(L, y); g.lineTo(c.w - R, y); g.stroke();
+    g.fillText(Math.round(maxC * k / 4), L - 5, y + 4);
+    g.textAlign = "left"; g.fillText(Math.round(minA + (100 - minA) * k / 4) + "%", c.w - R + 5, y + 4); g.textAlign = "right";
+  }
+  pts.forEach(function(p, k){
+    var x = L + k * bw, bh = H * p.cpm / maxC;
+    g.fillStyle = p.now ? "#c8321e" : "#2c5a8c";
+    g.fillRect(x + bw * .2, c.h - B - bh, bw * .6, bh);
+    g.fillStyle = "#56657a"; g.textAlign = "center";
+    g.fillText(p.now ? "今回" : (k + 1), x + bw / 2, c.h - 8);
+  });
+  g.strokeStyle = "#2e7d5b"; g.lineWidth = 2; g.beginPath();
+  pts.forEach(function(p, k){ var x = L + k * bw + bw / 2, y = c.h - B - H * (p.acc - minA) / (100 - minA); if (k) g.lineTo(x, y); else g.moveTo(x, y); });
+  g.stroke(); g.lineWidth = 1;
+  pts.forEach(function(p, k){
+    var x = L + k * bw + bw / 2, y = c.h - B - H * (p.acc - minA) / (100 - minA);
+    g.fillStyle = "#fff"; g.beginPath(); g.arc(x, y, 5, 0, 7); g.fill();
+    g.strokeStyle = "#2e7d5b"; g.lineWidth = 2; g.stroke(); g.lineWidth = 1;
+    if (p.now) { var ly = y < T + 16 ? y + 20 : y - 9, tw = g.measureText(p.acc + "%").width + 8; g.fillStyle = "#fff"; g.fillRect(x - tw / 2, ly - 11, tw, 14); g.fillStyle = "#2e7d5b"; g.textAlign = "center"; g.fillText(p.acc + "%", x, ly); }
+  });
+  g.textAlign = "left";
+}
+function drawDonut(cv, parts){
+  var c = prepCanvas(cv), g = c.g, tot = 0;
+  g.clearRect(0, 0, c.w, c.h);
+  parts.forEach(function(p){ tot += p.v; });
+  var r = c.h / 2 - 30, ri = r * .58, cx = r + 14, cy = c.h / 2, f = g.font.split("px ")[1];
+  if (!tot) {
+    g.strokeStyle = "#2e7d5b"; g.lineWidth = r - ri; g.beginPath(); g.arc(cx, cy, (r + ri) / 2, 0, 7); g.stroke(); g.lineWidth = 1;
+    g.fillStyle = "#2e7d5b"; g.textAlign = "center"; g.font = "bold 16px " + f; g.fillText("ミス 0", cx, cy + 6);
+    g.font = "12px " + f; g.textAlign = "left"; g.fillText("すべて原稿どおりでした", cx + r + 16, cy + 4); return;
+  }
+  var a = -Math.PI / 2;
+  parts.forEach(function(p){
+    if (!p.v) return;
+    var a2 = a + Math.PI * 2 * p.v / tot;
+    g.fillStyle = p.c; g.beginPath(); g.moveTo(cx, cy); g.arc(cx, cy, r, a, a2); g.closePath(); g.fill();
+    a = a2;
+  });
+  g.fillStyle = "#f6f8fa"; g.beginPath(); g.arc(cx, cy, ri, 0, 7); g.fill();
+  g.fillStyle = "#1f2a36"; g.textAlign = "center";
+  g.font = "bold 20px " + f; g.fillText(tot, cx, cy + 2);
+  g.font = "12px " + f; g.fillStyle = "#56657a"; g.fillText("ミス（字）", cx, cy + 18);
+  g.textAlign = "left"; var ly = cy - parts.length * 10 + 6;
+  parts.forEach(function(p){
+    g.fillStyle = p.c; g.fillRect(cx + r + 16, ly - 9, 11, 11);
+    g.fillStyle = "#1f2a36"; g.fillText(p.n + " " + p.v + "字 " + Math.round(p.v / tot * 100) + "%", cx + r + 32, ly);
+    ly += 22;
+  });
+}
+function drawHBars(cv, rows){
+  var c = prepCanvas(cv), g = c.g, L = 72, R = 40, T = 10, B = 8;
+  g.clearRect(0, 0, c.w, c.h);
+  if (!rows.length) { g.fillStyle = "#8a97a8"; g.fillText("入力がありません", L, c.h / 2); return; }
+  var H = c.h - T - B, rh = H / rows.length, W = c.w - L - R;
+  g.strokeStyle = "#cfd6de";
+  [90, 95, 100].forEach(function(v){ var x = L + W * v / 100; g.beginPath(); g.moveTo(x, T); g.lineTo(x, c.h - B); g.stroke(); });
+  rows.forEach(function(rw, k){
+    var y = T + k * rh, bh = Math.min(22, rh * .6), v = rw.v;
+    g.fillStyle = "#d9dfe6"; g.fillRect(L, y + (rh - bh) / 2, W, bh);
+    g.fillStyle = v >= 97 ? "#2e7d5b" : v >= 90 ? "#a86a00" : "#c8321e";
+    g.fillRect(L, y + (rh - bh) / 2, W * v / 100, bh);
+    g.fillStyle = "#1f2a36"; g.textAlign = "right"; g.fillText(rw.n, L - 8, y + rh / 2 + 4);
+    g.textAlign = "left"; g.fillText(v.toFixed(1), L + W + 6, y + rh / 2 + 4);
+    g.fillStyle = v >= 50 ? "#fff" : "#56657a"; g.fillText(rw.sub, L + 6, y + rh / 2 + 4);
+  });
+  g.textAlign = "left";
+}
+function drawBars(cv, data, emptyMsg){
+  var c = prepCanvas(cv), g = c.g, L = 40, B = 26, T = 14, R = 10;
+  g.clearRect(0, 0, c.w, c.h);
+  if (!data.length) { g.fillStyle = "#8a97a8"; g.fillText(emptyMsg || "30秒以上入力すると表示されます", L, c.h / 2); return; }
+  var max = Math.max(10, Math.max.apply(null, data.map(function(d){ return d.y; })));
+  max = Math.ceil(max / 10) * 10;
+  axes(g, c, L, B, T, R, max);
+  var bw = (c.w - L - R) / data.length, showVal = bw >= 22;
+  data.forEach(function(d, k){
+    var bh = (c.h - T - B) * d.y / max, x = L + k * bw + bw * .18;
+    g.fillStyle = "#2c5a8c"; g.fillRect(x, c.h - B - bh, bw * .64, bh);
+    g.fillStyle = "#1f2a36"; g.textAlign = "center";
+    if (showVal) g.fillText(d.y, x + bw * .32, c.h - B - bh - 4);
+    g.fillStyle = "#56657a";
+    if (showVal || k % 5 === 0) g.fillText(d.x, x + bw * .32, c.h - 8);
+  });
+  g.textAlign = "left";
+}
+function axes(g, c, L, B, T, R, max){
+  g.strokeStyle = "#cfd6de"; g.fillStyle = "#56657a"; g.textAlign = "right";
+  for (var k = 0; k <= 4; k++) {
+    var y = c.h - B - (c.h - T - B) * k / 4;
+    g.beginPath(); g.moveTo(L, y); g.lineTo(c.w - R, y); g.stroke();
+    g.fillText(Math.round(max * k / 4), L - 6, y + 4);
+  }
+  g.textAlign = "left";
+}
+function drawHist(list){
+  var cv = $("histCanvas"), c = prepCanvas(cv), g = c.g, L = 40, B = 26, T = 14, R = 14;
+  g.clearRect(0, 0, c.w, c.h);
+  var pts = list.slice(-20);
+  if (!pts.length) { g.fillStyle = "#8a97a8"; g.fillText("まだ記録がありません", L, c.h / 2); return; }
+  var max = Math.max(20, Math.ceil(Math.max.apply(null, pts.map(function(p){ return p.cpm; })) / 20) * 20);
+  axes(g, c, L, B, T, R, max);
+  [[80, "S"], [60, "A"], [45, "B"], [30, "C"]].forEach(function(z){
+    if (z[0] > max) return;
+    var y = c.h - B - (c.h - T - B) * z[0] / max;
+    g.strokeStyle = "rgba(200,50,30,.35)"; g.setLineDash([4, 4]);
+    g.beginPath(); g.moveTo(L, y); g.lineTo(c.w - R, y); g.stroke(); g.setLineDash([]);
+    g.fillStyle = "#c8321e"; g.fillText(z[1], c.w - R - 10, y - 3);
+  });
+  var step = pts.length > 1 ? (c.w - L - R - 20) / (pts.length - 1) : 0;
+  g.strokeStyle = "#8a97a8"; g.beginPath();
+  pts.forEach(function(p, k){ var x = L + 10 + k * step, y = c.h - B - (c.h - T - B) * p.cpm / max; if (k) g.lineTo(x, y); else g.moveTo(x, y); });
+  g.stroke();
+  pts.forEach(function(p, k){
+    var x = L + 10 + k * step, y = c.h - B - (c.h - T - B) * p.cpm / max;
+    g.fillStyle = "#2c5a8c"; g.beginPath(); g.arc(x, y, 5, 0, 7); g.fill();
+    g.fillStyle = "#56657a"; g.textAlign = "center"; g.fillText(k + 1, x, c.h - 8);
+  });
+  g.textAlign = "left"; g.fillStyle = "#56657a"; g.fillText("● 字／分（純字数）", L + 4, 12);
+}
+
+/* ============================================================
+   記録（localStorage）
+   ============================================================ */
+function loadHist(){ try { var a = JSON.parse(localStorage.getItem(HIST_KEY) || "[]"); return Object.prototype.toString.call(a) === "[object Array]" ? a : []; } catch (e) { return []; } }
+function saveHist(res){
+  var list = loadHist();
+  var d = new Date(), rows = res.tot.rows, a = rows[0], b = rows[rows.length - 1];
+  var rec = {d: (d.getMonth() + 1) + "/" + d.getDate() + " " + d.getHours() + ":" + ("0" + d.getMinutes()).slice(-2),
+    ts: d.getFullYear() + "/" + pad2(d.getMonth() + 1) + "/" + pad2(d.getDate()) + " " + pad2(d.getHours()) + ":" + pad2(d.getMinutes()),
+    dir: DIR, p: res.p, time: res.set.time, amt: res.set.amt, cpm: Math.round(res.cpm), acc: +res.tot.acc.toFixed(1),
+    net: res.tot.net, err: res.tot.err, rank: res.rank.r, bad: res.bad.length, rows: rows.length,
+    from: rows.length ? a.row + 1 : res.from + 1,
+    typed: res.tot.typed, sub: res.tot.sub, del: res.tot.del, ins: res.tot.ins,
+    range: rows.length ? (a.p === b.p ? (a.row + 1) + "～" + (b.row + 1) + "行目" : (a.row + 1) + "行目～「" + PASSAGES[b.p].t + "」" + (b.row + 1) + "行目") : "",
+    saved: false};
+  list.push(rec);
+  res.histIdx = list.length > 200 ? 199 : list.length - 1;
+  if (list.length > 200) list = list.slice(-200);
+  try { localStorage.setItem(HIST_KEY, JSON.stringify(list)); } catch (e) {}
+}
+function pad2(n){ return ("0" + n).slice(-2); }
+function getName(){ try { return localStorage.getItem(NAME_KEY) || ""; } catch (e) { return ""; } }
+function setName(v){ try { localStorage.setItem(NAME_KEY, v); } catch (e) {} $("stuName").value = v; $("stuName2").value = v; }
+/* リストの列の順番に1行（タブ区切り） */
+function recRow(x, name){
+  var cl = function(s){ return String(s == null ? "" : s).replace(/[\t\r\n]/g, " "); };
+  var ps = PASSAGES[x.p] || {t: "", g: ""};
+  return [name, x.ts || x.d, genreName(ps.g), (x.dir === "v" ? "縦書き：" : "") + ps.t, x.range || (x.from ? x.from + "行目～" : ""), x.time ? fmtTime(x.time) : "なし",
+    x.cpm, x.acc, x.typed != null ? x.typed : x.net + x.err, x.err, x.net,
+    x.sub != null ? x.sub : "", x.del != null ? x.del : "", x.ins != null ? x.ins : "", x.bad + "／" + x.rows, x.rank].map(cl).join("\t");
+}
+function copyText(text){
+  var ok = false, ta = document.createElement("textarea");
+  ta.value = text; ta.setAttribute("readonly", ""); ta.style.position = "fixed"; ta.style.top = "-1000px";
+  document.body.appendChild(ta); ta.select();
+  try { ok = document.execCommand("copy"); } catch (e) { ok = false; }
+  document.body.removeChild(ta);
+  if (!ok && navigator.clipboard && navigator.clipboard.writeText) { try { navigator.clipboard.writeText(text); ok = true; } catch (e2) {} }
+  return ok;
+}
+function markSaved(idxs){
+  var list = loadHist();
+  idxs.forEach(function(i){ if (list[i]) list[i].saved = true; });
+  try { localStorage.setItem(HIST_KEY, JSON.stringify(list)); } catch (e) {}
+}
+function needName(msgEl){
+  var n = ($("stuName2").value || $("stuName").value || "").replace(/^\s+|\s+$/g, "");
+  if (!n) { msgEl.textContent = "先に「名前」を入力してください。"; msgEl.className = "ng"; return ""; }
+  setName(n);
+  return n;
+}
+function copyOne(){
+  var m = $("saveMsg"), name = needName(m); if (!name || !S || !S.res) return;
+  var list = loadHist(), x = list[S.res.histIdx];
+  if (!x) { m.textContent = "記録が見つかりません。"; m.className = "ng"; return; }
+  if (copyText(recRow(x, name))) {
+    markSaved([S.res.histIdx]);
+    m.textContent = "コピーしました。リストを開いて、「名前」のマスに Ctrl＋V で貼り付けてください。"; m.className = "ok";
+  } else { m.textContent = "コピーできませんでした。もう一度おしてください。"; m.className = "ng"; }
+}
+function formUrl(x, name){
+  var f = recRow(x, name).split("\t"), u = FORM_URL;
+  for (var i = 0; i < FORM_QIDS.length; i++) u += "&" + FORM_QIDS[i] + "=" + encodeURIComponent(f[i] || "");
+  return u;
+}
+function sendOne(){
+  var m = $("saveMsg"), name = needName(m); if (!name || !S || !S.res) return;
+  var list = loadHist(), x = list[S.res.histIdx];
+  if (!x) { m.textContent = "記録が見つかりません。"; m.className = "ng"; return; }
+  var w = window.open(formUrl(x, name), "_blank");
+  if (w) {
+    markSaved([S.res.histIdx]);
+    m.textContent = "送信画面を開きました。開いた画面で「送信」をおしてください。"; m.className = "ok";
+  } else {
+    m.innerHTML = '送信画面を開けませんでした。<a href="' + esc(formUrl(x, name)) + '" target="_blank" rel="noopener">ここをおして開いてください</a>。'; m.className = "ng";
+    markSaved([S.res.histIdx]);
+  }
+}
+function copyAll(){
+  var m = $("copyAllMsg"), name = needName(m); if (!name) return;
+  var list = loadHist(), idxs = [], lines = [];
+  list.forEach(function(x, i){ if (!x.saved) { idxs.push(i); lines.push(recRow(x, name)); } });
+  if (!lines.length) { m.textContent = "リストに保存していない記録はありません。"; m.className = "note"; return; }
+  if (copyText(lines.join("\r\n"))) {
+    markSaved(idxs);
+    m.textContent = lines.length + " 件の記録をコピーしました。リストを開いて「グリッド ビューで編集」→ 空いた行の「名前」のマスに Ctrl＋V で貼り付けてください。"; m.className = "note";
+    renderHist();
+  } else { m.textContent = "コピーできませんでした。"; m.className = "note"; }
+}
+/* ---- Microsoft Lists に入れる（TSVコピー・CSV） ---- */
+var LIST_COLS = ["名前", "日時", "種類", "文章", "範囲", "時間", "字／分", "正確さ（％）", "入力字数", "ミス", "純字数", "誤字", "脱字", "余分", "まちがえた行", "ランク"];
+function listCells(x, name){ return recRow(x, name).split("\t"); }
+function listRows(name){
+  var list = loadHist(), scope = radio("lscope") || "one", idxs = [];
+  if (scope === "all") list.forEach(function(x, i){ idxs.push(i); });
+  else if (S && S.res && list[S.res.histIdx]) idxs.push(S.res.histIdx);
+  else if (list.length) idxs.push(list.length - 1);
+  return {idxs: idxs, rows: idxs.map(function(i){ return listCells(list[i], name); })};
+}
+function listMsg(t, ok){ var m = $("listMsg"); m.textContent = t; m.className = ok ? "ok" : "ng"; }
+function listCopy(){
+  var name = needName($("listMsg")); if (!name) return;
+  var r = listRows(name);
+  if (!r.rows.length) { listMsg("入れる記録がありません。", false); return; }
+  var lines = r.rows.map(function(c){ return c.join("\t"); });
+  if ($("lHead").checked) lines.unshift(LIST_COLS.join("\t"));
+  var text = lines.join("\r\n"), fb = $("listFallback");
+  fb.hidden = true;
+  var done = function(){ markSaved(r.idxs); renderHist(); listMsg(r.rows.length + " 件をコピーしました。Lists でリストを開き、「グリッド ビューで編集」→ 空いた行の「名前」のマスで Ctrl＋V。", true); };
+  var fail = function(){ fb.value = text; fb.hidden = false; fb.focus(); fb.select(); listMsg("自動でコピーできませんでした。下の欄が選ばれているので Ctrl＋C でコピーしてください。", false); };
+  if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(text).then(done, function(){ if (copyText(text)) done(); else fail(); });
+  else if (copyText(text)) done(); else fail();
+}
+function csvCell(v){ return '"' + String(v == null ? "" : v).replace(/"/g, '""') + '"'; }
+function listCsv(){
+  var name = needName($("listMsg")); if (!name) return;
+  var r = listRows(name);
+  if (!r.rows.length) { listMsg("入れる記録がありません。", false); return; }
+  var lines = [LIST_COLS].concat(r.rows).map(function(c){ return c.map(csvCell).join(","); });
+  var data = "﻿" + lines.join("\r\n") + "\r\n", d = new Date();
+  var fn = "文書タイピング_" + name.replace(/[\\\/:*?"<>|\s]/g, "") + "_" + d.getFullYear() + pad2(d.getMonth() + 1) + pad2(d.getDate()) + "_" + pad2(d.getHours()) + pad2(d.getMinutes()) + ".csv";
+  var ok = function(){ markSaved(r.idxs); renderHist(); listMsg("CSV ファイル（" + r.rows.length + " 件）を保存しました：" + fn, true); };
+  if (window.claude && window.claude.use) {
+    window.claude.use("downloads").then(function(dl){
+      if (!dl) { listMsg("この画面では保存できません。「Lists 用にコピー」を使ってください。", false); return; }
+      dl.save({filename: fn, data: data}).then(ok, function(e){ listMsg(e && e.code === "declined" ? "保存を取りやめました。" : "保存できませんでした（" + (e && e.code || "エラー") + "）。", false); });
+    });
+    return;
+  }
+  try {
+    var url = URL.createObjectURL(new Blob([data], {type: "text/csv"})), a = document.createElement("a");
+    a.href = url; a.download = fn; document.body.appendChild(a); a.click(); document.body.removeChild(a);
+    setTimeout(function(){ URL.revokeObjectURL(url); }, 4000);
+    ok();
+  } catch (e) { listMsg("保存できませんでした。", false); }
+}
+function renderHist(){
+  var list = loadHist();
+  drawHist(list);
+  if (!list.length) $("histTable").innerHTML = "";
+  else {
+    var rec = list.slice(-8).reverse(), best = 0;
+    list.forEach(function(x){ if (x.cpm > best) best = x.cpm; });
+    var h = '<p class="note">自己ベスト（1分あたり）：<b>' + best + ' 字</b></p>';
+    h += '<table><tr><th>日時</th><th>文章</th><th>時間</th><th>字／分</th><th>正確さ</th><th>純字数</th><th>ミス</th><th>まちがえた行</th><th>ランク</th><th>送信</th></tr>';
+    rec.forEach(function(x){
+      var ps = PASSAGES[x.p] ? PASSAGES[x.p].t : "―";
+      h += '<tr><td>' + x.d + '</td><td>' + (x.dir === "v" ? '<small class="note">縦</small> ' : '') + esc(ps) + (x.from ? '<small class="note">（' + x.from + '行目～）</small>' : '') + '</td><td>' + (x.time ? fmtTime(x.time) : "なし") + '</td><td>' + x.cpm +
+        '</td><td>' + x.acc + '%</td><td>' + x.net + '</td><td>' + x.err + '</td><td>' + x.bad + '／' + x.rows + ' 行</td><td><b>' + x.rank + '</b></td><td>' + (x.saved ? '送信済み' : '<span class="dn">まだ</span>') + '</td></tr>';
+    });
+    $("histTable").innerHTML = h + '</table>';
+  }
+  var unsaved = 0; list.forEach(function(x){ if (!x.saved) unsaved++; });
+  var o = loadProg(), ph = "", lastG = "";
+  PASSAGES.forEach(function(ps, k){
+    var pr = o[k] || {row: 0, done: 0}, n = rowsOf(k).length;
+    if (ps.g !== lastG) { ph += '<span class="gh">' + esc(genreName(ps.g)) + '</span>'; lastG = ps.g; }
+    ph += '<span>' + (k + 1) + '．' + esc(ps.t) + '</span>' + barHTML(pr.row / n * 100, "") +
+      '<span class="note">' + (pr.row ? "続きは " + (pr.row + 1) + " 行目から" : "最初から") + (pr.done ? "・完走 " + pr.done + " 回" : "") + '</span>';
+  });
+  $("progList").innerHTML = ph;
+  refreshSel();
+}
+
+/* ============================================================
+   イベント
+   ============================================================ */
+function genreName(g){ for (var i = 0; i < GENRES.length; i++) if (GENRES[i][0] === g) return GENRES[i][1]; return "すべて"; }
+function poolOf(g){
+  var a = [];
+  PASSAGES.forEach(function(d, k){ if (!g || g === "all" || d.g === g) a.push(k); });
+  return a.length ? a : [0];
+}
+function buildGenres(){
+  var h = '<b>種類</b><span class="opts"><label class="opt"><input type="radio" name="genre" value="all" checked><span>すべて（' + PASSAGES.length + '）</span></label>';
+  GENRES.forEach(function(x){
+    h += '<label class="opt"><input type="radio" name="genre" value="' + x[0] + '"><span>' + esc(x[1]) + '（' + poolOf(x[0]).length + '）</span></label>';
+  });
+  $("genreRow").innerHTML = h + '</span>';
+}
+function refreshSel(){
+  var g = radio("genre") || "all", pool = poolOf(g);
+  var sel = $("psSel"), v = sel.value, o = loadProg(), h = '<option value="-1">ランダム（' + esc(genreName(g)) + 'から）</option>';
+  PASSAGES.forEach(function(d, k){
+    if (pool.indexOf(k) < 0) return;
+    var pr = o[k] && o[k].row ? "（続きは" + (o[k].row + 1) + "行目から）" : "";
+    h += '<option value="' + k + '">' + (k + 1) + "．" + esc(d.t) + "　" + d.b.length + "字" + pr + '</option>';
+  });
+  sel.innerHTML = h;
+  if (v !== "" && (+v < 0 || pool.indexOf(+v) >= 0)) sel.value = v;
+  $("genreDesc").innerHTML = GENRE_DESC[g] || "";
+  refreshDesc();
+}
+function refreshDesc(){
+  $("dirDesc").innerHTML = DIR === "v" ? "原稿用紙と同じ<b>1行20字の縦書き</b>です。右の行から左へ進みます。入力欄も20字で次の行（左）へ自動で進みます。" : "1行40字の横書きです。";
+  var t = +radio("tm"), p = +$("psSel").value, from = radio("from");
+  var amts = document.querySelectorAll('input[name="amt"]');
+  for (var i = 0; i < amts.length; i++) amts[i].disabled = t !== 0;
+  $("tmDesc").innerHTML = t === 0 ? "「時間なし」では、選んだ行数を打ち終えて <kbd>Enter</kbd> をおすと終了します。"
+    : "時間内は文章を続けて打ちます。文章の最後まで行ったら、次の文章に進みます。";
+  var d;
+  if (from === "cont") d = p >= 0 ? (progOf(p) ? "前回の続き、<b>" + (progOf(p) + 1) + " 行目</b>から始めます。" : "この文章はまだ記録がないので、1行目から始めます。") : "ランダムに選んだ文章の、前回の続きから始めます。";
+  else d = "文章の1行目から始めます。";
+  $("fromDesc").innerHTML = d;
+}
+/* 原稿のマス目（設定とおぼえておく） */
+var GRID_KEY = "chouBunHayauchiGridV1";
+function setGrid(on){
+  $("showGrid").checked = on;
+  if (on) document.body.classList.remove("nogrid"); else document.body.classList.add("nogrid");
+  $("btnGrid").setAttribute("aria-pressed", on ? "true" : "false");
+  $("btnGrid").textContent = on ? "マス目 あり" : "マス目 なし";
+  try { localStorage.setItem(GRID_KEY, on ? "1" : "0"); } catch (e) {}
+}
+/* 入力欄のマス目 */
+var IGRID_KEY = "chouBunHayauchiInputGridV1";
+function setIGrid(on){
+  $("showIGrid").checked = on;
+  if (on) document.body.classList.remove("noigrid"); else document.body.classList.add("noigrid");
+  $("btnIGrid").setAttribute("aria-pressed", on ? "true" : "false");
+  $("btnIGrid").textContent = on ? "マス目 あり" : "マス目 なし";
+  try { localStorage.setItem(IGRID_KEY, on ? "1" : "0"); } catch (e) {}
+}
+function cleanupOldKeys(){
+  try { OLD_KEYS.forEach(function(k){ localStorage.removeItem(k); }); } catch (e) {}
+}
+function init(){
+  cleanupOldKeys();
+  $("ladderStart").innerHTML = ladderHTML("");
+  setDir(radio("dir"));
+  buildGenres();
+  var g0 = "1"; try { g0 = localStorage.getItem(GRID_KEY) || "1"; } catch (e) {}
+  setGrid(g0 !== "0");
+  var g1 = "1"; try { g1 = localStorage.getItem(IGRID_KEY) || "1"; } catch (e) {}
+  setIGrid(g1 !== "0");
+  setName(getName());
+  ["stuName", "stuName2"].forEach(function(id){ $(id).addEventListener("change", function(){ setName($(id).value.replace(/^\s+|\s+$/g, "")); }); });
+  renderHist();
+
+  document.addEventListener("change", function(e){
+    if (e.target.name === "genre") refreshSel();
+    if (e.target.name === "dir") { setDir(e.target.value); renderHist(); }
+    if (e.target.name === "tm" || e.target.name === "from" || e.target.id === "psSel") refreshDesc();
+    if (e.target.id === "bigFont") { if (e.target.checked) document.body.classList.add("big"); else document.body.classList.remove("big"); }
+    if (e.target.id === "showGrid") setGrid(e.target.checked);
+    if (e.target.id === "showIGrid") setIGrid(e.target.checked);
+  });
+  document.addEventListener("click", function(e){
+    var b = e.target.closest ? e.target.closest("[data-act]") : null;
+    if (!b) return;
+    var a = b.getAttribute("data-act");
+    if (a === "start") startSession(readSettings());
+    else if (a === "finish") finish();
+    else if (a === "abort") { if (S) { S.ended = true; clearInterval(S.timer); } show("sStart"); renderHist(); }
+    else if (a === "retry") startSession(lastSet);
+    else if (a === "cont") { var s2 = {}; for (var k in lastSet) s2[k] = lastSet[k]; s2.p = S.res && S.res.prog ? S.res.prog.p : S.p; s2.from = "cont"; startSession(s2); }
+    else if (a === "back") { show("sStart"); renderHist(); }
+    else if (a === "print") window.print();
+    else if (a === "copyOne") copyOne();
+    else if (a === "sendOne") sendOne();
+    else if (a === "toggleGrid") { setGrid(!$("showGrid").checked); if (S && !S.ended) $("inp").focus(); }
+    else if (a === "toggleIGrid") { setIGrid(!$("showIGrid").checked); if (S && !S.ended) $("inp").focus(); }
+    else if (a === "copyAll") copyAll();
+    else if (a === "listCopy") listCopy();
+    else if (a === "listCsv") listCsv();
+    else if (a === "clearHist") {
+      if (confirm("これまでの記録と、文章ごとの進み具合をすべて消します。よろしいですか？")) { try { localStorage.removeItem(HIST_KEY); localStorage.removeItem(PROG_KEY_H); localStorage.removeItem(PROG_KEY_V); } catch (err) {} renderHist(); }
+    }
+  });
+
+  var ta = $("inp");
+  ta.addEventListener("compositionstart", function(){ if (S) { S.composing = true; setBadge(); } });
+  ta.addEventListener("compositionend", function(){ if (S) { S.composing = false; setBadge(); onInput(); } });
+  ta.addEventListener("input", function(e){
+    if (!S || S.ended) return;
+    if (e.isComposing || S.composing) { beginIfNeeded(); setBadge(); return; }
+    onInput();
+  });
+  ta.addEventListener("keyup", function(e){ if (S && !S.composing && /Arrow|Home|End|Page/.test(e.key)) update(); });
+  ta.addEventListener("click", function(){ if (S && !S.composing) update(); });
+  ta.addEventListener("keydown", function(e){
+    if (!S || S.ended) return;
+    if (e.key === "Escape" && !S.composing && !e.isComposing) { e.preventDefault(); finish(); return; }
+    /* 改行は使わない（変換確定の Enter はそのまま） */
+    if (e.key === "Enter" && !S.composing && !e.isComposing && e.keyCode !== 229) {
+      e.preventDefault();
+      if (S.fixed && S.started && S.cur >= S.segs.length - 1) { S.reachedEnd = true; finish(); return; }
+      $("msg").textContent = "改行（Enter）はいりません。" + ROW_LEN + "字打つと、入力欄は自動で次の行に進みます。"; $("msg").className = "";
+      clearTimeout(S.msgTimer); S.msgTimer = setTimeout(function(){ if ($("msg").className === "") $("msg").textContent = ""; }, 3000);
+    }
+  });
+  ["paste", "drop"].forEach(function(ev){
+    ta.addEventListener(ev, function(e){ e.preventDefault(); $("msg").textContent = "貼り付けはできません。原稿を見て入力してください。"; $("msg").className = "ng"; });
+  });
+  document.addEventListener("keydown", function(e){
+    if (e.key === "Enter" && !e.isComposing && !$("sResult").hidden && document.activeElement.tagName !== "BUTTON" && (!S || Date.now() - (S.endAt || 0) > 1500)) { e.preventDefault(); startSession(lastSet); }
+  });
+  window.addEventListener("resize", function(){ if (!$("sStart").hidden) renderHist(); });
+}
+function setBadge(){
+  var b = $("imeBadge");
+  if (S.composing) { b.textContent = "変換中"; b.className = "conv"; }
+  else { b.textContent = S.started ? "入力中" : "待機中"; b.className = "on"; }
+}
+function beginIfNeeded(){
+  if (S.started) return;
+  S.started = performance.now();
+  S.timer = setInterval(tick, 200);
+  $("msg").textContent = ""; $("msg").className = "";
+}
+function onInput(){
+  if (!S || S.ended) return;
+  var ta = $("inp");
+  if (/[\t\n]/.test(ta.value)) {
+    var p = ta.selectionStart, before = ta.value.slice(0, p), rm = (before.match(/[\t\n]/g) || []).length;
+    ta.value = ta.value.replace(/[\t\n]/g, ""); ta.selectionStart = ta.selectionEnd = Math.max(0, p - rm);
+  }
+  if (ta.value.length) beginIfNeeded();
+  S.committed = ta.value;
+  setBadge();
+  update();
+}
+init();
+</script>
+</body>
+</html>
