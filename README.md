@@ -32,5 +32,6 @@
 | `デザイン/デザイン見本/` | 画面見本と背景画カタログの JPG・PDF |
 | `デザイン/作り直し方.txt` | 図版やデザインを作り直す手順 |
 | `typing-bunsho/index.html` | 文書タイピングソフト（約1200字の長文入力練習）。公開ページ：https://toyoda-ikuhiro.github.io/digital-signage/typing-bunsho/ |
+| `excel-kansu/index.html` | Excel関数 段階学習ドリル。公開ページ：https://toyoda-ikuhiro.github.io/digital-signage/excel-kansu/ |
 
 デザインの作り直しには Adobe Illustrator・InDesign・InCopy と Node.js（Mac）が必要です。ソフトを使うだけなら要りません。
