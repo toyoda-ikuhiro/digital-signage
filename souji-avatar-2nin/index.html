@@ -1,0 +1,620 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>清掃中アバター 2人版</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic:wght@500;700;900&display=swap">
+<style>
+/*
+VOICE: 2人のそうじ係が、かけ合いで通る人にやさしく声をかける。
+IDEA: 校内の掃除場所を舞台にした、2人芝居の紙しばい。
+PICTURE: 左右に立つ2人のアバターと、真ん中の注意看板。話す人に吹き出しのしっぽが向く。
+COLOUR and TYPE: クリーム地・ティールと紫の2人・注意の黄・紺の文字。Zen Maru Gothic。
+LAYOUT: 上に大きな舞台、その下に「かけ合い」「場面」「声」「音楽」の4つの設定。
+*/
+:root{color-scheme:light dark;--bg:light-dark(#FDF3DC,#1B2540);--ink:light-dark(#2D3E6B,#F4EEDD);--teal:#2FA4A0;--yel:#FFC83D;--card:light-dark(#FFFFFF,#2A3866);--line:light-dark(#2D3E6B,#8FA3D8);--muted:light-dark(#55607E,#C3CAE0);--ca:light-dark(#1E8F8B,#5FD0C8);--cb:light-dark(#6A5BB5,#B7A9F2)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Zen Maru Gothic",system-ui,sans-serif;font-weight:500;overflow-x:clip}
+h1{font-size:clamp(26px,4vw,40px);line-height:1.1;margin:0;font-weight:900;text-wrap:balance}
+.top{display:flex;flex-wrap:wrap;gap:12px 20px;align-items:center;justify-content:space-between;padding:20px max(4vw,16px) 12px;max-width:1240px;margin:auto}
+.top p{margin:0;color:var(--muted);font-size:15px;flex:1 1 260px}
+.stage{position:relative;max-width:1240px;margin:0 auto;aspect-ratio:16/9;min-height:300px;background:#F7E9CC;border-block:4px solid var(--line);overflow:hidden}
+@media(min-width:1260px){.stage{border:4px solid var(--line);border-radius:20px}}
+.stage>svg{position:absolute;inset:0;width:100%;height:100%}
+.bubble{position:absolute;left:31%;top:4.5%;width:38%;min-height:31%;background:var(--card);border:4px solid var(--line);border-radius:26px;padding:clamp(8px,1.6vw,22px) clamp(12px,2vw,28px);display:flex;flex-direction:column;justify-content:center;gap:4px;transition:transform .25s}
+.bubble::before,.bubble::after{content:"";position:absolute;top:60%;border:solid transparent}
+.bubble.left::before{left:-26px;border-width:14px 24px 14px 0;border-right-color:var(--line)}
+.bubble.left::after{left:-17px;margin-top:3px;border-width:11px 20px 11px 0;border-right-color:var(--card)}
+.bubble.right::before{right:-26px;border-width:14px 0 14px 24px;border-left-color:var(--line)}
+.bubble.right::after{right:-17px;margin-top:3px;border-width:11px 0 11px 20px;border-left-color:var(--card)}
+.bubble.right{text-align:right;align-items:flex-end}
+.bubble.pop{transform:scale(1.04)}
+.who{display:inline-block;align-self:flex-start;padding:1px 14px;border-radius:999px;color:#fff;font-weight:900;font-size:clamp(12px,1.5vw,22px);background:var(--ca)}
+.bubble.right .who{align-self:flex-end;background:var(--cb)}
+#say{margin:0;word-break:auto-phrase;font-weight:900;font-size:clamp(15px,2.5vw,38px);line-height:1.35;color:var(--ink);text-wrap:balance}
+.controls{max-width:1240px;margin:0 auto;padding:22px max(4vw,16px) 40px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px}
+@media(max-width:760px){.controls{grid-template-columns:minmax(0,1fr)}}
+.panel{background:var(--card);border:3px solid var(--line);border-radius:18px;padding:18px}
+.panel h2{font-size:19px;margin:0 0 12px;font-weight:900}
+.panel h3{font-size:16px;margin:14px 0 8px;font-weight:900}
+.chips{display:flex;flex-wrap:wrap;gap:10px}
+button,select,input[type=text]{font:inherit;font-size:16px;color:var(--ink)}
+button{min-height:44px;padding:8px 16px;border-radius:999px;border:3px solid var(--line);background:var(--yel);color:#2D3E6B;font-weight:700;cursor:pointer}
+button:hover{filter:brightness(1.05)}button:active{transform:translateY(1px)}
+button.alt{background:transparent;color:var(--ink)}
+button.on{background:var(--teal);color:#fff}
+.chips.small button{font-size:15px;padding:6px 14px}
+button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid #D9481F;outline-offset:2px}
+.free{display:flex;gap:10px;margin-top:14px;flex-wrap:wrap}
+.free input{flex:1 1 200px;min-height:44px;padding:8px 14px;border:3px solid var(--line);border-radius:12px;background:var(--bg)}
+.row{display:flex;flex-wrap:wrap;gap:10px 14px;align-items:center;margin-bottom:12px}
+.row label{font-weight:700;width:5.5em}
+.row input[type=range]{flex:1 1 140px;accent-color:var(--teal);min-height:32px}
+.row output{width:3em;text-align:right;font-variant-numeric:tabular-nums}
+.row input[type=text]{flex:1 1 140px;min-height:44px;padding:6px 12px;border:3px solid var(--line);border-radius:12px;background:var(--bg)}
+select{min-height:44px;flex:1 1 180px;padding:6px 10px;border:3px solid var(--line);border-radius:12px;background:var(--bg)}
+.voice{border-top:2px dashed var(--line);padding-top:6px;margin-top:6px}
+.voice:first-of-type{border-top:0;margin-top:0;padding-top:0}
+.tagA{color:var(--ca)}.tagB{color:var(--cb)}
+.note{font-size:14px;color:var(--muted);margin:10px 0 0}
+.status{font-size:14px;color:var(--muted);margin-top:8px;min-height:1.4em}
+/* 2人の体の動き */
+.ch .rig{transform-box:view-box;transform-origin:270px 790px;animation:bob 2.4s ease-in-out infinite}
+.ch .wave{transform-box:view-box;transform-origin:192px 350px}
+.ch .toolArm{transform-box:view-box;transform-origin:330px 350px;animation:sweep 3s ease-in-out infinite}
+.ch .head{transform-box:view-box;transform-origin:260px 300px}
+.ch .eyes{transform-box:fill-box;transform-origin:center;animation:blink 4.5s infinite}
+#chB .eyes{animation-delay:1.7s}#chB .rig{animation-delay:.6s}
+.ch.talking .rig{animation-duration:1.1s}
+.tVac,.tBroom,.cloth,.dIn,.dUp{display:none}
+.ch[data-pose=broom] .tMop,.ch[data-pose=vacuum] .tMop,.ch[data-pose=window] .tMop{display:none}
+.ch[data-pose=broom] .tBroom,.ch[data-pose=broom] .dUp,.ch[data-pose=vacuum] .tVac,.ch[data-pose=vacuum] .dIn,.ch[data-pose=window] .cloth{display:inline}
+.dust{transform-box:fill-box;transform-origin:center}
+.ch[data-pose=wave] .wave{animation:wave 1.6s ease-in-out infinite}
+.ch.talking[data-pose=wave] .wave{animation-duration:.7s}
+.ch[data-pose=mop] .wave,.ch[data-pose=broom] .wave,.ch[data-pose=vacuum] .wave,.ch[data-pose=bow] .wave{transform:rotate(-128deg)}
+.ch[data-pose=mop] .rig{animation:slide 2.6s ease-in-out infinite}
+.ch[data-pose=mop] .toolArm{animation:scrub .65s ease-in-out infinite}
+.ch[data-pose=stop] .wave{animation:push .7s ease-in-out infinite}
+.ch[data-pose=stop] .rig{animation:nono .5s ease-in-out infinite}
+.ch[data-pose=bow] .rig{animation:bow 2.2s ease-in-out infinite}
+.ch[data-pose=bow] .head{animation:nod 2.2s ease-in-out infinite}
+.ch[data-pose=window] .wave{animation:wipe 1.3s ease-in-out infinite}
+.ch[data-pose=vacuum] .rig{animation:slide 4s ease-in-out infinite}
+.ch[data-pose=vacuum] .toolArm{animation:vpush .9s ease-in-out infinite}
+.ch[data-pose=vacuum] .dIn .dust{animation:suck 1.2s ease-in infinite}
+.ch[data-pose=broom] .rig{animation:slide 5s ease-in-out infinite}
+.ch[data-pose=broom] .toolArm{animation:brush .8s ease-in-out infinite}
+.ch[data-pose=broom] .dUp .dust{animation:puff 1.6s ease-out infinite}
+.dust:nth-of-type(2){animation-delay:.45s!important}.dust:nth-of-type(3){animation-delay:.9s!important}
+#sign{transform-origin:50% 100%;transform-box:fill-box}
+.stage.speaking #sign{animation:wob 1.4s ease-in-out infinite}
+.spark{animation:tw 1.8s ease-in-out infinite;transform-box:fill-box;transform-origin:center}
+.spark:nth-of-type(2){animation-delay:.6s}.spark:nth-of-type(3){animation-delay:1.2s}
+@keyframes bob{50%{transform:translateY(-6px)}}
+@keyframes wave{0%,100%{transform:rotate(0)}50%{transform:rotate(14deg)}}
+@keyframes sweep{50%{transform:rotate(-5deg)}}
+@keyframes wob{25%{transform:rotate(-3deg)}75%{transform:rotate(3deg)}}
+@keyframes tw{0%,100%{transform:scale(.4);opacity:.3}50%{transform:scale(1);opacity:1}}
+@keyframes blink{0%,94%,100%{transform:scaleY(1)}96%{transform:scaleY(.1)}}
+@keyframes slide{0%,100%{transform:translateX(-40px)}50%{transform:translateX(60px)}}
+@keyframes scrub{0%,100%{transform:rotate(-9deg)}50%{transform:rotate(6deg)}}
+@keyframes push{0%,100%{transform:rotate(8deg) scale(1)}50%{transform:rotate(8deg) scale(1.2)}}
+@keyframes nono{25%{transform:translateX(-9px)}75%{transform:translateX(9px)}}
+@keyframes bow{0%,15%,85%,100%{transform:scaleY(1)}40%,60%{transform:scaleY(.9)}}
+@keyframes nod{0%,15%,85%,100%{transform:translateY(0)}40%,60%{transform:translateY(38px) scaleY(.92)}}
+@keyframes wipe{0%,100%{transform:rotate(-10deg)}25%{transform:rotate(4deg) translateY(-14px)}50%{transform:rotate(12deg)}75%{transform:rotate(2deg) translateY(14px)}}
+@keyframes vpush{0%,100%{transform:rotate(-8deg)}50%{transform:rotate(7deg)}}
+@keyframes suck{0%{transform:translateX(0) scale(1);opacity:.9}100%{transform:translateX(-150px) scale(.2);opacity:0}}
+@keyframes brush{0%,100%{transform:rotate(-14deg)}50%{transform:rotate(7deg)}}
+@keyframes puff{0%{transform:translate(0,0) scale(.5);opacity:0}25%{opacity:.8}100%{transform:translate(-40px,-80px) scale(1.6);opacity:0}}
+@keyframes gloss{0%,100%{opacity:.25}50%{opacity:.9}}
+@keyframes bub{0%{transform:translateY(0) scale(.5);opacity:0}30%{opacity:.9}100%{transform:translateY(-60px) scale(1.2);opacity:0}}
+/* 背景 */
+.bg{opacity:0;transition:opacity .6s}
+.stage[data-scene=hall] #bgHall,.stage[data-scene=wash] #bgWash,.stage[data-scene=class] #bgClass,.stage[data-scene=lib] #bgLib{opacity:1}
+#winScene{display:none}.stage[data-scene=class] #winScene{display:inline}
+.gloss{animation:gloss 2.6s ease-in-out infinite}
+.bub{animation:bub 2.2s ease-out infinite;transform-box:fill-box;transform-origin:center}
+.bub:nth-of-type(2){animation-delay:.7s}.bub:nth-of-type(3){animation-delay:1.4s}
+#wet{transition:opacity .6s}.stage[data-scene=class] #wet,.stage[data-scene=lib] #wet{opacity:0}
+.night{display:none}
+:root[data-theme=dark] .night{display:inline}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .night{display:inline}}
+/* 大画面表示 */
+.showBtn{background:var(--teal);color:#fff}
+.exit{position:fixed;top:14px;right:14px;z-index:10;display:none;opacity:0;transition:opacity .3s;background:rgba(45,62,107,.85);color:#fff;border-color:#fff}
+body.show{overflow:hidden}
+body.show .top,body.show .controls{display:none}
+body.show .stage{position:fixed;inset:0;max-width:none;width:100vw;height:100vh;height:100dvh;aspect-ratio:auto;border:0;border-radius:0;margin:0}
+body.show #say{font-size:clamp(18px,2.6vw,72px)}
+body.show .exit{display:block}
+body.show.peek .exit,body.show .exit:focus-visible{opacity:1}
+body.show{cursor:none}body.show.peek{cursor:auto}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<header class="top">
+  <h1>清掃中アバター 2人版</h1>
+  <p>2人のそうじ係が、かけ合いで注意を呼びかけます。</p>
+  <button type="button" class="showBtn" id="showBtn">大画面で表示</button>
+</header>
+<button type="button" class="exit" id="exitBtn">設定画面に戻る</button>
+
+<section class="stage" id="stage" data-scene="hall" aria-label="2人のアバターの舞台">
+<svg viewBox="0 0 1920 1080" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+  <defs>
+    <pattern id="pLino" width="160" height="70" patternUnits="userSpaceOnUse"><rect width="160" height="70" fill="#B9D7CF"/><path d="M0 68H160" stroke="#9FC3B9" stroke-width="3"/></pattern>
+    <pattern id="pPlank" width="240" height="56" patternUnits="userSpaceOnUse"><rect width="240" height="56" fill="#D8B27E"/><path d="M0 54H240M150 0V56" stroke="#BC915D" stroke-width="3"/></pattern>
+    <pattern id="pTile" width="60" height="60" patternUnits="userSpaceOnUse"><rect width="60" height="60" fill="#EEF6F8"/><path d="M60 0H0V60" fill="none" stroke="#C6DCE4" stroke-width="3"/></pattern>
+    <pattern id="pCheck" width="120" height="120" patternUnits="userSpaceOnUse"><rect width="120" height="120" fill="#DCE7EA"/><rect width="60" height="60" fill="#BFD2D8"/><rect x="60" y="60" width="60" height="60" fill="#BFD2D8"/></pattern>
+    <pattern id="pCarpet" width="80" height="80" patternUnits="userSpaceOnUse"><rect width="80" height="80" fill="#5C7DAA"/><circle cx="40" cy="40" r="7" fill="#7090BC"/><circle cx="0" cy="0" r="5" fill="#7090BC"/><circle cx="80" cy="80" r="5" fill="#7090BC"/></pattern>
+    <pattern id="pBooks" width="132" height="96" patternUnits="userSpaceOnUse">
+      <rect x="4" y="18" width="18" height="78" fill="#D9481F"/><rect x="24" y="8" width="16" height="88" fill="#2FA4A0"/><rect x="42" y="26" width="20" height="70" fill="#FFC83D"/>
+      <rect x="64" y="12" width="14" height="84" fill="#2D3E6B"/><rect x="80" y="22" width="18" height="74" fill="#8E6BB8"/><rect x="100" y="4" width="16" height="92" fill="#E8742C"/>
+      <rect x="117" y="30" width="12" height="66" transform="rotate(-10 123 96)" fill="#5FAE5A"/>
+    </pattern>
+    <g id="shelf">
+      <rect width="300" height="330" rx="6" fill="#A9774A" stroke="#6E4A2B" stroke-width="6"/>
+      <rect x="16" y="14" width="268" height="96" fill="url(#pBooks)"/><rect x="16" y="122" width="268" height="96" fill="url(#pBooks)"/><rect x="16" y="230" width="268" height="90" fill="url(#pBooks)"/>
+      <rect x="10" y="110" width="280" height="12" fill="#8A5E37"/><rect x="10" y="218" width="280" height="12" fill="#8A5E37"/>
+    </g>
+  </defs>
+  <!-- 廊下 -->
+  <g class="bg" id="bgHall">
+    <rect width="1920" height="790" fill="#F7E9CC"/>
+    <rect y="0" width="1920" height="26" fill="#E3D2AE"/>
+    <rect y="600" width="1920" height="170" fill="#EBD5A6"/>
+    <g transform="translate(760,440)">
+      <rect width="250" height="330" rx="6" fill="#C99A63" stroke="#7A5634" stroke-width="6"/>
+      <rect x="22" y="30" width="90" height="120" rx="4" fill="#CDE9F2" stroke="#7A5634" stroke-width="5"/><rect x="138" y="30" width="90" height="120" rx="4" fill="#CDE9F2" stroke="#7A5634" stroke-width="5"/>
+      <rect x="125" y="10" width="6" height="310" fill="#7A5634"/><rect x="100" y="180" width="14" height="40" rx="6" fill="#6E4A2B"/>
+    </g>
+    <g transform="translate(1520,440)">
+      <rect width="250" height="330" rx="6" fill="#C99A63" stroke="#7A5634" stroke-width="6"/>
+      <rect x="22" y="30" width="90" height="120" rx="4" fill="#CDE9F2" stroke="#7A5634" stroke-width="5"/><rect x="138" y="30" width="90" height="120" rx="4" fill="#CDE9F2" stroke="#7A5634" stroke-width="5"/>
+      <rect x="125" y="10" width="6" height="310" fill="#7A5634"/><rect x="100" y="180" width="14" height="40" rx="6" fill="#6E4A2B"/>
+    </g>
+    <rect y="770" width="1920" height="22" fill="#D8BF8E"/>
+    <rect y="790" width="1920" height="290" fill="url(#pLino)"/>
+  </g>
+  <!-- 手洗い場 -->
+  <g class="bg" id="bgWash">
+    <rect width="1920" height="790" fill="#F4F9FA"/>
+    <rect y="330" width="1920" height="460" fill="url(#pTile)"/>
+    <rect y="322" width="1920" height="12" fill="#9CC9D6"/>
+    <g transform="translate(1440,470)">
+      <rect x="20" y="-10" width="420" height="110" rx="8" fill="#D6EEF5" stroke="#8FA3B8" stroke-width="6"/>
+      <rect x="0" y="130" width="460" height="40" rx="8" fill="#FFFFFF" stroke="#8FA3B8" stroke-width="6"/>
+      <ellipse cx="120" cy="152" rx="70" ry="12" fill="#C6DCE4"/><ellipse cx="340" cy="152" rx="70" ry="12" fill="#C6DCE4"/>
+      <path d="M120 130V112H150" fill="none" stroke="#8C96AD" stroke-width="10" stroke-linecap="round"/><path d="M340 130V112H370" fill="none" stroke="#8C96AD" stroke-width="10" stroke-linecap="round"/>
+      <rect x="20" y="170" width="420" height="130" fill="#E4EEF1" stroke="#8FA3B8" stroke-width="6"/>
+    </g>
+    <rect y="770" width="1920" height="22" fill="#9CC9D6"/>
+    <rect y="790" width="1920" height="290" fill="url(#pCheck)"/>
+  </g>
+  <!-- 教室 -->
+  <g class="bg" id="bgClass">
+    <rect width="1920" height="790" fill="#EAF1E1"/>
+    <rect y="610" width="1920" height="160" fill="#D9C39A"/>
+    <path d="M0 70Q40 300 10 570H80Q110 300 70 70Z" fill="#7CC4B8"/><path d="M330 70Q370 300 340 570H420Q450 300 410 70Z" fill="#7CC4B8"/>
+    <rect x="0" y="60" width="440" height="14" rx="6" fill="#A9774A"/>
+    <g transform="translate(1810,150)"><circle r="54" fill="#fff" stroke="#2D3E6B" stroke-width="8"/><path d="M0 0V-34M0 0L24 12" stroke="#2D3E6B" stroke-width="7" stroke-linecap="round"/></g>
+    <g transform="translate(1420,640)">
+      <rect width="210" height="22" rx="4" fill="#C99A63"/><rect x="18" y="22" width="12" height="128" fill="#8C96AD"/><rect x="180" y="22" width="12" height="128" fill="#8C96AD"/>
+      <rect x="250" y="40" width="130" height="16" rx="4" fill="#C99A63"/><rect x="260" y="-30" width="110" height="70" rx="8" fill="#C99A63"/><rect x="262" y="56" width="10" height="94" fill="#8C96AD"/><rect x="358" y="56" width="10" height="94" fill="#8C96AD"/>
+    </g>
+    <rect y="770" width="1920" height="22" fill="#B98F5C"/>
+    <rect y="790" width="1920" height="290" fill="url(#pPlank)"/>
+  </g>
+  <!-- 図書室 -->
+  <g class="bg" id="bgLib">
+    <rect width="1920" height="790" fill="#F3E7D3"/>
+    <use href="#shelf" x="770" y="450"/><use href="#shelf" x="1300" y="450"/><use href="#shelf" x="1610" y="450"/>
+    <rect y="770" width="1920" height="22" fill="#A9774A"/>
+    <rect y="790" width="1920" height="290" fill="url(#pCarpet)"/>
+  </g>
+  <rect class="night" width="1920" height="1080" fill="#0B1430" opacity=".42"/>
+
+  <g id="winScene">
+    <rect x="30" y="100" width="350" height="440" rx="10" fill="#E7D3A6" stroke="#2D3E6B" stroke-width="8"/>
+    <rect x="52" y="122" width="306" height="396" fill="#CDE9F2"/>
+    <rect x="200" y="122" width="10" height="396" fill="#E7D3A6"/><rect x="52" y="314" width="306" height="10" fill="#E7D3A6"/>
+    <path class="gloss" d="M80 300L180 150H215L115 300Z" fill="#fff"/>
+    <path class="gloss" d="M250 480L330 360H350L270 480Z" fill="#fff"/>
+    <rect x="20" y="532" width="370" height="20" rx="6" fill="#E7D3A6" stroke="#2D3E6B" stroke-width="6"/>
+    <g fill="#fff" stroke="#8FD0E8" stroke-width="3">
+      <circle class="bub" cx="120" cy="420" r="12"/><circle class="bub" cx="160" cy="380" r="9"/><circle class="bub" cx="300" cy="260" r="11"/>
+    </g>
+  </g>
+
+  <ellipse id="wet" cx="660" cy="990" rx="190" ry="40" fill="#DDF3F1" opacity=".7"/>
+  <svg id="chA" class="ch" data-pose="mop" x="180" y="170" width="520" height="820" viewBox="0 0 520 820" overflow="visible"></svg>
+  <g transform="translate(1920,0) scale(-1,1)">
+    <svg id="chB" class="ch" data-pose="broom" x="180" y="170" width="520" height="820" viewBox="0 0 520 820" overflow="visible"></svg>
+  </g>
+  <g transform="translate(810,580)">
+    <g id="sign">
+      <ellipse cx="150" cy="404" rx="150" ry="14" fill="#000" opacity=".12"/>
+      <path d="M75 20H225Q240 20 242 35L288 380Q290 398 272 398H28Q10 398 12 380L58 35Q60 20 75 20Z" fill="#FFC83D" stroke="#2D3E6B" stroke-width="8"/>
+      <rect x="120" y="40" width="60" height="18" rx="9" fill="#2D3E6B"/>
+      <path d="M150 86L226 222H74Z" fill="#fff" stroke="#2D3E6B" stroke-width="8"/>
+      <rect x="143" y="126" width="14" height="52" rx="7" fill="#D9481F"/><circle cx="150" cy="198" r="9" fill="#D9481F"/>
+      <text x="150" y="292" text-anchor="middle" font-size="54" font-weight="900" fill="#2D3E6B" font-family="Zen Maru Gothic,sans-serif">清掃中</text>
+      <text x="150" y="342" text-anchor="middle" font-size="30" font-weight="700" fill="#2D3E6B" font-family="Zen Maru Gothic,sans-serif">足元注意</text>
+    </g>
+  </g>
+
+  <g fill="#fff">
+    <path class="spark" d="M760 900q4 22 26 26q-22 4-26 26q-4-22-26-26q22-4 26-26z"/>
+    <path class="spark" d="M120 880q3 18 22 22q-19 4-22 22q-3-18-22-22q19-4 22-22z"/>
+    <path class="spark" d="M1180 950q4 20 24 24q-20 4-24 24q-4-20-24-24q20-4 24-24z"/>
+  </g>
+</svg>
+<div class="bubble left" id="bubble"><span class="who" id="who">ハル</span><p id="say">ただいま清掃中です。<br>足元にご注意ください。</p></div>
+</section>
+
+<section class="controls">
+  <div class="panel">
+    <h2>かけ合い</h2>
+    <div class="chips" id="scripts"></div>
+    <form class="free" id="free">
+      <select id="spk" aria-label="話す人" style="flex:0 1 150px"><option value="A">ハル</option><option value="B">ミナ</option></select>
+      <input type="text" id="txt" placeholder="自由にセリフを入力" aria-label="自由にセリフを入力" maxlength="80">
+      <button type="submit">話す</button>
+    </form>
+    <div class="row" style="margin-top:14px;margin-bottom:0">
+      <button class="alt" id="auto" type="button">自動アナウンス：オフ</button>
+      <button class="alt" id="stop" type="button">止める</button>
+    </div>
+    <p class="status" id="status" aria-live="polite"></p>
+  </div>
+  <div class="panel">
+    <h2>場面と動き</h2>
+    <div class="chips small" id="scenes" role="group" aria-label="場面を選ぶ"></div>
+    <div class="row" style="margin-top:14px;margin-bottom:0">
+      <select id="sceneRep" aria-label="場面の切り替え方"><option value="script">かけ合いに合わせて変える</option><option value="fixed">選んだ場面のまま</option><option value="all">全部の場面を順番にくり返す</option><option value="shuffle">場面をシャッフル</option></select>
+      <select id="sceneSec" aria-label="場面を切り替える間隔"><option value="10">10秒ごとに切り替え</option><option value="20">20秒ごとに切り替え</option><option value="30">30秒ごとに切り替え</option><option value="60">60秒ごとに切り替え</option></select>
+    </div>
+    <p class="status" id="sceneNow" aria-live="polite"></p>
+    <p class="note">話している人は口が動き、セリフによって「止まって」の合図やおじぎをします。</p>
+  </div>
+  <div class="panel">
+    <h2>声</h2>
+    <div class="voice" data-c="A">
+      <h3 class="tagA">左の人</h3>
+      <div class="row"><label for="nameA">名前</label><input type="text" id="nameA" value="ハル" maxlength="10"></div>
+      <div class="row"><label for="voiceA">声</label><select id="voiceA"><option value="">自動（日本語）</option></select></div>
+      <div class="row"><label for="pitchA">声の高さ</label><input type="range" id="pitchA" min="5" max="20" value="10"><output id="pitchAO">1.0</output></div>
+      <div class="row"><label for="rateA">話す速さ</label><input type="range" id="rateA" min="6" max="14" value="9"><output id="rateAO">0.9</output></div>
+    </div>
+    <div class="voice" data-c="B">
+      <h3 class="tagB">右の人</h3>
+      <div class="row"><label for="nameB">名前</label><input type="text" id="nameB" value="ミナ" maxlength="10"></div>
+      <div class="row"><label for="voiceB">声</label><select id="voiceB"><option value="">自動（日本語）</option></select></div>
+      <div class="row"><label for="pitchB">声の高さ</label><input type="range" id="pitchB" min="5" max="20" value="15"><output id="pitchBO">1.5</output></div>
+      <div class="row"><label for="rateB">話す速さ</label><input type="range" id="rateB" min="6" max="14" value="9"><output id="rateBO">0.9</output></div>
+    </div>
+    <p class="note">日本語の声が1種類しかない端末でも、声の高さを変えると2人を聞き分けられます。</p>
+  </div>
+  <div class="panel">
+    <h2>音楽</h2>
+    <div class="row"><button class="alt" id="bgm" type="button">音楽：オフ</button>
+      <select id="rep" aria-label="リピートのしかた"><option value="one">1曲リピート</option><option value="all">全曲リピート</option><option value="shuffle">シャッフル</option></select></div>
+    <div class="chips small" id="tunes" role="group" aria-label="曲を選ぶ"></div>
+    <p class="status" id="now" aria-live="polite"></p>
+    <div class="row"><label for="vol">音量</label><input type="range" id="vol" min="0" max="100" value="40"><output id="volO">40</output></div>
+    <p class="note">画面を最初にさわると、音楽が流れ始めます。話している間は音楽が小さくなります。大画面表示中は、数字キー1〜5でかけ合い、スペースで自動アナウンス、Mで音楽、Sで場面、Escで設定画面に戻ります。</p>
+  </div>
+</section>
+
+<script>
+{
+const $=id=>document.getElementById(id);
+const stage=$('stage'),say=$('say'),bubble=$('bubble'),who=$('who'),status=$('status');
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+
+/* ---------- 2人の体（同じ形で色ちがい） ---------- */
+const PAL={
+  A:{shirt:'#2FA4A0',apron:'#FFC83D',strap:'#E0A520',pocket:'#F4B21F',band:'#2FA4A0',bandD:'#1E8F8B',hair:'#4A3526',pants:'#2D3E6B',boots:'#E8742C',tail:false},
+  B:{shirt:'#7A6CC4',apron:'#9FD8C9',strap:'#6FB8A6',pocket:'#84CBB9',band:'#E06A4E',bandD:'#B8402E',hair:'#2B1E16',pants:'#2D3E6B',boots:'#F08A7A',tail:true}
+};
+function charSVG(c){return `
+<ellipse cx="270" cy="792" rx="190" ry="22" fill="#000" opacity=".12"/>
+<g class="rig">
+  <rect x="196" y="530" width="56" height="220" rx="22" fill="${c.pants}"/><rect x="270" y="530" width="56" height="220" rx="22" fill="${c.pants}"/>
+  <rect x="176" y="726" width="84" height="56" rx="24" fill="${c.boots}"/><rect x="264" y="726" width="84" height="56" rx="24" fill="${c.boots}"/>
+  <g class="toolArm">
+    <g class="tMop"><line x1="472" y1="240" x2="398" y2="760" stroke="#B9824A" stroke-width="16" stroke-linecap="round"/><rect x="356" y="742" width="84" height="22" rx="8" fill="#2D3E6B"/><path d="M338 762H458Q478 800 452 806H344Q318 800 338 762Z" fill="#F4EDE0" stroke="#2D3E6B" stroke-width="6"/></g>
+    <g class="tVac"><line x1="470" y1="330" x2="414" y2="724" stroke="#8C96AD" stroke-width="14" stroke-linecap="round"/><rect x="406" y="540" width="72" height="132" rx="28" fill="#D9481F" stroke="#2D3E6B" stroke-width="6" transform="rotate(8 442 606)"/><circle cx="440" cy="590" r="10" fill="#FFC83D"/><rect x="348" y="716" width="134" height="46" rx="14" fill="#2D3E6B"/><rect x="360" y="728" width="110" height="10" rx="5" fill="#8FA3D8"/><circle cx="370" cy="766" r="9" fill="#3A3A44"/><circle cx="460" cy="766" r="9" fill="#3A3A44"/></g>
+    <g class="tBroom"><line x1="472" y1="240" x2="404" y2="730" stroke="#B9824A" stroke-width="14" stroke-linecap="round"/><path d="M382 722H428L474 808Q405 826 336 808Z" fill="#E3B34C" stroke="#2D3E6B" stroke-width="6" stroke-linejoin="round"/><rect x="378" y="712" width="54" height="18" rx="6" fill="#2D3E6B"/><g stroke="#B98A2A" stroke-width="4" stroke-linecap="round"><line x1="374" y1="756" x2="360" y2="806"/><line x1="405" y1="756" x2="405" y2="812"/><line x1="436" y1="756" x2="452" y2="806"/></g></g>
+    <line x1="330" y1="350" x2="402" y2="424" stroke="${c.shirt}" stroke-width="48" stroke-linecap="round"/>
+    <line x1="408" y1="430" x2="436" y2="478" stroke="#F2C39A" stroke-width="36" stroke-linecap="round"/>
+    <circle cx="439" cy="484" r="28" fill="#F2C39A"/>
+  </g>
+  <rect x="238" y="278" width="44" height="50" rx="16" fill="#F2C39A"/>
+  <rect x="168" y="312" width="184" height="260" rx="56" fill="${c.shirt}"/>
+  <g class="wave">
+    <line x1="192" y1="350" x2="116" y2="312" stroke="${c.shirt}" stroke-width="48" stroke-linecap="round"/>
+    <line x1="112" y1="306" x2="86" y2="222" stroke="#F2C39A" stroke-width="36" stroke-linecap="round"/>
+    <g stroke="#F2C39A" stroke-width="15" stroke-linecap="round"><line x1="68" y1="186" x2="56" y2="140"/><line x1="80" y1="178" x2="75" y2="126"/><line x1="93" y1="178" x2="96" y2="128"/><line x1="105" y1="186" x2="116" y2="144"/><line x1="108" y1="208" x2="134" y2="190"/></g>
+    <circle cx="84" cy="200" r="31" fill="#F2C39A"/>
+    <rect class="cloth" x="52" y="150" width="66" height="58" rx="12" fill="#6EC1E4" stroke="#2D3E6B" stroke-width="5"/>
+  </g>
+  <path d="M214 316L224 380H296L306 316" fill="none" stroke="${c.strap}" stroke-width="14"/>
+  <path d="M206 380H314Q330 380 330 396V580Q330 604 306 604H214Q190 604 190 580V396Q190 380 206 380Z" fill="${c.apron}"/>
+  <rect x="226" y="470" width="68" height="60" rx="14" fill="${c.pocket}"/>
+  <g class="head">
+    ${c.tail?`<path d="M340 130Q440 150 418 300Q400 230 346 210Z" fill="${c.hair}"/><circle cx="356" cy="150" r="16" fill="${c.band}"/>`:''}
+    <circle cx="260" cy="186" r="116" fill="${c.hair}"/>
+    <circle cx="260" cy="194" r="104" fill="#F7CFA8"/>
+    <path d="M160 176Q200 120 260 130Q320 120 360 176Q320 150 290 168Q262 140 232 168Q200 150 160 176Z" fill="${c.hair}"/>
+    <path d="M146 150Q260-6 374 150Q260 96 146 150Z" fill="${c.band}"/>
+    <path d="M150 148Q260 96 370 148" fill="none" stroke="${c.bandD}" stroke-width="10" stroke-linecap="round"/>
+    <path d="M366 138L410 118L398 164Z" fill="${c.band}"/>
+    <path d="M202 172Q220 160 238 170M282 170Q300 160 318 172" fill="none" stroke="${c.hair}" stroke-width="7" stroke-linecap="round"/>
+    <g class="eyes"><ellipse cx="222" cy="204" rx="11" ry="15" fill="#2B2320"/><ellipse cx="298" cy="204" rx="11" ry="15" fill="#2B2320"/><circle cx="226" cy="198" r="4" fill="#fff"/><circle cx="302" cy="198" r="4" fill="#fff"/></g>
+    <circle cx="186" cy="238" r="17" fill="#F5A48F"/><circle cx="334" cy="238" r="17" fill="#F5A48F"/>
+    <path class="m0" d="M238 250Q260 268 282 250" fill="none" stroke="#B8402E" stroke-width="7" stroke-linecap="round"/>
+    <g class="m2" style="display:none"><path d="M232 244Q260 240 288 244Q282 286 260 286Q238 286 232 244Z" fill="#B8402E"/><ellipse cx="260" cy="274" rx="15" ry="8" fill="#F08A7A"/></g>
+    <g class="m1" style="display:none"><path d="M236 248Q260 244 284 248Q278 268 260 268Q242 268 236 248Z" fill="#B8402E"/></g>
+  </g>
+  <g class="dIn" fill="#CFC8B8"><circle class="dust" cx="540" cy="796" r="9"/><circle class="dust" cx="580" cy="804" r="7"/><circle class="dust" cx="620" cy="792" r="8"/></g>
+  <g class="dUp" fill="#D8D2C4"><circle class="dust" cx="360" cy="796" r="14"/><circle class="dust" cx="400" cy="806" r="11"/><circle class="dust" cx="440" cy="794" r="13"/></g>
+</g>`}
+const CH={A:$('chA'),B:$('chB')};
+CH.A.innerHTML=charSVG(PAL.A);CH.B.innerHTML=charSVG(PAL.B);
+
+/* ---------- 場面 ---------- */
+const SCENES=[
+  {id:'hall',name:'廊下',A:'mop',B:'broom',desc:'ハルはモップがけ、ミナはほうき'},
+  {id:'wash',name:'手洗い場',A:'mop',B:'wave',desc:'ハルはモップがけ、ミナは手をふる'},
+  {id:'class',name:'教室',A:'window',B:'broom',desc:'ハルは窓ふき、ミナはほうき'},
+  {id:'lib',name:'図書室',A:'vacuum',B:'wave',desc:'ハルは掃除機、ミナは手をふる'}
+];
+let scene='hall',sceneT=null;
+function nm(c){return ($('name'+c).value.trim()||(c==='A'?'左の人':'右の人'))}
+function setScene(id){
+  const s=SCENES.find(x=>x.id===id)||SCENES[0];scene=s.id;
+  stage.dataset.scene=s.id;
+  for(const c of ['A','B'])if(!CH[c].classList.contains('gesture'))CH[c].dataset.pose=s[c];
+  $('scenes').innerHTML=SCENES.map(x=>`<button type="button" class="${x.id===scene?'on':'alt'}" data-s="${x.id}" aria-pressed="${x.id===scene}">${x.name}</button>`).join('');
+  $('sceneNow').textContent='今の場面：'+s.name+'（'+s.desc.replace('ハル',nm('A')).replace('ミナ',nm('B'))+'）';
+}
+function applySceneRep(){
+  clearInterval(sceneT);
+  const m=$('sceneRep').value,cyc=m==='all'||m==='shuffle';
+  $('sceneSec').disabled=!cyc;
+  if(cyc)sceneT=setInterval(()=>{
+    const i=SCENES.findIndex(x=>x.id===scene);let n;
+    if(m==='all')n=(i+1)%SCENES.length;else{do{n=Math.floor(Math.random()*SCENES.length)}while(n===i)}
+    setScene(SCENES[n].id);
+  },+$('sceneSec').value*1000);
+  try{localStorage.setItem('duoSceneRep',m);localStorage.setItem('duoSceneSec',$('sceneSec').value)}catch(e){}
+}
+$('scenes').onclick=e=>{const b=e.target.closest('button');if(!b)return;setScene(b.dataset.s);try{localStorage.setItem('duoScene',scene)}catch(e){}};
+$('sceneRep').onchange=applySceneRep;$('sceneSec').onchange=applySceneRep;
+
+/* ---------- かけ合いの台本 ---------- */
+const SCRIPTS=[
+  {b:'清掃中のお知らせ',scene:'hall',lines:[['A','ただいま清掃中です。'],['B','床が濡れているので、足元にご注意ください。','stop'],['A','廊下は走らず、ゆっくり歩いてください。'],['B','ご協力ありがとうございます。','bow']]},
+  {b:'滑りやすい床',scene:'wash',lines:[['B','この先は床が濡れていて、滑りやすくなっています。','stop'],['A','お通りの際は、端をお通りください。'],['B','お急ぎのところ、申し訳ありません。','bow']]},
+  {b:'窓ふき中',scene:'class',lines:[['A','ただいま窓ふきをしています。'],['B','窓の近くを通るときは、お気をつけください。'],['A','ご協力ありがとうございます。','bow']]},
+  {b:'図書室の清掃',scene:'lib',lines:[['A','ただいま掃除機をかけています。'],['B','少し音がしますが、ご了承ください。'],['A','ご協力ありがとうございます。','bow']]},
+  {b:'まもなく終了',scene:null,lines:[['A','清掃はまもなく終わります。'],['B','ご迷惑をおかけしております。','bow'],['A','もう少しだけお待ちください。']]}
+];
+$('scripts').innerHTML=SCRIPTS.map((s,i)=>`<button type="button" data-i="${i}">${i+1}. ${s.b}</button>`).join('');
+
+/* ---------- 声 ---------- */
+const synth='speechSynthesis' in window?window.speechSynthesis:null;
+let voices=[];
+function loadVoices(){
+  if(!synth)return;
+  voices=synth.getVoices().filter(v=>/^ja/i.test(v.lang));
+  for(const c of ['A','B']){
+    const sel=$('voice'+c),cur=sel.value;
+    sel.innerHTML='<option value="">自動（日本語）</option>'+voices.map(v=>`<option value="${esc(v.name)}">${esc(v.name)}</option>`).join('');
+    sel.value=cur;
+  }
+}
+if(synth){loadVoices();synth.onvoiceschanged=loadVoices}
+for(const id of ['pitchA','rateA','pitchB','rateB','vol']){
+  const r=$(id);r.oninput=()=>{$(id+'O').textContent=id==='vol'?r.value:(r.value/10).toFixed(1);if(id==='vol')setVol()};
+}
+function drawNames(){
+  const o=$('spk').options;o[0].textContent=nm('A');o[1].textContent=nm('B');
+  setScene(scene);
+  try{localStorage.setItem('duoNames',JSON.stringify([$('nameA').value,$('nameB').value]))}catch(e){}
+}
+$('nameA').oninput=drawNames;$('nameB').oninput=drawNames;
+
+/* 口パク */
+let flap=null,talker=null;
+function mouth(c,n){const g=CH[c];g.querySelector('.m0').style.display=n===0?'':'none';g.querySelector('.m1').style.display=n===1?'':'none';g.querySelector('.m2').style.display=n===2?'':'none'}
+function startTalk(c,gesture){
+  endTalk();talker=c;
+  const g=CH[c];g.classList.add('talking');
+  if(gesture){g.classList.add('gesture');g.dataset.pose=gesture}
+  stage.classList.add('speaking');
+  flap=setInterval(()=>mouth(c,[1,2,2,1,0][Math.floor(Math.random()*5)]),110);
+  duck(true);
+}
+function endTalk(){
+  clearInterval(flap);flap=null;
+  if(talker){const g=CH[talker];g.classList.remove('talking','gesture');mouth(talker,0);g.dataset.pose=(SCENES.find(x=>x.id===scene)||SCENES[0])[talker]}
+  talker=null;stage.classList.remove('speaking');duck(false);
+}
+
+/* セリフを1つ話す */
+let run=0;
+function sayLine(c,text,gesture,done){
+  const my=run;
+  bubble.className='bubble '+(c==='A'?'left':'right');
+  who.textContent=nm(c);say.textContent=text;
+  bubble.classList.add('pop');setTimeout(()=>bubble.classList.remove('pop'),250);
+  startTalk(c,gesture);
+  const fin=()=>{if(my!==run)return;endTalk();done&&done()};
+  if(!synth){setTimeout(fin,Math.max(1500,text.length*170));return}
+  const u=new SpeechSynthesisUtterance(text);
+  u.lang='ja-JP';u.rate=$('rate'+c).value/10;u.pitch=$('pitch'+c).value/10;
+  const pick=voices.find(v=>v.name===$('voice'+c).value)||voices[0];
+  if(pick)u.voice=pick;
+  u.onend=fin;
+  u.onerror=e=>{if(e.error!=='interrupted'&&e.error!=='canceled'){status.textContent='読み上げできませんでした（'+e.error+'）';fin()}};
+  synth.speak(u);
+}
+function stopAll(){run++;if(synth)synth.cancel();clearTimeout(autoT);endTalk()}
+
+/* 台本を最初から最後まで話す */
+let autoOn=false,autoT=null,si=0;
+function playScript(i){
+  stopAll();const my=run;const s=SCRIPTS[i];si=i+1;
+  if(s.scene&&$('sceneRep').value==='script')setScene(s.scene);
+  status.textContent='かけ合い中：'+s.b;
+  let k=0;
+  const next=()=>{
+    if(my!==run)return;
+    if(k>=s.lines.length){status.textContent='';if(autoOn)autoT=setTimeout(()=>playScript(si%SCRIPTS.length),4000);return}
+    const [c,t,g]=s.lines[k++];
+    sayLine(c,t,g,()=>setTimeout(next,500));
+  };
+  next();
+}
+$('scripts').onclick=e=>{const b=e.target.closest('button');if(b)playScript(+b.dataset.i)};
+$('free').onsubmit=e=>{e.preventDefault();const t=$('txt').value.trim();if(!t)return;stopAll();sayLine($('spk').value,t,null,()=>{status.textContent=''})};
+$('auto').onclick=()=>{
+  autoOn=!autoOn;const b=$('auto');b.textContent='自動アナウンス：'+(autoOn?'オン':'オフ');b.classList.toggle('on',autoOn);
+  if(autoOn)playScript(si%SCRIPTS.length);else{clearTimeout(autoT)}
+};
+$('stop').onclick=()=>{autoOn=false;$('auto').textContent='自動アナウンス：オフ';$('auto').classList.remove('on');stopAll();status.textContent=''};
+
+/* ---------- BGM（Web Audioで生成） ---------- */
+let ac=null,master=null,musicOn=false,timer=null,step=0,nextT=0,ducked=false;
+const N=n=>440*Math.pow(2,(n-69)/12);
+const TUNES=[
+  {name:'おそうじタイム',bpm:138,beats:2,sweep:true,mel:[67,72,0,72,74,76,0,72, 74,0,71,67,69,71,72,0, 67,72,0,72,74,76,79,0, 77,76,74,71,72,0,72,0, 76,0,76,77,79,0,76,72, 74,0,74,76,77,0,74,71, 72,74,76,72,74,71,67,0, 69,71,72,74,72,0,0,0],bass:[48,43,50,43,48,43,53,55,48,43,50,43,53,55,48,48]},
+  {name:'ほがらかマーチ',bpm:120,beats:2,mel:[72,76,79,76,74,77,81,77,72,76,79,84,83,79,74,0, 72,76,79,76,77,81,79,76,74,77,76,74,72,0,0,0],bass:[48,55,50,57,48,55,43,48]},
+  {name:'のんびりワルツ',bpm:132,beats:3,mel:[76,0,79,77,0,74,72,0,76,79,0,0,77,0,81,79,0,76,74,0,77,72,0,0],bass:[48,53,55,48,53,55,43,48]},
+  {name:'ピカピカポルカ',bpm:152,beats:2,sweep:true,wave:'square',mv:.1,mel:[72,0,79,0,77,76,74,72, 74,0,79,0,77,76,74,71, 72,0,79,0,81,79,77,76, 74,77,76,74,72,0,0,0],bass:[48,43,48,43,53,48,43,48]},
+  {name:'ぞうきんがけブギ',bpm:120,beats:2,wave:'square',mv:.09,mel:[72,0,75,76,79,0,76,0, 72,0,75,76,79,81,79,76, 77,0,80,81,84,0,81,0, 79,76,75,72,70,72,0,0],bass:[48,48,53,53,48,48,55,48]},
+  {name:'ラストスパート',bpm:172,beats:2,sweep:true,mel:[72,76,79,76,72,76,79,84, 83,79,74,79,83,79,74,71, 72,76,79,76,81,79,77,76, 74,71,74,77,76,72,0,0],bass:[48,48,43,43,48,53,43,48]}
+];
+let cur=0;
+const PASSES=3; /* 全曲・シャッフルのとき、1曲をくり返す回数 */
+function drawTunes(){
+  $('tunes').innerHTML=TUNES.map((t,i)=>`<button type="button" class="${i===cur?'on':'alt'}" data-t="${i}" aria-pressed="${i===cur}">${i+1}. ${t.name}</button>`).join('');
+  $('now').textContent=musicOn?'再生中：'+TUNES[cur].name:'';
+}
+function pickTune(i){cur=i;step=0;if(ac)nextT=Math.max(nextT,ac.currentTime+.05);drawTunes()}
+function nextTune(){
+  const mode=$('rep').value;
+  if(mode==='all')pickTune((cur+1)%TUNES.length);
+  else if(mode==='shuffle'){let n;do{n=Math.floor(Math.random()*TUNES.length)}while(n===cur);pickTune(n)}
+}
+function ensureAudio(){
+  if(ac)return;
+  try{ac=new (window.AudioContext||window.webkitAudioContext)();master=ac.createGain();master.connect(ac.destination);setVol()}catch(e){ac=null}
+}
+function setVol(){if(!master)return;const v=$('vol').value/100*(ducked?.35:1);master.gain.setTargetAtTime(v*.5,ac.currentTime,.08)}
+function duck(on){ducked=on;setVol()}
+function note(freq,t,dur,type,vol){
+  const o=ac.createOscillator(),g=ac.createGain();
+  o.type=type;o.frequency.value=freq;
+  g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(vol,t+.015);g.gain.exponentialRampToValueAtTime(.001,t+dur);
+  o.connect(g);g.connect(master);o.start(t);o.stop(t+dur+.05);
+}
+let noise=null;
+function hat(t,vol){
+  if(!noise){noise=ac.createBuffer(1,ac.sampleRate*.05,ac.sampleRate);const d=noise.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=Math.random()*2-1}
+  const s=ac.createBufferSource(),f=ac.createBiquadFilter(),g=ac.createGain();
+  s.buffer=noise;f.type='highpass';f.frequency.value=7000;
+  g.gain.setValueAtTime(vol,t);g.gain.exponentialRampToValueAtTime(.001,t+.05);
+  s.connect(f);f.connect(g);g.connect(master);s.start(t);
+}
+let swishBuf=null;
+function swish(t,vol){
+  if(!swishBuf){swishBuf=ac.createBuffer(1,ac.sampleRate*.35,ac.sampleRate);const d=swishBuf.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=Math.random()*2-1}
+  const s=ac.createBufferSource(),f=ac.createBiquadFilter(),g=ac.createGain();
+  s.buffer=swishBuf;f.type='bandpass';f.Q.value=1.2;
+  f.frequency.setValueAtTime(900,t);f.frequency.exponentialRampToValueAtTime(3200,t+.28);
+  g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(vol,t+.12);g.gain.exponentialRampToValueAtTime(.001,t+.32);
+  s.connect(f);f.connect(g);g.connect(master);s.start(t);
+}
+function schedule(){
+  while(nextT<ac.currentTime+.15){
+    let tune=TUNES[cur];
+    if($('rep').value!=='one'&&step>=tune.mel.length*PASSES){nextTune();tune=TUNES[cur];nextT+=.4}
+    const e=60/tune.bpm/2,per=tune.beats*2;
+    const m=tune.mel[step%tune.mel.length];
+    if(m)note(N(m),nextT,e*1.6,tune.wave||'triangle',tune.mv||.22);
+    if(step%per===0){const b=tune.bass[Math.floor(step/per)%tune.bass.length];note(N(b),nextT,e*per*.9,'sine',.3);note(N(b+7),nextT,e*per*.6,'sine',.08)}
+    if(step%2===1||tune.beats===3&&step%2===0&&step%per)hat(nextT,.05);
+    if(tune.sweep&&step%4===2)swish(nextT,.16);
+    if(tune.sweep&&step%16===14)note(N(96),nextT,.25,'sine',.06);
+    nextT+=e;step++;
+  }
+}
+function setMusic(on){
+  ensureAudio();if(!ac){status.textContent='この端末では音楽を再生できません。';return}
+  ac.resume&&ac.resume().catch(()=>{});
+  musicOn=on;
+  const b=$('bgm');b.textContent='音楽：'+(on?'オン':'オフ');b.classList.toggle('on',on);
+  clearInterval(timer);
+  if(on){step=0;nextT=ac.currentTime+.05;timer=setInterval(schedule,40)}
+  drawTunes();
+}
+$('bgm').onclick=()=>setMusic(!musicOn);
+$('tunes').onclick=e=>{const b=e.target.closest('button');if(!b)return;started=true;pickTune(+b.dataset.t);if(!musicOn)setMusic(true)};
+$('rep').onchange=()=>{try{localStorage.setItem('soujiRep',$('rep').value)}catch(e){}};
+try{const r=localStorage.getItem('soujiRep');if(r)$('rep').value=r}catch(e){}
+drawTunes();
+
+/* 最初に画面をさわったら音楽を流す */
+let started=false;
+function firstTouch(e){
+  if(started)return;started=true;
+  if(e.target.closest&&e.target.closest('#bgm'))return;
+  if(!musicOn)setMusic(true);
+}
+document.addEventListener('pointerdown',firstTouch,true);
+document.addEventListener('keydown',firstTouch,true);
+
+/* ---------- 大画面表示と設定画面の切り替え ---------- */
+let peekT=null;
+function peek(){document.body.classList.add('peek');clearTimeout(peekT);peekT=setTimeout(()=>document.body.classList.remove('peek'),3000)}
+function setShow(on){
+  document.body.classList.toggle('show',on);
+  if(on){try{const p=document.documentElement.requestFullscreen&&document.documentElement.requestFullscreen();p&&p.catch(()=>{})}catch(e){}peek()}
+  else{try{if(document.fullscreenElement)document.exitFullscreen().catch(()=>{})}catch(e){}document.body.classList.remove('peek');$('showBtn').focus()}
+}
+$('showBtn').onclick=()=>setShow(true);
+$('exitBtn').onclick=()=>setShow(false);
+for(const ev of ['pointermove','pointerdown'])document.addEventListener(ev,()=>{if(document.body.classList.contains('show'))peek()});
+document.addEventListener('keydown',e=>{
+  if(!document.body.classList.contains('show'))return;
+  if(e.key==='Escape'){setShow(false);return}
+  const k=+e.key;
+  if(k>=1&&k<=SCRIPTS.length)playScript(k-1);
+  else if(e.key===' '){e.preventDefault();$('auto').click()}
+  else if(e.key==='m'||e.key==='M')setMusic(!musicOn);
+  else if(e.key==='s'||e.key==='S'){const i=SCENES.findIndex(x=>x.id===scene);setScene(SCENES[(i+1)%SCENES.length].id)}
+  else peek();
+});
+
+/* 保存した設定を戻す */
+try{
+  const n=JSON.parse(localStorage.getItem('duoNames')||'null');if(n){$('nameA').value=n[0];$('nameB').value=n[1]}
+  const r=localStorage.getItem('duoSceneRep');if(r)$('sceneRep').value=r;
+  const t=localStorage.getItem('duoSceneSec');if(t)$('sceneSec').value=t;
+  const sc=localStorage.getItem('duoScene');if(sc)scene=sc;
+}catch(e){}
+drawNames();applySceneRep();
+say.textContent='ただいま清掃中です。足元にご注意ください。';who.textContent=nm('A');
+}
+</script>
+</body>
+</html>

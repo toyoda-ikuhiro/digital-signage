@@ -1,0 +1,594 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>清掃中アバター</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic:wght@500;700;900&display=swap">
+<style>
+/*
+VOICE: やさしく元気な声かけ。学校の廊下で通行人に気づいてもらう係。
+IDEA: 廊下に置く「そうじ中」の看板が、しゃべって動くキャラクターになったもの。
+PICTURE: モップを持ったアバターと吹き出しと黄色い注意看板。話すと口が動き、手を振る。
+COLOUR and TYPE: クリーム地・ティール・注意の黄・紺の文字・朱の警告。Zen Maru Gothic。
+LAYOUT: 上に大きな舞台、その下にセリフボタン・自由入力・音楽と声の設定。
+*/
+:root{color-scheme:light dark;--bg:light-dark(#FDF3DC,#1B2540);--wall:light-dark(#FDF3DC,#22305A);--floor:light-dark(#BFE3E0,#1E5C63);--ink:light-dark(#2D3E6B,#F4EEDD);--teal:#2FA4A0;--yel:#FFC83D;--red:light-dark(#C93E17,#FF8A63);--card:light-dark(#FFFFFF,#2A3866);--line:light-dark(#2D3E6B,#8FA3D8);--muted:light-dark(#55607E,#C3CAE0)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Zen Maru Gothic",system-ui,sans-serif;font-weight:500;overflow-x:clip}
+h1{font-size:clamp(26px,4vw,40px);line-height:1.1;margin:0;font-weight:900;text-wrap:balance}
+.top{display:flex;flex-wrap:wrap;gap:12px 20px;align-items:center;justify-content:space-between;padding:20px max(4vw,16px) 12px;max-width:1240px;margin:auto}
+.top p{margin:0;color:var(--muted);font-size:15px;flex:1 1 260px}
+.stage{position:relative;max-width:1240px;margin:0 auto;aspect-ratio:16/9;min-height:300px;background:var(--wall);border-block:4px solid var(--line);overflow:hidden}
+@media(min-width:1260px){.stage{border:4px solid var(--line);border-radius:20px}}
+.stage>svg{position:absolute;inset:0;width:100%;height:100%}
+.bubble{position:absolute;left:41%;top:7%;width:55%;min-height:34%;background:var(--card);border:4px solid var(--line);border-radius:28px;padding:clamp(10px,2.2vw,28px) clamp(14px,2.6vw,34px);display:flex;align-items:center;transition:transform .25s}
+.bubble::before{content:"";position:absolute;left:-26px;top:44%;border:14px solid transparent;border-right:24px solid var(--line)}
+.bubble::after{content:"";position:absolute;left:-16px;top:calc(44% + 3px);border:11px solid transparent;border-right:20px solid var(--card)}
+.bubble.pop{transform:scale(1.04)}
+#say{margin:0;font-weight:900;font-size:clamp(18px,3.6vw,46px);line-height:1.3;color:var(--ink);text-wrap:balance}
+#say .em{color:var(--red)}
+.controls{max-width:1240px;margin:0 auto;padding:22px max(4vw,16px) 40px;display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:22px}
+@media(max-width:760px){.controls{grid-template-columns:minmax(0,1fr)}}
+.panel{background:var(--card);border:3px solid var(--line);border-radius:18px;padding:18px}
+.panel h2{font-size:19px;margin:0 0 12px;font-weight:900}
+.lines{display:flex;flex-wrap:wrap;gap:10px}
+button,select,input[type=text]{font:inherit;font-size:16px;color:var(--ink)}
+button{min-height:44px;padding:8px 16px;border-radius:999px;border:3px solid var(--line);background:var(--yel);color:#2D3E6B;font-weight:700;cursor:pointer}
+button:hover{filter:brightness(1.05)}button:active{transform:translateY(1px)}
+button.alt{background:transparent;color:var(--ink)}
+button.on{background:var(--teal);color:#fff}
+button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+.free{display:flex;gap:10px;margin-top:14px;flex-wrap:wrap}
+.free input{flex:1 1 220px;min-height:44px;padding:8px 14px;border:3px solid var(--line);border-radius:12px;background:var(--bg)}
+.row{display:flex;flex-wrap:wrap;gap:10px 14px;align-items:center;margin-bottom:12px}
+.row label{font-weight:700;width:5.5em}
+.row input[type=range]{flex:1 1 140px;accent-color:var(--teal);min-height:32px}
+.row output{width:3em;text-align:right;font-variant-numeric:tabular-nums}
+select{min-height:44px;flex:1 1 180px;padding:6px 10px;border:3px solid var(--line);border-radius:12px;background:var(--bg)}
+.tunes{margin-bottom:6px}.tunes button{font-size:15px;padding:6px 14px}
+.note{font-size:14px;color:var(--muted);margin:10px 0 0}
+.status{font-size:14px;color:var(--muted);margin-top:8px;min-height:1.4em}
+/* motion */
+#rig{transform-box:view-box;transform-origin:270px 790px;animation:bob 2.4s ease-in-out infinite}
+#wave{transform-origin:192px 350px;transform-box:view-box}
+.act #wave{animation:wave .7s ease-in-out infinite}
+.act #rig{animation-duration:1.1s}
+#mopArm{transform-origin:330px 350px;transform-box:view-box;animation:sweep 3s ease-in-out infinite}
+#sign{transform-origin:50% 100%;transform-box:fill-box}
+.act #sign{animation:wob 1.4s ease-in-out infinite}
+.spark{animation:tw 1.8s ease-in-out infinite;transform-box:fill-box;transform-origin:center}
+.spark:nth-of-type(2){animation-delay:.6s}.spark:nth-of-type(3){animation-delay:1.2s}
+#eyes{transform-box:fill-box;transform-origin:center;animation:blink 4.5s infinite}
+@keyframes bob{50%{transform:translateY(-6px)}}
+@keyframes wave{0%,100%{transform:rotate(0)}50%{transform:rotate(14deg)}}
+@keyframes sweep{50%{transform:rotate(-5deg)}}
+@keyframes wob{25%{transform:rotate(-3deg)}75%{transform:rotate(3deg)}}
+@keyframes tw{0%,100%{transform:scale(.4);opacity:.3}50%{transform:scale(1);opacity:1}}
+@keyframes blink{0%,94%,100%{transform:scaleY(1)}96%{transform:scaleY(.1)}}
+#head{transform-box:view-box;transform-origin:260px 300px}
+/* 動き：モップがけ */
+[data-anim=mop] #rig{animation:slide 2.6s ease-in-out infinite}
+[data-anim=mop] #mopArm{animation:scrub .65s ease-in-out infinite}
+[data-anim=mop] #wave,[data-anim=bow] #wave,[data-anim=vacuum] #wave,[data-anim=hall] #wave{transform:rotate(-128deg);animation:none}
+[data-anim=mop] .spark{animation-duration:.9s}
+@keyframes slide{0%,100%{transform:translateX(-50px)}50%{transform:translateX(70px)}}
+@keyframes scrub{0%,100%{transform:rotate(-9deg)}50%{transform:rotate(6deg)}}
+/* 動き：ストップ */
+[data-anim=stop] #wave{transform:rotate(8deg)}
+.act[data-anim=stop] #wave{animation:push .7s ease-in-out infinite}
+.act[data-anim=stop] #rig{animation:nono .5s ease-in-out infinite}
+.act[data-anim=stop] #sign{animation:hop .7s ease-in-out infinite}
+@keyframes push{0%,100%{transform:rotate(8deg) scale(1)}50%{transform:rotate(8deg) scale(1.2)}}
+@keyframes nono{25%{transform:translateX(-9px)}75%{transform:translateX(9px)}}
+@keyframes hop{50%{transform:translateY(-26px)}}
+/* 動き：おじぎ */
+.act[data-anim=bow] #rig{animation:bow 2.2s ease-in-out infinite}
+.act[data-anim=bow] #head{animation:nod 2.2s ease-in-out infinite}
+@keyframes bow{0%,15%,85%,100%{transform:scaleY(1)}40%,60%{transform:scaleY(.9)}}
+@keyframes nod{0%,15%,85%,100%{transform:translateY(0)}40%,60%{transform:translateY(38px) scaleY(.92)}}
+/* 道具の出し入れ */
+#winScene,#cloth,#vac,#broom,#dustIn,#dustUp{display:none}
+[data-anim=window] #mopTool,[data-anim=vacuum] #mopTool,[data-anim=hall] #mopTool{display:none}
+[data-anim=window] #winScene,[data-anim=window] #cloth,[data-anim=vacuum] #vac,[data-anim=vacuum] #dustIn,[data-anim=hall] #broom,[data-anim=hall] #dustUp{display:inline}
+.dust{transform-box:fill-box;transform-origin:center}
+/* 動き：窓ふき */
+[data-anim=window] #wave{animation:wipe 1.3s ease-in-out infinite}
+[data-anim=window] .gloss{animation:gloss 2.6s ease-in-out infinite}
+[data-anim=window] .bub{animation:bub 2.2s ease-out infinite;transform-box:fill-box;transform-origin:center}
+.bub:nth-of-type(2){animation-delay:.7s}.bub:nth-of-type(3){animation-delay:1.4s}
+@keyframes wipe{0%,100%{transform:rotate(-10deg)}25%{transform:rotate(4deg) translateY(-14px)}50%{transform:rotate(12deg)}75%{transform:rotate(2deg) translateY(14px)}}
+@keyframes gloss{0%,100%{opacity:.25}50%{opacity:.9}}
+@keyframes bub{0%{transform:translateY(0) scale(.5);opacity:0}30%{opacity:.9}100%{transform:translateY(-60px) scale(1.2);opacity:0}}
+/* 動き：掃除機 */
+[data-anim=vacuum] #rig{animation:slide 4s ease-in-out infinite}
+[data-anim=vacuum] #mopArm{animation:vpush .9s ease-in-out infinite}
+[data-anim=vacuum] #dustIn .dust{animation:suck 1.2s ease-in infinite}
+#dustIn .dust:nth-of-type(2){animation-delay:.4s}#dustIn .dust:nth-of-type(3){animation-delay:.8s}
+@keyframes vpush{0%,100%{transform:rotate(-8deg)}50%{transform:rotate(7deg)}}
+@keyframes suck{0%{transform:translateX(0) scale(1);opacity:.9}100%{transform:translateX(-150px) scale(.2);opacity:0}}
+/* 動き：廊下のほうき掃き */
+[data-anim=hall] #rig{animation:slide 5s ease-in-out infinite}
+[data-anim=hall] #mopArm{animation:brush .8s ease-in-out infinite}
+[data-anim=hall] #dustUp .dust{animation:puff 1.6s ease-out infinite}
+#dustUp .dust:nth-of-type(2){animation-delay:.5s}#dustUp .dust:nth-of-type(3){animation-delay:1s}
+@keyframes brush{0%,100%{transform:rotate(-14deg)}50%{transform:rotate(7deg)}}
+@keyframes puff{0%{transform:translate(0,0) scale(.5);opacity:0}25%{opacity:.8}100%{transform:translate(-40px,-80px) scale(1.6);opacity:0}}
+/* 背景の切り替え */
+.bg{opacity:0;transition:opacity .6s}
+#bgHall{opacity:1}
+[data-anim=mop] #bgHall,[data-anim=window] #bgHall,[data-anim=vacuum] #bgHall{opacity:0}
+[data-anim=mop] #bgWash,[data-anim=window] #bgClass,[data-anim=vacuum] #bgLib{opacity:1}
+#wet{transition:opacity .6s}[data-anim=window] #wet,[data-anim=vacuum] #wet{opacity:0}
+.night{display:none}
+:root[data-theme=dark] .night{display:inline}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .night{display:inline}}
+/* 大画面表示 */
+.showBtn{background:var(--teal);color:#fff}
+.exit{position:fixed;top:14px;right:14px;z-index:10;display:none;opacity:0;transition:opacity .3s;background:rgba(45,62,107,.85);color:#fff;border-color:#fff}
+body.show{overflow:hidden}
+body.show .top,body.show .controls{display:none}
+body.show .stage{position:fixed;inset:0;max-width:none;width:100vw;height:100vh;height:100dvh;aspect-ratio:auto;border:0;border-radius:0;margin:0}
+body.show #say{font-size:clamp(22px,3.6vw,80px)}
+body.show .exit{display:block}
+body.show.peek .exit,body.show .exit:focus-visible{opacity:1}
+body.show.peek{cursor:auto}body.show{cursor:none}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<header class="top">
+  <h1>清掃中アバター</h1>
+  <p>ボタンを押すと、アバターが声で注意を呼びかけます。</p>
+  <button type="button" class="showBtn" id="showBtn">大画面で表示</button>
+</header>
+<button type="button" class="exit" id="exitBtn">設定画面に戻る</button>
+
+<section class="stage" id="stage" data-anim="wave" aria-label="アバターの舞台">
+<svg viewBox="0 0 1920 1080" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+  <defs>
+    <pattern id="pLino" width="160" height="70" patternUnits="userSpaceOnUse"><rect width="160" height="70" fill="#B9D7CF"/><path d="M0 68H160" stroke="#9FC3B9" stroke-width="3"/></pattern>
+    <pattern id="pPlank" width="240" height="56" patternUnits="userSpaceOnUse"><rect width="240" height="56" fill="#D8B27E"/><path d="M0 54H240M150 0V56" stroke="#BC915D" stroke-width="3"/></pattern>
+    <pattern id="pTile" width="60" height="60" patternUnits="userSpaceOnUse"><rect width="60" height="60" fill="#EEF6F8"/><path d="M60 0H0V60" fill="none" stroke="#C6DCE4" stroke-width="3"/></pattern>
+    <pattern id="pCheck" width="120" height="120" patternUnits="userSpaceOnUse"><rect width="120" height="120" fill="#DCE7EA"/><rect width="60" height="60" fill="#BFD2D8"/><rect x="60" y="60" width="60" height="60" fill="#BFD2D8"/></pattern>
+    <pattern id="pCarpet" width="80" height="80" patternUnits="userSpaceOnUse"><rect width="80" height="80" fill="#5C7DAA"/><circle cx="40" cy="40" r="7" fill="#7090BC"/><circle cx="0" cy="0" r="5" fill="#7090BC"/><circle cx="80" cy="80" r="5" fill="#7090BC"/></pattern>
+    <pattern id="pBooks" width="132" height="96" patternUnits="userSpaceOnUse">
+      <rect x="4" y="18" width="18" height="78" fill="#D9481F"/><rect x="24" y="8" width="16" height="88" fill="#2FA4A0"/><rect x="42" y="26" width="20" height="70" fill="#FFC83D"/>
+      <rect x="64" y="12" width="14" height="84" fill="#2D3E6B"/><rect x="80" y="22" width="18" height="74" fill="#8E6BB8"/><rect x="100" y="4" width="16" height="92" fill="#E8742C"/>
+      <rect x="117" y="30" width="12" height="66" transform="rotate(-10 123 96)" fill="#5FAE5A"/>
+    </pattern>
+    <g id="shelf">
+      <rect width="300" height="330" rx="6" fill="#A9774A" stroke="#6E4A2B" stroke-width="6"/>
+      <rect x="16" y="14" width="268" height="96" fill="url(#pBooks)"/><rect x="16" y="122" width="268" height="96" fill="url(#pBooks)"/><rect x="16" y="230" width="268" height="90" fill="url(#pBooks)"/>
+      <rect x="10" y="110" width="280" height="12" fill="#8A5E37"/><rect x="10" y="218" width="280" height="12" fill="#8A5E37"/>
+    </g>
+  </defs>
+  <!-- 廊下 -->
+  <g class="bg" id="bgHall">
+    <rect width="1920" height="790" fill="#F7E9CC"/>
+    <rect y="0" width="1920" height="26" fill="#E3D2AE"/>
+    <rect y="600" width="1920" height="170" fill="#EBD5A6"/>
+    <g transform="translate(760,440)">
+      <rect width="250" height="330" rx="6" fill="#C99A63" stroke="#7A5634" stroke-width="6"/>
+      <rect x="22" y="30" width="90" height="120" rx="4" fill="#CDE9F2" stroke="#7A5634" stroke-width="5"/><rect x="138" y="30" width="90" height="120" rx="4" fill="#CDE9F2" stroke="#7A5634" stroke-width="5"/>
+      <rect x="125" y="10" width="6" height="310" fill="#7A5634"/><rect x="100" y="180" width="14" height="40" rx="6" fill="#6E4A2B"/>
+    </g>
+    <g transform="translate(1520,440)">
+      <rect width="250" height="330" rx="6" fill="#C99A63" stroke="#7A5634" stroke-width="6"/>
+      <rect x="22" y="30" width="90" height="120" rx="4" fill="#CDE9F2" stroke="#7A5634" stroke-width="5"/><rect x="138" y="30" width="90" height="120" rx="4" fill="#CDE9F2" stroke="#7A5634" stroke-width="5"/>
+      <rect x="125" y="10" width="6" height="310" fill="#7A5634"/><rect x="100" y="180" width="14" height="40" rx="6" fill="#6E4A2B"/>
+    </g>
+    <rect y="770" width="1920" height="22" fill="#D8BF8E"/>
+    <rect y="790" width="1920" height="290" fill="url(#pLino)"/>
+  </g>
+  <!-- 手洗い場 -->
+  <g class="bg" id="bgWash">
+    <rect width="1920" height="790" fill="#F4F9FA"/>
+    <rect y="330" width="1920" height="460" fill="url(#pTile)"/>
+    <rect y="322" width="1920" height="12" fill="#9CC9D6"/>
+    <g transform="translate(1440,470)">
+      <rect x="20" y="-10" width="420" height="110" rx="8" fill="#D6EEF5" stroke="#8FA3B8" stroke-width="6"/>
+      <rect x="0" y="130" width="460" height="40" rx="8" fill="#FFFFFF" stroke="#8FA3B8" stroke-width="6"/>
+      <ellipse cx="120" cy="152" rx="70" ry="12" fill="#C6DCE4"/><ellipse cx="340" cy="152" rx="70" ry="12" fill="#C6DCE4"/>
+      <path d="M120 130V112H150" fill="none" stroke="#8C96AD" stroke-width="10" stroke-linecap="round"/><path d="M340 130V112H370" fill="none" stroke="#8C96AD" stroke-width="10" stroke-linecap="round"/>
+      <rect x="20" y="170" width="420" height="130" fill="#E4EEF1" stroke="#8FA3B8" stroke-width="6"/>
+    </g>
+    <rect y="770" width="1920" height="22" fill="#9CC9D6"/>
+    <rect y="790" width="1920" height="290" fill="url(#pCheck)"/>
+  </g>
+  <!-- 教室 -->
+  <g class="bg" id="bgClass">
+    <rect width="1920" height="790" fill="#EAF1E1"/>
+    <rect y="610" width="1920" height="160" fill="#D9C39A"/>
+    <path d="M0 70Q40 300 10 570H80Q110 300 70 70Z" fill="#7CC4B8"/><path d="M330 70Q370 300 340 570H420Q450 300 410 70Z" fill="#7CC4B8"/>
+    <rect x="0" y="60" width="440" height="14" rx="6" fill="#A9774A"/>
+    <g transform="translate(1560,520)"><circle r="54" fill="#fff" stroke="#2D3E6B" stroke-width="8"/><path d="M0 0V-34M0 0L24 12" stroke="#2D3E6B" stroke-width="7" stroke-linecap="round"/></g>
+    <g transform="translate(1420,640)">
+      <rect width="210" height="22" rx="4" fill="#C99A63"/><rect x="18" y="22" width="12" height="128" fill="#8C96AD"/><rect x="180" y="22" width="12" height="128" fill="#8C96AD"/>
+      <rect x="250" y="40" width="130" height="16" rx="4" fill="#C99A63"/><rect x="260" y="-30" width="110" height="70" rx="8" fill="#C99A63"/><rect x="262" y="56" width="10" height="94" fill="#8C96AD"/><rect x="358" y="56" width="10" height="94" fill="#8C96AD"/>
+    </g>
+    <rect y="770" width="1920" height="22" fill="#B98F5C"/>
+    <rect y="790" width="1920" height="290" fill="url(#pPlank)"/>
+  </g>
+  <!-- 図書室 -->
+  <g class="bg" id="bgLib">
+    <rect width="1920" height="790" fill="#F3E7D3"/>
+    <use href="#shelf" x="770" y="450"/><use href="#shelf" x="1300" y="450"/><use href="#shelf" x="1610" y="450"/>
+    <rect y="770" width="1920" height="22" fill="#A9774A"/>
+    <rect y="790" width="1920" height="290" fill="url(#pCarpet)"/>
+  </g>
+  <rect class="night" width="1920" height="1080" fill="#0B1430" opacity=".42"/>
+  <ellipse id="wet" cx="680" cy="990" rx="205" ry="46" fill="#DDF3F1" opacity=".7"/>
+  <g id="winScene">
+    <rect x="30" y="100" width="350" height="440" rx="10" fill="#E7D3A6" stroke="#2D3E6B" stroke-width="8"/>
+    <rect x="52" y="122" width="306" height="396" fill="#CDE9F2"/>
+    <rect x="200" y="122" width="10" height="396" fill="#E7D3A6"/><rect x="52" y="314" width="306" height="10" fill="#E7D3A6"/>
+    <path class="gloss" d="M80 300L180 150H215L115 300Z" fill="#fff"/>
+    <path class="gloss" d="M250 480L330 360H350L270 480Z" fill="#fff"/>
+    <rect x="20" y="532" width="370" height="20" rx="6" fill="#E7D3A6" stroke="#2D3E6B" stroke-width="6"/>
+    <g fill="#fff" stroke="#8FD0E8" stroke-width="3">
+      <circle class="bub" cx="120" cy="420" r="12"/><circle class="bub" cx="160" cy="380" r="9"/><circle class="bub" cx="300" cy="260" r="11"/>
+    </g>
+  </g>
+  <svg x="180" y="170" width="520" height="820" viewBox="0 0 520 820" overflow="visible">
+    <ellipse cx="270" cy="792" rx="190" ry="22" fill="#000" opacity=".12"/>
+    <g id="rig">
+      <rect x="196" y="530" width="56" height="220" rx="22" fill="#2D3E6B"/>
+      <rect x="270" y="530" width="56" height="220" rx="22" fill="#2D3E6B"/>
+      <rect x="176" y="726" width="84" height="56" rx="24" fill="#E8742C"/>
+      <rect x="264" y="726" width="84" height="56" rx="24" fill="#E8742C"/>
+      <g id="mopArm">
+        <g id="mopTool">
+        <line x1="472" y1="240" x2="398" y2="760" stroke="#B9824A" stroke-width="16" stroke-linecap="round"/>
+        <rect x="356" y="742" width="84" height="22" rx="8" fill="#2D3E6B"/>
+        <path d="M338 762H458Q478 800 452 806H344Q318 800 338 762Z" fill="#F4EDE0" stroke="#2D3E6B" stroke-width="6"/>
+        </g>
+        <g id="vac">
+          <line x1="470" y1="330" x2="414" y2="724" stroke="#8C96AD" stroke-width="14" stroke-linecap="round"/>
+          <rect x="406" y="540" width="72" height="132" rx="28" fill="#D9481F" stroke="#2D3E6B" stroke-width="6" transform="rotate(8 442 606)"/>
+          <circle cx="440" cy="590" r="10" fill="#FFC83D"/>
+          <rect x="348" y="716" width="134" height="46" rx="14" fill="#2D3E6B"/>
+          <rect x="360" y="728" width="110" height="10" rx="5" fill="#8FA3D8"/>
+          <circle cx="370" cy="766" r="9" fill="#3A3A44"/><circle cx="460" cy="766" r="9" fill="#3A3A44"/>
+        </g>
+        <g id="broom">
+          <line x1="472" y1="240" x2="404" y2="730" stroke="#B9824A" stroke-width="14" stroke-linecap="round"/>
+          <path d="M382 722H428L474 808Q405 826 336 808Z" fill="#E3B34C" stroke="#2D3E6B" stroke-width="6" stroke-linejoin="round"/>
+          <rect x="378" y="712" width="54" height="18" rx="6" fill="#2D3E6B"/>
+          <g stroke="#B98A2A" stroke-width="4" stroke-linecap="round"><line x1="374" y1="756" x2="360" y2="806"/><line x1="405" y1="756" x2="405" y2="812"/><line x1="436" y1="756" x2="452" y2="806"/></g>
+        </g>
+        <line x1="330" y1="350" x2="402" y2="424" stroke="#2FA4A0" stroke-width="48" stroke-linecap="round"/>
+        <line x1="408" y1="430" x2="436" y2="478" stroke="#F2C39A" stroke-width="36" stroke-linecap="round"/>
+        <circle cx="439" cy="484" r="28" fill="#F2C39A"/>
+      </g>
+      <rect x="238" y="278" width="44" height="50" rx="16" fill="#F2C39A"/>
+      <rect x="168" y="312" width="184" height="260" rx="56" fill="#2FA4A0"/>
+      <g id="wave">
+        <line x1="192" y1="350" x2="116" y2="312" stroke="#2FA4A0" stroke-width="48" stroke-linecap="round"/>
+        <line x1="112" y1="306" x2="86" y2="222" stroke="#F2C39A" stroke-width="36" stroke-linecap="round"/>
+        <g stroke="#F2C39A" stroke-width="15" stroke-linecap="round">
+          <line x1="68" y1="186" x2="56" y2="140"/><line x1="80" y1="178" x2="75" y2="126"/>
+          <line x1="93" y1="178" x2="96" y2="128"/><line x1="105" y1="186" x2="116" y2="144"/>
+          <line x1="108" y1="208" x2="134" y2="190"/>
+        </g>
+        <circle cx="84" cy="200" r="31" fill="#F2C39A"/>
+        <rect id="cloth" x="52" y="150" width="66" height="58" rx="12" fill="#6EC1E4" stroke="#2D3E6B" stroke-width="5"/>
+      </g>
+      <path d="M214 316L224 380H296L306 316" fill="none" stroke="#E0A520" stroke-width="14"/>
+      <path d="M206 380H314Q330 380 330 396V580Q330 604 306 604H214Q190 604 190 580V396Q190 380 206 380Z" fill="#FFC83D"/>
+      <rect x="226" y="470" width="68" height="60" rx="14" fill="#F4B21F"/>
+      <g id="head">
+      <circle cx="260" cy="186" r="116" fill="#4A3526"/>
+      <circle cx="260" cy="194" r="104" fill="#F7CFA8"/>
+      <path d="M160 176Q200 120 260 130Q320 120 360 176Q320 150 290 168Q262 140 232 168Q200 150 160 176Z" fill="#4A3526"/>
+      <path d="M146 150Q260-6 374 150Q260 96 146 150Z" fill="#2FA4A0"/>
+      <path d="M150 148Q260 96 370 148" fill="none" stroke="#1E8F8B" stroke-width="10" stroke-linecap="round"/>
+      <path d="M366 138L410 118L398 164Z" fill="#2FA4A0"/>
+      <path d="M202 172Q220 160 238 170M282 170Q300 160 318 172" fill="none" stroke="#4A3526" stroke-width="7" stroke-linecap="round"/>
+      <g id="eyes">
+        <ellipse cx="222" cy="204" rx="11" ry="15" fill="#2B2320"/><ellipse cx="298" cy="204" rx="11" ry="15" fill="#2B2320"/>
+        <circle cx="226" cy="198" r="4" fill="#fff"/><circle cx="302" cy="198" r="4" fill="#fff"/>
+      </g>
+      <circle cx="186" cy="238" r="17" fill="#F5A48F"/><circle cx="334" cy="238" r="17" fill="#F5A48F"/>
+      <path id="mClosed" d="M238 250Q260 268 282 250" fill="none" stroke="#B8402E" stroke-width="7" stroke-linecap="round"/>
+      <g id="mOpen" style="display:none">
+        <path d="M232 244Q260 240 288 244Q282 286 260 286Q238 286 232 244Z" fill="#B8402E"/>
+        <ellipse cx="260" cy="274" rx="15" ry="8" fill="#F08A7A"/>
+      </g>
+      <g id="mMid" style="display:none">
+        <path d="M236 248Q260 244 284 248Q278 268 260 268Q242 268 236 248Z" fill="#B8402E"/>
+      </g>
+      </g>
+    <g id="dustIn" fill="#CFC8B8"><circle class="dust" cx="540" cy="796" r="9"/><circle class="dust" cx="580" cy="804" r="7"/><circle class="dust" cx="620" cy="792" r="8"/></g>
+    <g id="dustUp" fill="#D8D2C4"><circle class="dust" cx="360" cy="796" r="14"/><circle class="dust" cx="400" cy="806" r="11"/><circle class="dust" cx="440" cy="794" r="13"/></g>
+    </g>
+  </svg>
+  <g transform="translate(1080,580)">
+    <g id="sign">
+      <ellipse cx="150" cy="404" rx="150" ry="14" fill="#000" opacity=".12"/>
+      <path d="M75 20H225Q240 20 242 35L288 380Q290 398 272 398H28Q10 398 12 380L58 35Q60 20 75 20Z" fill="#FFC83D" stroke="#2D3E6B" stroke-width="8"/>
+      <rect x="120" y="40" width="60" height="18" rx="9" fill="#2D3E6B"/>
+      <path d="M150 86L226 222H74Z" fill="#fff" stroke="#2D3E6B" stroke-width="8"/>
+      <rect x="143" y="126" width="14" height="52" rx="7" fill="#D9481F"/><circle cx="150" cy="198" r="9" fill="#D9481F"/>
+      <text x="150" y="292" text-anchor="middle" font-size="54" font-weight="900" fill="#2D3E6B" font-family="Zen Maru Gothic,sans-serif">清掃中</text>
+      <text x="150" y="342" text-anchor="middle" font-size="30" font-weight="700" fill="#2D3E6B" font-family="Zen Maru Gothic,sans-serif">足元注意</text>
+    </g>
+  </g>
+  <g fill="#fff">
+    <path class="spark" d="M660 840q4 22 26 26q-22 4-26 26q-4-22-26-26q22-4 26-26z"/>
+    <path class="spark" d="M140 880q3 18 22 22q-19 4-22 22q-3-18-22-22q19-4 22-22z"/>
+    <path class="spark" d="M1600 930q4 20 24 24q-20 4-24 24q-4-20-24-24q20-4 24-24z"/>
+  </g>
+</svg>
+<div class="bubble" id="bubble"><p id="say">ただいま<span class="em">清掃中</span>です。<br>足元にご注意ください。</p></div>
+</section>
+
+<section class="controls">
+  <div class="panel">
+    <h2>セリフ</h2>
+    <div class="lines" id="lines"></div>
+    <form class="free" id="free">
+      <input type="text" id="txt" placeholder="自由にセリフを入力" aria-label="自由にセリフを入力" maxlength="80">
+      <button type="submit">話す</button>
+    </form>
+    <h2 style="margin-top:18px">動き</h2>
+    <div class="lines tunes" id="anims" role="group" aria-label="動きを選ぶ"></div>
+    <div class="row" style="margin-top:12px;margin-bottom:0">
+      <select id="motRep" aria-label="動きのリピート"><option value="off">話すときだけ動く</option><option value="one">選んだ動きをくり返す</option><option value="all">全部の動きを順番にくり返す</option><option value="shuffle">動きをシャッフル</option></select>
+      <select id="motSec" aria-label="動きを切り替える間隔"><option value="5">5秒ごとに切り替え</option><option value="10">10秒ごとに切り替え</option><option value="20">20秒ごとに切り替え</option><option value="30">30秒ごとに切り替え</option></select>
+    </div>
+    <p class="status" id="motNow" aria-live="polite"></p>
+    <div class="row" style="margin-top:14px;margin-bottom:0">
+      <button class="alt" id="auto" type="button">自動アナウンス：オフ</button>
+      <button class="alt" id="stop" type="button">止める</button>
+    </div>
+    <p class="status" id="status" aria-live="polite"></p>
+  </div>
+  <div class="panel">
+    <h2>音楽と声</h2>
+    <div class="row"><button class="alt" id="bgm" type="button">音楽：オフ</button>
+      <select id="rep" aria-label="リピートのしかた"><option value="one">1曲リピート</option><option value="all">全曲リピート</option><option value="shuffle">シャッフル</option></select></div>
+    <div class="lines tunes" id="tunes" role="group" aria-label="曲を選ぶ"></div>
+    <p class="status" id="now" aria-live="polite"></p>
+    <div class="row"><label for="vol">音量</label><input type="range" id="vol" min="0" max="100" value="40"><output id="volO">40</output></div>
+    <div class="row"><label for="rate">話す速さ</label><input type="range" id="rate" min="6" max="14" value="9"><output id="rateO">0.9</output></div>
+    <div class="row"><label for="pitch">声の高さ</label><input type="range" id="pitch" min="5" max="20" value="13"><output id="pitchO">1.3</output></div>
+    <div class="row"><label for="voice">声</label><select id="voice"><option value="">自動（日本語）</option></select></div>
+    <p class="note">画面を最初にさわると、掃除の音楽が流れ始めます。全曲リピートとシャッフルでは、1曲を3回くり返してから次の曲に移ります。話している間は音楽が自動で小さくなります。大画面表示中は、数字キー1〜6でセリフ、スペースで自動アナウンス、Mで音楽、Aで動きの切り替え、Rで動きのリピート、Escで設定画面に戻ります。声の種類は使っている端末によって変わります。</p>
+  </div>
+</section>
+
+<script>
+{
+const LINES=[
+  {b:'清掃中です',a:'wave',s:'ただいま<span class="em">清掃中</span>です。<br>足元にご注意ください。',t:'ただいま清掃中です。足元にご注意ください。'},
+  {b:'床が滑りやすい',a:'stop',s:'床が濡れていて<br><span class="em">滑りやすく</span>なっています。',t:'床が濡れていて滑りやすくなっています。お気をつけください。'},
+  {b:'走らないで',a:'stop',s:'廊下は走らず、<br><span class="em">ゆっくり</span>歩いてください。',t:'廊下は走らず、ゆっくり歩いてください。'},
+  {b:'端を通って',a:'wave',s:'お通りの際は<br><span class="em">端</span>をお通りください。',t:'お通りの際は、端をお通りください。'},
+  {b:'ご協力のお礼',a:'bow',s:'ご協力<br><span class="em">ありがとうございます</span>。',t:'ご協力ありがとうございます。'},
+  {b:'まもなく終了',a:'mop',s:'清掃は<br><span class="em">まもなく</span>終わります。',t:'清掃はまもなく終わります。ご迷惑をおかけしております。'}
+];
+const $=id=>document.getElementById(id);
+const stage=$('stage'),say=$('say'),bubble=$('bubble'),status=$('status');
+const esc=s=>s.replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+$('lines').innerHTML=LINES.map((l,i)=>`<button type="button" data-i="${i}">${l.b}</button>`).join('');
+
+/* ---------- 動きの種類 ---------- */
+const ANIMS=[['auto','おまかせ'],['wave','手をふる'],['mop','モップがけ'],['stop','ストップ'],['bow','おじぎ'],['window','窓ふき'],['vacuum','掃除機'],['hall','廊下のほうき掃き']];
+let animSel='auto';
+try{const a=localStorage.getItem('soujiAnim');if(ANIMS.some(x=>x[0]===a))animSel=a}catch(e){}
+function drawAnims(){$('anims').innerHTML=ANIMS.map(([v,n])=>`<button type="button" class="${v===animSel?'on':'alt'}" data-a="${v}" aria-pressed="${v===animSel}">${n}</button>`).join('')}
+function setAnim(v){
+  animSel=v;try{localStorage.setItem('soujiAnim',v)}catch(e){}
+  drawAnims();
+  stage.dataset.anim=v==='auto'?'wave':v;
+  stage.classList.add('act');clearTimeout(prevT);
+  prevT=setTimeout(()=>{if(!flap&&motRep==='off')stage.classList.remove('act')},3500);
+  if(motRep!=='off')applyRep();
+}
+$('anims').onclick=e=>{const b=e.target.closest('button');if(b)setAnim(b.dataset.a)};
+drawAnims();stage.dataset.anim=animSel==='auto'?'wave':animSel;
+
+/* ---------- 口パク ---------- */
+const mC=$('mClosed'),mO=$('mOpen'),mM=$('mMid');
+let flap=null,prevT=null;
+function mouth(n){mC.style.display=n===0?'':'none';mM.style.display=n===1?'':'none';mO.style.display=n===2?'':'none'}
+function startTalk(){clearTimeout(prevT);stage.classList.add('talking','act');clearInterval(flap);flap=setInterval(()=>mouth([1,2,2,1,0][Math.floor(Math.random()*5)]),110);duck(true)}
+function endTalk(){stage.classList.remove('talking');if(motRep==='off')stage.classList.remove('act');clearInterval(flap);flap=null;mouth(0);duck(false)}
+
+/* ---------- 声 ---------- */
+const synth='speechSynthesis' in window?window.speechSynthesis:null;
+let voices=[];
+function loadVoices(){
+  if(!synth)return;
+  voices=synth.getVoices().filter(v=>/^ja/i.test(v.lang));
+  const sel=$('voice'),cur=sel.value;
+  sel.innerHTML='<option value="">自動（日本語）</option>'+voices.map(v=>`<option value="${esc(v.name)}">${esc(v.name)}</option>`).join('');
+  sel.value=cur;
+}
+if(synth){loadVoices();synth.onvoiceschanged=loadVoices}
+let fake=null;
+function speak(html,text,a){
+  if(motRep==='off'||motRep==='one'){stage.dataset.anim=animSel==='auto'?(a||'wave'):animSel;drawNowMot()}
+  say.innerHTML=html;
+  bubble.classList.add('pop');setTimeout(()=>bubble.classList.remove('pop'),250);
+  clearTimeout(fake);
+  if(!synth){status.textContent='この端末では読み上げが使えないため、口の動きだけ表示します。';startTalk();fake=setTimeout(afterLine,Math.max(1500,text.length*180));return}
+  synth.cancel();
+  const u=new SpeechSynthesisUtterance(text);
+  u.lang='ja-JP';u.rate=$('rate').value/10;u.pitch=$('pitch').value/10;
+  const pick=voices.find(v=>v.name===$('voice').value)||voices[0];
+  if(pick)u.voice=pick;
+  u.onstart=()=>{status.textContent='話しています…';startTalk()};
+  u.onend=()=>{status.textContent='';afterLine()};
+  u.onerror=e=>{if(e.error!=='interrupted'&&e.error!=='canceled')status.textContent='読み上げできませんでした（'+e.error+'）';endTalk()};
+  startTalk();
+  synth.speak(u);
+  if(!voices.length)status.textContent='日本語の声が見つからない場合は、端末の標準の声で読み上げます。';
+}
+function afterLine(){endTalk();if(autoOn)autoT=setTimeout(nextAuto,4000)}
+
+/* ---------- 自動アナウンス ---------- */
+let autoOn=false,autoT=null,ai=0;
+function nextAuto(){const l=LINES[ai%LINES.length];ai++;speak(l.s,l.t,l.a)}
+$('auto').onclick=e=>{
+  autoOn=!autoOn;clearTimeout(autoT);
+  e.currentTarget.textContent='自動アナウンス：'+(autoOn?'オン':'オフ');e.currentTarget.classList.toggle('on',autoOn);
+  if(autoOn){ensureAudio();nextAuto()}
+};
+$('stop').onclick=()=>{autoOn=false;clearTimeout(autoT);clearTimeout(fake);$('auto').textContent='自動アナウンス：オフ';$('auto').classList.remove('on');if(synth)synth.cancel();endTalk();status.textContent=''};
+$('lines').onclick=e=>{const b=e.target.closest('button');if(!b)return;const l=LINES[+b.dataset.i];ai=+b.dataset.i+1;ensureAudio();speak(l.s,l.t,l.a)};
+$('free').onsubmit=e=>{e.preventDefault();const t=$('txt').value.trim();if(!t)return;ensureAudio();speak(esc(t),t)};
+for(const [id,f] of [['rate',v=>(v/10).toFixed(1)],['pitch',v=>(v/10).toFixed(1)],['vol',v=>v]]){
+  const r=$(id);r.oninput=()=>{$(id+'O').textContent=f(+r.value);if(id==='vol')setVol()};
+}
+
+/* ---------- BGM（Web Audioで生成） ---------- */
+let ac=null,master=null,musicOn=false,timer=null,step=0,nextT=0,ducked=false;
+const N=n=>440*Math.pow(2,(n-69)/12);
+const TUNES=[
+  {name:'おそうじタイム',bpm:138,beats:2,sweep:true,mel:[67,72,0,72,74,76,0,72, 74,0,71,67,69,71,72,0, 67,72,0,72,74,76,79,0, 77,76,74,71,72,0,72,0, 76,0,76,77,79,0,76,72, 74,0,74,76,77,0,74,71, 72,74,76,72,74,71,67,0, 69,71,72,74,72,0,0,0],bass:[48,43,50,43,48,43,53,55,48,43,50,43,53,55,48,48]},
+  {name:'ほがらかマーチ',bpm:120,beats:2,mel:[72,76,79,76,74,77,81,77,72,76,79,84,83,79,74,0, 72,76,79,76,77,81,79,76,74,77,76,74,72,0,0,0],bass:[48,55,50,57,48,55,43,48]},
+  {name:'のんびりワルツ',bpm:132,beats:3,mel:[76,0,79,77,0,74,72,0,76,79,0,0,77,0,81,79,0,76,74,0,77,72,0,0],bass:[48,53,55,48,53,55,43,48]},
+  {name:'ピカピカポルカ',bpm:152,beats:2,sweep:true,wave:'square',mv:.1,mel:[72,0,79,0,77,76,74,72, 74,0,79,0,77,76,74,71, 72,0,79,0,81,79,77,76, 74,77,76,74,72,0,0,0],bass:[48,43,48,43,53,48,43,48]},
+  {name:'ぞうきんがけブギ',bpm:120,beats:2,wave:'square',mv:.09,mel:[72,0,75,76,79,0,76,0, 72,0,75,76,79,81,79,76, 77,0,80,81,84,0,81,0, 79,76,75,72,70,72,0,0],bass:[48,48,53,53,48,48,55,48]},
+  {name:'ラストスパート',bpm:172,beats:2,sweep:true,mel:[72,76,79,76,72,76,79,84, 83,79,74,79,83,79,74,71, 72,76,79,76,81,79,77,76, 74,71,74,77,76,72,0,0],bass:[48,48,43,43,48,53,43,48]}
+];
+let cur=0;
+const PASSES=3; /* 全曲・シャッフルのとき、1曲をくり返す回数 */
+function drawTunes(){
+  $('tunes').innerHTML=TUNES.map((t,i)=>`<button type="button" class="${i===cur?'on':'alt'}" data-t="${i}" aria-pressed="${i===cur}">${i+1}. ${t.name}</button>`).join('');
+  $('now').textContent=musicOn?'再生中：'+TUNES[cur].name:'';
+}
+function pickTune(i){cur=i;step=0;if(ac)nextT=Math.max(nextT,ac.currentTime+.05);drawTunes()}
+function nextTune(){
+  const mode=$('rep').value;
+  if(mode==='all')pickTune((cur+1)%TUNES.length);
+  else if(mode==='shuffle'){let n;do{n=Math.floor(Math.random()*TUNES.length)}while(n===cur);pickTune(n)}
+}
+function ensureAudio(){
+  if(ac)return;
+  try{ac=new (window.AudioContext||window.webkitAudioContext)();master=ac.createGain();master.connect(ac.destination);setVol()}catch(e){ac=null}
+}
+function setVol(){if(!master)return;const v=$('vol').value/100*(ducked?.35:1);master.gain.setTargetAtTime(v*.5,ac.currentTime,.08)}
+function duck(on){ducked=on;setVol()}
+function note(freq,t,dur,type,vol){
+  const o=ac.createOscillator(),g=ac.createGain();
+  o.type=type;o.frequency.value=freq;
+  g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(vol,t+.015);g.gain.exponentialRampToValueAtTime(.001,t+dur);
+  o.connect(g);g.connect(master);o.start(t);o.stop(t+dur+.05);
+}
+let noise=null;
+function hat(t,vol){
+  if(!noise){noise=ac.createBuffer(1,ac.sampleRate*.05,ac.sampleRate);const d=noise.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=Math.random()*2-1}
+  const s=ac.createBufferSource(),f=ac.createBiquadFilter(),g=ac.createGain();
+  s.buffer=noise;f.type='highpass';f.frequency.value=7000;
+  g.gain.setValueAtTime(vol,t);g.gain.exponentialRampToValueAtTime(.001,t+.05);
+  s.connect(f);f.connect(g);g.connect(master);s.start(t);
+}
+let swishBuf=null;
+function swish(t,vol){
+  if(!swishBuf){swishBuf=ac.createBuffer(1,ac.sampleRate*.35,ac.sampleRate);const d=swishBuf.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=Math.random()*2-1}
+  const s=ac.createBufferSource(),f=ac.createBiquadFilter(),g=ac.createGain();
+  s.buffer=swishBuf;f.type='bandpass';f.Q.value=1.2;
+  f.frequency.setValueAtTime(900,t);f.frequency.exponentialRampToValueAtTime(3200,t+.28);
+  g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(vol,t+.12);g.gain.exponentialRampToValueAtTime(.001,t+.32);
+  s.connect(f);f.connect(g);g.connect(master);s.start(t);
+}
+function schedule(){
+  while(nextT<ac.currentTime+.15){
+    let tune=TUNES[cur];
+    if($('rep').value!=='one'&&step>=tune.mel.length*PASSES){nextTune();tune=TUNES[cur];nextT+=.4}
+    const e=60/tune.bpm/2,per=tune.beats*2;
+    const m=tune.mel[step%tune.mel.length];
+    if(m)note(N(m),nextT,e*1.6,tune.wave||'triangle',tune.mv||.22);
+    if(step%per===0){const b=tune.bass[Math.floor(step/per)%tune.bass.length];note(N(b),nextT,e*per*.9,'sine',.3);note(N(b+7),nextT,e*per*.6,'sine',.08)}
+    if(step%2===1||tune.beats===3&&step%2===0&&step%per)hat(nextT,.05);
+    if(tune.sweep&&step%4===2)swish(nextT,.16);
+    if(tune.sweep&&step%16===14)note(N(96),nextT,.25,'sine',.06);
+    nextT+=e;step++;
+  }
+}
+function setMusic(on){
+  ensureAudio();if(!ac){status.textContent='この端末では音楽を再生できません。';return}
+  ac.resume&&ac.resume().catch(()=>{});
+  musicOn=on;
+  const b=$('bgm');b.textContent='音楽：'+(on?'オン':'オフ');b.classList.toggle('on',on);
+  clearInterval(timer);
+  if(on){step=0;nextT=ac.currentTime+.05;timer=setInterval(schedule,40)}
+  drawTunes();
+}
+$('bgm').onclick=()=>setMusic(!musicOn);
+$('tunes').onclick=e=>{const b=e.target.closest('button');if(!b)return;started=true;pickTune(+b.dataset.t);if(!musicOn)setMusic(true)};
+$('rep').onchange=()=>{try{localStorage.setItem('soujiRep',$('rep').value)}catch(e){}};
+try{const r=localStorage.getItem('soujiRep');if(r)$('rep').value=r}catch(e){}
+drawTunes();
+/* 最初に画面をさわったら、掃除の音楽を自動で流す */
+let started=false;
+function firstTouch(e){
+  if(started)return;started=true;
+  if(e.target.closest&&e.target.closest('#bgm'))return;
+  if(!musicOn)setMusic(true);
+}
+/* ---------- 大画面表示と設定画面の切り替え ---------- */
+let peekT=null;
+function peek(){document.body.classList.add('peek');clearTimeout(peekT);peekT=setTimeout(()=>document.body.classList.remove('peek'),3000)}
+function setShow(on){
+  document.body.classList.toggle('show',on);
+  if(on){
+    const el=document.documentElement;
+    try{const p=el.requestFullscreen&&el.requestFullscreen();p&&p.catch(()=>{})}catch(e){}
+    peek();
+  }else{
+    try{if(document.fullscreenElement)document.exitFullscreen().catch(()=>{})}catch(e){}
+    document.body.classList.remove('peek');
+    $('showBtn').focus();
+  }
+}
+$('showBtn').onclick=()=>setShow(true);
+$('exitBtn').onclick=()=>setShow(false);
+for(const ev of ['pointermove','pointerdown'])document.addEventListener(ev,()=>{if(document.body.classList.contains('show'))peek()});
+document.addEventListener('keydown',e=>{
+  if(!document.body.classList.contains('show'))return;
+  if(e.key==='Escape'){setShow(false);return}
+  const k=+e.key;
+  if(k>=1&&k<=LINES.length){const l=LINES[k-1];ai=k;speak(l.s,l.t,l.a)}
+  else if(e.key===' '){e.preventDefault();$('auto').click()}
+  else if(e.key==='m'||e.key==='M')setMusic(!musicOn);
+  else if(e.key==='r'||e.key==='R'){const o=['off','one','all','shuffle'];$('motRep').value=o[(o.indexOf(motRep)+1)%4];$('motRep').onchange()}
+  else if(e.key==='a'||e.key==='A')setAnim(ANIMS[(ANIMS.findIndex(x=>x[0]===animSel)+1)%ANIMS.length][0]);
+  else peek();
+});
+document.addEventListener('pointerdown',firstTouch,true);
+document.addEventListener('keydown',firstTouch,true);
+/* ---------- 動きのリピート ---------- */
+const MOTS=ANIMS.filter(x=>x[0]!=='auto').map(x=>x[0]);
+let motRep='one',motT=null,motI=0;
+try{const r=localStorage.getItem('soujiMotRep');if(r)motRep=r;const t=localStorage.getItem('soujiMotSec');if(t)$('motSec').value=t}catch(e){}
+$('motRep').value=motRep;
+function drawNowMot(){
+  const n=ANIMS.find(x=>x[0]===stage.dataset.anim);
+  $('motNow').textContent=motRep==='off'?'':'今の動き：'+(n?n[1]:'');
+}
+function stepMot(){
+  if(motRep==='all')motI=(motI+1)%MOTS.length;
+  else{let n;do{n=Math.floor(Math.random()*MOTS.length)}while(n===motI&&MOTS.length>1);motI=n}
+  stage.dataset.anim=MOTS[motI];drawNowMot();
+}
+function applyRep(){
+  clearInterval(motT);
+  if(motRep!=='off')stage.classList.add('act');else if(!flap)stage.classList.remove('act');
+  const cyc=motRep==='all'||motRep==='shuffle';
+  $('motSec').disabled=!cyc;
+  if(cyc){motI=Math.max(0,MOTS.indexOf(stage.dataset.anim));motT=setInterval(stepMot,+$('motSec').value*1000)}
+  drawNowMot();
+}
+$('motRep').onchange=()=>{motRep=$('motRep').value;try{localStorage.setItem('soujiMotRep',motRep)}catch(e){}applyRep()};
+$('motSec').onchange=()=>{try{localStorage.setItem('soujiMotSec',$('motSec').value)}catch(e){}applyRep()};
+applyRep();
+}
+</script>
+</body>
+</html>

@@ -35,5 +35,7 @@
 | `excel-kansu/index.html` | Excel関数 段階学習ドリル。公開ページ：https://toyoda-ikuhiro.github.io/digital-signage/excel-kansu/ |
 | `scratch/index.html` | はじめてのプログラミング ― Scratchで学ぶ。公開ページ：https://toyoda-ikuhiro.github.io/digital-signage/scratch/ |
 | `eibunpo-ko2/index.html` | 高2英文法 難易度別問題集（準動詞・関係詞・仮定法＋入試頻出）。公開ページ：https://toyoda-ikuhiro.github.io/digital-signage/eibunpo-ko2/ |
+| `souji-avatar/index.html` | 清掃中アバター（1人がしゃべって注意を呼びかける掃除中の看板）。公開ページ：https://toyoda-ikuhiro.github.io/digital-signage/souji-avatar/ |
+| `souji-avatar-2nin/index.html` | 清掃中アバター 2人版（2人のかけ合いで注意を呼びかける）。公開ページ：https://toyoda-ikuhiro.github.io/digital-signage/souji-avatar-2nin/ |
 
 デザインの作り直しには Adobe Illustrator・InDesign・InCopy と Node.js（Mac）が必要です。ソフトを使うだけなら要りません。
