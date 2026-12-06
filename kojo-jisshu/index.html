@@ -1,0 +1,1039 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>トヨタ生産方式 工場実習シミュレーター</title>
+<!-- 書体：Adobe Fonts「Zen Maru Gothic」（kit atj1fde）。Adobe Fonts を読めない画面では、同じ書体を Google Fonts から読む -->
+<link rel="stylesheet" href="https://use.typekit.net/atj1fde.css">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic:wght@500;700;900&display=swap">
+<style>
+/* レイアウト方針：工場の床（緑の通路・黄色の安全線）を下地に、工場をえらび、工程カードを左から右へ流す */
+:root{
+  color-scheme:light;
+  --floor:#e9efec; --card:#ffffff; --ink:#1d2b33; --sub:#52646e; --line:#c9d4d0;
+  --navy:#1f3a4d; --yellow:#f5b800; --green:#1f8a5b; --red:#d9382b; --blue:#2b6aa5; --steel:#8a97a0;
+  --good:#16a34a; --warn:#ea580c; --bad:#dc2626; --fac:#d9382b;
+  --f-body:"zen-maru-gothic","Zen Maru Gothic","Hiragino Maru Gothic ProN","BIZ UDPGothic","Yu Gothic",sans-serif;
+  --r:14px;
+}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{background:var(--floor);color:var(--ink);font-family:var(--f-body);font-weight:500;font-size:17px;line-height:1.7;font-variant-numeric:tabular-nums}
+h1,h2,h3{font-weight:900;line-height:1.3;margin:0;text-wrap:balance}
+p{margin:0}
+a{color:var(--blue)}
+button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+svg{max-width:100%;height:auto;display:block}
+.tape{height:10px;background:repeating-linear-gradient(-45deg,var(--yellow) 0 14px,#1d2b33 14px 28px)}
+.top{background:var(--navy);color:#fff;border-bottom:6px solid var(--fac)}
+.top-in{max-width:1000px;margin:0 auto;padding:12px 16px;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.top h1{font-size:1.2rem;flex:1 1 auto}
+.top h1 small{display:block;font-size:.72rem;font-weight:500;opacity:.8;letter-spacing:.08em}
+.top a{color:#fff;text-decoration:none;border:2px solid rgba(255,255,255,.5);border-radius:999px;padding:4px 14px;font-weight:700;font-size:.9rem}
+.top a:hover{background:rgba(255,255,255,.15)}
+.top .now{display:flex;align-items:center;gap:6px;background:#fff;color:var(--ink);border-radius:999px;padding:2px 14px 2px 4px;font-weight:900;font-size:.9rem}
+main{max-width:1000px;margin:0 auto;padding:18px 16px 60px;display:flex;flex-direction:column;gap:18px}
+.card{background:var(--card);border:2px solid var(--line);border-radius:var(--r);padding:18px}
+.hero{display:grid;grid-template-columns:1fr 1.25fr;gap:18px;align-items:center}
+.hero h2{font-size:1.55rem}
+.hero p{color:var(--sub);margin-top:8px}
+.facs{display:grid;grid-template-columns:repeat(5,1fr);gap:10px}
+.fac{display:flex;flex-direction:column;align-items:center;gap:2px;background:var(--card);border:3px solid var(--line);border-radius:var(--r);padding:8px 6px 10px;text-align:center}
+.fac b{font-size:.98rem;line-height:1.3}
+.fac span{font-size:.78rem;color:var(--sub);line-height:1.35}
+.fac[aria-pressed="true"]{border-color:var(--c);box-shadow:0 0 0 3px var(--c) inset;background:#fffdf3}
+.fac:hover{border-color:var(--c)}
+.flow{display:grid;grid-template-columns:repeat(auto-fill,minmax(215px,1fr));gap:14px}
+.stn{position:relative;display:flex;flex-direction:column;gap:6px;text-decoration:none;color:var(--ink);background:var(--card);border:2px solid var(--line);border-bottom:6px solid var(--green);border-radius:var(--r);padding:14px;transition:transform .12s}
+.stn:hover{transform:translateY(-3px);border-color:var(--green)}
+.stn .no{font-weight:900;font-size:.85rem;color:#fff;background:var(--green);border-radius:999px;padding:1px 12px;align-self:flex-start}
+.stn.study{border-bottom-color:var(--yellow)} .stn.study .no{background:#8a6a00}
+.stn.rep{border-bottom-color:var(--navy)} .stn.rep .no{background:var(--navy)}
+.stn h3{font-size:1.12rem}
+.stn p{font-size:.88rem;color:var(--sub);line-height:1.5}
+.stn .pic{height:74px;display:flex;align-items:center;gap:4px}
+.stn .q{font-size:.8rem;font-weight:700;color:var(--sub)}
+.pill{font-size:.8rem;font-weight:700;border-radius:999px;padding:1px 10px;align-self:flex-start;border:2px solid var(--line);color:var(--sub)}
+.pill.ok{border-color:var(--good);color:var(--good)} .pill.mid{border-color:var(--warn);color:var(--warn)} .pill.ng{border-color:var(--bad);color:var(--bad)}
+.crumb{display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+.crumb a{font-weight:700;text-decoration:none}
+.tag{display:inline-flex;align-items:center;gap:4px;background:#fff;border:2px solid var(--fac);border-radius:999px;padding:0 12px 0 4px;font-weight:900;font-size:.9rem}
+.st-h{display:flex;align-items:center;gap:10px;margin-bottom:12px;flex-wrap:wrap}
+.st-h .no{background:var(--green);color:#fff;font-weight:900;border-radius:999px;padding:2px 14px}
+.st-h h2{font-size:1.45rem}
+.aim{background:#f6f9f7;border-left:8px solid var(--yellow);border-radius:10px;padding:14px;margin-bottom:16px}
+.how{display:grid;grid-template-columns:repeat(3,1fr) 1.15fr;gap:10px;margin-top:10px;align-items:stretch}
+.pn{margin:0;background:#fff;border:2px solid var(--line);border-radius:12px;padding:6px;display:flex;flex-direction:column;gap:4px}
+.pn figcaption{font-size:.86rem;line-height:1.45;padding:0 4px 2px}
+.pt{background:#fff;border:2px dashed var(--yellow);border-radius:12px;padding:8px 10px;display:flex;flex-direction:column;gap:6px;font-size:.9rem}
+.pt>b{font-size:.85rem;color:#8a6a00}
+.toc{display:flex;flex-wrap:wrap;gap:6px}
+.toc a{background:#fff;border:2px solid var(--line);border-radius:999px;padding:2px 12px;font-weight:700;font-size:.88rem;text-decoration:none;color:var(--ink)}
+.toc a b{color:#8a6a00;margin-right:4px}
+.ex{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:10px;margin-top:10px}
+.ex div{display:flex;gap:8px;align-items:flex-start;background:#f6f9f7;border:2px solid var(--line);border-radius:12px;padding:8px;font-size:.86rem;line-height:1.45}
+.ex b{display:block;font-size:.95rem}
+.mascot{display:flex;gap:10px;align-items:flex-end;max-width:680px;text-align:left}
+.mascot svg{flex:none}
+.bubble{position:relative;flex:1}
+.bubble::before{content:"";position:absolute;left:-12px;bottom:14px;border:7px solid transparent;border-right:7px solid #f1f4f3}
+.bubble.good::before{border-right-color:#e3f6ea}
+
+.chips{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.chip{background:#fff;border:2px solid var(--line);border-radius:999px;padding:2px 12px;font-weight:700;font-size:.9rem}
+.chip b{color:var(--green)}
+.arrow{color:var(--steel);font-weight:900}
+.btn{border:0;border-radius:12px;padding:10px 20px;font-weight:900;background:var(--navy);color:#fff;box-shadow:0 4px 0 rgba(0,0,0,.25);text-decoration:none;display:inline-block}
+.btn:active{transform:translateY(3px);box-shadow:0 1px 0 rgba(0,0,0,.25)}
+.btn.go{background:var(--green)} .btn.stop{background:var(--red)} .btn.sub{background:#fff;color:var(--navy);border:2px solid var(--navy);box-shadow:none}
+.btn.sm{padding:4px 14px;font-size:.88rem;border-radius:999px;box-shadow:none}
+.btn:disabled{opacity:.4}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.msg{min-height:2.6em;font-weight:700;padding:8px 12px;border-radius:10px;background:#f1f4f3}
+.msg.good{background:#e3f6ea;color:#0d6b33} .msg.bad{background:#fde8e6;color:#a01c12}
+.hud{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:10px}
+.hud span{background:var(--navy);color:#fff;border-radius:8px;padding:2px 12px;font-weight:700;font-size:.92rem}
+/* 5S */
+.bench{display:grid;grid-template-columns:repeat(auto-fill,minmax(112px,1fr));gap:10px;background:#d9c7a3;border:6px solid #a8895a;border-radius:12px;padding:12px;margin:10px 0}
+.item{position:relative;background:#fff;border:3px solid transparent;border-radius:10px;padding:8px 4px;display:flex;flex-direction:column;align-items:center;gap:2px;font-weight:700;font-size:.84rem;line-height:1.3}
+.item.rtag{border-color:var(--red);background:#fff1ef}
+.item.rtag::after{content:"赤札";position:absolute;top:-8px;right:-6px;background:var(--red);color:#fff;font-size:.72rem;padding:0 8px;border-radius:4px;transform:rotate(8deg)}
+.item .mk{position:absolute;left:4px;top:0;font-size:1.3rem;font-weight:900}
+.item.sel{border-color:var(--blue);background:#e8f1fa}
+.board{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;background:#3d5463;border-radius:12px;padding:14px;margin:10px 0}
+.slot{background:#eef2f4;border:3px dashed var(--steel);border-radius:10px;min-height:96px;display:flex;flex-direction:column;align-items:center;justify-content:center;font-size:.8rem;font-weight:700;color:var(--sub)}
+.slot .sil{filter:brightness(0) opacity(.22)}
+.slot.done{border-style:solid;border-color:var(--good);background:#fff}
+.floor{position:relative;height:300px;border-radius:12px;background-color:#b9c9c1;background-image:repeating-linear-gradient(90deg,transparent 0 79px,rgba(255,255,255,.35) 79px 80px),repeating-linear-gradient(0deg,transparent 0 79px,rgba(255,255,255,.35) 79px 80px);border:6px solid var(--yellow);overflow:hidden;margin:10px 0}
+.spot{position:absolute;border:0;background:none;padding:0;width:84px;height:64px;transition:opacity .35s,transform .35s}
+.spot.gone{opacity:0;transform:scale(.4);pointer-events:none}
+.shake{animation:shake .3s}
+@keyframes shake{25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+/* かんばん */
+.kb{display:grid;grid-template-columns:1fr 1.3fr 1fr;gap:10px;margin:10px 0}
+.zone{background:#f6f9f7;border:2px solid var(--line);border-radius:12px;padding:10px;display:flex;flex-direction:column;align-items:center;gap:6px;text-align:center}
+.zone h4{margin:0;font-size:.92rem;font-weight:900;background:var(--navy);color:#fff;border-radius:999px;padding:0 14px}
+.store{display:grid;grid-template-columns:repeat(4,1fr);gap:5px;width:100%}
+.bin{height:50px;border-radius:6px;border:2px dashed var(--steel);display:flex;align-items:center;justify-content:center;font-size:.68rem;color:var(--sub);line-height:1.2}
+.bin.full{background:#dfeaf5;border:2px solid #2b6aa5;color:var(--ink);font-weight:700;flex-direction:column}
+.bin.over{border-color:var(--red);background:#fde8e6}
+.bin.over.full{background:#f8c9c3;border-color:#a01c12}
+.cards{display:flex;gap:4px;flex-wrap:wrap;justify-content:center;min-height:34px}
+.kc{background:var(--yellow);border:2px solid #8a6a00;border-radius:4px;font-size:.68rem;font-weight:900;padding:2px 5px;line-height:1.2}
+.nums{display:flex;gap:6px;flex-wrap:wrap;justify-content:center}
+.nums button{width:46px;height:46px;border-radius:10px;border:3px solid var(--navy);background:#fff;font-weight:900;font-size:1.15rem}
+.nums button[aria-pressed="true"]{background:var(--yellow)}
+/* アンドン */
+.line{display:grid;grid-template-columns:auto 1fr;gap:16px;align-items:center;margin:10px 0}
+.lamp{display:flex;flex-direction:column;gap:5px;background:#33424c;border-radius:12px;padding:8px}
+.lamp i{width:44px;height:36px;border-radius:8px;background:#56646d;display:block}
+.lamp i.on.r{background:var(--red);box-shadow:0 0 16px var(--red)} .lamp i.on.y{background:var(--yellow);box-shadow:0 0 16px var(--yellow)} .lamp i.on.g{background:#2ecc71;box-shadow:0 0 16px #2ecc71}
+.belt{position:relative;height:190px;border-radius:12px;background:linear-gradient(#cfd8dc 0 62%,#55636b 62% 100%);overflow:hidden;border:2px solid var(--line)}
+.belt::after{content:"";position:absolute;left:0;right:0;bottom:8px;height:10px;background:repeating-linear-gradient(90deg,#33424c 0 16px,#7b8a93 16px 32px)}
+.gate{position:absolute;left:50%;top:6px;bottom:44px;width:190px;transform:translateX(-50%);border:4px dashed var(--yellow);border-radius:10px}
+.gate::before{content:"検査ゾーン";position:absolute;top:-2px;left:8px;font-size:.72rem;font-weight:900;color:#8a6a00;background:#fff;padding:0 6px;border-radius:4px}
+.prod{position:absolute;left:50%;top:28px;width:150px;margin-left:-75px;transition:transform .45s ease, opacity .3s}
+.prod.in{transform:translateX(-340px);opacity:0} .prod.out{transform:translateX(340px);opacity:0}
+.tbar{height:10px;background:#dfe6e3;border-radius:999px;overflow:hidden}
+.tbar i{display:block;height:100%;background:var(--green);width:100%}
+.tbar i.run{animation:drain linear forwards}
+@keyframes drain{to{width:0}}
+/* 標準作業 */
+.hw{display:grid;grid-template-columns:1fr 1.2fr;gap:14px;margin:10px 0}
+.sheet{background:#fffdf3;border:2px solid #d8cfa5;border-radius:10px;padding:10px}
+.sheet h4{margin:0 0 6px;font-weight:900;border-bottom:3px double #b9ad76;padding-bottom:2px}
+.sheet ol{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:4px}
+.sheet li{display:flex;gap:8px;align-items:center;padding:3px 6px;border-radius:8px;font-weight:700}
+.sheet li i{font-style:normal;background:var(--navy);color:#fff;border-radius:50%;width:26px;height:26px;flex:none;display:inline-flex;align-items:center;justify-content:center;font-size:.85rem}
+.sheet li.now{background:var(--yellow)} .sheet li.fin{color:var(--steel);text-decoration:line-through}
+.tray{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;background:#3d5463;border-radius:12px;padding:10px;margin-top:8px}
+.part{background:#fff;border:0;border-radius:10px;padding:6px 6px;font-weight:700;font-size:.84rem;display:flex;flex-direction:column;align-items:center;gap:2px;line-height:1.3}
+.part svg{width:64px;height:40px}
+.part:disabled{opacity:.25}
+.cyc{display:flex;gap:10px;align-items:flex-end;height:110px;border-bottom:2px solid var(--ink);position:relative;margin-top:8px;padding:0 10px}
+.cyc div{flex:1;border-radius:6px 6px 0 0;text-align:center;font-size:.8rem;font-weight:900;color:#fff;min-height:20px;line-height:1.3}
+.cyc i{position:absolute;left:0;right:0;border-top:2px dashed var(--red);font-size:.72rem;color:var(--red);text-align:right;font-style:normal}
+/* ムダさがし */
+.scene{border:2px solid var(--line);border-radius:12px;overflow:hidden;background:#fff}
+.hot{fill:transparent;cursor:pointer}
+.hot:hover{fill:rgba(245,184,0,.18)}
+.found{fill:none;stroke:var(--red);stroke-width:5;stroke-dasharray:10 6}
+.finds{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:8px;margin-top:10px;padding:0;list-style:none}
+.finds li{background:#f1f4f3;border-radius:10px;padding:6px 10px;font-size:.88rem;line-height:1.45}
+.finds li.on{background:#fde8e6} .finds b{display:block}
+.qcard{display:flex;gap:14px;align-items:center;background:#fffdf3;border:2px solid #d8cfa5;border-radius:12px;padding:14px;margin-bottom:10px}
+.qcard p{font-size:1.15rem;font-weight:900;line-height:1.55}
+.choices{display:grid;grid-template-columns:repeat(auto-fill,minmax(122px,1fr));gap:8px}
+.choices button{background:#fff;border:3px solid var(--line);border-radius:12px;padding:6px 4px;display:flex;flex-direction:column;align-items:center;font-weight:900;font-size:.9rem}
+.choices button.right{border-color:var(--good);background:#e3f6ea}
+.choices button.wrong{border-color:var(--bad);background:#fde8e6}
+.hc{width:56px;height:58px;border-radius:10px;border:0;display:inline-flex;flex-direction:column;align-items:center;justify-content:center;font-weight:900;font-size:1.3rem;line-height:1.1;color:#fff}
+.hc small{font-size:.6rem;font-weight:700}
+.hc.sm{width:30px;height:34px;font-size:1rem;border-radius:6px}
+.hs{width:64px;height:68px;border:3px dashed var(--steel);border-radius:12px;display:flex;align-items:center;justify-content:center;font-weight:900;color:var(--steel);background:#f6f9f7}
+.hs.okk{border:3px solid var(--good)} .hs.ngg{border:3px solid var(--bad);background:#fde8e6}
+.cnt{display:grid;grid-template-columns:repeat(5,46px);gap:6px;background:#dfeaf5;border:4px solid #2b6aa5;border-radius:12px;padding:10px;min-height:120px;align-content:start}
+.kcard{background:var(--yellow);border:3px solid #8a6a00;border-radius:8px;padding:8px 14px;display:flex;flex-direction:column;font-weight:700;line-height:1.5;min-width:150px}
+.kcard b.big2{font-size:1.7rem;font-weight:900;background:#fff;border-radius:4px;text-align:center}
+.lanes{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.lanes button{border:0;border-radius:12px;color:#fff;font-weight:900;font-size:1.1rem;padding:16px 6px;box-shadow:0 4px 0 rgba(0,0,0,.25)}
+.lanes button:disabled{opacity:.5}
+.pk td{vertical-align:middle} .pk .in{display:flex;align-items:center;gap:6px}
+/* まなぶ */
+.two{display:grid;grid-template-columns:1.1fr 1fr;gap:18px;align-items:center}
+.muda{display:grid;grid-template-columns:repeat(auto-fill,minmax(128px,1fr));gap:10px;margin-top:10px}
+.muda div{background:#f6f9f7;border:2px solid var(--line);border-radius:12px;padding:10px 6px;text-align:center;font-size:.82rem;line-height:1.4;color:var(--sub);display:flex;flex-direction:column;align-items:center}
+.muda b{color:var(--ink);font-size:.98rem}
+.fives{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;margin-top:10px}
+.fives div{border-radius:12px;padding:10px 6px;text-align:center;color:#fff;font-size:.82rem;line-height:1.4}
+.fives b{display:block;font-size:1.25rem;font-weight:900}
+ruby rt{font-size:.55em;font-weight:500}
+/* 結果・成績 */
+.result{text-align:center;display:flex;flex-direction:column;gap:12px;align-items:center}
+.big{font-size:3.2rem;font-weight:900;line-height:1}
+.big small{font-size:1.1rem}
+.rank{display:inline-flex;align-items:center;justify-content:center;width:86px;height:86px;border-radius:50%;background:var(--yellow);font-size:2.8rem;font-weight:900;border:5px solid var(--navy)}
+.ov{display:flex;gap:18px;align-items:center;flex-wrap:wrap}
+canvas{width:100%;max-width:720px;height:auto;display:block}
+.tw{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:.9rem} th,td{border-bottom:1px solid var(--line);padding:4px 8px;text-align:left}
+.mx td,.mx th{text-align:center;white-space:nowrap} .mx th:first-child,.mx td:first-child{text-align:left}
+.mx td.c{font-weight:900} .mx td.ok{background:#dcf3e4;color:#0d6b33} .mx td.mid{background:#fdebd9;color:#9a3a06} .mx td.ng{background:#fde2df;color:#a01c12} .mx td.no{color:var(--steel)}
+.mx tr.cur{outline:3px solid var(--fac);outline-offset:-3px}
+.adv{display:flex;flex-direction:column;gap:8px;padding:0;margin:8px 0 0;list-style:none}
+.adv li{background:#f6f9f7;border-left:6px solid var(--green);border-radius:8px;padding:8px 12px}
+.muted{color:var(--sub);font-size:.88rem}
+h3.sec{font-size:1.1rem;margin:4px 0 8px;padding-left:10px;border-left:8px solid var(--yellow)}
+@media (max-width:820px){.facs{grid-template-columns:repeat(3,1fr)}}
+@media (max-width:820px){.how{grid-template-columns:1fr 1fr}}
+@media (max-width:720px){.hero,.two,.hw{grid-template-columns:1fr}.kb{grid-template-columns:1fr}.board{grid-template-columns:repeat(2,1fr)}.fives{grid-template-columns:repeat(2,1fr)}.facs{grid-template-columns:repeat(2,1fr)}body{font-size:16px}}
+@media (prefers-reduced-motion:reduce){.prod,.stn,.spot{transition:none}.shake{animation:none}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="worker" viewBox="0 0 60 100">
+    <rect x="20" y="66" width="8" height="30" rx="3" fill="#2c3e50"/><rect x="32" y="66" width="8" height="30" rx="3" fill="#2c3e50"/>
+    <rect x="6" y="38" width="9" height="27" rx="4" fill="#2b6aa5"/><rect x="45" y="38" width="9" height="27" rx="4" fill="#2b6aa5"/>
+    <rect x="14" y="36" width="32" height="34" rx="8" fill="#3b82c4"/><rect x="26" y="36" width="8" height="34" fill="#f5b800" opacity=".9"/>
+    <circle cx="30" cy="25" r="11" fill="#f2c9a0"/><circle cx="26" cy="27" r="1.4" fill="#1d2b33"/><circle cx="34" cy="27" r="1.4" fill="#1d2b33"/>
+    <path d="M17 22a13 13 0 0 1 26 0z" fill="#f5b800"/><rect x="14" y="20.5" width="32" height="3.5" rx="1.5" fill="#d99f00"/>
+  </symbol>
+</svg>
+<div class="tape"></div>
+<header class="top"><div class="top-in">
+  <h1><small>TOYOTA PRODUCTION SYSTEM　実技トレーニング</small>トヨタ生産方式 工場実習シミュレーター</h1>
+  <span class="now" id="nowFac"></span>
+  <a href="#home">工場マップ</a><a href="#seiseki">成績表</a>
+</div></header>
+<main id="app"></main>
+<script>
+"use strict";
+/* ---------- 共通 ---------- */
+const app=document.getElementById('app');
+const KEY='tpsJisshuSimV2';
+let state=null;
+try{state=JSON.parse(localStorage.getItem(KEY)||'null');}catch(e){}
+if(!state||!state.res){
+  state={fac:'car',res:{},hist:{}};
+  try{const old=JSON.parse(localStorage.getItem('tpsJisshuSimV1')||'null');      /* 前の版の記録は自動車工場として引きつぐ */
+    if(old&&old.res&&Object.keys(old.res).length){state.res.car={};state.hist.car=[];}}catch(e){}
+}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(state));}catch(e){}}
+let T=[];
+function later(f,ms){const id=setTimeout(f,ms);T.push(()=>clearTimeout(id));return id;}
+function every(f,ms){const id=setInterval(f,ms);T.push(()=>clearInterval(id));return id;}
+function clearTimers(){T.forEach(f=>f());T=[];}
+const $=(q,r)=>(r||document).querySelector(q), $$=(q,r)=>[...(r||document).querySelectorAll(q)];
+const shuffle=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;};
+const rnd=n=>Math.floor(Math.random()*n);
+const now=()=>Date.now()/1000;
+
+/* ---------- イラスト部品（48×48） ---------- */
+const ICON={
+ driver:'<rect x="6" y="19" width="16" height="10" rx="4" fill="#d9382b"/><rect x="22" y="22" width="18" height="4" fill="#8a97a0"/><rect x="40" y="21" width="3" height="6" fill="#5b6770"/>',
+ spanner:'<path d="M13 35 33 15" stroke="#8a97a0" stroke-width="6" stroke-linecap="round"/><circle cx="36" cy="12" r="7" fill="none" stroke="#8a97a0" stroke-width="5"/><circle cx="11" cy="37" r="5" fill="#8a97a0"/>',
+ glove:'<path d="M15 43V25l-6-6 3-3 5 4V9h4v10h2V6h4v13h2V9h4v11h2v-6h4v15c0 9-4 14-11 14z" fill="#fff" stroke="#5b6770" stroke-width="2" stroke-linejoin="round"/>',
+ ruler:'<rect x="4" y="18" width="40" height="12" rx="2" fill="#f5b800" stroke="#8a6a00" stroke-width="1.5"/><path d="M10 18v5M16 18v7M22 18v5M28 18v7M34 18v5M40 18v7" stroke="#8a6a00" stroke-width="1.5"/>',
+ hammer:'<rect x="21" y="16" width="5" height="28" rx="2" fill="#b07a3c"/><rect x="10" y="6" width="28" height="12" rx="3" fill="#5b6770"/>',
+ box:'<path d="M6 18h36l-4 22H10z" fill="#3b82c4"/><rect x="4" y="14" width="40" height="6" rx="2" fill="#2b6aa5"/><circle cx="18" cy="29" r="3" fill="#fff"/><circle cx="29" cy="31" r="3" fill="#fff"/>',
+ sheet:'<rect x="10" y="5" width="28" height="38" rx="3" fill="#fff" stroke="#5b6770" stroke-width="2"/><path d="M15 14h18M15 21h18M15 28h12" stroke="#8a97a0" stroke-width="2.5"/><path d="M26 35l3 3 6-7" stroke="#1f8a5b" stroke-width="3" fill="none"/>',
+ pliers:'<path d="M12 42l10-16M36 42 26 26" stroke="#d9382b" stroke-width="6" stroke-linecap="round"/><path d="M21 27l1-21h4l1 21z" fill="#8a97a0"/><circle cx="24" cy="26" r="4" fill="#5b6770"/>',
+ rollingpin:'<rect x="12" y="18" width="24" height="12" rx="5" fill="#dba463"/><rect x="2" y="21" width="11" height="6" rx="3" fill="#b07a3c"/><rect x="35" y="21" width="11" height="6" rx="3" fill="#b07a3c"/>',
+ scale:'<rect x="8" y="26" width="32" height="16" rx="3" fill="#b9c2c8" stroke="#5b6770" stroke-width="2"/><rect x="14" y="31" width="20" height="7" rx="1" fill="#cfe8d8"/><path d="M6 21h36" stroke="#5b6770" stroke-width="4" stroke-linecap="round"/><rect x="20" y="21" width="8" height="5" fill="#5b6770"/>',
+ mitt:'<path d="M14 40V18a10 10 0 0 1 20 0v22z" fill="#d9382b"/><path d="M33 25l6-4a3 3 0 0 1 3 5l-9 7z" fill="#d9382b"/><rect x="12" y="36" width="24" height="7" rx="2" fill="#fff" stroke="#a01c12" stroke-width="1.5"/>',
+ tray:'<rect x="4" y="24" width="40" height="9" rx="2" fill="#8a97a0" stroke="#5b6770" stroke-width="2"/><circle cx="13" cy="20" r="5" fill="#dba463"/><circle cx="24" cy="20" r="5" fill="#dba463"/><circle cx="35" cy="20" r="5" fill="#dba463"/>',
+ brush:'<rect x="21" y="4" width="6" height="22" rx="2" fill="#b07a3c"/><rect x="17" y="24" width="14" height="6" fill="#8a97a0"/><path d="M17 30h14l2 14H15z" fill="#f5d27a"/>',
+ thermometer:'<rect x="21" y="5" width="6" height="30" rx="3" fill="#fff" stroke="#5b6770" stroke-width="2"/><rect x="23" y="16" width="2" height="20" fill="#d9382b"/><circle cx="24" cy="38" r="6" fill="#d9382b"/>',
+ tongs:'<path d="M15 7l6 35M33 7l-6 35" stroke="#8a97a0" stroke-width="4" stroke-linecap="round"/><path d="M15 7h18" stroke="#5b6770" stroke-width="5" stroke-linecap="round"/>',
+ tweezers:'<path d="M22 4 16 44M26 4l6 40" stroke="#8a97a0" stroke-width="3.5" stroke-linecap="round"/><path d="M20 4h8" stroke="#5b6770" stroke-width="5" stroke-linecap="round"/>',
+ solder:'<rect x="4" y="20" width="20" height="9" rx="4" fill="#2b6aa5"/><rect x="24" y="22" width="12" height="5" fill="#8a97a0"/><path d="M36 22l9 2.5-9 2.5z" fill="#5b6770"/><path d="M5 26c-3 6 2 12 8 14" stroke="#333" stroke-width="2.5" fill="none"/>',
+ magnifier:'<circle cx="20" cy="20" r="12" fill="#bfe3f5" stroke="#5b6770" stroke-width="4"/><path d="M29 29l12 12" stroke="#1d2b33" stroke-width="6" stroke-linecap="round"/>',
+ tester:'<rect x="12" y="4" width="24" height="34" rx="4" fill="#f5b800" stroke="#8a6a00" stroke-width="2"/><rect x="16" y="8" width="16" height="9" fill="#cfe8d8"/><circle cx="24" cy="27" r="5" fill="#5b6770"/><path d="M17 38l-6 7" stroke="#d9382b" stroke-width="3"/><path d="M31 38l6 7" stroke="#1d2b33" stroke-width="3"/>',
+ scanner:'<path d="M6 10h30a4 4 0 0 1 4 4v6H19l-5 22H6l4-22H6z" fill="#33424c"/><path d="M40 12l6-3v15l-6-3z" fill="#d9382b"/>',
+ cutter:'<rect x="4" y="20" width="30" height="10" rx="3" fill="#f5b800" stroke="#8a6a00" stroke-width="2"/><path d="M34 21h10l-10 8z" fill="#b9c2c8" stroke="#5b6770" stroke-width="1.5"/><rect x="12" y="17" width="6" height="4" fill="#5b6770"/>',
+ tape:'<circle cx="22" cy="24" r="17" fill="#c98b4a"/><circle cx="22" cy="24" r="8" fill="#fff" stroke="#8a5a26" stroke-width="2"/><path d="M36 33l9 6" stroke="#c98b4a" stroke-width="8"/>',
+ label:'<rect x="6" y="12" width="36" height="24" rx="3" fill="#fff" stroke="#5b6770" stroke-width="2"/><path d="M11 17v14M14 17v14M18 17v14M20 17v14M24 17v14M28 17v14M30 17v14M34 17v14M37 17v14" stroke="#1d2b33" stroke-width="1.8"/>',
+ cart:'<rect x="6" y="28" width="32" height="6" fill="#2b6aa5"/><path d="M38 31V10" stroke="#5b6770" stroke-width="4"/><circle cx="12" cy="40" r="4.5" fill="#1d2b33"/><circle cx="32" cy="40" r="4.5" fill="#1d2b33"/><rect x="10" y="15" width="18" height="13" fill="#c98b4a"/>',
+ pen:'<path d="M10 40 34 8l6 4-24 32-8 2z" fill="#2b6aa5"/><path d="M8 46l2-6 6 4z" fill="#1d2b33"/>',
+ stapler:'<path d="M6 30h34a4 4 0 0 1 0 8H6z" fill="#5b6770"/><path d="M6 28l30-8a5 5 0 0 1 6 5v3H6z" fill="#d9382b"/>',
+ scissors:'<circle cx="14" cy="36" r="6" fill="none" stroke="#d9382b" stroke-width="4"/><circle cx="34" cy="36" r="6" fill="none" stroke="#d9382b" stroke-width="4"/><path d="M17 31 32 6M31 31 16 6" stroke="#8a97a0" stroke-width="4" stroke-linecap="round"/>',
+ stamp:'<rect x="18" y="4" width="12" height="22" rx="6" fill="#b07a3c"/><rect x="12" y="26" width="24" height="8" rx="2" fill="#5b6770"/><rect x="10" y="38" width="28" height="6" rx="1" fill="#d9382b" opacity=".85"/>',
+ calculator:'<rect x="10" y="4" width="28" height="40" rx="4" fill="#33424c"/><rect x="14" y="8" width="20" height="9" fill="#cfe8d8"/><g fill="#b9c2c8"><rect x="14" y="21" width="5" height="5"/><rect x="21.5" y="21" width="5" height="5"/><rect x="29" y="21" width="5" height="5"/><rect x="14" y="29" width="5" height="5"/><rect x="21.5" y="29" width="5" height="5"/><rect x="29" y="29" width="5" height="5"/><rect x="14" y="37" width="5" height="4"/><rect x="21.5" y="37" width="5" height="4"/></g><rect x="29" y="37" width="5" height="4" fill="#f5b800"/>',
+ clip:'<path d="M18 40V12a6 6 0 0 1 12 0v24a3 3 0 0 1-6 0V14" fill="none" stroke="#8a97a0" stroke-width="3.5" stroke-linecap="round"/>',
+ envelope:'<rect x="5" y="12" width="38" height="26" rx="2" fill="#fff" stroke="#5b6770" stroke-width="2"/><path d="M5 13l19 14 19-14" fill="none" stroke="#5b6770" stroke-width="2"/>',
+ mop:'<rect x="22" y="2" width="4" height="30" fill="#b07a3c"/><path d="M12 32h24l4 12H8z" fill="#8fd0f0"/><path d="M12 38v6M18 38v6M24 38v6M30 38v6M36 38v6" stroke="#5b8aa5" stroke-width="2"/>',
+ eye:'<path d="M4 24q20-18 40 0q-20 18-40 0z" fill="#fff" stroke="#1d2b33" stroke-width="3"/><circle cx="24" cy="24" r="7" fill="#2b6aa5"/><circle cx="24" cy="24" r="3" fill="#1d2b33"/>',
+ /* いらない物 */
+ can:'<path d="M14 10h20l-3 14 3 16H14l3-16z" fill="#b9c2c8" stroke="#5b6770" stroke-width="2"/><ellipse cx="24" cy="10" rx="10" ry="3" fill="#8a97a0"/>',
+ broken:'<rect x="6" y="19" width="16" height="10" rx="4" fill="#9b7b74"/><path d="M22 24h6l2-6 3 10 2-5" stroke="#8a97a0" stroke-width="3.5" fill="none"/>',
+ paper:'<rect x="7" y="12" width="34" height="26" rx="2" fill="#e6e2d3" stroke="#8c8672" stroke-width="2"/><path d="M12 19h14M12 25h24M12 31h24" stroke="#8c8672" stroke-width="2.5"/><rect x="29" y="16" width="8" height="6" fill="#b9b39c"/>',
+ snack:'<path d="M12 10l4 3 4-3 4 3 4-3 4 3 4-3v30l-4-3-4 3-4-3-4 3-4-3-4 3z" fill="#f28a3c" stroke="#b3561a" stroke-width="2"/><circle cx="24" cy="25" r="6" fill="#ffe08a"/>',
+ screw:'<rect x="14" y="8" width="20" height="7" rx="2" fill="#9a5b2e"/><path d="M21 15h6v22l-3 5-3-5z" fill="#b5713d"/><path d="M21 21h6M21 27h6M21 33h6" stroke="#6b3a17" stroke-width="2"/>',
+ cord:'<path d="M6 34c8-14 12 8 18-6" stroke="#333" stroke-width="3.5" fill="none"/><path d="M29 22c5-8 8 2 11-5" stroke="#333" stroke-width="3.5" fill="none" stroke-dasharray="3 3"/><rect x="38" y="7" width="7" height="9" rx="1.5" fill="#5b6770"/>',
+ umbrella:'<path d="M4 24a20 18 0 0 1 40 0z" fill="#2b6aa5"/><path d="M24 24v14a4 4 0 0 1-8 0" stroke="#5b6770" stroke-width="3" fill="none"/>',
+ calendar:'<rect x="8" y="8" width="32" height="34" rx="2" fill="#e6e2d3" stroke="#8c8672" stroke-width="2"/><rect x="8" y="8" width="32" height="9" fill="#b9b39c"/><path d="M14 24h6M24 24h6M14 31h6M24 31h6M14 37h6" stroke="#8c8672" stroke-width="2.5"/>',
+ crumple:'<path d="M12 18l8-6 10 3 7 8-2 10-9 6-10-2-6-9z" fill="#e6e2d3" stroke="#8c8672" stroke-width="2"/><path d="M18 20l7 5 6-4M20 31l6-6 5 8" stroke="#8c8672" stroke-width="1.8" fill="none"/>',
+ battery:'<rect x="8" y="16" width="28" height="16" rx="2" fill="#5b6770"/><rect x="36" y="21" width="4" height="6" fill="#5b6770"/><rect x="10" y="18" width="5" height="12" fill="#d9382b"/>',
+ bottle:'<path d="M20 8h8v4l4 6v24a2 2 0 0 1-2 2H18a2 2 0 0 1-2-2V18l4-6z" fill="#d9eef7" stroke="#5b8aa5" stroke-width="2"/><rect x="20" y="4" width="8" height="5" fill="#2b6aa5"/>',
+ cup:'<path d="M10 14h24l-3 26H13z" fill="#fff" stroke="#5b6770" stroke-width="2"/><path d="M34 20h4a4 4 0 0 1 0 10h-5" stroke="#5b6770" stroke-width="2.5" fill="none"/><path d="M18 14l3 8-4 6 4 8" stroke="#d9382b" stroke-width="2" fill="none"/>',
+ /* 製品 */
+ car:'<path d="M3 33v-7l6-2 6-8h17l7 8 6 2v7z" fill="#d9382b"/><path d="M18 23l3-5h4v5zM28 18h3l5 5h-8z" fill="#bfe3f5"/><circle cx="14" cy="34" r="5" fill="#1d2b33"/><circle cx="35" cy="34" r="5" fill="#1d2b33"/>',
+ bread:'<path d="M6 34c0-13 8-20 18-20s18 7 18 20v4H6z" fill="#d9993f"/><path d="M15 24l3 6M23 20l2 7M32 21l-1 7" stroke="#a8641e" stroke-width="2.5" stroke-linecap="round"/>',
+ chip:'<rect x="12" y="12" width="24" height="24" rx="2" fill="#33424c"/><path d="M17 12V6M24 12V6M31 12V6M17 42v-6M24 42v-6M31 42v-6M12 17H6M12 24H6M12 31H6M42 17h-6M42 24h-6M42 31h-6" stroke="#8a97a0" stroke-width="2.5"/><path d="M16 20l4-5 4 5z" fill="#fff"/>',
+ parcel:'<path d="M6 16 24 8l18 8v22l-18 8-18-8z" fill="#c98b4a"/><path d="M6 16l18 8 18-8M24 24v22" stroke="#8a5a26" stroke-width="2" fill="none"/><path d="M15 12l18 8v6" stroke="#f5d27a" stroke-width="4" fill="none"/>',
+ /* 7つのムダ */
+ m1:'<rect x="5" y="28" width="17" height="14" fill="#c98b4a"/><rect x="24" y="28" width="17" height="14" fill="#c98b4a"/><rect x="14" y="13" width="17" height="14" fill="#dba463"/><path d="M38 6v12M32 12h12" stroke="#d9382b" stroke-width="4"/>',
+ m2:'<circle cx="24" cy="24" r="17" fill="#fff" stroke="#5b6770" stroke-width="4"/><path d="M24 13v11l8 5" stroke="#d9382b" stroke-width="4" fill="none" stroke-linecap="round"/>',
+ m3:'<rect x="6" y="14" width="27" height="17" fill="#3b82c4"/><path d="M33 31V10h9" stroke="#5b6770" stroke-width="4" fill="none"/><circle cx="12" cy="38" r="4.5" fill="#1d2b33"/><circle cx="28" cy="38" r="4.5" fill="#1d2b33"/>',
+ m4:'<circle cx="24" cy="24" r="13" fill="none" stroke="#5b6770" stroke-width="8" stroke-dasharray="6 4.2"/><circle cx="24" cy="24" r="5" fill="#f5b800"/>',
+ m5:'<path d="M6 6v38M42 6v38M6 18h36M6 31h36M6 44h36" stroke="#5b6770" stroke-width="3"/><rect x="10" y="8" width="9" height="9" fill="#c98b4a"/><rect x="21" y="8" width="9" height="9" fill="#c98b4a"/><rect x="10" y="21" width="9" height="9" fill="#dba463"/><rect x="21" y="21" width="9" height="9" fill="#dba463"/><rect x="31" y="21" width="9" height="9" fill="#c98b4a"/><rect x="14" y="34" width="9" height="9" fill="#c98b4a"/>',
+ m6:'<path d="M8 38 18 12l8 20 8-20 7 16" stroke="#d9382b" stroke-width="3.5" fill="none" stroke-dasharray="5 3"/><circle cx="8" cy="39" r="4.5" fill="#1d2b33"/>',
+ m7:'<rect x="8" y="12" width="32" height="26" rx="3" fill="#b9c2c8"/><path d="M16 18l16 14M32 18 16 32" stroke="#d9382b" stroke-width="5" stroke-linecap="round"/>'
+};
+const NAME={driver:'ドライバー',spanner:'スパナ',glove:'軍手',ruler:'ものさし',hammer:'ハンマー',box:'部品箱',sheet:'作業手順書',pliers:'ペンチ',rollingpin:'めん棒',scale:'はかり',mitt:'ミトン',tray:'天板',brush:'はけ',thermometer:'温度計',tongs:'トング',tweezers:'ピンセット',solder:'はんだごて',magnifier:'ルーペ',tester:'テスター',scanner:'スキャナー',cutter:'カッター',tape:'ガムテープ',label:'バーコードラベル',cart:'台車',pen:'ボールペン',stapler:'ホッチキス',scissors:'はさみ',stamp:'はんこ',calculator:'電卓',clip:'クリップ',envelope:'封筒',
+ can:'空きかん',broken:'折れた工具',paper:'古い新聞',snack:'おかしの袋',screw:'さびたネジ',cord:'切れたコード',umbrella:'わすれ物のかさ',calendar:'去年のカレンダー',crumple:'紙くず',battery:'使いきった電池',bottle:'空のペットボトル',cup:'割れたカップ'};
+const JUNK=['can','broken','paper','snack','screw','cord','umbrella','calendar','crumple','battery','bottle','cup'];
+const ic=(k,s,c)=>`<svg viewBox="0 0 48 48" width="${s||48}" height="${s||48}" class="${c||''}" aria-hidden="true">${ICON[k]}</svg>`;
+const worker=(w)=>`<svg viewBox="0 0 60 100" width="${w||40}" aria-hidden="true"><use href="#worker"/></svg>`;
+const sub=(k,x,y,s)=>`<svg x="${x}" y="${y}" width="${s}" height="${s}" viewBox="0 0 48 48">${ICON[k]}</svg>`;
+
+/* ---------- 工場の定義 ---------- */
+const FAC=[
+ {id:'car',name:'自動車工場',prod:'car',c:'#d9382b',what:'車を組み立てる',
+  need:['driver','spanner','pliers','hammer','ruler','glove','box','sheet'],tools:['driver','spanner','pliers','hammer','ruler','glove'],
+  kb:{pre:'部品工程',post:'組立ライン',item:'ドア',unit:'枚',ord:'台',cust:'お客様'},
+  check:'ボルト4本・キズなし・ラベルまっすぐ',defects:['bolt','scratch','label']},
+ {id:'bread',name:'パン工場',prod:'bread',c:'#d9993f',what:'パンやサンドイッチをつくる',
+  need:['rollingpin','scale','mitt','tray','brush','thermometer','tongs','sheet'],tools:['rollingpin','scale','mitt','brush','thermometer','tongs'],
+  kb:{pre:'生地づくり',post:'焼き工程',item:'パン生地',unit:'こ',ord:'こ',cust:'パン屋さん'},
+  check:'きつね色・形がまるい・ゴミがない',defects:['burn','flat','dirt']},
+ {id:'denshi',name:'電子部品工場',prod:'chip',c:'#1f8a5b',what:'電子回路の基板をつくる',
+  need:['tweezers','solder','magnifier','tester','pliers','driver','box','sheet'],tools:['tweezers','solder','magnifier','tester','pliers','driver'],
+  kb:{pre:'基板づくり',post:'組み込み',item:'基板',unit:'枚',ord:'台',cust:'家電メーカー'},
+  check:'部品4つ・はんだがくっついていない・▲が上むき',defects:['miss','bridge','rev']},
+ {id:'butsuryu',name:'物流センター',prod:'parcel',c:'#2b6aa5',what:'商品をえらび、箱づめして出荷する',
+  need:['scanner','cutter','tape','label','cart','glove','pen','sheet'],tools:['scanner','cutter','tape','pen','glove','cart'],
+  kb:{pre:'ピッキング',post:'出荷場',item:'商品',unit:'こ',ord:'件',cust:'お店'},
+  check:'テープ・送り状ラベルがある・箱がつぶれていない',defects:['notape','nolabel','crush']},
+ {id:'jimu',name:'事務センター',prod:'envelope',c:'#7a5bb5',what:'書類を封筒に入れて発送する',
+  need:['stapler','scissors','stamp','calculator','pen','clip','envelope','sheet'],tools:['stapler','scissors','stamp','calculator','pen','ruler'],
+  kb:{pre:'封入作業',post:'発送係',item:'封筒',unit:'通',ord:'件',cust:'取引先'},
+  check:'切手・宛名ラベルまっすぐ・封がしてある',defects:['nostamp','tilt','open']}
+];
+const fac=()=>FAC.find(f=>f.id===state.fac)||FAC[0];
+function bld(f,w){return `<svg viewBox="0 0 120 84" width="${w}" aria-hidden="true"><rect y="76" width="120" height="8" fill="#7fbf9b"/><rect x="92" y="4" width="10" height="28" fill="#8a97a0"/><path d="M8 34l20-16v16l20-16v16l20-16v16l20-16v16l20-16v16z" fill="${f.c}"/><rect x="8" y="34" width="104" height="42" fill="#fff" stroke="#5b6770" stroke-width="2"/><rect x="16" y="42" width="18" height="12" fill="#bfe3f5"/><rect x="86" y="42" width="18" height="12" fill="#bfe3f5"/><rect x="52" y="62" width="16" height="14" fill="#5b6770"/>${sub(f.prod,46,36,28)}</svg>`;}
+const facTag=f=>`<span class="tag" style="border-color:${f.c}">${ic(f.prod,26)}${f.name}</span>`;
+
+/* ---------- 実習の定義・成績計算 ---------- */
+const ST=[
+ {id:'s5',no:'実習1',name:'5S　整理・整頓・清掃',desc:'いらない物に赤札をはり、工具をもどし、ゆかをそうじする。',total:20,fast:60,slow:200,pic:f=>ic(f.tools[0],44)+ic(f.tools[1],44)+ic(f.tools[2],44),
+  adv:()=>'赤札は「いま使うか」で決めます。まよったら、手順書に出てくる物だけを残しましょう。'},
+ {id:'kanban',no:'実習2',name:'かんばん方式',desc:'かんばんの枚数だけつくり、つくりすぎと欠品をふせぐ。',total:10,fast:40,slow:150,pic:f=>'<span class="kc">かんばん</span><span class="kc">かんばん</span>'+ic(f.prod,44),
+  adv:()=>'つくる数は、もどってきた かんばんの枚数と同じです。多くても少なくてもムダになります。'},
+ {id:'andon',no:'実習3',name:'アンドン　異常で止める',desc:'不良を見つけたら ひもを引いてラインを止める。',total:16,fast:35,slow:90,pic:()=>'<span class="lamp" style="flex-direction:row;padding:5px"><i class="on r" style="width:20px;height:26px"></i><i class="on y" style="width:20px;height:26px"></i><i class="on g" style="width:20px;height:26px"></i></span>'+ic('m7',44),
+  adv:f=>`「${f.check}」の順に、毎回同じ順番で見ると見落としがへります。`},
+ {id:'hyojun',no:'実習4',name:'標準作業',desc:'手順書どおりの順番で、タクトタイム内に3つ仕上げる。',total:21,fast:45,slow:120,pic:()=>ic('sheet',44)+ic('m2',44),
+  adv:()=>'部品をおす前に、手順書の番号を声に出してたしかめましょう。'},
+ {id:'muda',no:'実習5',name:'ムダさがし',desc:'工場の絵から5つのムダを見つけ、10問のムダ判定をする。',total:15,fast:60,slow:200,pic:()=>ic('m1',44)+ic('m6',44)+ic('m5',44),
+  adv:()=>'7つのムダの名前と意味をおぼえると、判定が速く正確になります。「まなぶ」の図解をもう一度見ましょう。'},
+ {id:'pick',no:'実習6',name:'ピッキング',desc:'リストを見て、必要な物を必要な数だけ たなから取る。',total:15,fast:60,slow:200,pic:f=>ic('cart',44)+ic('sheet',44)+ic(f.need[0],44),
+  adv:()=>'リストを上から1行ずつ見て、取ったら箱の中の数を声に出してたしかめましょう。'},
+ {id:'kensu',no:'実習7',name:'検数',desc:'箱の中の数をかぞえて、決まった数（収容数）とくらべる。',total:10,fast:40,slow:120,pic:f=>ic(f.prod,40)+ic(f.prod,40)+ic('eye',44),
+  adv:()=>'5こずつの列で数えると速く正確です。「5、10、あと2で12」のように数えましょう。'},
+ {id:'shiwake',no:'実習8',name:'仕分け',desc:'かんばんの品番を見て、正しいラインへ送る。',total:12,fast:40,slow:120,pic:()=>ic('label',44)+ic('m3',44),
+  adv:()=>'品番のさいしょの文字（A・B・C）だけを見て、行き先表とてらし合わせましょう。'},
+ {id:'heijun',no:'実習9',name:'平準化',desc:'同じ物をまとめず、種類をまぜて平均してつくる順番を決める。',total:18,fast:45,slow:150,pic:()=>'<span class="hc sm" style="background:#d9382b">A</span><span class="hc sm" style="background:#2b6aa5">B</span><span class="hc sm" style="background:#d9382b">A</span><span class="hc sm" style="background:#b8860b">C</span>',
+  adv:()=>'いちばん数の多い種類を、1つおきに先に置くと、うまくならせます。'},
+ {id:'anzen',no:'実習10',name:'安全確認',desc:'作業の場面を読んで、安全か危険かを見分ける。',total:10,fast:40,slow:120,pic:()=>ic('glove',44)+ic('eye',44),
+  adv:()=>'「止まる・見る・知らせる」が安全の基本です。まよったら、作業を止めてリーダーに聞きましょう。'}
+];
+const stOf=id=>ST.find(s=>s.id===id);
+const QTOTAL=ST.reduce((a,s)=>a+s.total,0);
+const RANKS=[
+ {min:90,r:'S',cm:'すばらしい完成度です。正しさ・ミスの少なさ・速さがそろっています。'},
+ {min:75,r:'A',cm:'合格ラインを大きくこえています。のこりのミスをなくせばSが見えます。'},
+ {min:60,r:'B',cm:'力がついてきました。ミスの多い実習をもう一度やって正確さを上げましょう。'},
+ {min:45,r:'C',cm:'基礎は育っています。まだの実習に挑戦して到達度を上げましょう。'},
+ {min:0,r:'D',cm:'これからが本番です。「まなぶ」の図解を見てから、実習1から順に進めましょう。'}
+];
+/* 総合得点＝到達度60＋正確さ25＋速さ15（1つの工場ごと・純粋関数） */
+function computeOverall(res){
+  res=res||{};let ok=0,total=0,miss=0,att=0;const sp=[];
+  ST.forEach(s=>{const r=res[s.id];
+    if(r){att++;ok+=r.ok;total+=r.total;miss+=r.miss;sp.push(Math.max(0,Math.min(1,(s.slow-r.sec)/(s.slow-s.fast))));}
+    else total+=s.total;});
+  const reach=total?ok/total:0, acc=(ok+miss)>0?ok/(ok+miss):0;
+  const speed=sp.length?sp.reduce((a,b)=>a+b,0)/sp.length*(att/ST.length):0;
+  const reachPts=Math.round(reach*60),accPts=Math.round(acc*25),speedPts=Math.round(speed*15);
+  const score=Math.min(100,reachPts+accPts+speedPts);
+  const rk=RANKS.find(r=>score>=r.min);
+  return {ok,total,miss,att,reachPts,accPts,speedPts,score,rk};
+}
+const resF=id=>(state.res[id||state.fac]=state.res[id||state.fac]||{});
+function recordHistory(ov){
+  const h=(state.hist[state.fac]=state.hist[state.fac]||[]);
+  if(ov.att===0)return;
+  const last=h[h.length-1];
+  if(last&&last.s===ov.score&&last.ok===ov.ok)return;
+  h.push({t:Date.now(),s:ov.score,ok:ov.ok,r:ov.rk.r});
+  if(h.length>60)state.hist[state.fac]=h.slice(-60);
+  save();
+}
+const rateOf=r=>r?Math.round(r.ok/r.total*100):null;
+function pill(id){const p=rateOf(resF()[id]);if(p==null)return'<span class="pill">まだ</span>';
+  return`<span class="pill ${p>=80?'ok':p>=50?'mid':'ng'}">${p}% ${p>=80?'クリア':'もう一息'}</span>`;}
+function applyFac(){const f=fac();document.documentElement.style.setProperty('--fac',f.c);
+  $('#nowFac').innerHTML=ic(f.prod,26)+'いまの工場：'+f.name;}
+
+const W=(x,y,h)=>`<use href="#worker" x="${x}" y="${y}" width="${h*.6}" height="${h}"/>`;
+const AR=(x1,y,x2)=>`<path d="M${x1} ${y}H${x2-7}" stroke="#1d2b33" stroke-width="3"/><path d="M${x2-9} ${y-6}l9 6-9 6z" fill="#1d2b33"/>`;
+const KC=(x,y)=>`<rect x="${x}" y="${y}" width="28" height="19" rx="2" fill="#f5b800" stroke="#8a6a00" stroke-width="1.5"/><path d="M${x+4} ${y+6}h20M${x+4} ${y+12}h13" stroke="#8a6a00" stroke-width="1.6"/>`;
+const SIL=(k,x,y,s)=>`<g style="filter:brightness(0) opacity(.3)">${sub(k,x,y,s)}</g>`;
+const NUM=(x,y,n,c)=>`<circle cx="${x}" cy="${y}" r="9" fill="${c||'#1f3a4d'}"/><text x="${x}" y="${y+4}" text-anchor="middle" font-size="11" font-weight="900" fill="#fff">${n}</text>`;
+function panel(n,inner,cap){return `<figure class="pn"><svg viewBox="0 0 160 110" role="img" aria-label="${n}つ目のやり方の絵"><rect width="160" height="110" rx="8" fill="#eef4f1"/><rect y="98" width="160" height="12" rx="0" fill="#d7e4dd"/>${inner}${NUM(14,14,n,'#8a6a00')}</svg><figcaption>${cap}</figcaption></figure>`;}
+const PANELS={
+ s5:f=>[[`${W(6,22,78)}${sub('can',50,58,36)}${AR(90,74,108)}<g transform="translate(110 58)"><path d="M0 0h32l10 12-10 12H0z" fill="#d9382b"/><circle cx="33" cy="12" r="3" fill="#fff"/><text x="15" y="17" font-size="11" font-weight="900" fill="#fff" text-anchor="middle">赤札</text></g>`,'<b>整理</b>：使わない物に赤札をはる（8つ）'],
+   [`<rect x="76" y="12" width="76" height="84" rx="6" fill="#3d5463"/>${SIL(f.tools[0],92,26,44)}<rect x="88" y="74" width="52" height="12" rx="2" fill="#fff"/><text x="114" y="84" text-anchor="middle" font-size="9" font-weight="900" fill="#1d2b33">${NAME[f.tools[0]]}</text>${W(4,22,78)}${sub(f.tools[0],36,52,32)}<path d="M64 60q10-26 26-20" stroke="#d9382b" stroke-width="3" fill="none" stroke-dasharray="4 3"/>`,'<b>整頓</b>：工具を、同じ形の場所へもどす（6つ）'],
+   [`${W(10,20,80)}${sub('mop',44,44,52)}<ellipse cx="124" cy="92" rx="24" ry="8" fill="#5a4630" opacity=".85"/><g fill="#7d8a90"><circle cx="116" cy="62" r="7"/><circle cx="127" cy="57" r="9"/><circle cx="137" cy="64" r="6"/></g><path d="M100 40l6 6M146 38l-6 6M124 30v8" stroke="#f5b800" stroke-width="3" stroke-linecap="round"/>`,'<b>清掃</b>：ゆかのよごれをタップしてそうじ（6か所）']],
+ kanban:f=>{const K=f.kb;return[[`${W(6,22,78)}${KC(56,52)}${AR(88,62,104)}<rect x="104" y="22" width="48" height="70" rx="4" fill="#fff" stroke="#8a6a00" stroke-width="3"/><text x="128" y="40" text-anchor="middle" font-size="10" font-weight="900" fill="#8a6a00">かんばん</text><text x="128" y="52" text-anchor="middle" font-size="10" font-weight="900" fill="#8a6a00">ポスト</text>${KC(114,60)}`,`${K.post}が${K.item}を使うと、かんばんがポストにもどる`],
+   [`${KC(14,30)}${KC(14,62)}<text x="62" y="68" text-anchor="middle" font-size="26" font-weight="900" fill="#1d2b33">＝</text>${sub(f.prod,84,22,36)}${sub(f.prod,84,58,36)}<path d="M122 30q12 0 12 12v24q0 12-12 12" stroke="#1f8a5b" stroke-width="2.5" fill="none"/><text x="150" y="60" text-anchor="middle" font-size="12" font-weight="900" fill="#1f8a5b">2${K.unit}</text>`,`かんばんの枚数と<b>同じ数</b>だけ${K.item}をつくる`],
+   [`<g fill="#dfeaf5" stroke="#2b6aa5" stroke-width="2">${[0,1,2,3].map(i=>`<rect x="${14+i*28}" y="34" width="24" height="34" rx="3"/>`).join('')}</g><rect x="126" y="34" width="24" height="34" rx="3" fill="#fde8e6" stroke="#d9382b" stroke-width="2" stroke-dasharray="4 3"/><path d="M130 40l16 22M146 40l-16 22" stroke="#d9382b" stroke-width="3"/><text x="66" y="88" text-anchor="middle" font-size="11" font-weight="900" fill="#2b6aa5">決まった数 4${K.unit}</text><text x="138" y="26" text-anchor="middle" font-size="10" font-weight="900" fill="#d9382b">置きすぎ</text>`,'置き場は決まった数だけ。<b>10回</b>くり返す']];},
+ andon:f=>[[`${sub('eye',8,34,44)}${AR(54,56,70)}${prodSvg(f.id,{type:'good'}).replace('<svg ','<svg x="72" y="26" width="80" height="54" ')}`,`見本とくらべて見る：<b>${f.check}</b>`],
+   [`<path d="M10 10h100" stroke="#5b6770" stroke-width="2"/><path d="M62 10v34" stroke="#d9382b" stroke-width="3"/><circle cx="62" cy="46" r="4" fill="#d9382b"/>${W(36,24,74)}<rect x="116" y="8" width="30" height="76" rx="6" fill="#33424c"/><rect x="121" y="14" width="20" height="18" rx="3" fill="#d9382b"/><rect x="121" y="36" width="20" height="18" rx="3" fill="#f5b800"/><rect x="121" y="58" width="20" height="18" rx="3" fill="#56646d"/><path d="M110 18l-8-4M110 26h-9" stroke="#d9382b" stroke-width="2.5" stroke-linecap="round"/>`,'おかしい → <b>ひもを引いて</b>ラインを止める'],
+   [`${W(8,22,76)}${W(92,22,76)}<rect x="94" y="8" width="44" height="16" rx="8" fill="#1f3a4d"/><text x="116" y="20" text-anchor="middle" font-size="10" font-weight="900" fill="#fff">リーダー</text>${sub('spanner',60,52,34)}<circle cx="146" cy="92" r="8" fill="#2ecc71"/>`,'リーダーと直して、緑にもどして再開（<b>16回</b>）']],
+ hyojun:f=>{const H=HY[f.id];return[[`<rect x="14" y="10" width="72" height="86" rx="4" fill="#fffdf3" stroke="#b9ad76" stroke-width="2"/><rect x="18" y="16" width="64" height="18" rx="3" fill="#f5b800"/>${[0,1,2,3].map(i=>NUM(28,25+i*20,i+1)+`<path d="M42 ${25+i*20}h34" stroke="#8a97a0" stroke-width="3"/>`).join('')}${W(102,24,74)}`,'作業手順書の<b>番号</b>を見る'],
+   [`<svg x="34" y="10" width="92" height="60" viewBox="0 0 300 150">${H.z.map(k=>H.steps.find(q=>q[0]===k)[2]).join('')}</svg>${NUM(32,86,1)}${AR(44,86,62)}${NUM(72,86,2)}${AR(84,86,102)}${NUM(112,86,3)}<text x="136" y="90" font-size="13" font-weight="900" fill="#1d2b33">…6</text>`,`番号の順に部品をタップして、${H.what}をつくる`],
+   [`${sub('m2',12,18,66)}<text x="116" y="54" text-anchor="middle" font-size="26" font-weight="900" fill="#d9382b">25秒</text><text x="116" y="78" text-anchor="middle" font-size="13" font-weight="900" fill="#1d2b33">×3つ</text>`,'1つ<b>25秒</b>（タクトタイム）以内で、3つ仕上げる']];},
+ muda:f=>[[`<g fill="#c98b4a" stroke="#8a5a26" stroke-width="1.5"><rect x="14" y="62" width="24" height="18"/><rect x="40" y="62" width="24" height="18"/><rect x="26" y="44" width="24" height="18"/><rect x="66" y="62" width="24" height="18"/><rect x="52" y="44" width="24" height="18"/></g>${sub('magnifier',88,20,60)}`,'工場の絵から、ムダを<b>5つ</b>見つける'],
+   [`<rect x="12" y="14" width="98" height="70" rx="8" fill="#fffdf3" stroke="#d8cfa5" stroke-width="2"/>${sub(f.prod,18,22,30)}<path d="M54 30h46M54 42h46M22 60h78M22 72h56" stroke="#b9ad76" stroke-width="3"/><text x="136" y="72" text-anchor="middle" font-size="44" font-weight="900" fill="#d9382b">?</text>`,`${f.name}の場面を読む（<b>10問</b>）`],
+   [`${['m1','m2','m3','m4'].map((k,i)=>sub(k,10+i*36,14,32)).join('')}${['m5','m6','m7'].map((k,i)=>sub(k,28+i*36,54,32)).join('')}`,'<b>7つのムダ</b>から えらんで答える']],
+ pick:f=>[[`<rect x="14" y="12" width="70" height="84" rx="4" fill="#fffdf3" stroke="#b9ad76" stroke-width="2"/>${[0,1,2].map(i=>sub(f.need[i],20,20+i*24,20)+`<path d="M44 ${30+i*24}h18" stroke="#8a97a0" stroke-width="3"/><text x="74" y="${35+i*24}" text-anchor="middle" font-size="12" font-weight="900" fill="#d9382b">${i+2}</text>`).join('')}${W(100,24,74)}`,'<b>ピッキングリスト</b>の品名と数を見る'],
+   [`<path d="M8 20h70M8 56h70M8 92h70M8 14v80M78 14v80" stroke="#5b6770" stroke-width="3"/>${sub(f.need[0],14,24,28)}${sub(f.need[1],44,24,28)}${sub(f.need[2],14,60,28)}${AR(86,60,104)}${sub('box',106,34,48)}`,'たなから、書いてある<b>数だけ</b>取る'],
+   [`${sub('box',14,26,60)}<path d="M96 56l14 14 30-36" stroke="#1f8a5b" stroke-width="9" fill="none" stroke-linecap="round"/>`,'数をたしかめて出す（<b>5件</b>）']],
+ kensu:f=>[[`${[0,1,2,3,4].map(i=>sub(f.prod,8+i*29,18,28)).join('')}${[0,1].map(i=>sub(f.prod,8+i*29,54,28)).join('')}<text x="120" y="76" text-anchor="middle" font-size="16" font-weight="900" fill="#1f3a4d">5＋2</text>`,'<b>5こずつ</b>の列で数える'],
+   [`${KC(20,20)}<rect x="60" y="14" width="86" height="34" rx="4" fill="#fff" stroke="#8a6a00" stroke-width="2"/><text x="103" y="37" text-anchor="middle" font-size="14" font-weight="900" fill="#1d2b33">収容数 8</text><text x="80" y="82" text-anchor="middle" font-size="26" font-weight="900" fill="#d9382b">7 ≠ 8</text>`,'かんばんの<b>収容数</b>とくらべる'],
+   [`${[['足りない','#2b6aa5'],['ぴったり','#1f8a5b'],['多い','#d9382b']].map((t,i)=>`<rect x="24" y="${10+i*30}" width="112" height="24" rx="12" fill="${t[1]}"/><text x="80" y="${27+i*30}" text-anchor="middle" font-size="13" font-weight="900" fill="#fff">${t[0]}</text>`).join('')}`,'3つから えらぶ（<b>10問</b>）']],
+ shiwake:f=>[[`<rect x="30" y="18" width="100" height="70" rx="6" fill="#f5b800" stroke="#8a6a00" stroke-width="3"/><rect x="40" y="28" width="80" height="20" fill="#fff"/><text x="80" y="43" text-anchor="middle" font-size="12" font-weight="900" fill="#1d2b33">かんばん</text><text x="80" y="76" text-anchor="middle" font-size="20" font-weight="900" fill="#1d2b33">B-205</text>`,'かんばんの<b>品番</b>を見る'],
+   [`${[['A','1番','#d9382b'],['B','2番','#2b6aa5'],['C','3番','#1f8a5b']].map((t,i)=>`<text x="34" y="${32+i*28}" text-anchor="middle" font-size="18" font-weight="900" fill="#1d2b33">${t[0]}</text>${AR(50,26+i*28,78)}<rect x="84" y="${14+i*28}" width="60" height="22" rx="6" fill="${t[2]}"/><text x="114" y="${30+i*28}" text-anchor="middle" font-size="12" font-weight="900" fill="#fff">${t[1]}ライン</text>`).join('')}`,'<b>行き先表</b>でラインをさがす'],
+   [`${sub(f.prod,8,34,40)}${AR(52,54,74)}${['#d9382b','#2b6aa5','#1f8a5b'].map((c,i)=>`<rect x="80" y="${12+i*30}" width="70" height="22" rx="4" fill="${c}" opacity="${i===1?1:.35}"/>`).join('')}`,'正しいラインへ送る（<b>12問</b>）']],
+ heijun:f=>{const C={A:'#d9382b',B:'#2b6aa5',C:'#b8860b'},row=(t,y)=>[...t].map((c,i)=>`<rect x="${12+i*21}" y="${y}" width="18" height="22" rx="4" fill="${C[c]}"/><text x="${21+i*21}" y="${y+16}" text-anchor="middle" font-size="12" font-weight="900" fill="#fff">${c}</text>`).join('');
+   return[[`${row('AAABBC',36)}<path d="M142 34l14 22M156 34l-14 22" stroke="#d9382b" stroke-width="5" stroke-linecap="round" transform="translate(-4 2)"/><text x="72" y="80" text-anchor="middle" font-size="12" font-weight="900" fill="#d9382b">まとめてつくる</text>`,'同じ物をまとめると、かたよる'],
+   [`${row('ABACAB',36)}<circle cx="146" cy="47" r="9" fill="none" stroke="#1f8a5b" stroke-width="5"/><text x="72" y="80" text-anchor="middle" font-size="12" font-weight="900" fill="#1f8a5b">まぜてならす</text>`,'<b>同じ記号を となりに置かない</b>'],
+   [`${W(10,22,76)}${row('ABAB',20).replace(/x="(\d+)"/g,(m,x)=>`x="${+x+50}"`)}<text x="104" y="76" text-anchor="middle" font-size="18" font-weight="900" fill="#1d2b33">6つ×3回</text>`,'6つの順番を決める（<b>3回</b>）']];},
+ anzen:f=>[[`${W(10,20,80)}<rect x="62" y="12" width="90" height="60" rx="8" fill="#fffdf3" stroke="#d8cfa5" stroke-width="2"/><path d="M72 28h70M72 42h70M72 56h44" stroke="#b9ad76" stroke-width="3"/>`,'作業の場面を読む'],
+   [`<circle cx="44" cy="52" r="26" fill="none" stroke="#1f8a5b" stroke-width="9"/><path d="M94 28l46 48M140 28 94 76" stroke="#d9382b" stroke-width="9" stroke-linecap="round"/>`,'<b>安全</b>か<b>危険</b>かをえらぶ（<b>10問</b>）'],
+   [`<path d="M80 10l56 84H24z" fill="#f5b800" stroke="#1d2b33" stroke-width="4" stroke-linejoin="round"/><text x="80" y="82" text-anchor="middle" font-size="52" font-weight="900" fill="#1d2b33">!</text>`,'まよったら、止めて知らせる']]
+};
+function frame(id,aim,steps,fig,body){const s=stOf(id),f=fac();
+  return `<nav class="crumb"><a href="#home">← 工場マップへ</a>${facTag(f)}</nav>
+  <section class="card"><header class="st-h"><span class="no">${s.no}</span><h2>${s.name}</h2><span class="muted">全${s.total}問</span></header>
+  <div class="aim"><p><b>ねらい</b>　${aim}</p>
+   <div class="how">${PANELS[id](f).map((p,i)=>panel(i+1,p[0],p[1])).join('')}<div class="pt"><b>ポイント</b>${fig}</div></div></div>
+  <div id="play">${body}</div></section>`;}
+function finish(id,ok,total,miss,sec,extra){
+  clearTimers();const f=fac();
+  resF()[id]={ok,total,miss,sec:Math.round(sec)};save();
+  const p=Math.round(ok/total*100), i=ST.findIndex(s=>s.id===id), nx=ST[i+1];
+  $('#play').innerHTML=`<div class="result">
+   <div class="big" style="color:${p>=80?'var(--good)':p>=50?'var(--warn)':'var(--bad)'}">${p}<small>%</small></div>
+   <div class="chips"><span class="chip">正しい作業 <b>${ok}</b>／${total}</span><span class="chip">ミス <b>${miss}</b>回</span><span class="chip">時間 <b>${Math.round(sec)}</b>秒</span></div>
+   <div class="mascot">${worker(60)}<p class="msg bubble ${p>=80?'good':''}">${p>=80&&miss===0?'かんぺきです。この作業を毎回おなじようにできることが「標準」です。':stOf(id).adv(f)}</p></div>
+   ${extra||''}
+   <div class="row" style="justify-content:center"><button class="btn sub" id="again">もう一度やる</button>
+   ${nx?`<a class="btn go" href="#${nx.id}">次の実習へ（${nx.name}）</a>`:''}
+   <a class="btn" href="#seiseki">成績表を見る</a></div></div>`;
+  $('#again').onclick=route;
+}
+
+/* ---------- 工場マップ ---------- */
+function heroSvg(f){return `<svg viewBox="0 0 560 300" role="img" aria-label="${f.name}のラインの図">
+ <rect width="560" height="300" rx="14" fill="#dfe9e4"/><rect y="210" width="560" height="90" fill="#7fbf9b"/>
+ <path d="M0 214h560" stroke="#f5b800" stroke-width="6"/><path d="M0 286h560" stroke="#f5b800" stroke-width="6" stroke-dasharray="26 16"/>
+ <rect x="20" y="24" width="170" height="62" rx="8" fill="#fff" stroke="${f.c}" stroke-width="4"/><text x="105" y="48" text-anchor="middle" font-size="15" font-weight="900" fill="#1f3a4d">${f.name}</text><text x="105" y="74" text-anchor="middle" font-size="14" font-weight="900" fill="#1f8a5b">計画 48 ／ 実績 46</text>
+ <rect x="408" y="20" width="132" height="92" rx="8" fill="#fff" stroke="#8a6a00" stroke-width="3"/><text x="474" y="40" text-anchor="middle" font-size="13" font-weight="900" fill="#8a6a00">かんばんポスト</text>
+ <g fill="#f5b800" stroke="#8a6a00" stroke-width="2"><rect x="420" y="50" width="30" height="22" rx="3"/><rect x="458" y="50" width="30" height="22" rx="3"/><rect x="496" y="50" width="30" height="22" rx="3"/><rect x="420" y="80" width="30" height="22" rx="3"/><rect x="458" y="80" width="30" height="22" rx="3"/></g>
+ <rect x="268" y="16" width="26" height="74" rx="6" fill="#33424c"/><rect x="273" y="22" width="16" height="18" rx="3" fill="#7a4a45"/><rect x="273" y="44" width="16" height="18" rx="3" fill="#8a7a45"/><rect x="273" y="66" width="16" height="18" rx="3" fill="#2ecc71"/><rect x="278" y="90" width="6" height="92" fill="#5b6770"/>
+ <rect x="40" y="170" width="480" height="20" rx="10" fill="#33424c"/><path d="M52 180h456" stroke="#8a97a0" stroke-width="4" stroke-dasharray="14 12"/>
+ <rect x="60" y="190" width="14" height="34" fill="#5b6770"/><rect x="486" y="190" width="14" height="34" fill="#5b6770"/><rect x="272" y="190" width="14" height="34" fill="#5b6770"/>
+ ${sub(f.prod,96,118,56)}${sub(f.prod,236,118,56)}${sub(f.prod,376,118,56)}
+ <use href="#worker" x="150" y="186" width="62" height="104"/><use href="#worker" x="312" y="186" width="62" height="104"/><use href="#worker" x="452" y="186" width="62" height="104"/>
+</svg>`;}
+function facScore(id){const ov=computeOverall(state.res[id]);return ov.att?`${ov.score}点（${ov.rk.r}）`:'まだ';}
+const VIEWS={};
+VIEWS.home=()=>{
+  const f=fac(),R=resF(),done=ST.filter(s=>R[s.id]).length;
+  app.innerHTML=`<section class="card hero"><div><h2>工場の仕事を、<br>やってみて おぼえる。</h2>
+   <p>トヨタ生産方式の考え方を、5つの工場・10種類の実習で体験します。図解を見てから、画面の工場で手を動かしましょう。</p>
+   <div class="chips" style="margin-top:12px">${facTag(f)}<span class="chip">実習 <b>${done}</b>／${ST.length} おわり</span></div>
+   <div class="row" style="margin-top:10px"><a class="btn go" href="#${(ST.find(s=>!R[s.id])||ST[0]).id}">${done?'つづきから始める':'実習1から始める'}</a></div></div>
+   <div>${heroSvg(f)}</div></section>
+  <h3 class="sec">工場をえらぶ（全部で${FAC.length}つ。実習の問題が工場ごとにかわります）</h3>
+  <div class="facs">${FAC.map(x=>`<button class="fac" style="--c:${x.c}" data-f="${x.id}" aria-pressed="${x.id===f.id}">${bld(x,100)}<b>${x.name}</b><span>${x.what}</span><span><b style="font-size:.82rem">${facScore(x.id)}</b></span></button>`).join('')}</div>
+  <h3 class="sec">${f.name}の工場マップ（左から順に進みます）</h3>
+  <div class="flow">
+   <a class="stn study" href="#manabu"><span class="no">図解</span><div class="pic">${ic('sheet',50)}${ic('m4',50)}</div><h3>まなぶ</h3><p>トヨタ生産方式の家、7つのムダ、5Sを図で見る。</p></a>
+   ${ST.map(s=>`<a class="stn" href="#${s.id}"><span class="no">${s.no}</span><div class="pic">${s.pic(f)}</div><h3>${s.name}</h3><p>${s.desc}</p><span class="q">全${s.total}問</span>${pill(s.id)}</a>`).join('')}
+   <a class="stn rep" href="#seiseki"><span class="no">まとめ</span><div class="pic">${ic('m2',50)}${ic('sheet',50)}</div><h3>成績表</h3><p>総合得点・グラフ・次にやることを見る。</p></a>
+  </div>`;
+  $$('.fac').forEach(b=>b.onclick=()=>{state.fac=b.dataset.f;save();applyFac();VIEWS.home();});
+};
+
+/* ---------- まなぶ（図解） ---------- */
+const HOUSE=`<svg viewBox="0 0 520 340" role="img" aria-label="トヨタ生産方式の家の図。屋根が目標、2本の柱がジャストインタイムと自働化、土台が平準化・標準作業・5S">
+ <path d="M260 10 500 96H20z" fill="#d9382b"/><text x="260" y="62" text-anchor="middle" font-size="19" font-weight="900" fill="#fff">目標：よい品を・安く・早く</text><text x="260" y="85" text-anchor="middle" font-size="13" fill="#fff">ムダをなくして お客様に とどける</text>
+ <rect x="40" y="104" width="130" height="150" rx="6" fill="#2b6aa5"/><text x="105" y="134" text-anchor="middle" font-size="15" font-weight="900" fill="#fff">ジャスト</text><text x="105" y="154" text-anchor="middle" font-size="15" font-weight="900" fill="#fff">インタイム</text>
+ <text x="105" y="184" text-anchor="middle" font-size="12" fill="#fff">必要なものを</text><text x="105" y="202" text-anchor="middle" font-size="12" fill="#fff">必要なときに</text><text x="105" y="220" text-anchor="middle" font-size="12" fill="#fff">必要なだけ</text>
+ <rect x="350" y="104" width="130" height="150" rx="6" fill="#1f8a5b"/><text x="415" y="140" text-anchor="middle" font-size="17" font-weight="900" fill="#fff">自働化</text><text x="415" y="160" text-anchor="middle" font-size="11" fill="#fff">（にんべんのある自動化）</text>
+ <text x="415" y="192" text-anchor="middle" font-size="12" fill="#fff">異常があれば</text><text x="415" y="210" text-anchor="middle" font-size="12" fill="#fff">すぐ止める</text>
+ <rect x="184" y="118" width="152" height="122" rx="10" fill="#fff" stroke="#f5b800" stroke-width="4"/><use href="#worker" x="232" y="124" width="54" height="80"/><text x="260" y="226" text-anchor="middle" font-size="15" font-weight="900" fill="#1d2b33">人づくり・カイゼン</text>
+ <rect x="20" y="262" width="480" height="34" fill="#f5b800"/><text x="260" y="285" text-anchor="middle" font-size="15" font-weight="900" fill="#1d2b33">平準化　／　標準作業　／　5S</text>
+ <rect x="8" y="300" width="504" height="30" rx="4" fill="#1f3a4d"/><text x="260" y="321" text-anchor="middle" font-size="14" font-weight="900" fill="#fff">安定した職場（安全・ルールを守る）</text>
+</svg>`;
+const MUDA7=[['m1','つくりすぎ','必要より多く・早くつくる'],['m2','手待ち','することがなく待つ'],['m3','運搬','むだに物をはこぶ・置きかえる'],['m4','加工そのもの','いらない作業をする'],['m5','在庫','物をためこむ'],['m6','動作','さがす・歩きまわる・体をひねる'],['m7','不良・手直し','やり直しになる']];
+function kcardSvg(f){const K=f.kb,rows=[['品名',K.item],['品番','A-102'],['収容数','1'+K.unit],['工程',K.pre+' → '+K.post],['枚数','1／4 枚']];
+  const call=[[0,'L','何をつくる？'],[2,'L','1枚でいくつ？'],[1,'R','見分ける番号'],[3,'R','どこから どこへ？'],[4,'R','全部で何枚？']];
+  return `<svg viewBox="0 0 560 230" role="img" aria-label="かんばんカードの見方の図">
+  <rect x="150" y="14" width="260" height="204" rx="8" fill="#f5b800" stroke="#8a6a00" stroke-width="4"/>
+  <rect x="164" y="26" width="232" height="34" rx="4" fill="#fff"/><text x="280" y="50" text-anchor="middle" font-size="17" font-weight="900" fill="#1d2b33">生産指示かんばん</text>
+  ${rows.map((r,i)=>{const y=70+i*28;return `<rect x="164" y="${y}" width="232" height="24" fill="#fffdf3" stroke="#8a6a00"/><rect x="164" y="${y}" width="60" height="24" fill="#ffe9a8" stroke="#8a6a00"/><text x="194" y="${y+17}" text-anchor="middle" font-size="13" font-weight="700" fill="#52646e">${r[0]}</text><text x="232" y="${y+17}" font-size="14" font-weight="900" fill="#1d2b33">${r[1]}</text>`;}).join('')}
+  ${call.map(c=>{const y=82+c[0]*28;return c[1]==='L'?`<path d="M136 ${y}H162" stroke="#1d2b33" stroke-width="2"/><circle cx="162" cy="${y}" r="3" fill="#1d2b33"/><text x="132" y="${y+5}" text-anchor="end" font-size="14" font-weight="900" fill="#1f3a4d">${c[2]}</text>`:`<path d="M398 ${y}H424" stroke="#1d2b33" stroke-width="2"/><circle cx="398" cy="${y}" r="3" fill="#1d2b33"/><text x="428" y="${y+5}" font-size="14" font-weight="900" fill="#1f3a4d">${c[2]}</text>`;}).join('')}
+  </svg>`;}
+const ANDON_FLOW=`<svg viewBox="0 0 560 220" role="img" aria-label="アンドンの流れの図。異常に気づく、ひもを引く、リーダーが直す、再開する、の4つ">
+ ${[['異常に気づく','#f5b800'],['ひもを引いて止める','#d9382b'],['リーダーと直す','#f5b800'],['緑にもどして再開','#2ecc71']].map((t,i)=>{const x=8+i*140;return `<rect x="${x}" y="8" width="124" height="150" rx="12" fill="#f6f9f7" stroke="#c9d4d0" stroke-width="2"/>
+  <circle cx="${x+20}" cy="28" r="12" fill="#1f3a4d"/><text x="${x+20}" y="33" text-anchor="middle" font-size="13" font-weight="900" fill="#fff">${i+1}</text>
+  <rect x="${x+96}" y="20" width="18" height="44" rx="4" fill="#33424c"/><circle cx="${x+105}" cy="${i===3?52:32}" r="6" fill="${t[1]}"/>
+  <use href="#worker" x="${x+(i===2?14:34)}" y="44" width="46" height="78"/>${i===2?`<use href="#worker" x="${x+60}" y="44" width="46" height="78"/>`:''}
+  ${i===0?`<text x="${x+92}" y="88" font-size="28" font-weight="900" fill="#d9382b">!</text>`:''}${i===1?`<path d="M${x+20} 40h80M${x+70} 40v30" stroke="#d9382b" stroke-width="3"/>`:''}
+  <text x="${x+62}" y="146" text-anchor="middle" font-size="13" font-weight="900" fill="#1d2b33">${t[0]}</text>`+(i<3?`<path d="M${x+126} 84h10" stroke="#1d2b33" stroke-width="3"/><path d="M${x+134} 78l6 6-6 6z" fill="#1d2b33"/>`:'');}).join('')}
+ <path d="M490 160v30H70v-26" stroke="#2b6aa5" stroke-width="3" fill="none" stroke-dasharray="8 5"/><path d="M64 168l6-10 6 10z" fill="#2b6aa5"/>
+ <text x="280" y="210" text-anchor="middle" font-size="13" font-weight="900" fill="#2b6aa5">なぜ起きたかを考え、同じ異常が起きないようにする（カイゼン）</text></svg>`;
+const STD3=`<svg viewBox="0 0 560 180" role="img" aria-label="標準作業の3つの要素の図">
+ ${[['m2','タクトタイム','1つを何秒で','つくるか'],['sheet','作業順序','どの順番で','作業するか'],['box','標準手持ち','工程の中に置く','いちばん少ない部品']].map((t,i)=>{const x=10+i*186;return `<rect x="${x}" y="10" width="166" height="160" rx="14" fill="#fff" stroke="${['#d9382b','#2b6aa5','#1f8a5b'][i]}" stroke-width="4"/>${sub(t[0],x+53,20,60)}<text x="${x+83}" y="108" text-anchor="middle" font-size="18" font-weight="900" fill="#1d2b33">${t[1]}</text><text x="${x+83}" y="134" text-anchor="middle" font-size="13" fill="#52646e">${t[2]}</text><text x="${x+83}" y="153" text-anchor="middle" font-size="13" fill="#52646e">${t[3]}</text>`;}).join('')}</svg>`;
+VIEWS.manabu=()=>{const f=fac();
+  const S=[['整理','いる物と いらない物を分ける','#d9382b'],['整頓','置き場所を決めて もどす','#ea580c'],['清掃','きれいにして点検する','#1f8a5b'],['清潔','きれいな状態をたもつ','#2b6aa5'],['しつけ','決めたことを守る','#1f3a4d']];
+  const TOC=['トヨタ生産方式の家','7つのムダ',f.name+'のムダの例','5S','かんばんカードの見方','アンドンの流れ','標準作業の3要素'];
+  app.innerHTML=`<nav class="crumb"><a href="#home">← 工場マップへ</a>${facTag(f)}</nav>
+  <section class="card"><h3 class="sec">図解の目次</h3><nav class="toc">${TOC.map((t,i)=>`<a href="#manabu" data-to="z${i+1}"><b>${i+1}</b>${t}</a>`).join('')}</nav></section>
+  <section class="card" id="z1"><header class="st-h"><span class="no" style="background:#8a6a00">図解1</span><h2>トヨタ生産方式の家</h2></header>
+   <div class="two"><div>${HOUSE}</div><div>
+    <p>トヨタ生産方式は、<b>ムダをなくして、よい品を・安く・早く</b>つくるための考え方です。車の工場だけでなく、パン工場・物流センター・事務の仕事でも使われています。</p>
+    <ul><li><b><ruby>柱<rt>はしら</rt></ruby>① ジャストインタイム</b>　必要なものを、必要なときに、必要なだけつくる。<a href="#kanban">→ 実習2</a></li>
+    <li><b>柱② <ruby>自働化<rt>じどうか</rt></ruby></b>　異常があればすぐ止めて、不良を次に流さない。<a href="#andon">→ 実習3</a></li>
+    <li><b><ruby>土台<rt>どだい</rt></ruby></b>　5S・標準作業で、いつも同じようにできる職場にする。<a href="#s5">→ 実習1</a>・<a href="#hyojun">実習4</a></li></ul></div></div></section>
+  <section class="card" id="z2"><header class="st-h"><span class="no" style="background:#8a6a00">図解2</span><h2>7つのムダ</h2></header>
+   <p>お客様のためにならない作業や物を「ムダ」とよびます。<a href="#muda">実習5</a>でさがします。</p>
+   <div class="muda">${MUDA7.map((m,i)=>`<div>${ic(m[0],56)}<b>${i+1}. ${m[1]}</b>${m[2]}</div>`).join('')}</div></section>
+  <section class="card" id="z3"><header class="st-h"><span class="no" style="background:#8a6a00">図解3</span><h2>${f.name}のムダの例</h2></header>
+   <p>同じ7つのムダが、${f.name}ではこんな形であらわれます。</p>
+   <div class="ex">${MUDA7.map(m=>{const q=MQ[f.id].find(x=>x[1]===m[1]);return `<div>${ic(m[0],44)}<p><b>${m[1]}</b>${q?q[0]:'（実習5で考えてみよう）'}</p></div>`;}).join('')}</div></section>
+  <section class="card" id="z4"><header class="st-h"><span class="no" style="background:#8a6a00">図解4</span><h2>5S</h2></header>
+   <p>職場をととのえる5つの合言葉です。ローマ字にすると全部「S」から始まります。</p>
+   <div class="fives">${S.map(s=>`<div style="background:${s[2]}"><b>${s[0]}</b>${s[1]}</div>`).join('')}</div>
+   <div class="row" style="margin-top:14px"><a class="btn go" href="#s5">実習1を始める</a></div></section>
+  <section class="card" id="z5"><header class="st-h"><span class="no" style="background:#8a6a00">図解5</span><h2>かんばんカードの見方</h2></header>
+   <div class="two"><div>${kcardSvg(f)}</div><div><p>かんばんは「<b>つくってよい</b>」「<b>はこんでよい</b>」という合図のカードです。カードが来た分だけつくるので、つくりすぎがなくなります。</p>
+   <p class="muted" style="margin-top:8px">例：${f.name}では、${f.kb.post}が${f.kb.item}を1${f.kb.unit}使うと、カードが1枚${f.kb.pre}へもどります。</p>
+   <div class="row" style="margin-top:12px"><a class="btn go" href="#kanban">実習2を始める</a></div></div></div></section>
+  <section class="card" id="z6"><header class="st-h"><span class="no" style="background:#8a6a00">図解6</span><h2>アンドンの流れ</h2></header>
+   ${ANDON_FLOW}<p style="margin-top:8px">止めることは、悪いことではありません。不良を次の工程やお客様に<b>流さない</b>ための、大切な仕事です。</p>
+   <div class="row" style="margin-top:12px"><a class="btn go" href="#andon">実習3を始める</a></div></section>
+  <section class="card" id="z7"><header class="st-h"><span class="no" style="background:#8a6a00">図解7</span><h2>標準作業の3要素</h2></header>
+   ${STD3}<p style="margin-top:8px">この3つが決まっていると、だれがやっても同じ品質・同じ時間で仕事ができます。標準は、カイゼンするたびに新しくします。</p>
+   <div class="row" style="margin-top:12px"><a class="btn go" href="#hyojun">実習4を始める</a></div></section>`;
+  $$('.toc a').forEach(a=>a.onclick=e=>{e.preventDefault();const t=document.getElementById(a.dataset.to);if(t)t.scrollIntoView({behavior:'smooth',block:'start'});});
+};
+
+/* ---------- 実習1：5S（整理8＋整頓6＋清掃6＝20問） ---------- */
+VIEWS.s5=()=>{
+  const f=fac();
+  const ITEMS=[...f.need.map(k=>[k,1]),...shuffle(JUNK).slice(0,8).map(k=>[k,0])];
+  app.innerHTML=frame('s5','作業場を、必要な物だけにして、すぐ取り出せて、きれいな状態にする。',
+   ['<b>整理</b>：いらない物（8つ）をタップして赤札をはる','<b>整頓</b>：工具をえらんで、形の合う場所にもどす（6つ）','<b>清掃</b>：ゆかのよごれをタップしてそうじする（6か所）'],
+   `<div class="chips"><span class="chip">整理</span><span class="arrow">→</span><span class="chip">整頓</span><span class="arrow">→</span><span class="chip">清掃</span><span class="arrow">→</span><span class="chip" style="opacity:.5">清潔</span><span class="arrow">→</span><span class="chip" style="opacity:.5">しつけ</span></div><p class="muted" style="margin-top:6px">赤札＝「これは使わない」という目印です。</p>`,'');
+  const play=$('#play');let ok=0,miss=0;const t0=now();
+  (function stageA(){
+    play.innerHTML=`<div class="hud"><span>① 整理</span><span>いらない物は8つ</span><span>${f.name}の作業台</span></div><div class="bench">${shuffle(ITEMS).map(it=>`<button class="item" data-n="${it[1]}" aria-pressed="false">${ic(it[0],52)}${NAME[it[0]]}</button>`).join('')}</div>
+     <div class="row"><button class="btn" id="judge">赤札を はりおわった</button><p class="msg" id="m" style="flex:1">${f.name}の仕事で使わない物をタップして、赤札をはりましょう。</p></div>`;
+    $$('.item',play).forEach(b=>b.onclick=()=>{b.classList.toggle('rtag');b.setAttribute('aria-pressed',b.classList.contains('rtag'));});
+    $('#judge').onclick=()=>{let a=0,b=0;
+      $$('.item',play).forEach(el=>{const need=el.dataset.n==='1',tag=el.classList.contains('rtag');el.disabled=true;
+        const good=need!==tag; if(!need&&tag)a++; if(!good)b++;
+        el.insertAdjacentHTML('afterbegin',`<span class="mk" style="color:${good?'var(--good)':'var(--bad)'}">${good?'○':'×'}</span>`);});
+      ok+=a;miss+=b;
+      const m=$('#m');m.className='msg '+(b?'bad':'good');m.textContent=b?`${b}こ ちがいました。×の物をたしかめましょう。いらない物は赤札置き場へ移します。`:'ぜんぶ正解です。いらない物を赤札置き場へ移しました。';
+      const j=$('#judge');j.textContent='次へ：整頓';j.className='btn go';j.onclick=stageB;};
+  })();
+  function stageB(){
+    let sel=null,left=f.tools.length;
+    play.innerHTML=`<div class="hud"><span>② 整頓</span><span>工具をえらぶ → 同じ形の場所をタップ</span></div>
+     <div class="board">${shuffle(f.tools).map(k=>`<button class="slot" data-k="${k}" aria-label="工具の置き場所">${ic(k,64,'sil')}</button>`).join('')}</div>
+     <div class="bench" style="grid-template-columns:repeat(auto-fill,minmax(100px,1fr))">${shuffle(f.tools).map(k=>`<button class="item" data-k="${k}">${ic(k,52)}${NAME[k]}</button>`).join('')}</div>
+     <p class="msg" id="m">工具の形を、ボードの影とくらべましょう（形跡管理）。</p>`;
+    $$('.bench .item',play).forEach(b=>b.onclick=()=>{$$('.bench .item',play).forEach(x=>x.classList.remove('sel'));b.classList.add('sel');sel=b;});
+    $$('.slot',play).forEach(s=>s.onclick=()=>{const m=$('#m');
+      if(!sel){m.className='msg';m.textContent='先に、下の工具をえらびましょう。';return;}
+      if(s.dataset.k===sel.dataset.k){ok++;left--;s.classList.add('done');s.innerHTML=ic(s.dataset.k,64)+NAME[s.dataset.k];s.disabled=true;sel.disabled=true;sel.style.visibility='hidden';sel=null;
+        m.className='msg good';m.textContent='正しい場所にもどせました。';
+        if(!left)later(stageC,700);}
+      else{miss++;s.classList.remove('shake');void s.offsetWidth;s.classList.add('shake');m.className='msg bad';m.textContent='形がちがいます。影の形をよく見ましょう。';}});
+  }
+  function stageC(){
+    const KIND=[['油','<ellipse cx="42" cy="34" rx="36" ry="20" fill="#5a4630" opacity=".85"/><ellipse cx="30" cy="28" rx="10" ry="5" fill="#8c7458"/>'],
+      ['ほこり','<g fill="#7d8a90"><circle cx="24" cy="34" r="12"/><circle cx="42" cy="28" r="14"/><circle cx="58" cy="36" r="11"/><circle cx="40" cy="44" r="10"/></g>'],
+      ['水','<path d="M10 36c8-18 24-22 40-16s22 18 6 26-40 6-46-10z" fill="#7fc3ea" opacity=".9"/>'],
+      ['くず','<g fill="#c98b4a"><rect x="14" y="24" width="12" height="8" transform="rotate(20 20 28)"/><rect x="36" y="34" width="14" height="7" transform="rotate(-30 43 37)"/><rect x="54" y="22" width="10" height="9"/><rect x="28" y="44" width="9" height="7"/></g>']];
+    const cells=shuffle(Array.from({length:12},(_,i)=>i)).slice(0,6);let left=6;
+    play.innerHTML=`<div class="hud"><span>③ 清掃</span><span>のこり <b id="lf">6</b>か所</span></div>
+     <div class="floor" id="fl">${cells.map((c,i)=>{const k=KIND[i%4];return`<button class="spot" style="left:${(c%4)*24+4+rnd(6)}%;top:${Math.floor(c/4)*32+6+rnd(6)}%" aria-label="${k[0]}のよごれ"><svg viewBox="0 0 84 64">${k[1]}</svg></button>`;}).join('')}</div>
+     <p class="msg" id="m">ゆかの よごれ（油・ほこり・水・くず）をタップして、そうじしましょう。そうじは点検でもあります。</p>`;
+    $$('.spot',play).forEach(b=>b.onclick=()=>{b.classList.add('gone');b.disabled=true;ok++;left--;$('#lf').textContent=left;
+      const m=$('#m');m.className='msg good';m.textContent=`${b.getAttribute('aria-label')}をそうじしました。`;
+      if(!left)later(()=>finish('s5',ok,20,miss,now()-t0),700);});
+  }
+};
+
+/* ---------- 実習2：かんばん（10回） ---------- */
+VIEWS.kanban=()=>{
+  const f=fac(),K=f.kb;
+  app.innerHTML=frame('kanban','後工程が使った分だけ、前工程がつくる。つくりすぎも欠品も出さない。',
+   [`後工程（${K.post}）が${K.item}を使うと、<b>かんばん</b>がポストにもどる`,`もどった枚数と<b>同じ数</b>だけ${K.item}をつくって、置き場へはこぶ`,'10回くり返す'],
+   `<svg viewBox="0 0 330 120" role="img" aria-label="前工程から後工程へ${K.item}が流れ、かんばんが後工程から前工程へもどる図">
+     <rect x="4" y="34" width="92" height="52" rx="8" fill="#2b6aa5"/><text x="50" y="58" text-anchor="middle" font-size="13" font-weight="900" fill="#fff">${K.pre}</text><text x="50" y="76" text-anchor="middle" font-size="11" fill="#fff">前工程</text>
+     <rect x="234" y="34" width="92" height="52" rx="8" fill="#1f8a5b"/><text x="280" y="58" text-anchor="middle" font-size="13" font-weight="900" fill="#fff">${K.post}</text><text x="280" y="76" text-anchor="middle" font-size="11" fill="#fff">後工程</text>
+     <path d="M100 48h124" stroke="#1d2b33" stroke-width="4"/><path d="M224 40l12 8-12 8z" fill="#1d2b33"/><text x="165" y="40" text-anchor="middle" font-size="12" font-weight="700" fill="#1d2b33">${K.item}（物の流れ）</text>
+     <path d="M230 76H106" stroke="#d99f00" stroke-width="4" stroke-dasharray="8 5"/><path d="M106 68l-12 8 12 8z" fill="#d99f00"/><rect x="140" y="82" width="52" height="22" rx="3" fill="#f5b800" stroke="#8a6a00" stroke-width="2"/><text x="166" y="98" text-anchor="middle" font-size="11" font-weight="900" fill="#1d2b33">かんばん</text>
+     <text x="166" y="118" text-anchor="middle" font-size="11" fill="#52646e">（情報の流れ＝つくってよい合図）</text></svg>`,'');
+  const play=$('#play');const MAXT=10,STD=4;let store=STD,turn=0,ok=0,miss=0,over=0,short=0,pick=null,log='',kind='';const t0=now();
+  const order=()=>{const d=1+rnd(3),take=Math.min(d,store);if(d>take)short+=d-take;store-=take;return{d,take};};
+  let o=order();log=`${K.cust}から <b>${o.d}${K.ord}</b> の注文。${K.post}が${K.item}を ${o.take}${K.unit} 使いました。`;
+  function draw(){const k=Math.max(0,STD-store);
+    play.innerHTML=`<div class="hud"><span>${Math.min(turn+1,MAXT)}／${MAXT} 回目</span><span>つくりすぎ ${over}回</span><span>欠品 ${short}${K.unit}</span></div>
+    <div class="kb">
+     <div class="zone"><h4>${K.pre}（あなた）</h4>${worker(46)}<div><b>かんばんポスト</b><div class="cards">${k?Array(k).fill('<span class="kc">かんばん</span>').join(''):'<span class="muted">0枚</span>'}</div></div>
+       <b>いくつ つくる？</b><div class="nums">${[0,1,2,3,4].map(n=>`<button data-n="${n}" aria-pressed="${pick===n}">${n}</button>`).join('')}</div>
+       <button class="btn go" id="make">つくって はこぶ</button></div>
+     <div class="zone"><h4>置き場（ストア）</h4><p class="muted">決まった数は ${STD}${K.unit}。右の4マスは「置きすぎ」です。</p>
+       <div class="store">${Array.from({length:8},(_,i)=>`<div class="bin ${i<store?'full':''} ${i>=STD?'over':''}">${i<store?ic(f.prod,26)+K.item:i>=STD?'×':'空き'}</div>`).join('')}</div></div>
+     <div class="zone"><h4>${K.post}・${K.cust}</h4>${worker(46)}${ic(f.prod,64)}<p class="muted">注文は毎回 1〜3${K.ord}</p></div>
+    </div><p class="msg ${kind}" id="m">${log}</p>`;
+    $$('.nums button',play).forEach(b=>b.onclick=()=>{pick=+b.dataset.n;$$('.nums button',play).forEach(x=>x.setAttribute('aria-pressed',x===b));});
+    $('#make').onclick=()=>{if(pick==null){$('#m').textContent='先に、つくる数をえらびましょう。';return;}
+      let s;
+      if(pick===k){ok++;kind='good';s=`かんばん ${k}枚 → ${pick}${K.unit}。ぴったりです。`;}
+      else{miss++;kind='bad';if(pick>k){over++;s=`かんばんは ${k}枚なのに ${pick}${K.unit} つくりました。<b>つくりすぎのムダ</b>です。`;}else s=`かんばんは ${k}枚なのに ${pick}${K.unit} だけ。次の注文で<b>欠品</b>するかもしれません。`;}
+      store=Math.min(8,store+pick);turn++;pick=null;
+      if(turn>=MAXT){log=s;draw();$('#make').disabled=true;
+        later(()=>finish('kanban',ok,MAXT,miss,now()-t0,`<p class="muted">つくりすぎ ${over}回 ／ 欠品 ${short}${K.unit}</p>`),1300);return;}
+      const before=short;o=order();
+      log=s+`　次の注文は <b>${o.d}${K.ord}</b>。`+(short>before?`<b>${K.item}が足りず ${short-before}${K.unit} 欠品</b>しました。`:`${K.post}が ${o.take}${K.unit} 使いました。`);
+      if(short>before)kind='bad';
+      draw();};
+  }
+  draw();
+};
+
+/* ---------- 実習3：アンドン（16台） ---------- */
+const DEFNAME={bolt:'ボルトが1本ありません',scratch:'キズがあります',label:'ラベルが曲がっています',
+ burn:'こげています',flat:'つぶれています',dirt:'ゴミ（かみの毛）がついています',
+ miss:'部品が1つありません',bridge:'はんだがくっついています（ブリッジ）',rev:'部品の向きがぎゃくです（▼）',
+ notape:'テープがはられていません',nolabel:'送り状ラベルがありません',crush:'箱がつぶれています',
+ nostamp:'切手がはられていません',tilt:'宛名ラベルが曲がっています',open:'封がされていません'};
+function prodSvg(fid,p){const t=p.type;let s='';
+  if(fid==='car'){const B=[[20,18],[130,18],[20,82],[130,82]];
+    s=`<rect x="3" y="3" width="144" height="94" rx="10" fill="#b9c2c8" stroke="#5b6770" stroke-width="3"/>
+    ${B.map((b,i)=>t==='bolt'&&i===p.at?`<circle cx="${b[0]}" cy="${b[1]}" r="6" fill="#55636b"/>`:`<circle cx="${b[0]}" cy="${b[1]}" r="9" fill="#f5b800" stroke="#8a6a00" stroke-width="2"/><path d="M${b[0]-5} ${b[1]}h10" stroke="#8a6a00" stroke-width="2"/>`).join('')}
+    <g transform="${t==='label'?'rotate(-16 75 50) translate(10 6)':''}"><rect x="45" y="34" width="60" height="32" rx="4" fill="#1f8a5b"/><path d="M53 45h44M53 55h30" stroke="#fff" stroke-width="4"/></g>
+    ${t==='scratch'?'<path d="M38 76l12-9 8 7 14-10 9 6" stroke="#6b2a22" stroke-width="3" fill="none"/>':''}`;}
+  else if(fid==='bread'){const fl=t==='flat',bn=t==='burn';
+    s=`<rect x="6" y="84" width="138" height="10" rx="3" fill="#8a97a0"/>
+    <ellipse cx="75" cy="${fl?74:56}" rx="${fl?66:56}" ry="${fl?11:29}" fill="${bn?'#5a3415':'#d9993f'}"/>
+    <ellipse cx="66" cy="${fl?70:44}" rx="28" ry="${fl?3:9}" fill="${bn?'#3a200b':'#efc078'}" opacity=".75"/>
+    ${fl?'':`<g fill="#fff7dc"><ellipse cx="58" cy="38" rx="2.5" ry="1.4"/><ellipse cx="76" cy="33" rx="2.5" ry="1.4"/><ellipse cx="92" cy="40" rx="2.5" ry="1.4"/><ellipse cx="68" cy="50" rx="2.5" ry="1.4"/><ellipse cx="86" cy="52" rx="2.5" ry="1.4"/></g>`}
+    ${t==='dirt'?'<path d="M90 46c6-10 10 6 17-4s6 8 12 0" stroke="#111" stroke-width="2.2" fill="none"/>':''}`;}
+  else if(fid==='denshi'){const P=[[18,14],[88,14],[18,56],[88,56]];
+    s=`<rect x="3" y="3" width="144" height="94" rx="6" fill="#1f8a5b"/><path d="M10 50h130M75 8v84" stroke="#7fd0a8" stroke-width="2"/>
+    ${P.map((q,i)=>{const pins=[0,1,2,3].map(j=>`<rect x="${q[0]+5+j*10}" y="${q[1]+26}" width="4" height="7" fill="#dfe6ea"/>`).join('');
+      if(t==='miss'&&i===p.at)return `<rect x="${q[0]}" y="${q[1]}" width="44" height="26" fill="none" stroke="#bfe9d3" stroke-width="2" stroke-dasharray="4 3"/>`+pins;
+      return `<rect x="${q[0]}" y="${q[1]}" width="44" height="26" rx="2" fill="#26323a"/>${pins}`+
+        (t==='rev'&&i===p.at?`<path d="M${q[0]+14} ${q[1]+8}h16l-8 12z" fill="#fff"/>`:`<path d="M${q[0]+14} ${q[1]+19}h16l-8-12z" fill="#fff"/>`)+
+        (t==='bridge'&&i===p.at?`<rect x="${q[0]+13}" y="${q[1]+27}" width="20" height="8" rx="4" fill="#eef3f6" stroke="#8a97a0"/>`:'');}).join('')}`;}
+  else if(fid==='butsuryu'){
+    s=`<path d="M20 34h110v58H20z" fill="#c98b4a" stroke="#8a5a26" stroke-width="2"/><path d="M20 34l16-16h110l-16 16z" fill="#dba463" stroke="#8a5a26" stroke-width="2"/><path d="M130 34l16-16v58l-16 16z" fill="#b5793d" stroke="#8a5a26" stroke-width="2"/>
+    ${t==='notape'?'':'<path d="M66 34l16-16h18l-16 16z" fill="#e8c46a"/><rect x="66" y="34" width="18" height="20" fill="#e8c46a"/>'}
+    ${t==='nolabel'?'':'<rect x="30" y="56" width="58" height="30" fill="#fff" stroke="#5b6770" stroke-width="1.5"/><path d="M35 61v12M38 61v12M42 61v12M44 61v12M48 61v12M52 61v12M54 61v12" stroke="#1d2b33" stroke-width="1.6"/><path d="M60 64h24M60 71h20M35 80h48" stroke="#8a97a0" stroke-width="2"/>'}
+    ${t==='crush'?'<path d="M104 34h26v26z" fill="#7a4e20"/><path d="M100 34l30 30M120 18l10 16" stroke="#5a3a16" stroke-width="3"/>':''}`;}
+  else{const open=t==='open';
+    s=`<rect x="10" y="22" width="130" height="72" rx="3" fill="#fff" stroke="#8a97a0" stroke-width="2"/>
+    ${open?'<path d="M10 22l65-18 65 18z" fill="#f6f3ea" stroke="#8a97a0" stroke-width="2"/><rect x="30" y="14" width="80" height="16" fill="#fffdf3" stroke="#b9ad76"/>':'<path d="M10 22h130l-65 26z" fill="#f6f3ea" stroke="#8a97a0" stroke-width="2"/><circle cx="75" cy="44" r="6" fill="#d9382b"/>'}
+    ${t==='nostamp'?'<rect x="112" y="28" width="22" height="26" fill="none" stroke="#c9d4d0" stroke-dasharray="3 3"/>':'<rect x="112" y="28" width="22" height="26" fill="#ffd34e" stroke="#d9a800" stroke-width="2"/><circle cx="123" cy="41" r="6" fill="#d9382b"/>'}
+    <g transform="${t==='tilt'?'rotate(-14 70 72)':''}"><rect x="34" y="58" width="72" height="28" fill="#fff" stroke="#5b6770" stroke-width="2"/><path d="M40 66h48M40 73h58M40 80h36" stroke="#8a97a0" stroke-width="2.5"/></g>`;}
+  return `<svg viewBox="0 0 150 100" aria-hidden="true">${s}</svg>`;}
+VIEWS.andon=()=>{
+  const f=fac();
+  app.innerHTML=frame('andon','不良を次の工程に流さない。おかしいと思ったら、すぐ止めて知らせる。',
+   ['検査ゾーンに来た品物を見る',`<b>${f.check}</b>なら「よし！流す」`,'ちがっていたら「ひもを引く」（5秒でしぜんに流れます）','16回くり返す'],
+   `<div class="chips"><span class="chip" style="border-color:var(--red)">止める</span><span class="arrow">→</span><span class="chip" style="border-color:var(--yellow)">呼ぶ</span><span class="arrow">→</span><span class="chip" style="border-color:var(--green)">待つ</span></div>
+    <div style="width:140px;margin-top:8px">${prodSvg(f.id,{type:'good'})}</div><p class="muted">↑ これが良品の見本です。</p>`,
+   `<div class="hud"><span id="cnt">1／16 回目</span><span id="sc">正しい判定 0</span></div>
+    <div class="line"><div class="lamp" aria-hidden="true"><i class="r" id="lr"></i><i class="y" id="ly"></i><i class="g on" id="lg"></i></div>
+     <div><div class="belt"><div class="gate"></div><div class="prod in" id="pr"></div></div><div class="tbar" style="margin-top:6px"><i id="tb"></i></div></div></div>
+    <div class="row"><button class="btn stop" id="pull">ひもを引く（止める）</button><button class="btn go" id="pass">よし！流す</button><p class="msg" id="m" style="flex:1">品物が来ます。</p></div>`);
+  const N=16,nb=5+rnd(3);
+  const seq=shuffle(Array.from({length:N},(_,i)=>i<nb?{type:f.defects[i%3],at:rnd(4)}:{type:'good'}));
+  let i=0,ok=0,miss=0,busy=true,to=null;const t0=now();const pr=$('#pr'),m=$('#m');
+  const lamp=c=>{['r','y','g'].forEach(x=>$('#l'+x).classList.toggle('on',x===c));};
+  function next(){if(i>=N){finish('andon',ok,N,miss,now()-t0);return;}
+    $('#cnt').textContent=`${i+1}／${N} 回目`;pr.className='prod in';pr.innerHTML=prodSvg(f.id,seq[i]);void pr.offsetWidth;pr.className='prod';lamp('g');
+    const tb=$('#tb');tb.className='';void tb.offsetWidth;tb.style.animationDuration='5s';tb.className='run';
+    busy=false;to=later(()=>judge(false,true),5000);}
+  function judge(stop,auto){if(busy)return;busy=true;clearTimeout(to);$('#tb').className='';const p=seq[i],bad=p.type!=='good';let wait=900;
+    if(stop&&bad){ok++;lamp('r');m.className='msg good';m.textContent=`ライン停止。${DEFNAME[p.type]}。リーダーを呼んで、直してから再開します。`;wait=1700;}
+    else if(!stop&&!bad){ok++;m.className='msg good';m.textContent='良品です。次の工程へ流しました。';}
+    else if(stop&&!bad){miss++;lamp('y');m.className='msg bad';m.textContent='良品でした。止めるのは正しい行動ですが、見本とよくくらべましょう。';wait=1300;}
+    else{miss++;lamp('r');m.className='msg bad';m.textContent=`不良が流れました（${DEFNAME[p.type]}）。${auto?'時間内に判定しましょう。':'次の工程でめいわくになります。'}`;wait=1700;}
+    $('#sc').textContent=`正しい判定 ${ok}`;
+    later(()=>{pr.className='prod out';i++;later(next,480);},wait);}
+  $('#pull').onclick=()=>judge(true);$('#pass').onclick=()=>judge(false);
+  later(next,500);
+};
+
+/* ---------- 実習4：標準作業（6工程×3つ＋タクト3＝21問） ---------- */
+const HY={
+ car:{what:'車',z:['body','window','chassis','tire','light','plate'],steps:[
+  ['chassis','シャシー（台）','<rect x="36" y="102" width="232" height="14" rx="6" fill="#2c3e50"/>'],
+  ['tire','タイヤ','<circle cx="92" cy="118" r="20" fill="#1d2b33"/><circle cx="92" cy="118" r="8" fill="#b9c2c8"/><circle cx="212" cy="118" r="20" fill="#1d2b33"/><circle cx="212" cy="118" r="8" fill="#b9c2c8"/>'],
+  ['body','ボディ','<path d="M44 104V84q0-10 12-12l40-5 24-32h78l28 32 22 5q10 3 10 13v19z" fill="#d9382b"/>'],
+  ['window','まど','<path d="M104 68l20-26h28v26zM160 42h34l22 26h-56z" fill="#bfe3f5" stroke="#2b6aa5" stroke-width="3"/>'],
+  ['light','ライト','<rect x="246" y="80" width="14" height="10" rx="3" fill="#f5b800"/><rect x="42" y="82" width="8" height="10" rx="2" fill="#ffb3a8"/>'],
+  ['plate','ナンバー','<rect x="134" y="86" width="44" height="15" rx="2" fill="#fff" stroke="#1d2b33" stroke-width="2"/><path d="M141 94h30" stroke="#1d2b33" stroke-width="3"/>']]},
+ bread:{what:'サンドイッチ',z:['tray','bottom','lettuce','ham','cheese','top'],steps:[
+  ['tray','トレー','<rect x="44" y="120" width="212" height="10" rx="4" fill="#8a97a0"/>'],
+  ['bottom','パン（下）','<rect x="70" y="100" width="160" height="20" rx="6" fill="#e9c27c" stroke="#c48a3a" stroke-width="2"/>'],
+  ['lettuce','レタス','<path d="M66 100q10-14 21 0t21 0t21 0t21 0t21 0t21 0t21 0t21 0z" fill="#5cb85c"/>'],
+  ['ham','ハム','<rect x="72" y="84" width="156" height="11" rx="5" fill="#f09aa0" stroke="#d0707a" stroke-width="1.5"/>'],
+  ['cheese','チーズ','<path d="M70 85h160l-6-9H76z" fill="#f5c518"/><path d="M100 85l6 8 6-8M170 85l6 9 6-9" fill="#f5c518"/>'],
+  ['top','パン（上）','<path d="M68 77q0-40 82-40t82 40z" fill="#e0a95a" stroke="#c48a3a" stroke-width="2"/><path d="M110 52l4 6M150 46l2 6M190 52l-4 6" stroke="#fff3d6" stroke-width="3" stroke-linecap="round"/>']]},
+ denshi:{what:'基板',z:['board','ic','cap','led','conn','seal'],steps:[
+  ['board','基板','<rect x="40" y="18" width="220" height="114" rx="6" fill="#1f8a5b"/><path d="M60 36h60v8M140 36h40v58h56M60 124h72" stroke="#7fd0a8" stroke-width="3" fill="none"/>'],
+  ['ic','IC（チップ）','<rect x="72" y="48" width="56" height="38" rx="3" fill="#33424c"/><path d="M78 48v-6M88 48v-6M98 48v-6M108 48v-6M118 48v-6M78 86v6M88 86v6M98 86v6M108 86v6M118 86v6" stroke="#cfd8dc" stroke-width="3"/><path d="M82 76l8-12 8 12z" fill="#fff"/>'],
+  ['cap','コンデンサ','<rect x="150" y="40" width="20" height="30" rx="4" fill="#2b6aa5"/><rect x="178" y="40" width="20" height="30" rx="4" fill="#2b6aa5"/><rect x="150" y="40" width="20" height="7" fill="#9cc3e8"/><rect x="178" y="40" width="20" height="7" fill="#9cc3e8"/>'],
+  ['led','LED','<path d="M214 58a10 10 0 0 1 20 0v12h-20z" fill="#ff5a4e"/><path d="M214 92a10 10 0 0 1 20 0v12h-20z" fill="#ffd34e"/>'],
+  ['conn','コネクタ','<rect x="146" y="98" width="54" height="22" rx="2" fill="#f0f0f0" stroke="#8a97a0" stroke-width="2"/><path d="M155 104v10M164 104v10M173 104v10M182 104v10M191 104v10" stroke="#8a97a0" stroke-width="3"/>'],
+  ['seal','検査シール','<circle cx="94" cy="112" r="13" fill="#f5b800" stroke="#8a6a00" stroke-width="2"/><path d="M87 112l5 5 9-10" stroke="#1d2b33" stroke-width="3" fill="none"/>']]},
+ butsuryu:{what:'出荷の箱',z:['box','cushion','item','slip','lid','label'],steps:[
+  ['box','箱を組み立てる','<rect x="80" y="54" width="140" height="80" fill="#c98b4a" stroke="#8a5a26" stroke-width="2"/><path d="M82 54 60 36M218 54l22-18" stroke="#c98b4a" stroke-width="10"/>'],
+  ['cushion','緩衝材','<g fill="#ffffff" stroke="#8a97a0" stroke-width="1.5"><circle cx="100" cy="46" r="9"/><circle cx="198" cy="46" r="9"/><circle cx="117" cy="44" r="8"/><circle cx="182" cy="44" r="8"/></g>'],
+  ['item','商品','<rect x="126" y="22" width="48" height="32" rx="4" fill="#2b6aa5"/><path d="M134 32h32M134 40h20" stroke="#fff" stroke-width="3"/>'],
+  ['slip','納品書','<g transform="rotate(10 196 34)"><rect x="182" y="14" width="32" height="38" fill="#fff" stroke="#5b6770" stroke-width="2"/><path d="M187 24h22M187 31h22M187 38h14" stroke="#8a97a0" stroke-width="2"/></g>'],
+  ['lid','ふたをテープでとじる','<rect x="50" y="6" width="200" height="48" fill="#eef2f4"/><path d="M80 54l12-14h116l12 14z" fill="#b5793d"/><rect x="138" y="40" width="24" height="94" fill="#e8c46a"/>'],
+  ['label','送り状ラベル','<rect x="92" y="80" width="80" height="40" fill="#fff" stroke="#5b6770" stroke-width="2"/><path d="M98 87v14M102 87v14M107 87v14M110 87v14M115 87v14M119 87v14M124 87v14" stroke="#1d2b33" stroke-width="2"/><path d="M132 90h34M132 98h30M98 110h68" stroke="#8a97a0" stroke-width="2.5"/>']]},
+ jimu:{what:'発送する封筒',z:['letter','flyer','card','env','flap','seal'],steps:[
+  ['env','封筒','<rect x="60" y="50" width="180" height="90" rx="3" fill="#fff" stroke="#8a97a0" stroke-width="2"/><path d="M60 52h180" stroke="#c9d4d0" stroke-width="3"/>'],
+  ['letter','案内状','<rect x="78" y="20" width="120" height="60" fill="#fffdf3" stroke="#b9ad76" stroke-width="2"/><path d="M88 30h80M88 38h96M88 46h70" stroke="#b9ad76" stroke-width="3"/>'],
+  ['flyer','チラシ','<rect x="96" y="30" width="116" height="50" fill="#ffe9a8" stroke="#d9a800" stroke-width="2"/><circle cx="198" cy="40" r="6" fill="#d9382b"/>'],
+  ['card','返信はがき','<rect x="122" y="38" width="80" height="40" fill="#d8ecfa" stroke="#2b6aa5" stroke-width="2"/><path d="M130 46h30" stroke="#2b6aa5" stroke-width="2.5"/>'],
+  ['flap','ふたをとじる','<rect x="56" y="10" width="188" height="40" fill="#eef2f4"/><path d="M60 50h180l-90 44z" fill="#f6f3ea" stroke="#8a97a0" stroke-width="2"/>'],
+  ['seal','封のシール','<circle cx="150" cy="92" r="13" fill="#f5b800" stroke="#8a6a00" stroke-width="2"/><text x="150" y="98" text-anchor="middle" font-size="16" font-weight="900" fill="#1d2b33">〆</text>']]}
+};
+VIEWS.hyojun=()=>{
+  const f=fac(),H=HY[f.id],P=H.steps,TAKT=25,UNITS=3;
+  const layers=H.z.map(k=>`<g data-k="${k}">${P.find(p=>p[0]===k)[2]}</g>`).join('');
+  app.innerHTML=frame('hyojun','だれがやっても同じ品質・同じ時間でできるように、決められた順番を守る。',
+   ['<b>作業手順書</b>の番号を見る','部品箱から、その番号の部品をタップする',`1つ <b>${TAKT}秒（タクトタイム）</b>以内に、${H.what}を${UNITS}つ仕上げる`],
+   `<svg viewBox="0 0 320 90" role="img" aria-label="タクトタイムの図。1つを${TAKT}秒でつくるリズム"><text x="4" y="16" font-size="13" font-weight="900" fill="#1d2b33">タクトタイム＝1つをつくる時間のリズム</text>
+     ${[0,1,2].map(i=>`<rect x="${6+i*104}" y="30" width="98" height="30" rx="6" fill="${['#2b6aa5','#1f8a5b','#2b6aa5'][i]}"/><text x="${55+i*104}" y="50" text-anchor="middle" font-size="13" font-weight="900" fill="#fff">${i+1}つ目 ${TAKT}秒</text>`).join('')}
+     <path d="M6 72h306" stroke="#1d2b33" stroke-width="2"/><text x="6" y="88" font-size="11" fill="#52646e">0秒</text><text x="110" y="88" text-anchor="middle" font-size="11" fill="#52646e">${TAKT}秒</text><text x="214" y="88" text-anchor="middle" font-size="11" fill="#52646e">${TAKT*2}秒</text><text x="312" y="88" text-anchor="end" font-size="11" fill="#52646e">${TAKT*3}秒</text></svg>`,
+   `<div class="hud"><span id="un">1／${UNITS} つ目</span><span id="tk">のこり ${TAKT}秒</span><span id="ms">ミス 0</span></div><div class="tbar"><i id="tb"></i></div>
+    <div class="hw"><div class="sheet"><h4>作業手順書：${H.what}</h4><ol id="sh"></ol></div>
+     <div><svg viewBox="0 0 300 150" id="car" role="img" aria-label="組み立て中の${H.what}"><rect width="300" height="150" rx="10" fill="#eef2f4"/>${layers}</svg>
+      <div class="tray" id="tray"></div></div></div><p class="msg" id="m">手順書の①から順に、部品をタップしましょう。</p>`);
+  const VB={};$$('#car g').forEach(g=>{try{const b=g.getBBox();VB[g.dataset.k]=`${b.x-4} ${b.y-4} ${b.width+8} ${b.height+8}`;}catch(e){VB[g.dataset.k]='0 0 300 150';}});
+  let unit=0,step=0,ok=0,miss=0,u0=now();const t0=now(),cyc=[];
+  function setup(){step=0;u0=now();$('#un').textContent=`${unit+1}／${UNITS} つ目`;
+    $$('#car g').forEach(g=>g.style.opacity=.07);
+    $('#tray').innerHTML=shuffle(P).map(p=>`<button class="part" data-k="${p[0]}"><svg viewBox="${VB[p[0]]||'0 0 300 150'}" preserveAspectRatio="xMidYMid meet" aria-hidden="true">${p[2]}</svg>${p[1]}</button>`).join('');
+    $$('.part').forEach(b=>b.onclick=()=>tap(b));sheet();}
+  function sheet(){$('#sh').innerHTML=P.map((p,i)=>`<li class="${i<step?'fin':i===step?'now':''}"><i>${i+1}</i>${p[1]}</li>`).join('');}
+  function tap(b){const m=$('#m');
+    if(b.dataset.k===P[step][0]){ok++;b.disabled=true;$(`#car g[data-k="${b.dataset.k}"]`).style.opacity=1;step++;sheet();m.className='msg good';m.textContent=`${P[step-1][1]} ができました。`;
+      if(step===P.length){const c=now()-u0;cyc.push(c);if(c<=TAKT)ok++;m.textContent=`${unit+1}つ目 完成（${c.toFixed(1)}秒）${c<=TAKT?'。タクトタイム内です。':'。タクトタイムをこえました。'}`;m.className='msg '+(c<=TAKT?'good':'bad');unit++;
+        if(unit>=UNITS){later(()=>finish('hyojun',ok,21,miss,now()-t0,`<div style="width:min(100%,420px)"><p class="muted">1つごとの時間（サイクルタイム）</p><div class="cyc"><i style="bottom:${TAKT/40*100}%">タクトタイム ${TAKT}秒</i>${cyc.map((c,i)=>`<div style="height:${Math.min(100,c/40*100)}%;background:${c<=TAKT?'var(--good)':'var(--bad)'}">${i+1}つ目<br>${c.toFixed(1)}秒</div>`).join('')}</div></div>`),900);}
+        else later(setup,900);}}
+    else{miss++;$('#ms').textContent=`ミス ${miss}`;b.classList.remove('shake');void b.offsetWidth;b.classList.add('shake');m.className='msg bad';m.textContent=`順番がちがいます。いまは ${step+1}番「${P[step][1]}」です。`;}}
+  every(()=>{if(unit>=UNITS)return;const r=TAKT-(now()-u0);$('#tk').textContent=r>=0?`のこり ${Math.ceil(r)}秒`:`タクトオーバー ${Math.ceil(-r)}秒`;
+    const tb=$('#tb');tb.style.width=Math.max(0,r/TAKT*100)+'%';tb.style.background=r<6?'var(--red)':'var(--green)';},200);
+  setup();
+};
+
+/* ---------- 実習5：ムダさがし（絵5＋判定10＝15問） ---------- */
+const MQ={
+ car:[['注文は10台なのに、時間があまったので12台つくった','つくりすぎ'],['前の工程から部品が来るまで、5分 立って待っていた','手待ち'],['部品をいったん別のたなに置き、また別の場所へはこび直した','運搬'],['外から見えない車の内側まで、ピカピカにみがいた','加工そのもの'],['使う予定のないタイヤが、倉庫に300本ならんでいる','在庫'],['工具が見つからず、引き出しを全部あけてさがした','動作'],['ボルトのしめわすれがあり、あとで組み立て直した','不良・手直し'],['部品が遠いたなにあり、1台ごとに10歩あるいて取りに行く','動作'],['機械が動いている間、作業者はずっと見ているだけ','手待ち'],['色をまちがえてぬってしまい、ぬり直した','不良・手直し']],
+ bread:[['売れのこるとわかっているのに、パンを多めに焼いた','つくりすぎ'],['オーブンが焼き上がるまで、何もせず待っている','手待ち'],['小麦粉のふくろを、入口から奥まで何回も往復してはこんだ','運搬'],['お客様が見ないパンの底にまで、かざりをつけた','加工そのもの'],['使いきれない量のバターを買い、冷蔵庫がいっぱい','在庫'],['計量スプーンがどこにあるか、毎回さがしている','動作'],['焼きすぎてこげたパンをすてて、焼き直した','不良・手直し'],['生地を1つずつ、遠いテーブルまで持って行って置く','運搬'],['ラップを2重、3重に、ひつよう以上にまいた','加工そのもの'],['体を大きくひねって、うしろのたなから材料を取る','動作']],
+ denshi:[['来月の分まで、基板をつくってしまった','つくりすぎ'],['検査の機械があくまで、基板を持って待っている','手待ち'],['基板を、となりの建物まで台車で何回もはこんだ','運搬'],['決まりより多く、同じ基板を3回も検査した','加工そのもの'],['チップ部品が1年分、たなに積んである','在庫'],['ピンセットが手のとどかない所にあり、毎回立ち上がって取る','動作'],['部品を反対むきにつけてしまい、外してつけ直した','不良・手直し'],['部品がとどかず、ラインが30分止まった','手待ち'],['小さい部品を、箱から箱へ何回も入れかえた','運搬'],['はんだがくっついた基板を、作り直すことになった','不良・手直し']],
+ butsuryu:[['注文が来ていないのに、箱づめを先にしておいた','つくりすぎ'],['トラックが来るまで、出荷場で何もせず待っている','手待ち'],['商品をいったんゆかに置き、もう一度台車にのせてはこんだ','運搬'],['こわれない商品なのに、緩衝材をたくさんつめた','加工そのもの'],['売れない商品が、たなに何年も置いてある','在庫'],['商品のたなの場所がバラバラで、毎回さがし回る','動作'],['ちがう商品を入れてしまい、お客様から返品された','不良・手直し'],['よく出る商品が いちばん奥のたなにあり、毎回遠くまで歩く','動作'],['段ボールを、その日に使う数よりずっと多く組み立てておいた','つくりすぎ'],['送り状をはりまちがえて、荷物がちがう所へとどいた','不良・手直し']],
+ jimu:[['100通でいいのに、120通ぶんコピーした','つくりすぎ'],['上司のはんこをもらうまで、席で待っている','手待ち'],['書類を、2階と1階の間で何回も持って行き来した','運搬'],['社内だけで使うメモを、きれいに清書し直した','加工そのもの'],['古いパンフレットが、段ボール20箱しまってある','在庫'],['ホッチキスがどこにあるか、引き出しをさがした','動作'],['宛名をまちがえて、封筒を作り直した','不良・手直し'],['プリンターが終わるまで、前に立って待っている','手待ち'],['同じ内容を、紙とパソコンの両方に書いている','加工そのもの'],['切手を半年分以上まとめて買い、引き出しにしまってある','在庫']]
+};
+VIEWS.muda=()=>{
+  const f=fac();
+  const H=[{k:'a',x:24,y:150,w:176,h:150,t:'つくりすぎ・在庫のムダ',d:'使う分より多くつくった箱が山になっています。'},
+   {k:'b',x:250,y:28,w:150,h:150,t:'手待ちのムダ',d:'機械が動くのを、ただ見て待っています。'},
+   {k:'c',x:420,y:130,w:280,h:110,t:'運搬・歩行のムダ',d:'部品だなが遠く、長いきょりを歩いてはこんでいます。'},
+   {k:'d',x:258,y:262,w:124,h:104,t:'不良・手直しのムダ',d:'不良品が赤い箱にたまっています。'},
+   {k:'e',x:520,y:262,w:186,h:108,t:'動作（さがす）のムダ',d:'工具がゆかにちらばり、さがしています。'}];
+  const D=[{x:418,y:20,w:150,h:96,t:'工具ボード',d:'工具が決まった場所にあります。よい状態です。'},{x:592,y:20,w:108,h:96,t:'アンドン',d:'緑のランプは「正常」です。よい状態です。'}];
+  app.innerHTML=frame('muda','仕事の中のムダに気づく目をそだてる。見つけたムダはカイゼンのたねになる。',
+   ['① 工場の絵から、ムダを5つ見つける',`② ${f.name}の場面10問を読んで、どのムダか答える`],
+   `<div class="chips">${MUDA7.map(x=>`<span class="chip">${x[1]}</span>`).join('')}</div><p class="muted" style="margin-top:6px">7つのムダ（<a href="#manabu">図解を見る</a>）</p>`,'');
+  const play=$('#play');let ok=0,miss=0;const t0=now();
+  play.innerHTML=`<div class="hud"><span>① 絵からさがす</span><span id="fc">見つけた 0／5</span><span id="oc">おてつき 0</span></div>
+   <div class="scene"><svg viewBox="0 0 720 380" id="sv" role="img" aria-label="ムダがかくれている工場の絵">
+    <rect width="720" height="380" fill="#dfe9e4"/><rect y="240" width="720" height="24" fill="#7fbf9b"/><path d="M0 240h720M0 264h720" stroke="#f5b800" stroke-width="4"/>
+    <rect x="34" y="60" width="96" height="92" rx="8" fill="#5b6770"/><rect x="48" y="74" width="68" height="34" rx="4" fill="#cfd8dc"/><circle cx="64" cy="128" r="8" fill="#2ecc71"/><circle cx="92" cy="128" r="8" fill="#f5b800"/>
+    <g fill="#c98b4a" stroke="#8a5a26" stroke-width="2"><rect x="34" y="262" width="44" height="34"/><rect x="80" y="262" width="44" height="34"/><rect x="126" y="262" width="44" height="34"/><rect x="56" y="226" width="44" height="34"/><rect x="102" y="226" width="44" height="34"/><rect x="80" y="190" width="44" height="34"/><rect x="150" y="226" width="44" height="34"/><rect x="126" y="190" width="44" height="34"/><rect x="104" y="156" width="44" height="34"/></g>
+    <rect x="262" y="54" width="70" height="118" rx="8" fill="#5b6770"/><rect x="272" y="66" width="50" height="40" rx="4" fill="#bfe3f5"/><text x="297" y="92" text-anchor="middle" font-size="13" font-weight="900" fill="#1f3a4d">自動</text>
+    <use href="#worker" x="336" y="70" width="56" height="100"/><rect x="352" y="34" width="44" height="30" rx="10" fill="#fff" stroke="#5b6770" stroke-width="2"/><text x="374" y="55" text-anchor="middle" font-size="18" font-weight="900" fill="#5b6770">…</text>
+    <rect x="424" y="26" width="138" height="84" rx="6" fill="#3d5463"/>${sub('driver',432,34,38)}${sub('spanner',474,34,38)}${sub('hammer',516,34,38)}<text x="493" y="100" text-anchor="middle" font-size="12" font-weight="700" fill="#fff">工具ボード</text>
+    <rect x="632" y="26" width="28" height="74" rx="6" fill="#33424c"/><rect x="637" y="32" width="18" height="18" rx="3" fill="#7a4a45"/><rect x="637" y="54" width="18" height="18" rx="3" fill="#8a7a45"/><rect x="637" y="76" width="18" height="18" rx="3" fill="#2ecc71"/>
+    <rect x="428" y="150" width="56" height="70" rx="4" fill="#b07a3c"/><text x="456" y="190" text-anchor="middle" font-size="12" font-weight="700" fill="#fff">作業台</text>
+    <path d="M490 206c40 26 110 26 150-2" stroke="#d9382b" stroke-width="4" fill="none" stroke-dasharray="10 7"/><use href="#worker" x="540" y="140" width="48" height="86"/><rect x="556" y="178" width="26" height="20" fill="#3b82c4" stroke="#2b6aa5" stroke-width="2"/>
+    <path d="M650 140v94M700 140v94M650 160h50M650 190h50M650 220h50" stroke="#5b6770" stroke-width="4"/><rect x="656" y="166" width="16" height="22" fill="#3b82c4"/><rect x="676" y="196" width="16" height="22" fill="#3b82c4"/>
+    <path d="M270 290h100l-8 66h-84z" fill="#d9382b"/><text x="320" y="330" text-anchor="middle" font-size="15" font-weight="900" fill="#fff">不良品</text>
+    <rect x="282" y="270" width="30" height="22" rx="3" fill="#b9c2c8" stroke="#5b6770" stroke-width="2"/><rect x="318" y="266" width="30" height="26" rx="3" fill="#b9c2c8" stroke="#5b6770" stroke-width="2"/><path d="M286 274l22 14M322 270l22 18" stroke="#6b2a22" stroke-width="3"/>
+    <use href="#worker" x="640" y="268" width="54" height="100"/><text x="632" y="290" font-size="26" font-weight="900" fill="#d9382b">？</text>
+    <g transform="translate(528 318) rotate(-20)">${sub('spanner',0,0,40)}</g><g transform="translate(566 326) rotate(30)">${sub('driver',0,0,40)}</g><g transform="translate(590 290) rotate(70)">${sub('screw',0,0,36)}</g>
+    ${D.map((d,i)=>`<rect class="hot" data-d="${i}" x="${d.x}" y="${d.y}" width="${d.w}" height="${d.h}" rx="10" tabindex="0" aria-label="絵の一部"/>`).join('')}
+    ${H.map(h=>`<rect class="hot" data-k="${h.k}" x="${h.x}" y="${h.y}" width="${h.w}" height="${h.h}" rx="12" tabindex="0" aria-label="絵の一部"/>`).join('')}
+   </svg></div>
+   <p class="msg" id="m" style="margin-top:8px">あやしいところをタップしましょう。</p>
+   <ol class="finds">${H.map((h,i)=>`<li id="f${h.k}"><b>ムダ${i+1}：？？？</b>まだ見つけていません</li>`).join('')}</ol>
+   <div class="row" style="margin-top:10px"><button class="btn sub" id="end">②のムダ判定へすすむ</button></div>`;
+  let found=0;const m=$('#m');
+  const hit=el=>{
+    if(el.dataset.d){const d=D[+el.dataset.d];miss++;$('#oc').textContent=`おてつき ${miss}`;m.className='msg bad';m.textContent=`${d.t}：${d.d}`;return;}
+    const h=H.find(x=>x.k===el.dataset.k);if(el.classList.contains('found'))return;
+    el.classList.add('found');ok++;found++;$('#fc').textContent=`見つけた ${found}／5`;m.className='msg good';m.textContent=`${h.t}を見つけました。${h.d}`;
+    const li=$('#f'+h.k);li.className='on';li.innerHTML=`<b>${h.t}</b>${h.d}`;
+    if(found===5){$('#end').className='btn go';m.textContent+='　5つ全部 見つけました。②へすすみましょう。';}};
+  $$('#sv .hot').forEach(el=>{el.onclick=()=>hit(el);el.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();hit(el);}};});
+  $('#end').onclick=quiz;
+  function quiz(){
+    const Q=shuffle(MQ[f.id]);let qi=0,qok=0;
+    function show(){const q=Q[qi];
+      play.innerHTML=`<div class="hud"><span>② ムダ判定</span><span>${qi+1}／${Q.length} 問</span><span>正解 ${qok}</span></div>
+       <div class="qcard">${ic(f.prod,56)}<div><span class="muted">${f.name}で…</span><p>${q[0]}</p></div></div>
+       <p class="muted" style="margin-bottom:6px">これは何のムダ？</p>
+       <div class="choices">${MUDA7.map(x=>`<button data-n="${x[1]}">${ic(x[0],40)}${x[1]}</button>`).join('')}</div>
+       <div class="row" style="margin-top:10px"><p class="msg" id="m" style="flex:1">あてはまるムダをえらびましょう。</p><button class="btn go" id="nx" hidden>次の問題へ</button></div>`;
+      $$('.choices button',play).forEach(b=>b.onclick=()=>{const right=b.dataset.n===q[1],def=MUDA7.find(x=>x[1]===q[1]);
+        $$('.choices button',play).forEach(x=>{x.disabled=true;if(x.dataset.n===q[1])x.classList.add('right');});
+        const mm=$('#m');
+        if(right){ok++;qok++;mm.className='msg good';mm.textContent=`正解。${q[1]}のムダ（${def[2]}）です。`;}
+        else{miss++;b.classList.add('wrong');mm.className='msg bad';mm.textContent=`答えは「${q[1]}」のムダです（${def[2]}）。`;}
+        const nx=$('#nx');nx.hidden=false;nx.textContent=qi+1<Q.length?'次の問題へ':'結果を見る';nx.focus();
+        nx.onclick=()=>{qi++;if(qi<Q.length)show();else finish('muda',ok,15,miss,now()-t0,`<p class="muted">絵から見つけた ${found}／5 ・ ムダ判定 ${qok}／${Q.length}</p>`);};});
+    }
+    show();
+  }
+};
+
+/* ---------- 実習6：ピッキング（3行×5件＝15問） ---------- */
+VIEWS.pick=()=>{const f=fac(),pool=f.need.filter(k=>k!=='sheet'),N=5;
+  app.innerHTML=frame('pick','必要な物を、必要な数だけ取る。多くても少なくてもムダになる。',[],'<p>リストを<b>上から1行ずつ</b>見ます。</p><p>取ったら、箱の中の数をたしかめます。</p><p class="muted">まちがえて取った物は、箱の中をタップするともどせます。</p>','');
+  const play=$('#play');let round=0,ok=0,miss=0;const t0=now();
+  function start(){const list=shuffle(pool).slice(0,3).map(k=>[k,1+rnd(4)]),box={};let judged=false;
+    play.innerHTML=`<div class="hud"><span>${round+1}／${N} 件目</span><span>正しい行 ${ok}</span></div>
+     <div class="hw"><div class="sheet"><h4>ピッキングリスト</h4><table class="pk"><thead><tr><th>品名</th><th>数</th><th>判定</th></tr></thead><tbody>${list.map(l=>`<tr><td><span class="in">${ic(l[0],32)}${NAME[l[0]]}</span></td><td><b>${l[1]}</b>こ</td><td id="j${l[0]}"></td></tr>`).join('')}</tbody></table></div>
+     <div><p class="muted">たな（タップすると1こ取ります）</p><div class="bench" style="grid-template-columns:repeat(auto-fill,minmax(96px,1fr));margin-top:4px">${pool.map(k=>`<button class="item" data-k="${k}">${ic(k,44)}${NAME[k]}</button>`).join('')}</div>
+     <p class="muted">箱の中（タップすると1こ もどします）</p><div class="tray" id="bx"></div></div></div>
+     <div class="row" style="margin-top:10px"><button class="btn go" id="jd">この箱を出す</button><p class="msg" id="m" style="flex:1">リストの数だけ、たなから取りましょう。</p></div>`;
+    const drawBox=()=>{const ks=Object.keys(box).filter(k=>box[k]>0);
+      $('#bx').innerHTML=ks.length?ks.map(k=>`<button class="part" data-k="${k}" ${judged?'disabled':''}>${ic(k,40)}${NAME[k]} <b>${box[k]}こ</b></button>`).join(''):'<span class="muted" style="color:#fff;grid-column:1/-1">まだ空です</span>';
+      $$('#bx .part').forEach(b=>b.onclick=()=>{box[b.dataset.k]--;drawBox();});};
+    drawBox();
+    $$('.bench .item',play).forEach(b=>b.onclick=()=>{if(judged)return;box[b.dataset.k]=(box[b.dataset.k]||0)+1;drawBox();});
+    $('#jd').onclick=()=>{if(judged){round++;if(round<N)start();else finish('pick',ok,15,miss,now()-t0);return;}
+      judged=true;let bad=0;
+      list.forEach(l=>{const n=box[l[0]]||0,g=n===l[1];if(g)ok++;else{miss++;bad++;}
+        $('#j'+l[0]).innerHTML=`<b style="color:${g?'var(--good)':'var(--bad)'}">${g?'○':'× '+n+'こ'}</b>`;});
+      const ex=Object.keys(box).filter(k=>box[k]>0&&!list.some(l=>l[0]===k));miss+=ex.length;bad+=ex.length;
+      drawBox();$$('.bench .item',play).forEach(b=>b.disabled=true);
+      const m=$('#m');m.className='msg '+(bad?'bad':'good');
+      m.textContent=bad?(ex.length?`リストにない物（${ex.map(k=>NAME[k]).join('・')}）が入っています。`:'')+'×の行は、数がちがいます。取る前と後に数をたしかめましょう。':'リストどおりです。必要な物を、必要な数だけ取れました。';
+      $('#jd').textContent=round+1<N?'次のリストへ':'結果を見る';};
+  }
+  start();
+};
+
+/* ---------- 実習7：検数（10問） ---------- */
+VIEWS.kensu=()=>{const f=fac(),K=f.kb,N=10;
+  app.innerHTML=frame('kensu','箱の中の数が、決まった数（収容数）と合っているかをたしかめる。',[],`<p>1列は<b>5${K.unit}</b>です。</p><p>列の数×5＋のこり、で数えます。</p><p class="muted">数が合わない箱は、次の工程へ送りません。</p>`,'');
+  const play=$('#play');let i=0,ok=0,miss=0;const t0=now();
+  function show(){const n=4+rnd(9),r=Math.random(),std=r<.4?n:Math.max(1,n+(r<.7?1:-1)*(1+rnd(2))),ans=n<std?'足りない':n>std?'多い':'ぴったり';
+    play.innerHTML=`<div class="hud"><span>${i+1}／${N} 問</span><span>正解 ${ok}</span></div>
+     <div class="row" style="align-items:flex-start;gap:18px"><div class="cnt" role="img" aria-label="箱の中の${K.item}">${Array(n).fill(ic(f.prod,44)).join('')}</div>
+      <div class="kcard"><span>かんばん</span><span>品名　${K.item}</span><span>収容数</span><b class="big2">${std}${K.unit}</b></div></div>
+     <p class="muted" style="margin:10px 0 6px">箱の中の数は、収容数とくらべてどうですか？</p>
+     <div class="lanes">${[['足りない','#2b6aa5'],['ぴったり','#1f8a5b'],['多い','#d9382b']].map(t=>`<button data-a="${t[0]}" style="background:${t[1]}">${t[0]}</button>`).join('')}</div>
+     <p class="msg" id="m" style="margin-top:10px">5${K.unit}ずつの列で数えましょう。</p>`;
+    $$('.lanes button',play).forEach(b=>b.onclick=()=>{$$('.lanes button',play).forEach(x=>x.disabled=true);const m=$('#m'),g=b.dataset.a===ans;
+      if(g){ok++;m.className='msg good';}else{miss++;m.className='msg bad';}
+      m.textContent=`${g?'正解。':'ちがいます。'}箱の中は ${n}${K.unit}、収容数は ${std}${K.unit} なので「${ans}」です。`;
+      later(()=>{i++;if(i<N)show();else finish('kensu',ok,N,miss,now()-t0);},g?1100:2200);});
+  }
+  show();
+};
+
+/* ---------- 実習8：仕分け（12問） ---------- */
+VIEWS.shiwake=()=>{const f=fac(),K=f.kb,N=12,L=[['A','1番ライン','#d9382b'],['B','2番ライン','#2b6aa5'],['C','3番ライン','#1f8a5b']];
+  app.innerHTML=frame('shiwake','かんばんに書いてあるとおりの行き先へ、まちがえずに送る。',[],`<b style="color:var(--ink)">行き先表</b><table>${L.map(l=>`<tr><td>品番が <b>${l[0]}</b> で始まる</td><td><b style="color:${l[2]}">${l[1]}</b></td></tr>`).join('')}</table>`,'');
+  const play=$('#play');let i=0,ok=0,miss=0;const t0=now();
+  function show(){const l=L[rnd(3)],code=l[0]+'-'+(100+rnd(900));
+    play.innerHTML=`<div class="hud"><span>${i+1}／${N} 問</span><span>正解 ${ok}</span></div>
+     <div class="qcard">${ic(f.prod,72)}<div class="kcard"><span>かんばん</span><span>品名　${K.item}</span><span>品番</span><b class="big2">${code}</b></div></div>
+     <p class="muted" style="margin-bottom:6px">この${K.item}は、どのラインへ送りますか？</p>
+     <div class="lanes">${L.map(x=>`<button data-a="${x[0]}" style="background:${x[2]}">${x[1]}</button>`).join('')}</div>
+     <p class="msg" id="m" style="margin-top:10px">品番のさいしょの文字を見て、行き先表でたしかめましょう。</p>`;
+    $$('.lanes button',play).forEach(b=>b.onclick=()=>{$$('.lanes button',play).forEach(x=>x.disabled=true);const m=$('#m'),g=b.dataset.a===l[0];
+      if(g){ok++;m.className='msg good';m.textContent=`正解。${code} は ${l[1]}です。`;}
+      else{miss++;m.className='msg bad';m.textContent=`ちがいます。${code} は「${l[0]}」で始まるので ${l[1]}です。`;}
+      later(()=>{i++;if(i<N)show();else finish('shiwake',ok,N,miss,now()-t0);},g?800:2000);});
+  }
+  show();
+};
+
+/* ---------- 実習9：平準化（6つ×3回＝18問） ---------- */
+VIEWS.heijun=()=>{const f=fac(),K=f.kb,COL={A:'#d9382b',B:'#2b6aa5',C:'#b8860b'},RD=[['A','A','A','B','B','C'],['A','A','A','B','B','B'],['A','A','B','B','C','C']];
+  const chip=(t,tag,ex)=>`<${tag} class="hc" style="background:${COL[t]}" ${ex||''}>${t}<small>${K.item}</small></${tag}>`;
+  app.innerHTML=frame('heijun','同じ物をまとめてつくらず、種類をまぜて平均してつくる（平準化）。前の工程も後の工程も、仕事の量が安定する。',[],'<p><b style="color:var(--bad)">×</b>　A A A B B C</p><p><b style="color:var(--good)">○</b>　A B A C A B</p><p class="muted">同じ記号が となりにならばない順番にします。</p>','');
+  const play=$('#play');let r=0,ok=0,miss=0;const t0=now();
+  function start(){let stock=[...RD[r]],seq=[],judged=false,bad=[];
+    function draw(){
+      play.innerHTML=`<div class="hud"><span>${r+1}／3 回目</span><span>${K.cust}の注文：${['A','B','C'].filter(t=>RD[r].includes(t)).map(t=>t+' '+RD[r].filter(x=>x===t).length+K.unit).join('・')}</span></div>
+       <p class="muted">のこりの注文（タップすると、つくる順番に入ります）</p><div class="row" style="min-height:62px">${stock.map((t,i)=>chip(t,'button',`data-i="${i}" ${judged?'disabled':''}`)).join('')||'<span class="muted">ぜんぶ ならべました</span>'}</div>
+       <p class="muted" style="margin-top:10px">つくる順番（左から 1 → 6）</p><div class="row">${[0,1,2,3,4,5].map(i=>`<div class="hs ${judged?(bad.includes(i)?'ngg':'okk'):''}">${seq[i]?chip(seq[i],'span'):i+1}</div>`).join('')}</div>
+       <div class="row" style="margin-top:12px"><button class="btn sub" id="rs" ${judged?'disabled':''}>やり直す</button><button class="btn go" id="jd" ${seq.length<6?'disabled':''}>${judged?(r<2?'次の注文へ':'結果を見る'):'この順番でつくる'}</button><p class="msg ${judged?(bad.length?'bad':'good'):''}" id="m" style="flex:1">${judged?(bad.length?`赤いわくの所で、同じ記号がつづいています（${bad.length}か所）。まぜてならしましょう。`:'うまくならせました。毎回おなじリズムでつくれます。'):'同じ記号が となりに ならばないように、6つならべましょう。'}</p></div>`;
+      $$('button.hc',play).forEach(b=>b.onclick=()=>{seq.push(stock.splice(+b.dataset.i,1)[0]);draw();});
+      $('#rs').onclick=()=>{stock=[...RD[r]];seq=[];draw();};
+      $('#jd').onclick=()=>{if(judged){r++;if(r<3)start();else finish('heijun',ok,18,miss,now()-t0);return;}
+        bad=seq.map((t,i)=>i>0&&t===seq[i-1]?i:-1).filter(i=>i>=0);ok+=6-bad.length;miss+=bad.length;judged=true;draw();};
+    }
+    draw();
+  }
+  start();
+};
+
+/* ---------- 実習10：安全確認（10問） ---------- */
+const ANZEN=[['ぬれたゆかを見つけたので、すぐにふいてリーダーに知らせた',1,'すべってころぶ事故をふせげます。'],['通路に箱を置いたままにした',0,'人や台車がつまずきます。通路には物を置きません。'],['機械が動いているときに、手を入れて部品を取った',0,'はさまれる危険があります。かならず止めてから取ります。'],['重い箱は、ひざを曲げて、こしを落として持ち上げた',1,'こしをいためない持ち方です。'],['いそいでいたので、工場の中を走った',0,'人や物にぶつかります。工場の中は歩きます。'],['決められた手ぶくろと ぼうしを身につけて作業した',1,'保護具は自分を守る道具です。'],['やり方がわからなかったが、聞かずに自分で進めた',0,'わからないときは、止めて聞きます。'],['台車は、前をよく見て、おして運んだ',1,'引くと足をひくことがあります。おして運びます。'],['コードがやぶれていたが、そのまま使った',0,'感電や火事の危険があります。使わずに知らせます。'],['「ヨシ！」と指をさして確認してから、スイッチを入れた',1,'指さし確認で、うっかりミスをふせげます。'],['気分がわるくなったので、すぐリーダーに知らせた',1,'がまんして作業すると、事故につながります。'],['カッターの刃を出したまま、つくえに置いた',0,'手を切る危険があります。刃はしまって、決まった場所へもどします。'],['非常停止ボタンの前に、物を置いた',0,'いざというときに おせません。前には物を置きません。'],['作業を始める前に、手順書を読んでたしかめた',1,'正しい手順が、安全と品質を守ります。']];
+VIEWS.anzen=()=>{const f=fac(),N=10,Q=shuffle(ANZEN).slice(0,N);
+  app.innerHTML=frame('anzen','安全は、すべての作業の土台。危険に気づいて、止めて、知らせる。',[],'<div class="chips"><span class="chip" style="border-color:var(--red)">止まる</span><span class="arrow">→</span><span class="chip" style="border-color:var(--yellow)">見る</span><span class="arrow">→</span><span class="chip" style="border-color:var(--green)">知らせる</span></div><p class="muted">ケガをしない・させないことが、いちばん大切な仕事です。</p>','');
+  const play=$('#play');let i=0,ok=0,miss=0;const t0=now();
+  function show(){const q=Q[i];
+    play.innerHTML=`<div class="hud"><span>${i+1}／${N} 問</span><span>正解 ${ok}</span></div>
+     <div class="qcard">${worker(52)}<div><span class="muted">${f.name}で…</span><p>${q[0]}</p></div></div>
+     <div class="lanes" style="grid-template-columns:1fr 1fr"><button data-a="1" style="background:var(--green)">○ 安全</button><button data-a="0" style="background:var(--red)">× 危険</button></div>
+     <div class="row" style="margin-top:10px"><p class="msg" id="m" style="flex:1">安全な行動か、危険な行動かをえらびましょう。</p><button class="btn go" id="nx" hidden>次の問題へ</button></div>`;
+    $$('.lanes button',play).forEach(b=>b.onclick=()=>{$$('.lanes button',play).forEach(x=>x.disabled=true);const m=$('#m'),g=+b.dataset.a===q[1];
+      if(g){ok++;m.className='msg good';}else{miss++;m.className='msg bad';}
+      m.textContent=`${g?'正解。':'ちがいます。'}これは${q[1]?'安全な行動':'危険な行動'}です。${q[2]}`;
+      const nx=$('#nx');nx.hidden=false;nx.textContent=i+1<N?'次の問題へ':'結果を見る';nx.focus();
+      nx.onclick=()=>{i++;if(i<N)show();else finish('anzen',ok,N,miss,now()-t0);};});
+  }
+  show();
+};
+
+/* ---------- 成績表 ---------- */
+function setupCanvas(id){const cv=document.getElementById(id);if(!cv||typeof cv.getContext!=='function')return null;const ctx=cv.getContext('2d');if(!ctx)return null;
+  const dpr=window.devicePixelRatio||1,w=720,h=210;cv.width=Math.round(w*dpr);cv.height=Math.round(h*dpr);ctx.setTransform(dpr,0,0,dpr,0,0);ctx.clearRect(0,0,w,h);ctx.font='700 13px "Zen Maru Gothic",sans-serif';return{ctx,w,h};}
+function drawBars(){const c=setupCanvas('cv1');if(!c)return;const{ctx,w}=c,L=44,Tp=18,B=168,H=B-Tp,R=resF();
+  ctx.strokeStyle='#c9d4d0';ctx.fillStyle='#52646e';ctx.textAlign='right';
+  [0,25,50,75,100].forEach(v=>{const y=B-H*v/100;ctx.beginPath();ctx.moveTo(L,y);ctx.lineTo(w-10,y);ctx.stroke();ctx.fillText(v+'%',L-6,y+4);});
+  const y80=B-H*.8;ctx.save();ctx.setLineDash([5,4]);ctx.strokeStyle='#0d9488';ctx.lineWidth=2;ctx.beginPath();ctx.moveTo(L,y80);ctx.lineTo(w-10,y80);ctx.stroke();ctx.restore();
+  ctx.fillStyle='#0d9488';ctx.textAlign='right';ctx.fillText('目標 80%',w-12,y80-5);
+  const bw=(w-L-10)/ST.length;ctx.textAlign='center';
+  ST.forEach((s,i)=>{const p=rateOf(R[s.id]),x=L+bw*i+bw/2;
+    if(p!=null){ctx.fillStyle=p>=80?'#16a34a':p>=50?'#ea580c':'#dc2626';const bh=Math.max(2,H*p/100);ctx.fillRect(x-20,B-bh,40,bh);ctx.fillStyle='#1d2b33';ctx.fillText(p+'%',x,B-bh-5);}
+    else{ctx.fillStyle='#8a97a0';ctx.fillText('まだ',x,B-8);}
+    ctx.fillStyle='#1d2b33';ctx.fillText(s.no,x,B+18);ctx.fillStyle='#52646e';ctx.font='700 11px "Zen Maru Gothic",sans-serif';ctx.fillText(s.name.split('　')[0].replace('方式',''),x,B+34);ctx.font='700 13px "Zen Maru Gothic",sans-serif';});}
+function drawHist(){const c=setupCanvas('cv2');if(!c)return;const{ctx,w,h}=c,L=44,Tp=22,B=168,H=B-Tp;const hs=(state.hist[state.fac]||[]).slice(-12);
+  if(!hs.length){ctx.fillStyle='#52646e';ctx.textAlign='center';ctx.fillText('まだ記録がありません',w/2,h/2);return;}
+  ctx.strokeStyle='#c9d4d0';ctx.fillStyle='#52646e';ctx.textAlign='right';
+  [0,50,100].forEach(v=>{const y=B-H*v/100;ctx.beginPath();ctx.moveTo(L,y);ctx.lineTo(w-10,y);ctx.stroke();ctx.fillText(v+'点',L-6,y+4);});
+  const X=i=>hs.length===1?(L+w-10)/2:L+20+(w-L-90)*i/(hs.length-1),Y=s=>B-H*s/100;
+  ctx.strokeStyle='#2b6aa5';ctx.lineWidth=3;ctx.beginPath();hs.forEach((p,i)=>i?ctx.lineTo(X(i),Y(p.s)):ctx.moveTo(X(i),Y(p.s)));ctx.stroke();
+  hs.forEach((p,i)=>{ctx.fillStyle=i===hs.length-1?'#d9382b':'#2b6aa5';ctx.beginPath();ctx.arc(X(i),Y(p.s),i===hs.length-1?6:4,0,7);ctx.fill();
+    if(i===0||i===hs.length-1||hs.length<=6){ctx.fillStyle='#52646e';ctx.textAlign='center';ctx.fillText(fmtDate(p.t),X(i),B+18);}});
+  const l=hs[hs.length-1];ctx.fillStyle='#1d2b33';ctx.textAlign='left';ctx.fillText(`${l.s}点（${l.r}）`,X(hs.length-1)+10,Y(l.s)+4);}
+function fmtDate(ts){const d=new Date(ts),p=n=>String(n).padStart(2,'0');return(d.getMonth()+1)+'/'+d.getDate()+' '+p(d.getHours())+':'+p(d.getMinutes());}
+VIEWS.seiseki=()=>{
+  const f=fac(),R=resF(),ov=computeOverall(R);recordHistory(ov);const un=ST.filter(s=>!R[s.id]);
+  const nextRk=RANKS.filter(r=>r.min>ov.score).pop();
+  const gR=60-ov.reachPts,gA=25-ov.accPts,gS=15-ov.speedPts,adv=[];
+  if(un.length)adv.push({g:gR,h:`<b>まだの実習 ${un.length}つに挑戦する</b>（到達度の伸びしろ ${gR}点）　<a class="btn sm go" href="#${un[0].id}">${un[0].no}を始める</a>`});
+  const worst=ST.filter(s=>R[s.id]&&R[s.id].miss>0).sort((a,b)=>R[b.id].miss-R[a.id].miss)[0];
+  if(worst)adv.push({g:gA+(un.length?0:gR),h:`<b>「${worst.name}」のミス ${R[worst.id].miss}回をなくす</b>（正確さの伸びしろ ${gA}点）　<a class="btn sm go" href="#${worst.id}">もう一度やる</a><br><span class="muted">${worst.adv(f)}</span>`});
+  const slow=ST.filter(s=>R[s.id]&&R[s.id].sec>s.fast).sort((a,b)=>(R[b.id].sec-b.fast)/(b.slow-b.fast)-(R[a.id].sec-a.fast)/(a.slow-a.fast))[0];
+  if(slow&&gS>0)adv.push({g:gS,h:`<b>「${slow.name}」をてきぱき終える</b>（速さの伸びしろ ${gS}点／いま ${R[slow.id].sec}秒・目標 ${slow.fast}秒）　<a class="btn sm go" href="#${slow.id}">もう一度やる</a><br><span class="muted">速さより正しさが先です。手順をおぼえると、しぜんに速くなります。</span>`});
+  const nf=FAC.find(x=>x.id!==f.id&&!Object.keys(state.res[x.id]||{}).length);
+  if(!un.length&&nf)adv.push({g:1,h:`<b>ほかの工場（${nf.name}）にも挑戦する</b>　同じ考え方が、ちがう仕事でも使えることをたしかめましょう。　<button class="btn sm go" data-go="${nf.id}">${nf.name}へ</button>`});
+  if(!adv.length)adv.push({g:0,h:'<b>もう一度通して、全実習ミス0をめざす</b>　いつやっても同じ結果を出せることが「標準」です。　<a class="btn sm go" href="#s5">実習1から</a>'});
+  adv.sort((a,b)=>b.g-a.g);
+  const weak=ST.filter(s=>R[s.id]).sort((a,b)=>R[b.id].miss-R[a.id].miss);
+  const allOv=FAC.map(x=>computeOverall(state.res[x.id]));
+  app.innerHTML=`<nav class="crumb"><a href="#home">← 工場マップへ</a></nav>
+  <section class="card"><header class="st-h"><span class="no" style="background:var(--navy)">まとめ</span><h2>成績表</h2>${facTag(f)}</header>
+   <div class="row" style="margin-bottom:12px">${FAC.map(x=>`<button class="btn sm ${x.id===f.id?'':'sub'}" data-go="${x.id}" ${x.id===f.id?`style="background:${x.c}"`:''}>${x.name}</button>`).join('')}</div>
+   <div class="ov"><div class="rank">${ov.att?ov.rk.r:'－'}</div><div><div class="big">${ov.score}<small>点／100点</small></div>
+    <p>${ov.att?ov.rk.cm:`${f.name}では、まだ実習をしていません。工場マップから始めましょう。`}</p>${un.length>ST.length*.3&&ov.att?'<p class="muted">※ まだの実習が多いので、これは<b>途中経過</b>です。</p>':''}</div></div>
+   <div class="chips" style="margin-top:12px"><span class="chip">到達 <b>${ov.reachPts}</b>／60（正しい作業 ${ov.ok}／${ov.total}）</span><span class="chip">正確 <b>${ov.accPts}</b>／25（ミス ${ov.miss}回）</span><span class="chip">速さ <b>${ov.speedPts}</b>／15</span></div></section>
+  <section class="card"><h3 class="sec">点数を上げるには（次にやること・優先順）</h3>
+   <p>${!ov.att?'まず実習1に挑戦しましょう。':nextRk?`あと <b style="color:var(--bad)">${nextRk.min-ov.score}点</b> でランク <b>${nextRk.r}</b> に上がります。伸びしろの大きい順に取り組みましょう。`:'最高ランク <b>S</b> です。この状態をたもちましょう。'}</p>
+   <ol class="adv">${adv.slice(0,3).map(a=>`<li>${a.h}</li>`).join('')}</ol></section>
+  <section class="card"><h3 class="sec">全工場の成績一覧</h3>
+   <div class="tw"><table class="mx"><thead><tr><th>工場</th>${ST.map(s=>`<th>${s.no}</th>`).join('')}<th>総合</th></tr></thead><tbody>
+   ${FAC.map((x,i)=>`<tr class="${x.id===f.id?'cur':''}"><td><button class="btn sm sub" data-go="${x.id}">${x.name}</button></td>${ST.map(s=>{const p=rateOf((state.res[x.id]||{})[s.id]);return p==null?'<td class="c no">－</td>':`<td class="c ${p>=80?'ok':p>=50?'mid':'ng'}">${p}%</td>`;}).join('')}<td class="c">${allOv[i].att?allOv[i].score+'点 '+allOv[i].rk.r:'－'}</td></tr>`).join('')}
+   </tbody></table></div><p class="muted" style="margin-top:6px">1つの工場は全${QTOTAL}問、5つの工場で全${QTOTAL*FAC.length}問です。</p></section>
+  <section class="card"><h3 class="sec">${f.name}：実習ごとの達成率</h3><canvas id="cv1" role="img" aria-label="実習ごとの達成率の棒グラフ"></canvas>
+   <h3 class="sec" style="margin-top:16px">にがてな実習</h3>
+   ${weak.length?`<ol class="adv">${weak.map(s=>{const r=R[s.id];return r.miss===0&&r.ok===r.total?`<li style="border-color:var(--good)">✔ <b>${s.name}</b>　ミスなしでできています。</li>`:
+     `<li style="border-color:var(--warn)"><b>${s.name}</b>　ミス ${r.miss}回・達成率 ${rateOf(r)}%　<a href="#manabu">図解を見る</a>　<a class="btn sm sub" href="#${s.id}">この実習をやり直す</a><br><span class="muted">${s.adv(f)}</span></li>`;}).join('')}</ol>`:'<p class="muted">実習をすると、ここに結果がならびます。</p>'}</section>
+  <section class="card"><h3 class="sec">${f.name}：総合得点のうつりかわり</h3><canvas id="cv2" role="img" aria-label="総合得点の推移の折れ線グラフ"></canvas>
+   ${(state.hist[f.id]||[]).length?`<table style="margin-top:8px"><thead><tr><th>日時</th><th>総合得点</th><th>ランク</th><th>正しい作業</th></tr></thead><tbody>${state.hist[f.id].slice(-8).reverse().map(x=>`<tr><td>${fmtDate(x.t)}</td><td>${x.s}点</td><td>${x.r}</td><td>${x.ok}</td></tr>`).join('')}</tbody></table>`:''}
+   <div class="row" style="margin-top:14px"><button class="btn sub sm" id="reset">記録をすべて消す</button><span class="muted">5つの工場の実習結果・得点の記録・グラフの履歴が すべて消えます。</span></div></section>`;
+  drawBars();drawHist();
+  if(document.fonts&&document.fonts.ready)document.fonts.ready.then(()=>{if(document.getElementById('cv1')){drawBars();drawHist();}});
+  $$('[data-go]').forEach(b=>b.onclick=()=>{state.fac=b.dataset.go;save();applyFac();VIEWS.seiseki();});
+  let armed=false;$('#reset').onclick=()=>{if(!armed){armed=true;$('#reset').textContent='本当に消す（もう一度おす）';$('#reset').className='btn stop sm';return;}
+    state={fac:state.fac,res:{},hist:{}};try{localStorage.removeItem(KEY);}catch(e){}route();};
+};
+
+/* ---------- ルーティング ---------- */
+function route(){clearTimers();applyFac();const v=(location.hash||'#home').slice(1);(VIEWS[v]||VIEWS.home)();window.scrollTo(0,0);}
+window.addEventListener('hashchange',route);
+route();
+</script>
+</body>
+</html>

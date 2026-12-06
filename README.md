@@ -37,5 +37,15 @@
 | `eibunpo-ko2/index.html` | 高2英文法 難易度別問題集（準動詞・関係詞・仮定法＋入試頻出）。公開ページ：https://toyoda-ikuhiro.github.io/digital-signage/eibunpo-ko2/ |
 | `souji-avatar/index.html` | 清掃中アバター（1人がしゃべって注意を呼びかける掃除中の看板）。公開ページ：https://toyoda-ikuhiro.github.io/digital-signage/souji-avatar/ |
 | `souji-avatar-2nin/index.html` | 清掃中アバター 2人版（2人のかけ合いで注意を呼びかける）。公開ページ：https://toyoda-ikuhiro.github.io/digital-signage/souji-avatar-2nin/ |
+| `qr/index.html` | 学習アプリ QRコード一覧（全アプリのQRをまとめた印刷用ページ。書体は Adobe Fonts kit pvk1gti）。公開ページ：https://toyoda-ikuhiro.github.io/digital-signage/qr/ |
+| `kyotsu-kokugo/index.html` | 共通テスト国語 一問一答。公開ページ：https://toyoda-ikuhiro.github.io/digital-signage/kyotsu-kokugo/ |
+| `kyotsu-sugaku/index.html` | 共通テスト数学 一問一答。公開ページ：https://toyoda-ikuhiro.github.io/digital-signage/kyotsu-sugaku/ |
+| `kyotsu-eigo/index.html` | 共通テスト英語 一問一答。公開ページ：https://toyoda-ikuhiro.github.io/digital-signage/kyotsu-eigo/ |
+| `kyotsu-rika/index.html` | 共通テスト理科基礎 一問一答。公開ページ：https://toyoda-ikuhiro.github.io/digital-signage/kyotsu-rika/ |
+| `kyotsu-shakai/index.html` | 共通テスト社会 一問一答。公開ページ：https://toyoda-ikuhiro.github.io/digital-signage/kyotsu-shakai/ |
+| `excel-shijisho/index.html` | Excel作業指示書トレーナー（提出したxlsxを自動採点）。公開ページ：https://toyoda-ikuhiro.github.io/digital-signage/excel-shijisho/ |
+| `keiyaku-trainer/index.html` | 契約文書 訂正トレーナー。公開ページ：https://toyoda-ikuhiro.github.io/digital-signage/keiyaku-trainer/ |
+| `kojo-jisshu/index.html` | トヨタ生産方式 工場実習シミュレーター。公開ページ：https://toyoda-ikuhiro.github.io/digital-signage/kojo-jisshu/ |
+| `sansu-karuta/index.html` | さんすう カルタ（盲学校むけ・音声読み上げ）。公開ページ：https://toyoda-ikuhiro.github.io/digital-signage/sansu-karuta/ |
 
 デザインの作り直しには Adobe Illustrator・InDesign・InCopy と Node.js（Mac）が必要です。ソフトを使うだけなら要りません。

@@ -1,0 +1,455 @@
+<!DOCTYPE html>
+<html lang="ja" data-theme="soft">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>さんすう カルタ</title>
+<!-- 書体：Adobe Fonts（Zen Maru Gothic） -->
+<link rel="stylesheet" href="https://use.typekit.net/zqg7cld.css">
+<style>
+:root{--bg:#FFF6E6;--panel:#FFFDF7;--ink:#2B2623;--line:#5B4B43;--btn:#FFEBCB;--soft:#F6E7CF;--focus:#1565C0;--hl:#FFE27A;--scale:1;
+  --font:"zen-maru-gothic","Zen Maru Gothic","Hiragino Maru Gothic ProN","BIZ UDPGothic","Hiragino Sans","Yu Gothic",sans-serif}
+[data-theme=wb]{--bg:#fff;--panel:#fff;--ink:#000;--line:#000;--btn:#fff;--soft:#fff;--focus:#C62828;--hl:#FFE27A}
+[data-theme=bw]{--bg:#000;--panel:#000;--ink:#fff;--line:#fff;--btn:#000;--soft:#000;--focus:#FFD400;--hl:#444}
+[data-theme=by]{--bg:#000;--panel:#000;--ink:#FFE600;--line:#FFE600;--btn:#000;--soft:#000;--focus:#fff;--hl:#444}
+[data-font=ud]{--font:"BIZ UDPGothic","Hiragino Sans","Yu Gothic",sans-serif}
+*{box-sizing:border-box}
+html{font-size:calc(18px*var(--scale))}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--font);font-weight:700;line-height:1.5;
+  touch-action:manipulation;-webkit-user-select:none;user-select:none;overscroll-behavior:none;-webkit-tap-highlight-color:transparent}
+main{max-width:980px;margin:0 auto;padding:14px 14px 40px}
+h1{font-size:2.4rem;font-weight:900;margin:.3em 0 .1em;text-align:center;letter-spacing:.04em}
+.lead{text-align:center;font-size:1.25rem;margin:0 0 .8em}
+button{font:inherit;color:var(--ink);background:var(--btn);border:3px solid var(--line);border-radius:20px;padding:.5em .9em;cursor:pointer;
+  box-shadow:0 5px 0 var(--line);min-height:64px}
+button:active{transform:translateY(4px);box-shadow:0 1px 0 var(--line)}
+button:focus-visible,summary:focus-visible,select:focus-visible{outline:5px solid var(--focus);outline-offset:4px}
+button[disabled]{opacity:.35;box-shadow:none;transform:none;cursor:default}
+.hidden{display:none!important}
+.ops{display:grid;grid-template-columns:repeat(2,1fr);gap:16px}
+.ops button{display:flex;align-items:center;gap:.6em;font-size:1.9rem;font-weight:900;min-height:110px;justify-content:center;background:var(--panel)}
+.ops button.all{grid-column:1/-1;background:var(--btn)}
+.ops svg{width:2.2em;height:2.2em;flex:none}
+.ops svg.ic{width:1.5em;height:1.5em}
+.ops button.all svg.ic{width:1.3em;height:1.3em}
+h1 svg.ic{width:1.1em;height:1.1em;vertical-align:-.15em;margin:0 .12em}
+.band svg.badge{color:#2B2623;width:1.9em;height:1.9em}
+.done .row4{display:flex;justify-content:center;gap:14px}
+.done .row4 svg{width:64px;height:64px}
+details{margin-top:26px;border:3px solid var(--line);border-radius:20px;background:var(--panel);padding:.4em 1em}
+summary{font-size:1.15rem;cursor:pointer;padding:.5em 0}
+.set{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:10px 22px;padding:.4em 0 1em}
+.set label{display:flex;flex-direction:column;font-size:.95rem;gap:4px}
+select{font:inherit;color:var(--ink);background:var(--panel);border:3px solid var(--line);border-radius:12px;padding:.35em .5em;min-height:52px}
+.set .row{display:flex;gap:10px;flex-wrap:wrap;grid-column:1/-1}
+.set .row button{font-size:.95rem;min-height:52px}
+.top{display:flex;align-items:center;gap:12px;margin-bottom:10px}
+.top button{font-size:1rem;min-height:54px;white-space:nowrap}
+.prog{flex:1}
+.prog .t{font-size:1.15rem;text-align:right}
+.bar{height:16px;border:3px solid var(--line);border-radius:10px;background:var(--panel);overflow:hidden}
+.bar i{display:block;height:100%;background:var(--line);width:0}
+.yomi{border:4px solid var(--line);border-radius:26px;background:var(--panel);overflow:hidden}
+.band{display:flex;align-items:center;gap:.5em;padding:.35em .8em;color:#fff;font-size:1.3rem;font-weight:900}
+.band svg{width:1.7em;height:1.7em}
+.band span.r{margin-left:auto;font-size:.95rem;font-weight:700}
+.ybody{display:grid;grid-template-columns:1fr 1fr;gap:10px;padding:10px 14px 14px;align-items:center}
+@media(max-width:720px){.ybody{grid-template-columns:1fr}}
+.expr{display:flex;align-items:center;justify-content:center;gap:.14em;font-size:4.6rem;font-weight:900;line-height:1.1}
+.expr svg{width:.78em;height:.78em}
+.read{text-align:center;font-size:1.7rem;margin:.1em 0 .4em}
+.ybtn{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
+.ybtn button{font-size:1.05rem;min-height:58px}
+.fig{border:3px dashed var(--line);border-radius:18px;padding:8px;background:var(--panel)}
+.fig svg{display:block;width:100%;height:auto;max-height:42vh}
+.cap{text-align:center;font-size:1.25rem;margin-top:2px}
+h2{font-size:1.3rem;margin:16px 0 8px;font-weight:900}
+.choices{display:grid;gap:14px}
+.choices button{display:flex;flex-direction:column;align-items:center;padding:.3em .3em .5em;background:var(--panel);min-height:150px;position:relative;border-width:4px}
+.choices .k{position:absolute;left:10px;top:8px;width:1.9em;height:1.9em;border-radius:50%;background:var(--line);color:var(--bg);display:flex;align-items:center;justify-content:center;font-size:.95rem}
+.choices .n{font-size:4.2rem;font-weight:900;line-height:1.05}
+.choices .kn{font-size:1.2rem}
+.choices svg{width:70%;max-width:190px;height:auto;margin-top:4px}
+.choices button.ok{background:var(--hl);border-width:7px}
+.fb{min-height:3.2em;margin:14px 0 6px;font-size:1.6rem;text-align:center;display:flex;align-items:center;justify-content:center;gap:.5em}
+.fb svg{width:2.6em;height:2.6em;flex:none}
+.next{display:flex;justify-content:center}
+.next button{font-size:1.6rem;font-weight:900;min-width:60%;min-height:84px;background:var(--hl)}
+[data-theme=bw] .next button,[data-theme=by] .next button{background:var(--btn);border-width:6px}
+.done{text-align:center}
+.done .big{font-size:4.4rem;font-weight:900;margin:.2em 0 0}
+.done svg{width:min(60vw,300px);height:auto}
+.done p{font-size:1.6rem;margin:.3em 0 1em}
+.done .row{display:flex;gap:16px;justify-content:center;flex-wrap:wrap}
+.done .row button{font-size:1.5rem;font-weight:900;min-height:84px;min-width:240px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+</style>
+</head>
+<body>
+<main>
+  <!-- メニュー -->
+  <section id="menu">
+    <h1><span id="hl"></span>さんすう カルタ<span id="hr"></span></h1>
+    <p class="lead">けいさん を えらんでね</p>
+    <div class="ops" id="ops"></div>
+    <details>
+      <summary>先生の設定</summary>
+      <div class="set">
+        <label>もんだいの数<select id="s_count"><option value="4">4もん</option><option value="6">6もん</option><option value="12">12もん</option><option value="24">24もん（ぜんぶ）</option></select></label>
+        <label>とりふだの数<select id="s_nchoice"><option value="2">2まい</option><option value="3">3まい</option><option value="4">4まい</option></select></label>
+        <label>図（ず）<select id="s_fig"><option value="always">いつも出す</option><option value="hint">ヒントのときだけ出す</option></select></label>
+        <label>音声よみあげ<select id="s_tts"><option value="1">あり</option><option value="0">なし（スクリーンリーダー使用時）</option></select></label>
+        <label>とりふだも読む<select id="s_readch"><option value="1">読む</option><option value="0">読まない</option></select></label>
+        <label>読む速さ<select id="s_rate"><option value="0.7">ゆっくり</option><option value="0.9">ふつう</option><option value="1.15">はやい</option></select></label>
+        <label>効果音<select id="s_sfx"><option value="1">あり</option><option value="0">なし</option></select></label>
+        <label>色<select id="s_theme"><option value="soft">やわらか（クリーム）</option><option value="wb">白地に黒</option><option value="bw">黒地に白</option><option value="by">黒地に黄</option></select></label>
+        <label>文字の大きさ<select id="s_scale"><option value="1">ふつう</option><option value="1.2">大</option><option value="1.4">特大</option></select></label>
+        <label>書体<select id="s_font"><option value="maru">まるい文字</option><option value="ud">UDゴシック</option></select></label>
+        <div class="row">
+          <button id="b_csv" type="button">きろくをCSVで保存</button>
+          <button id="b_clear" type="button">きろくを消す</button>
+          <span id="histinfo" style="align-self:center"></span>
+        </div>
+      </div>
+    </details>
+  </section>
+
+  <!-- ゲーム -->
+  <section id="game" class="hidden">
+    <div class="top">
+      <button id="b_menu" type="button">メニュー</button>
+      <div class="prog"><div class="t" id="progt"></div><div class="bar" role="progressbar" aria-valuemin="0" id="bar"><i id="bari"></i></div></div>
+    </div>
+    <div class="yomi">
+      <div class="band" id="band"></div>
+      <div class="ybody">
+        <div>
+          <div class="expr" id="expr" aria-hidden="true"></div>
+          <p class="read" id="read"></p>
+          <div class="ybtn">
+            <button id="b_rep" type="button">もういちど きく</button>
+            <button id="b_fig" type="button">ず を みる</button>
+          </div>
+        </div>
+        <div class="fig" id="figbox"><div id="fig"></div><div class="cap" id="cap"></div></div>
+      </div>
+    </div>
+    <h2>こたえ の ふだ を えらぼう</h2>
+    <div class="choices" id="choices"></div>
+    <div class="fb" id="fb" role="status" aria-live="polite"></div>
+    <div class="next"><button id="b_next" type="button" class="hidden">つぎへ</button></div>
+  </section>
+
+  <!-- おわり -->
+  <section id="done" class="hidden done">
+    <p class="big">できた！</p>
+    <div id="donefig"></div>
+    <p id="donet"></p>
+    <div class="row"><button id="b_again" type="button">もういちど</button><button id="b_back" type="button">メニューへ</button></div>
+  </section>
+</main>
+
+<script>
+'use strict';
+/* ===== データ（答えは24まい すべて ちがう数） ===== */
+const OPS = {
+  add:{name:'たしざん',verb:'たす',col:'#D9503C',sym:'+'},
+  sub:{name:'ひきざん',verb:'ひく',col:'#2F78BF',sym:'−'},
+  mul:{name:'かけざん',verb:'かける',col:'#2E8B4B',sym:'×'},
+  div:{name:'わりざん',verb:'わる',col:'#8450AD',sym:'÷'}
+};
+const DATA = {
+  add:[[6,6],[7,7],[10,5],[9,8],[10,9],[10,10]],
+  sub:[[5,4],[10,2],[12,3],[15,5],[13,2],[18,5]],
+  mul:[[2,8],[3,6],[3,7],[4,6],[5,5],[3,9]],
+  div:[[6,3],[12,4],[8,2],[15,3],[12,2],[14,2]]
+};
+function calc(op,a,b){return op==='add'?a+b:op==='sub'?a-b:op==='mul'?a*b:a/b;}
+const K1=['','いち','に','さん','よん','ご','ろく','なな','はち','きゅう'];
+function kana(n){const t=Math.floor(n/10),o=n%10;return (t===1?'じゅう':t>1?K1[t]+'じゅう':'')+K1[o];}
+function caption(op,a,b){
+  if(op==='add')return a+'こ と '+b+'こ を あわせる';
+  if(op==='sub')return a+'こ から '+b+'こ とる';
+  if(op==='mul')return a+'こずつ '+b+'はこ';
+  return a+'こ を '+b+'さら に わける';
+}
+const ALL_ANS = Object.keys(DATA).flatMap(op=>DATA[op].map(([a,b])=>calc(op,a,b))).sort((x,y)=>x-y);
+
+/* ===== 設定・きろく ===== */
+const DEF={count:6,nchoice:3,fig:'always',tts:1,readch:1,rate:0.9,sfx:1,theme:'soft',scale:1,font:'maru'};
+function load(k,d){try{const v=localStorage.getItem(k);return v?JSON.parse(v):d;}catch(e){return d;}}
+function save(k,v){try{localStorage.setItem(k,JSON.stringify(v));}catch(e){}}
+let S=Object.assign({},DEF,load('sansuKarutaSettings',{}));
+let HIST=load('sansuKarutaHistory',[]);
+const $=id=>document.getElementById(id);
+function applySettings(){
+  document.documentElement.dataset.theme=S.theme;
+  document.documentElement.dataset.font=S.font;
+  document.documentElement.style.setProperty('--scale',S.scale);
+  for(const k in DEF){const el=$('s_'+k);if(el)el.value=String(S[k]);}
+  $('histinfo').textContent='きろく：'+HIST.length+'もん';
+}
+for(const k in DEF){
+  $('s_'+k).addEventListener('change',e=>{
+    const v=e.target.value;S[k]=(typeof DEF[k]==='number')?Number(v):v;
+    save('sansuKarutaSettings',S);applySettings();
+  });
+}
+
+/* ===== 音 ===== */
+let AC=null;
+function tone(freq,t0,dur,type,vol){
+  if(!S.sfx)return;
+  try{
+    AC=AC||new (window.AudioContext||window.webkitAudioContext)();
+    if(AC.state==='suspended')AC.resume();
+    const o=AC.createOscillator(),g=AC.createGain();
+    o.type=type||'sine';o.frequency.value=freq;
+    const t=AC.currentTime+t0;
+    g.gain.setValueAtTime(0.0001,t);g.gain.linearRampToValueAtTime(vol||0.18,t+0.02);g.gain.exponentialRampToValueAtTime(0.0001,t+dur);
+    o.connect(g);g.connect(AC.destination);o.start(t);o.stop(t+dur+0.05);
+  }catch(e){}
+}
+const sfx={
+  good(){tone(523,0,.18,'triangle');tone(659,.12,.18,'triangle');tone(784,.24,.32,'triangle');},
+  soft(){tone(330,0,.28,'sine',.12);},
+  tap(){tone(440,0,.06,'sine',.08);},
+  fin(){[523,659,784,1047].forEach((f,i)=>tone(f,i*.14,.3,'triangle'));tone(1047,.6,.6,'triangle');}
+};
+function speak(text){
+  if(!S.tts||!('speechSynthesis' in window))return;
+  try{
+    speechSynthesis.cancel();
+    const u=new SpeechSynthesisUtterance(text);u.lang='ja-JP';u.rate=S.rate;speechSynthesis.speak(u);
+  }catch(e){}
+}
+function hush(){try{if('speechSynthesis' in window)speechSynthesis.cancel();}catch(e){}}
+
+/* ===== イラスト（SVG） ===== */
+const r2=v=>Math.round(v*100)/100;
+function symbol(cx,cy,t,op,col){
+  const sw=0.15*t,r=0.30*t;
+  const L=(a,b,c,d)=>`<line x1="${r2(a)}" y1="${r2(b)}" x2="${r2(c)}" y2="${r2(d)}" stroke="${col}" stroke-width="${r2(sw)}" stroke-linecap="round"/>`;
+  if(op==='add')return L(cx-r,cy,cx+r,cy)+L(cx,cy-r,cx,cy+r);
+  if(op==='sub')return L(cx-r,cy,cx+r,cy);
+  if(op==='mul'){const d=r*0.82;return L(cx-d,cy-d,cx+d,cy+d)+L(cx-d,cy+d,cx+d,cy-d);}
+  return L(cx-r,cy,cx+r,cy)+`<circle cx="${cx}" cy="${r2(cy-0.24*t)}" r="${r2(0.085*t)}" fill="${col}"/><circle cx="${cx}" cy="${r2(cy+0.24*t)}" r="${r2(0.085*t)}" fill="${col}"/>`;
+}
+function tileSVG(op,invert){
+  const bg=invert?'#fff':OPS[op].col,fg=invert?OPS[op].col:'#fff';
+  return `<svg viewBox="0 0 20 20" aria-hidden="true"><rect width="20" height="20" rx="5" fill="${bg}"/>${symbol(10,10,20,op,fg)}</svg>`;
+}
+const INK='currentColor';
+function iconSVG(op,badge){const f={add:apple,sub:balloon,mul:ball,div:candy}[op];
+  return `<svg class="ic${badge?' badge':''}" viewBox="0 0 20 20" aria-hidden="true">${badge?'<circle cx="10" cy="10" r="10" fill="#fff"/>':''}${f(10,10.3,badge?15:18)}</svg>`;}
+function apple(cx,cy,s,col){
+  const sw=Math.max(.35,.05*s);
+  return `<circle cx="${r2(cx)}" cy="${r2(cy+.06*s)}" r="${r2(.37*s)}" fill="${col||'#E05A47'}" stroke="${INK}" stroke-width="${r2(sw)}"/>`+
+    `<line x1="${r2(cx)}" y1="${r2(cy-.28*s)}" x2="${r2(cx+.04*s)}" y2="${r2(cy-.46*s)}" stroke="${INK}" stroke-width="${r2(Math.max(.5,.08*s))}" stroke-linecap="round"/>`+
+    `<ellipse cx="${r2(cx+.19*s)}" cy="${r2(cy-.37*s)}" rx="${r2(.14*s)}" ry="${r2(.07*s)}" transform="rotate(-28 ${r2(cx+.19*s)} ${r2(cy-.37*s)})" fill="#3E9B57" stroke="${INK}" stroke-width="${r2(sw*.8)}"/>`;
+}
+function balloon(cx,cy,s,gone){
+  const sw=Math.max(.35,.05*s),by=cy-.10*s;
+  if(gone)return `<ellipse cx="${r2(cx)}" cy="${r2(by)}" rx="${r2(.29*s)}" ry="${r2(.34*s)}" fill="none" stroke="${INK}" stroke-width="${r2(sw)}" stroke-dasharray="${r2(.12*s)} ${r2(.09*s)}"/>`+
+    `<line x1="${r2(cx-.36*s)}" y1="${r2(cy+.36*s)}" x2="${r2(cx+.36*s)}" y2="${r2(cy-.46*s)}" stroke="${INK}" stroke-width="${r2(Math.max(.7,.10*s))}" stroke-linecap="round"/>`;
+  return `<ellipse cx="${r2(cx)}" cy="${r2(by)}" rx="${r2(.29*s)}" ry="${r2(.34*s)}" fill="#3B82C4" stroke="${INK}" stroke-width="${r2(sw)}"/>`+
+    `<ellipse cx="${r2(cx-.10*s)}" cy="${r2(by-.13*s)}" rx="${r2(.05*s)}" ry="${r2(.09*s)}" fill="#fff"/>`+
+    `<path d="M${r2(cx)} ${r2(by+.34*s)} q${r2(.10*s)} ${r2(.08*s)} 0 ${r2(.14*s)} t0 ${r2(.10*s)}" fill="none" stroke="${INK}" stroke-width="${r2(sw*.8)}"/>`;
+}
+function ball(cx,cy,s){
+  const sw=Math.max(.35,.05*s);
+  return `<circle cx="${r2(cx)}" cy="${r2(cy)}" r="${r2(.37*s)}" fill="#3E9B57" stroke="${INK}" stroke-width="${r2(sw)}"/>`+
+    `<path d="M${r2(cx-.37*s)} ${r2(cy)} q${r2(.37*s)} ${r2(-.22*s)} ${r2(.74*s)} 0" fill="none" stroke="#fff" stroke-width="${r2(Math.max(.35,.06*s))}"/>`;
+}
+function candy(cx,cy,s){
+  const sw=Math.max(.35,.05*s),r=.24*s;
+  const tri=d=>`<path d="M${r2(cx+d*r)} ${r2(cy)} L${r2(cx+d*.46*s)} ${r2(cy-.17*s)} L${r2(cx+d*.46*s)} ${r2(cy+.17*s)} Z" fill="#E3B7F2" stroke="${INK}" stroke-width="${r2(sw*.8)}" stroke-linejoin="round"/>`;
+  return tri(-1)+tri(1)+`<circle cx="${r2(cx)}" cy="${r2(cy)}" r="${r2(r)}" fill="#8E5BB5" stroke="${INK}" stroke-width="${r2(sw)}"/>`;
+}
+function grid(n,cols,cell,cx,top){
+  const p=[],rows=Math.ceil(n/cols);
+  for(let r=0;r<rows;r++){const k=Math.min(cols,n-r*cols),x0=cx-k*cell/2+cell/2;for(let c=0;c<k;c++)p.push([x0+c*cell,top+r*cell+cell/2]);}
+  return p;
+}
+function rbox(x,y,w,h,rx,sw){return `<rect x="${r2(x)}" y="${r2(y)}" width="${r2(w)}" height="${r2(h)}" rx="${rx}" fill="none" stroke="${INK}" stroke-width="${sw}"/>`;}
+function dAdd(x,y,w,h,a,b){
+  const ra=Math.ceil(a/5),rb=Math.ceil(b/5),pad=1.5,pg=8;
+  const cell=Math.min(9.5,(w-2*pad)/5,(h-pg-4*pad)/(ra+rb));
+  const ha=ra*cell+2*pad,hb=rb*cell+2*pad,bw=5*cell+2*pad,cx=x+w/2,top=y+(h-(ha+hb+pg))/2;let o='';
+  o+=rbox(cx-bw/2,top,bw,ha,3,.8);grid(a,5,cell,cx,top+pad).forEach(p=>o+=apple(p[0],p[1],cell));
+  o+=symbol(cx,top+ha+pg/2,7.5,'add',INK);
+  o+=rbox(cx-bw/2,top+ha+pg,bw,hb,3,.8);grid(b,5,cell,cx,top+ha+pg+pad).forEach(p=>o+=apple(p[0],p[1],cell,'#F2C200'));
+  return o;
+}
+function dSub(x,y,w,h,a,b){
+  const rows=Math.ceil(a/5),cell=Math.min(10.5,w/5,h/rows),top=y+(h-rows*cell)/2;let o='';
+  grid(a,5,cell,x+w/2,top).forEach((p,i)=>o+=balloon(p[0],p[1],cell,i>=a-b));return o;
+}
+function dMul(x,y,w,h,a,b){
+  const cols=b===8?4:Math.min(3,b),rows=Math.ceil(b/cols),gap=2.5,bw=(w-(cols-1)*gap)/cols;
+  const ic=a<=3?a:(a===4?2:3),ir=Math.ceil(a/ic);
+  const cell=Math.min(8.5,(bw-3)/ic,((h-(rows-1)*gap)/rows-3)/ir),bh=ir*cell+3,top=y+(h-(rows*bh+(rows-1)*gap))/2;let o='';
+  for(let r=0;r<rows;r++){const k=Math.min(cols,b-r*cols),x0=x+(w-(k*bw+(k-1)*gap))/2;
+    for(let c=0;c<k;c++){const bx=x0+c*(bw+gap),by=top+r*(bh+gap);o+=rbox(bx,by,bw,bh,2,1);grid(a,ic,cell,bx+bw/2,by+1.5).forEach(p=>o+=ball(p[0],p[1],cell));}}
+  return o;
+}
+function dDiv(x,y,w,h,n,d){
+  const q=n/d,gap=3,pw=(w-(d-1)*gap)/d,ic=Math.min(q,pw>=38?4:2),ir=Math.ceil(q/ic);
+  const cell=Math.min(9.5,(pw-4)/ic,(h-5)/ir),ph=ir*cell+5,top=y+(h-ph)/2;let o='';
+  for(let c=0;c<d;c++){const px=x+c*(pw+gap);o+=rbox(px,top,pw,ph,r2(Math.min(pw,ph)*.28),1);grid(q,ic,cell,px+pw/2,top+2.5).forEach(p=>o+=candy(p[0],p[1],cell));}
+  return o;
+}
+const DIAG={add:dAdd,sub:dSub,mul:dMul,div:dDiv};
+function figSVG(op,a,b){
+  return `<svg viewBox="0 0 81 48.5" role="img" aria-label="${caption(op,a,b)}">${DIAG[op](2,2,77,44.5,a,b)}</svg>`;
+}
+function blocksSVG(n){
+  const fr=Math.ceil(n/10),c=6,gap=2.5,W=5*c+2,H=fr*2*c+(fr-1)*gap+2;let o='';
+  for(let k=0;k<fr;k++){const fy=1+k*(2*c+gap),m=Math.min(10,n-10*k);
+    for(let i=0;i<10;i++){const x=1+(i%5)*c,y=fy+Math.floor(i/5)*c;
+      o+=`<rect x="${x}" y="${r2(y)}" width="${c}" height="${c}" fill="none" stroke="${INK}" stroke-width=".4"/>`;
+      if(i<m)o+=`<rect x="${x+.7}" y="${r2(y+.7)}" width="${c-1.4}" height="${c-1.4}" rx="1.4" fill="${INK}"/>`;}
+    o+=`<rect x="1" y="${r2(fy)}" width="${5*c}" height="${2*c}" rx=".6" fill="none" stroke="${INK}" stroke-width="1"/>`;}
+  return `<svg viewBox="0 0 ${W} ${r2(H)}" aria-hidden="true" style="max-height:${fr*2.1}rem">${o}</svg>`;
+}
+const MARU=`<svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="14.5" fill="none" stroke="#D9503C" stroke-width="6"/></svg>`;
+function starSVG(n){
+  let o='';const pts=(cx,cy,R)=>{let s='';for(let i=0;i<10;i++){const a=-Math.PI/2+i*Math.PI/5,r=i%2?R*.45:R;s+=r2(cx+r*Math.cos(a))+','+r2(cy+r*Math.sin(a))+' ';}return s;};
+  for(let i=0;i<3;i++)o+=`<polygon points="${pts(20+i*30,i===1?17:22,13)}" fill="${i<n?'#F2C200':'none'}" stroke="${INK}" stroke-width="1.6" stroke-linejoin="round"/>`;
+  return `<svg viewBox="0 0 100 40" aria-hidden="true">${o}</svg>`;
+}
+
+/* ===== ゲーム ===== */
+let G=null;
+function shuffle(a){for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;}
+function show(id){['menu','game','done'].forEach(s=>$(s).classList.toggle('hidden',s!==id));window.scrollTo(0,0);}
+function makeChoices(ans,n){
+  const near=ALL_ANS.filter(v=>v!==ans).sort((x,y)=>Math.abs(x-ans)-Math.abs(y-ans)).slice(0,Math.max(5,n+1));
+  return shuffle(near).slice(0,n-1).concat([ans]).sort((x,y)=>x-y);
+}
+function start(ops){
+  const list=shuffle(ops.flatMap(op=>DATA[op].map(([a,b])=>({op,a,b,ans:calc(op,a,b)})))).slice(0,S.count);
+  G={ops,list,i:0,first:0,rec:[]};show('game');showQ();
+}
+function qText(q){return q.a+' '+OPS[q.op].verb+' '+q.b+' は？';}
+function showQ(){
+  const q=G.list[G.i];G.tries=0;G.locked=false;G.t0=Date.now();
+  q.choices=makeChoices(q.ans,S.nchoice);
+  $('progt').textContent=(G.i+1)+' / '+G.list.length+' もんめ';
+  $('bari').style.width=(G.i/G.list.length*100)+'%';$('bar').setAttribute('aria-valuemax',G.list.length);$('bar').setAttribute('aria-valuenow',G.i);
+  const band=$('band');band.style.background=OPS[q.op].col;band.innerHTML=tileSVG(q.op,true)+'<span>'+OPS[q.op].name+'</span>'+iconSVG(q.op,true)+'<span class="r">よみふだ</span>';
+  $('expr').innerHTML='<span>'+q.a+'</span>'+tileSVG(q.op)+'<span>'+q.b+'</span>';
+  $('read').textContent=qText(q);
+  $('fig').innerHTML=figSVG(q.op,q.a,q.b);$('cap').textContent=caption(q.op,q.a,q.b);
+  $('figbox').classList.toggle('hidden',S.fig!=='always');$('b_fig').classList.toggle('hidden',S.fig==='always');
+  const box=$('choices');box.style.gridTemplateColumns='repeat('+q.choices.length+',1fr)';box.innerHTML='';
+  q.choices.forEach((v,idx)=>{
+    const b=document.createElement('button');b.type='button';b.dataset.v=v;
+    b.setAttribute('aria-label',(idx+1)+'ばん、'+v);
+    b.innerHTML='<span class="k" aria-hidden="true">'+(idx+1)+'</span><span class="n" aria-hidden="true">'+v+'</span><span class="kn" aria-hidden="true">'+kana(v)+'</span>'+blocksSVG(v);
+    b.addEventListener('click',()=>choose(v,b));box.appendChild(b);
+  });
+  $('fb').innerHTML='';$('b_next').classList.add('hidden');
+  box.firstChild.focus({preventScroll:true});
+  readQ();
+}
+function readQ(){
+  const q=G.list[G.i];let t=qText(q);
+  if(S.readch)t+='　'+q.choices.map((v,i)=>(i+1)+'ばん、'+v).join('。　');
+  speak(t);
+}
+function showFig(say){
+  const q=G.list[G.i];$('figbox').classList.remove('hidden');
+  if(say)speak(caption(q.op,q.a,q.b)+'。'+qText(q));
+}
+function sentence(q){return q.a+' '+OPS[q.op].verb+' '+q.b+' は '+q.ans;}
+function finishQ(result){
+  const q=G.list[G.i];G.locked=true;
+  G.rec.push({d:new Date().toISOString(),op:OPS[q.op].name,ex:q.a+' '+OPS[q.op].sym+' '+q.b,ans:q.ans,res:result,sec:Math.round((Date.now()-G.t0)/100)/10});
+  [...$('choices').children].forEach(b=>{if(Number(b.dataset.v)===q.ans)b.classList.add('ok');else b.disabled=true;});
+  const nb=$('b_next');nb.textContent=(G.i+1<G.list.length)?'つぎへ':'おわり';nb.classList.remove('hidden');nb.focus({preventScroll:true});
+  nb.scrollIntoView({block:'nearest'});
+}
+function choose(v,btn){
+  if(!G||G.locked||btn.disabled)return;
+  const q=G.list[G.i];
+  if(v===q.ans){
+    if(G.tries===0)G.first++;
+    sfx.good();$('fb').innerHTML=MARU+'<span>せいかい！　'+sentence(q)+'</span>';
+    speak('せいかい！　'+sentence(q));finishQ(G.tries===0?'1かいめ':'2かいめ');
+  }else{
+    G.tries++;sfx.soft();
+    if(G.tries===1){
+      btn.disabled=true;showFig(false);
+      $('fb').innerHTML='<span>おしい！　ず を みて、もういちど かぞえて みよう</span>';
+      speak('おしい。もういちど かぞえて みよう。'+caption(q.op,q.a,q.b)+'。'+qText(q));
+      const nx=[...$('choices').children].find(b=>!b.disabled);if(nx)nx.focus({preventScroll:true});
+    }else{
+      $('fb').innerHTML='<span>こたえ は '+q.ans+'。　'+sentence(q)+'</span>';
+      speak('こたえ は '+q.ans+'。'+sentence(q));finishQ('おしえた');
+    }
+  }
+}
+function next(){
+  hush();G.i++;
+  if(G.i<G.list.length){showQ();return;}
+  HIST=HIST.concat(G.rec);save('sansuKarutaHistory',HIST);applySettings();
+  const n=G.list.length,f=G.first,stars=f===n?3:(f>=n/2?2:1);
+  $('donefig').innerHTML=starSVG(stars)+'<div class="row4">'+G.ops.map(o=>iconSVG(o)).join('')+'</div>';
+  $('donet').textContent=n+'もん やったよ。　1かいで せいかい：'+f+'もん';
+  show('done');sfx.fin();speak('できた！　'+n+'もん やったよ。いっかいで せいかい は '+f+'もん。');
+  $('b_again').focus({preventScroll:true});
+}
+function toMenu(){hush();G=null;show('menu');const b=$('ops').querySelector('button');if(b)b.focus({preventScroll:true});}
+
+/* ===== メニュー ===== */
+(function(){
+  const box=$('ops');
+  Object.keys(OPS).forEach(op=>{
+    const b=document.createElement('button');b.type='button';b.innerHTML=tileSVG(op)+'<span>'+OPS[op].verb+'</span>'+iconSVG(op);
+    b.setAttribute('aria-label',OPS[op].name);
+    b.addEventListener('click',()=>{sfx.tap();start([op]);});box.appendChild(b);
+  });
+  const all=document.createElement('button');all.type='button';all.className='all';all.innerHTML=Object.keys(OPS).map(o=>iconSVG(o)).join('')+'<span>ぜんぶ まぜる</span>';
+  all.addEventListener('click',()=>{sfx.tap();start(Object.keys(OPS));});box.appendChild(all);
+})();
+$('b_menu').addEventListener('click',toMenu);
+$('b_back').addEventListener('click',toMenu);
+$('b_again').addEventListener('click',()=>start(G?G.ops:Object.keys(OPS)));
+$('b_next').addEventListener('click',next);
+$('b_rep').addEventListener('click',readQ);
+$('b_fig').addEventListener('click',()=>showFig(true));
+$('b_csv').addEventListener('click',()=>{
+  const rows=[['日時','けいさん','しき','こたえ','けっか','びょう']].concat(HIST.map(r=>[r.d,r.op,r.ex,r.ans,r.res,r.sec]));
+  const csv='﻿'+rows.map(r=>r.map(c=>'"'+String(c).replace(/"/g,'""')+'"').join(',')).join('\r\n');
+  const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([csv],{type:'text/csv'}));
+  a.download='sansu_karuta_kiroku.csv';document.body.appendChild(a);a.click();a.remove();
+});
+let clearArmed=false;
+$('b_clear').addEventListener('click',e=>{
+  if(!clearArmed){clearArmed=true;e.target.textContent='もういちど おすと 消します';setTimeout(()=>{clearArmed=false;e.target.textContent='きろくを消す';},4000);return;}
+  HIST=[];save('sansuKarutaHistory',HIST);clearArmed=false;e.target.textContent='きろくを消す';applySettings();
+});
+
+/* ===== キーボード（1〜4：えらぶ／やじるし：うごく／R：もういちど／H：ず／Esc：メニュー） ===== */
+document.addEventListener('keydown',e=>{
+  if(e.ctrlKey||e.metaKey||e.altKey)return;
+  if($('game').classList.contains('hidden')){ if(e.key==='Escape'&&!$('done').classList.contains('hidden'))toMenu(); return; }
+  const btns=[...$('choices').children];
+  if(e.key==='Escape'){toMenu();return;}
+  if(e.key==='r'||e.key==='R'){e.preventDefault();readQ();return;}
+  if(e.key==='h'||e.key==='H'){e.preventDefault();showFig(true);return;}
+  if(/^[1-4]$/.test(e.key)){const b=btns[Number(e.key)-1];if(b&&!G.locked){e.preventDefault();b.click();}return;}
+  if(['ArrowRight','ArrowDown','ArrowLeft','ArrowUp'].includes(e.key)&&!G.locked){
+    e.preventDefault();const live=btns.filter(b=>!b.disabled);if(!live.length)return;
+    let i=live.indexOf(document.activeElement);const d=(e.key==='ArrowRight'||e.key==='ArrowDown')?1:-1;
+    i=i<0?0:(i+d+live.length)%live.length;live[i].focus({preventScroll:true});
+    speak((btns.indexOf(live[i])+1)+'ばん、'+live[i].dataset.v);
+  }
+});
+document.addEventListener('contextmenu',e=>e.preventDefault());
+$('hl').innerHTML=iconSVG('add')+iconSVG('sub');$('hr').innerHTML=iconSVG('mul')+iconSVG('div');
+applySettings();
+</script>
+</body>
+</html>

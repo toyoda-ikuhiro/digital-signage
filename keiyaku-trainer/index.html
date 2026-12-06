@@ -1,0 +1,1525 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>契約文書 訂正トレーナー</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@400;600;700&family=Noto+Sans+JP:wght@400;500;700&display=swap">
+<style>
+/* レイアウト：机（背景）の上に紙（文書）を置き、右手に取引条件メモと操作盤 */
+:root{
+  --bg:#e9ebee; --fg:#1f2730; --muted:#5f6b78; --panel:#ffffff; --line:#d3d9e1;
+  --paper:#fbfaf5; --paper-line:#cfcab8; --ink:#1c2430; --ink-soft:#4a5260;
+  --accent:#2d5b8c; --accent-fg:#ffffff; --accent-soft:#e3ecf6;
+  --shu:#b7332b; --shu-soft:#f6e3e1;
+  --ok:#2c7a4b; --ok-soft:#e1f1e6; --warn:#a86a00; --warn-soft:#f8ecd2; --fp:#6a4ca6; --fp-soft:#ece6f7;
+  --hint:#fff2b3; --hint-line:#e3c74f;
+  --font-ui:"Noto Sans JP","Hiragino Sans","Yu Gothic UI",system-ui,sans-serif;
+  --font-doc:"Shippori Mincho","Hiragino Mincho ProN","Yu Mincho","MS PMincho",serif;
+  --radius:10px;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#15181d; --fg:#e4e7ec; --muted:#9aa4b1; --panel:#1f242b; --line:#333a45;
+    --paper:#f1eee3; --paper-line:#bdb7a3; --ink:#1c2430; --ink-soft:#4a5260;
+    --accent:#86add9; --accent-fg:#101722; --accent-soft:#263447;
+    --shu:#c4433a; --shu-soft:#3a2321;
+    --ok:#5fbf86; --ok-soft:#1f3328; --warn:#e0a53c; --warn-soft:#3a2f17; --fp:#b39ae6; --fp-soft:#2d2640;
+    --hint:#fff2b3; --hint-line:#e3c74f;
+    color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#15181d; --fg:#e4e7ec; --muted:#9aa4b1; --panel:#1f242b; --line:#333a45;
+  --paper:#f1eee3; --paper-line:#bdb7a3; --ink:#1c2430; --ink-soft:#4a5260;
+  --accent:#86add9; --accent-fg:#101722; --accent-soft:#263447;
+  --shu:#c4433a; --shu-soft:#3a2321;
+  --ok:#5fbf86; --ok-soft:#1f3328; --warn:#e0a53c; --warn-soft:#3a2f17; --fp:#b39ae6; --fp-soft:#2d2640;
+  --hint:#fff2b3; --hint-line:#e3c74f;
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+[hidden]{display:none !important}
+body{margin:0;background:var(--bg);color:var(--fg);font-family:var(--font-ui);font-size:15px;line-height:1.6;
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:0 32px}
+button{font:inherit;cursor:pointer}
+button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+h1,h2,h3{margin:0;text-wrap:balance;line-height:1.3}
+.wrap{max-width:1180px;margin:0 auto}
+.hidden{display:none !important}
+
+/* ヘッダー */
+.bar{display:flex;flex-wrap:wrap;align-items:center;gap:10px 18px;padding:14px 0 10px;border-bottom:1px solid var(--line);margin-bottom:16px}
+.bar h1{font-size:1.15rem;font-weight:700;letter-spacing:.02em}
+.bar .sub{color:var(--muted);font-size:.85rem}
+.badge{display:inline-block;padding:2px 10px;border-radius:999px;background:var(--accent-soft);color:var(--accent);font-size:.8rem;font-weight:700;letter-spacing:.04em}
+.progress{display:flex;align-items:center;gap:6px;margin-left:auto}
+.progress .dot{width:14px;height:14px;border-radius:50%;border:2px solid var(--line);background:transparent}
+.progress .dot.cur{border-color:var(--accent);background:var(--accent)}
+.progress .dot.ok{border-color:var(--ok);background:var(--ok)}
+.progress .dot.ng{border-color:var(--shu);background:var(--shu)}
+.progress .dot.so{border-color:var(--warn);background:var(--warn)}
+.progress .label{font-size:.85rem;color:var(--muted);margin-left:6px;font-variant-numeric:tabular-nums}
+.timer{font-variant-numeric:tabular-nums;font-size:.95rem;color:var(--muted);min-width:4.5em;text-align:right}
+
+/* スタート画面 */
+.start{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:24px;align-items:start}
+@media (max-width:820px){.start{grid-template-columns:1fr}}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:18px 20px}
+.card h2{font-size:1.05rem;margin-bottom:12px}
+.card h3{font-size:.95rem;margin-bottom:8px;color:var(--muted);font-weight:700;letter-spacing:.04em}
+.lead{color:var(--muted);margin:0 0 14px}
+.opt-row{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px}
+.opt-row .lbl{width:100%;font-size:.85rem;color:var(--muted);font-weight:700;letter-spacing:.04em}
+.chip{border:1px solid var(--line);background:var(--panel);color:var(--fg);border-radius:999px;padding:6px 14px;font-weight:500}
+.chip[aria-pressed="true"]{background:var(--accent);color:var(--accent-fg);border-color:var(--accent)}
+.lvl-desc{font-size:.88rem;color:var(--muted);margin:-6px 0 14px;min-height:2.6em}
+.field-row{display:flex;align-items:center;gap:10px;margin-bottom:14px;flex-wrap:wrap}
+.field-row input{font:inherit;padding:6px 10px;border:1px solid var(--line);border-radius:6px;background:var(--panel);color:var(--fg);width:7em}
+.btn{border:none;border-radius:8px;padding:10px 18px;font-weight:700;background:var(--accent);color:var(--accent-fg)}
+.btn.big{font-size:1.05rem;padding:12px 26px}
+.btn.ghost{background:transparent;color:var(--accent);border:1px solid var(--accent)}
+.btn.shu{background:var(--shu);color:#fff}
+.btn:disabled{opacity:.5;cursor:default}
+.howto{counter-reset:s;list-style:none;padding:0;margin:0;display:grid;gap:10px}
+.howto li{display:grid;grid-template-columns:28px 1fr;gap:10px;align-items:start}
+.howto li::before{counter-increment:s;content:counter(s);display:inline-grid;place-items:center;width:26px;height:26px;border-radius:50%;background:var(--accent-soft);color:var(--accent);font-weight:700;font-size:.85rem}
+.howto b{font-weight:700}
+.sample{font-family:var(--font-doc);background:var(--paper);color:var(--ink);border:1px solid var(--paper-line);border-radius:6px;padding:10px 14px;margin-top:12px;font-size:1rem}
+.hist-wrap{margin-top:16px}
+canvas{width:100%;height:auto;display:block}
+
+/* プレイ画面 */
+.play{display:grid;grid-template-columns:minmax(0,1fr) 320px;gap:20px;align-items:start}
+@media (max-width:900px){.play{grid-template-columns:1fr}.side{position:static}}
+.side{position:sticky;top:12px;display:grid;gap:14px}
+.memo dl{margin:0;display:grid;gap:2px;font-size:.92rem}
+.memo dt{color:var(--muted);font-size:.76rem;letter-spacing:.04em;margin-top:6px}
+.memo dt:first-child{margin-top:0}
+.memo dd{margin:0;font-weight:500;overflow-wrap:anywhere;padding-bottom:6px;border-bottom:1px solid var(--line)}
+.memo .note{font-size:.82rem;color:var(--muted);margin:10px 0 0;padding-top:8px;border-top:1px dashed var(--line)}
+.status{display:flex;gap:14px;flex-wrap:wrap;font-variant-numeric:tabular-nums;margin-bottom:12px}
+.status .n{font-size:1.5rem;font-weight:700;line-height:1}
+.status .k{font-size:.78rem;color:var(--muted);display:block;letter-spacing:.04em}
+.ctl .btns{display:grid;gap:8px}
+.hintmsg{font-size:.86rem;color:var(--muted);margin:8px 0 0;min-height:1.4em}
+
+.paper-wrap{min-width:0}
+.paper{font-family:var(--font-doc);background:var(--paper);color:var(--ink);border:1px solid var(--paper-line);
+  box-shadow:0 2px 6px rgba(0,0,0,.08),0 12px 30px rgba(0,0,0,.08);padding:36px 40px 44px;font-size:1.05rem;line-height:2;min-width:0}
+@media (max-width:600px){.paper{padding:22px 16px 30px;font-size:.98rem}}
+.paper .dtitle{text-align:center;font-size:1.5rem;font-weight:700;letter-spacing:.3em;margin:0 0 18px}
+.paper .right{text-align:right;margin:0}
+.paper p{margin:0 0 .6em}
+.paper .clause{margin:0 0 .5em}
+.paper .clause .cnum{font-weight:700}
+.paper .clause .chead{font-weight:700}
+.paper .indent{padding-left:1em}
+.paper .dtable{border-collapse:collapse;width:100%;margin:10px 0 14px;font-size:.98rem;line-height:1.7}
+.paper .dtable th,.paper .dtable td{border:1px solid var(--ink-soft);padding:4px 8px}
+.paper .dtable th{font-weight:600;background:rgba(0,0,0,.04)}
+.paper .dtable td.num{text-align:right;font-variant-numeric:tabular-nums}
+.paper .dtable td.c{text-align:center}
+.paper .sign{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:22px}
+@media (max-width:600px){.paper .sign{grid-template-columns:1fr}}
+.paper .sign .who{font-weight:700;margin-right:.5em}
+.paper .sign p{margin:0}
+.paper .seal-box{display:inline-grid;place-items:center;width:1.8em;height:1.8em;border:1px solid var(--shu);border-radius:50%;color:var(--shu);font-size:.8em;vertical-align:middle;margin-left:.4em;opacity:.7}
+.paper .big-total{font-size:1.25rem;font-weight:700;margin:4px 0 10px}
+.paper .big-total .yen{font-size:1.05rem}
+.paper .block.hl{background:var(--hint);outline:2px dashed var(--hint-line);outline-offset:4px;border-radius:4px}
+.table-scroll{overflow-x:auto}
+
+/* 文字トークン */
+.tok{all:unset;cursor:pointer;border-radius:3px;padding:0 1px;transition:background .12s;vertical-align:baseline;display:inline}
+.tok:hover{background:rgba(45,91,140,.12)}
+.tok:focus-visible{outline:2px solid var(--accent);outline-offset:1px}
+.tok.hl-tok{background:var(--hint);outline:2px solid var(--hint-line)}
+.tok.edited{display:inline-flex;flex-direction:column;align-items:center;vertical-align:bottom;line-height:1.15;margin:0 .15em;position:relative;padding-top:.1em;padding-right:1.25em}
+.tok.edited .new{color:var(--shu);font-size:.85em;font-weight:700;white-space:nowrap}
+.tok.edited .old{text-decoration:line-through;text-decoration-style:double;text-decoration-color:var(--shu);text-decoration-thickness:1.5px}
+.tok.edited .stamp{position:absolute;right:0;top:-.15em;width:2.3em;height:2.3em;border-radius:50%;border:1.5px solid var(--shu);color:var(--shu);font-size:.5em;font-weight:700;display:grid;place-items:center;writing-mode:vertical-rl;letter-spacing:0;line-height:1;opacity:.85;pointer-events:none;background:rgba(255,255,255,.6)}
+.editing{display:inline-flex;align-items:center;gap:4px;vertical-align:middle;background:#fff;border:1.5px solid var(--accent);border-radius:6px;padding:2px 4px;font-family:var(--font-ui);line-height:1.3}
+.editing input{font:inherit;font-family:var(--font-doc);border:none;outline:none;background:transparent;color:var(--ink);min-width:3em;font-size:1rem}
+.editing .ebtn{all:unset;cursor:pointer;width:1.6em;height:1.6em;display:grid;place-items:center;border-radius:4px;font-size:.9rem;font-weight:700}
+.editing .ebtn.ok{background:var(--shu);color:#fff}
+.editing .ebtn.cancel{background:#e6e6e6;color:#333}
+.editing .ebtn.undo{background:#f1e2c8;color:#6b4a00;font-size:.75rem;width:auto;padding:0 6px}
+.editing .ebtn:focus-visible{outline:2px solid var(--accent)}
+
+/* 答え合わせ表示 */
+.rv{border-radius:3px;padding:0 2px}
+.rv .mark{font-family:var(--font-ui);font-size:.72em;font-weight:700;vertical-align:super;margin-left:1px}
+.rv.fixed{background:#dcefe3;color:#1d5a35}
+.rv.wrongfix{background:#fbe9c9;color:#6b4300}
+.rv.missed{background:#f8d6d3;color:#8a1f18}
+.rv.fp{background:#e9e1f7;color:#4c3480}
+.rv .cor{font-weight:700}
+.rv .was{text-decoration:line-through;opacity:.75}
+.result-list{list-style:none;margin:0;padding:0;display:grid;gap:8px;font-size:.9rem}
+.result-list li{display:grid;grid-template-columns:auto 1fr;gap:8px;align-items:start;padding:8px 10px;border-radius:8px;border:1px solid var(--line)}
+.result-list li.fixed{background:var(--ok-soft)}
+.result-list li.wrongfix{background:var(--warn-soft)}
+.result-list li.missed{background:var(--shu-soft)}
+.result-list li.fp{background:var(--fp-soft)}
+.result-list .ic{font-weight:700;font-size:1.1rem;line-height:1.3}
+.result-list .exp{color:var(--muted);font-size:.84rem;display:block;margin-top:2px}
+.result-list .exp b{color:var(--fg)}
+.score-head{display:flex;align-items:baseline;gap:10px;margin-bottom:10px}
+.score-head .sc{font-size:2.4rem;font-weight:700;line-height:1;font-variant-numeric:tabular-nums}
+.score-head .rk{font-size:1.5rem;font-weight:700;padding:0 10px;border-radius:8px;background:var(--accent-soft);color:var(--accent)}
+.score-head .rk.S{background:#fde9b5;color:#7a5200}
+.breakdown{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;font-size:.82rem;margin-bottom:12px}
+.breakdown div{background:var(--bg);border-radius:6px;padding:6px 8px;text-align:center}
+.breakdown b{display:block;font-size:1.1rem;font-variant-numeric:tabular-nums}
+.breakdown small{display:block;color:var(--muted);font-size:.78rem}
+
+/* 成績画面 */
+.final{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px;align-items:start}
+@media (max-width:860px){.final{grid-template-columns:1fr}}
+.final .wide{grid-column:1/-1}
+.final>*,.start>*,.play>*{min-width:0}
+.doclist{width:100%;border-collapse:collapse;font-size:.9rem}
+.doclist th,.doclist td{white-space:nowrap;text-align:left;padding:6px 8px;border-bottom:1px solid var(--line);font-variant-numeric:tabular-nums}
+.doclist td.r,.doclist th.r{text-align:right}
+.doclist tr.ng td:first-child{border-left:3px solid var(--shu)}
+.bars{display:grid;gap:8px}
+.bars .row{display:grid;grid-template-columns:7em 1fr 3.5em;gap:8px;align-items:center;font-size:.88rem}
+.bars .track{height:12px;background:var(--bg);border-radius:6px;overflow:hidden}
+.bars .fill{height:100%;background:var(--accent);border-radius:6px}
+.bars .fill.low{background:var(--shu)}
+.bars .pct{text-align:right;font-variant-numeric:tabular-nums}
+.advice{display:grid;gap:8px}
+.advice p{margin:0;padding:10px 12px;border-left:4px solid var(--accent);background:var(--accent-soft);border-radius:0 8px 8px 0;font-size:.92rem}
+.advice p.good{border-color:var(--ok);background:var(--ok-soft)}
+.final .btnrow{display:flex;flex-wrap:wrap;gap:10px}
+
+.rank-cm{margin:4px 0 12px;font-size:.95rem}
+.ov-chips{display:flex;flex-wrap:wrap;gap:6px}
+.ov-chip{background:var(--bg);border:1px solid var(--line);border-radius:999px;padding:4px 12px;font-size:.84rem;font-weight:700;white-space:nowrap;font-variant-numeric:tabular-nums}
+.ov-chip small{font-weight:500;color:var(--muted);margin-left:4px}
+.ov-chip.minus{color:var(--shu)}
+.ov-note{font-size:.8rem;color:var(--muted);margin:10px 0 0}
+.insights{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.insights li{padding:8px 12px;border-left:4px solid var(--accent);background:var(--accent-soft);border-radius:0 8px 8px 0;font-size:.92rem}
+.insights li.good{border-color:var(--ok);background:var(--ok-soft)}
+.insights li.warn{border-color:var(--warn);background:var(--warn-soft)}
+.insights li.bad{border-color:var(--shu);background:var(--shu-soft)}
+.insights .tag{display:inline-block;font-size:.72rem;font-weight:700;letter-spacing:.04em;margin-right:6px;color:var(--muted)}
+.next-rank{margin:0 0 12px;font-size:1rem}
+.next-rank b.gap{color:var(--shu);font-size:1.3rem}
+.todo{list-style:none;margin:0;padding:0;display:grid;gap:10px;counter-reset:t}
+.todo li{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:12px;align-items:center;padding:10px 12px;border:1px solid var(--line);border-radius:10px}
+.todo li::before{counter-increment:t;content:counter(t);display:grid;place-items:center;width:28px;height:28px;border-radius:50%;background:var(--accent);color:var(--accent-fg);font-weight:700}
+.todo .gain{display:inline-block;background:var(--ok-soft);color:var(--ok);font-weight:700;border-radius:999px;padding:0 8px;font-size:.82rem;margin-left:6px;white-space:nowrap}
+.todo .why{display:block;color:var(--muted);font-size:.85rem;margin-top:2px}
+.todo .btn{padding:8px 14px;font-size:.88rem;white-space:nowrap}
+@media (max-width:600px){.todo li{grid-template-columns:auto minmax(0,1fr)}.todo li .btn{grid-column:2}}
+.charts{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:18px}
+.charts .full{grid-column:1/-1}
+@media (max-width:760px){.charts{grid-template-columns:1fr}}
+.chart{margin:0;min-width:0}
+.chart figcaption{font-size:.88rem;font-weight:700;margin-bottom:6px;display:flex;flex-wrap:wrap;gap:4px 12px;align-items:center}
+.legend{font-weight:400;color:var(--muted);font-size:.78rem;display:inline-flex;align-items:center;gap:4px;flex-wrap:wrap}
+.lg{display:inline-block;width:12px;height:10px;border-radius:2px;margin-left:6px}
+.lg.solid{background:var(--ok)}
+.lg.light{background:var(--ok);opacity:.35}
+.lg.dash{height:0;border-top:2px dashed var(--accent);width:16px}
+.doclist.hist{margin-top:10px}
+
+.book{border-top:1px dashed var(--line);margin:0 0 14px;padding-top:12px;display:grid;gap:10px}
+.book-head{display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px 10px;align-items:baseline}
+.book-head span{font-size:.85rem;color:var(--muted);font-variant-numeric:tabular-nums}
+.book-bar{display:flex;height:10px;border-radius:5px;overflow:hidden;background:var(--bg);border:1px solid var(--line)}
+.book-bar i{display:block;height:100%}
+.book-bar i.ok{background:var(--ok)}.book-bar i.so{background:var(--warn)}.book-bar i.ng{background:var(--shu)}
+.book-grid{display:grid;grid-template-columns:repeat(10,minmax(0,1fr));gap:4px}
+.book-grid button{all:unset;box-sizing:border-box;cursor:pointer;text-align:center;font-size:.8rem;line-height:1.1;padding:6px 0 4px;border:1px solid var(--line);border-radius:6px;background:var(--panel);color:var(--fg);font-variant-numeric:tabular-nums}
+.book-grid button .m{display:block;font-size:.75rem;font-weight:700;min-height:1.1em}
+.book-grid button.ok{background:var(--ok-soft);border-color:var(--ok);color:var(--ok)}
+.book-grid button.so{background:var(--warn-soft);border-color:var(--warn);color:var(--warn)}
+.book-grid button.ng{background:var(--shu-soft);border-color:var(--shu);color:var(--shu)}
+.book-grid button[aria-pressed="true"]{outline:3px solid var(--accent);outline-offset:1px}
+.book-grid button:focus-visible{outline:3px solid var(--accent);outline-offset:1px}
+.book-legend{font-size:.8rem;color:var(--muted);margin:0;line-height:1.9}
+.lc{display:inline-grid;place-items:center;min-width:1.7em;height:1.5em;border:1px solid var(--line);border-radius:4px;font-weight:700;font-size:.75rem;margin-right:2px;background:var(--panel);color:var(--fg)}
+.lc.ok{background:var(--ok-soft);border-color:var(--ok);color:var(--ok)}.lc.so{background:var(--warn-soft);border-color:var(--warn);color:var(--warn)}.lc.ng{background:var(--shu-soft);border-color:var(--shu);color:var(--shu)}
+.book-btns{display:flex;flex-wrap:wrap;gap:8px}
+.book-all{font-size:.84rem;color:var(--muted);margin:0;font-variant-numeric:tabular-nums}
+
+.list-prev{margin:4px 0 0}
+.list-prev .doclist th,.list-prev .doclist td{font-size:.8rem;max-width:22em;overflow:hidden;text-overflow:ellipsis}
+.list-more{font-size:.8rem;color:var(--muted);margin:4px 0 10px}
+.chk{display:inline-flex;align-items:center;gap:6px;font-size:.85rem;color:var(--muted)}
+.list-msg{font-size:.88rem;margin:8px 0 0;min-height:1.4em}
+.list-msg.ok{color:var(--ok)}.list-msg.ng{color:var(--shu)}
+.list-fallback{width:100%;min-height:6em;margin-top:8px;font:12px/1.4 ui-monospace,Menlo,monospace;border:1px solid var(--line);border-radius:6px;background:var(--bg);color:var(--fg);padding:8px}
+.list-howto{margin-top:12px;border-top:1px dashed var(--line);padding-top:10px;font-size:.88rem}
+.list-howto summary{cursor:pointer;font-weight:700;color:var(--accent)}
+.howto-cols{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px;margin-top:10px}
+@media (max-width:700px){.howto-cols{grid-template-columns:1fr}}
+.howto-cols h3{font-size:.88rem;margin-bottom:4px}
+.howto-cols ol{margin:0;padding-left:1.3em;display:grid;gap:4px}
+#numRow.dim{opacity:.45}
+.timer.limit{font-weight:700;color:var(--fg)}
+.timer.warn{color:var(--shu)}
+.tgate .field-row{gap:8px}
+.t-head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-start;gap:10px 16px}
+.t-head h2{margin-bottom:2px}
+a.btn{text-decoration:none;display:inline-block}
+.t-book{display:grid;gap:10px}
+.t-book .lv{display:grid;grid-template-columns:4em minmax(0,1fr) auto;gap:10px;align-items:center;font-size:.88rem}
+.t-book .num{font-variant-numeric:tabular-nums;color:var(--muted);font-size:.8rem;white-space:nowrap}
+.btn.danger-o{background:transparent;color:var(--shu);border:1px solid var(--shu)}
+.toast{position:fixed;left:50%;bottom:calc(24px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);background:var(--fg);color:var(--bg);padding:10px 18px;border-radius:999px;font-size:.9rem;box-shadow:0 6px 20px rgba(0,0,0,.25);opacity:0;pointer-events:none;transition:opacity .2s;z-index:50;max-width:90vw}
+.toast.show{opacity:1}
+@media (prefers-reduced-motion: reduce){*{transition:none !important}}
+</style>
+
+<div class="wrap">
+  <header class="bar">
+    <div><h1>契約文書 訂正トレーナー</h1><div class="sub">取引条件メモと見比べて、文書の誤りを見つけて直す</div></div>
+    <span class="badge" id="lvlBadge" hidden></span>
+    <div class="progress" id="progress" hidden></div>
+    <div class="timer" id="timer" hidden>0:00</div>
+  </header>
+
+  <!-- スタート -->
+  <section id="scr-start" class="start">
+    <div class="card">
+      <h2>練習の設定</h2>
+      <p class="lead">営業担当からの「取引条件メモ」をもとに作られた契約書や見積書には、ところどころ入力ミスがあります。事務担当として、提出前に誤りを見つけて訂正しましょう。</p>
+      <div class="opt-row" id="lvlRow"><span class="lbl">難易度</span>
+        <button class="chip" data-lvl="1" aria-pressed="true">初級</button>
+        <button class="chip" data-lvl="2" aria-pressed="false">中級</button>
+        <button class="chip" data-lvl="3" aria-pressed="false">上級</button>
+        <button class="chip" data-lvl="4" aria-pressed="false">発展</button>
+      </div>
+      <p class="lvl-desc" id="lvlDesc"></p>
+      <div class="opt-row" id="modeRow"><span class="lbl">練習のしかた</span>
+        <button class="chip" data-mode="book" aria-pressed="true">問題集（各レベル50問）</button>
+        <button class="chip" data-mode="random" aria-pressed="false">ランダム（毎回ちがう文書）</button>
+      </div>
+      <div class="opt-row" id="numRow"><span class="lbl">1回に解く数</span>
+        <button class="chip" data-n="1" aria-pressed="false">1枚</button>
+        <button class="chip" data-n="3" aria-pressed="false">3枚</button>
+        <button class="chip" data-n="5" aria-pressed="true">5枚</button>
+        <button class="chip" data-n="8" aria-pressed="false">8枚</button>
+        <button class="chip" data-n="10" aria-pressed="false">10枚</button>
+        <button class="chip" data-n="15" aria-pressed="false">15枚</button>
+        <button class="chip" data-n="20" aria-pressed="false">20枚</button>
+      </div>
+      <div class="opt-row" id="limitRow"><span class="lbl">時間で解く（制限時間）</span>
+        <button class="chip" data-lim="0" aria-pressed="true">なし</button>
+        <button class="chip" data-lim="180" aria-pressed="false">3分</button>
+        <button class="chip" data-lim="300" aria-pressed="false">5分</button>
+        <button class="chip" data-lim="600" aria-pressed="false">10分</button>
+        <button class="chip" data-lim="900" aria-pressed="false">15分</button>
+        <button class="chip" data-lim="1200" aria-pressed="false">20分</button>
+      </div>
+      <p class="lvl-desc" id="limitDesc" hidden>制限時間の中で、解けるだけ文書を解きます（「1回に解く数」は使いません）。時間になったとき、とちゅうの文書は、訂正していればそのまま採点します。</p>
+      <div class="field-row"><label for="surname">訂正印の名字</label><input id="surname" maxlength="3" value="山本" autocomplete="off"><span class="sub" style="color:var(--muted);font-size:.85rem">訂正した箇所に押されます</span></div>
+      <div id="bookPanel" class="book">
+        <div class="book-head"><b id="bookTitle">初級 問題集</b><span id="bookCount"></span></div>
+        <div class="book-bar" id="bookBar" aria-hidden="true"></div>
+        <div class="book-grid" id="bookGrid" role="group" aria-label="問題番号"></div>
+        <p class="book-legend"><span class="lc ok">○</span>全部正しく訂正　<span class="lc so">△</span>直し方ちがい・誤訂正　<span class="lc ng">×</span>見落としあり　<span class="lc">7</span>未挑戦<br>番号をタップすると、その問題を選べます。</p>
+        <div class="book-btns">
+          <button class="btn big" id="btnBookNext">続きから</button>
+          <button class="btn shu" id="btnBookRedo">×・△を解き直す</button>
+          <button class="btn ghost" id="btnBookSel" disabled>選んだ問題を解く</button>
+        </div>
+        <p class="book-all" id="bookAll"></p>
+      </div>
+      <button class="btn big" id="btnStart" hidden>練習を始める</button>
+    </div>
+    <div>
+      <div class="card">
+        <h2>やり方</h2>
+        <ol class="howto">
+          <li><span><b>メモと文書を見比べる。</b>右側の「取引条件メモ」が正しい情報です。金額の合計など、メモにない項目は自分で計算して確かめます。</span></li>
+          <li><span><b>誤りの文字をクリック（タップ）して打ち直す。</b>Enter で確定。実際の契約書と同じように、二重線で消して訂正印が押されます。</span></li>
+          <li><span><b>全部直したら「チェック完了」。</b>見落とし・訂正ミス・正しい箇所を変えてしまった数で採点します。</span></li>
+          <li><span><b>間違えた文書はもう一度。</b>最後に成績とアドバイスが出て、見落としのあった文書だけをやり直せます。</span></li>
+          <li><span><b>問題集で全問クリアを目指す。</b>各レベル50問ずつ番号がついていて、○△×で進み具合が分かります。×と△の問題は何度でも解き直せます。解き直すたびに、誤りの場所は変わります。</span></li>
+        </ol>
+        <div class="sample">第２条（代金）　本商品の代金は、金 <span class="tok edited" style="pointer-events:none"><span class="new">1,250,000</span><span class="old">1,205,000</span><span class="stamp">山本</span></span>円（消費税込み）とする。</div>
+      </div>
+      <div class="card tgate" id="tGate">
+        <h3>先生用</h3>
+        <p class="sub">生徒の結果をグラフと考察で見られます。パスコードを入れてください（はじめは 1234）。</p>
+        <div class="field-row" style="margin:8px 0 0"><label for="tPass">パスコード</label><input id="tPass" type="password" inputmode="numeric" maxlength="12" autocomplete="off" style="width:8em"><button class="btn" id="btnTEnter" type="button">先生用の画面に入る</button></div>
+        <p class="list-msg" id="tGateMsg" role="status"></p>
+      </div>
+      <div class="card hist-wrap" id="histCard" hidden>
+        <h3>これまでの記録</h3>
+        <canvas id="histChart" width="640" height="200" aria-label="これまでの得点の推移"></canvas>
+        <p class="sub" id="histSummary" style="color:var(--muted);font-size:.85rem;margin:8px 0 0"></p>
+      </div>
+    </div>
+  </section>
+
+  <!-- プレイ -->
+  <section id="scr-play" class="play hidden">
+    <div class="paper-wrap">
+      <article class="paper" id="paper" aria-live="polite"></article>
+    </div>
+    <aside class="side">
+      <div class="card memo" id="memoCard">
+        <h3>取引条件メモ（営業担当より）</h3>
+        <dl id="memo"></dl>
+        <p class="note" id="memoNote"></p>
+      </div>
+      <div class="card ctl" id="ctlCard">
+        <div class="status">
+          <div id="stErr"><span class="n" id="nErr">?</span><span class="k">誤りの数</span></div>
+          <div><span class="n" id="nEdit">0</span><span class="k">訂正した数</span></div>
+          <div><span class="n" id="nHint">0</span><span class="k">ヒント使用</span></div>
+        </div>
+        <div class="btns">
+          <button class="btn ghost" id="btnHint">ヒント（−5点）</button>
+          <button class="btn shu" id="btnSubmit">チェック完了</button>
+        </div>
+        <p class="hintmsg" id="hintMsg"></p>
+      </div>
+      <div class="card" id="resCard" hidden>
+        <div class="score-head"><span class="sc" id="docScore">0</span><span class="rk" id="docRank">D</span><span class="sub" id="docTime" style="color:var(--muted);margin-left:auto"></span></div>
+        <div class="breakdown"><div>発見<b id="bdFind"></b></div><div>訂正<b id="bdFix"></b></div><div>正確さ<b id="bdAcc"></b></div></div>
+        <ul class="result-list" id="resList"></ul>
+        <div class="btns" style="margin-top:12px"><button class="btn" id="btnNext">次の文書へ</button><button class="btn ghost" id="btnEndNow" hidden>ここで終わって成績を見る</button></div>
+      </div>
+    </aside>
+  </section>
+
+  <!-- 成績 -->
+  <section id="scr-teacher" class="final hidden" aria-labelledby="tH">
+    <div class="card wide">
+      <div class="t-head"><div><h2 id="tH">先生用：生徒の結果</h2><p class="sub" id="tSub"></p></div>
+        <div class="book-btns"><a class="btn" id="tClass" href="https://claude.ai/artifact/XJmP1aMrEakxtRCSNxxKho" target="_blank" rel="noopener">クラス全体のグラフを開く</a><button class="btn ghost" id="btnTBack" type="button">練習の画面にもどる</button></div></div>
+      <div class="ov-chips" id="tChips" style="margin-top:10px"></div>
+    </div>
+    <div class="card">
+      <h2>考察と指導のアドバイス</h2>
+      <ul class="insights" id="tIns"></ul>
+    </div>
+    <div class="card">
+      <h2>問題集の進み具合</h2>
+      <div id="tBook" class="t-book"></div>
+    </div>
+    <div class="card wide">
+      <h2>グラフ</h2>
+      <div class="charts">
+        <figure class="chart full"><figcaption>得点の推移（新しい20回）<span class="legend">下の文字は難易度（初・中・上・発）・白丸はやり直し</span></figcaption><canvas id="tTrend" aria-label="得点の推移"></canvas></figure>
+        <figure class="chart full"><figcaption>誤りの種類ごとの発見率・訂正率（これまでの合計）<span class="legend"><i class="lg solid"></i>正しく訂正<i class="lg light"></i>見つけたが訂正ちがい<i class="lg dash"></i>目標80%</span></figcaption><canvas id="tCat" aria-label="誤りの種類ごとの発見率"></canvas></figure>
+      </div>
+      <p class="ov-note" id="tCatNote"></p>
+    </div>
+    <div class="card wide">
+      <h3>記録の一覧</h3>
+      <div class="table-scroll"><table class="doclist hist"><thead><tr><th>日時</th><th>難易度</th><th>練習のしかた</th><th class="r">枚数</th><th class="r">発見率</th><th class="r">訂正率</th><th class="r">得点</th><th>ランク</th></tr></thead><tbody id="tHist"></tbody></table></div>
+      <div class="book-btns" style="margin-top:12px"><button class="btn shu" id="btnTCopy" type="button">全記録をLists用にコピー</button></div>
+      <p class="list-msg" id="tMsg" role="status"></p>
+    </div>
+    <div class="card wide">
+      <h3>設定</h3>
+      <div class="field-row"><label for="tNewPass">パスコードを変える</label><input id="tNewPass" inputmode="numeric" maxlength="12" autocomplete="off" style="width:8em"><button class="btn ghost" id="btnTPass" type="button">変更する</button></div>
+      <div class="field-row"><button class="btn danger-o" id="btnTReset" type="button">この端末の記録をすべて消す</button><span class="sub">次の生徒に使わせる前などに。問題集の○△×も消えます。</span></div>
+      <p class="list-msg" id="tSetMsg" role="status"></p>
+      <p class="ov-note">パスコードは、生徒がうっかり開かないためのものです。この端末の中だけで確かめているので、厳重な守りではありません。</p>
+    </div>
+  </section>
+
+  <section id="scr-final" class="final hidden">
+    <div class="card">
+      <h2>今回の成績</h2>
+      <div class="score-head"><span class="sc" id="finScore">0</span><span class="rk" id="finRank">D</span><span class="sub" id="finMeta" style="color:var(--muted);margin-left:auto"></span></div>
+      <p class="rank-cm" id="finComment"></p>
+      <div class="ov-chips" id="finChips"></div>
+      <p class="ov-note">得点＝発見（50点）＋訂正（30点）＋正確さ（20点）−ヒント。文書ごとの点数の平均です。</p>
+    </div>
+    <div class="card">
+      <h2>結果の考察</h2>
+      <ul class="insights" id="finInsights"></ul>
+    </div>
+    <div class="card wide">
+      <h2>点数を上げるには（次にやること・優先順）</h2>
+      <p class="next-rank" id="finNext"></p>
+      <ol class="todo" id="finTodo"></ol>
+    </div>
+    <div class="card wide" id="listCard">
+      <h2>Microsoft Lists に送る</h2>
+      <p class="lead">考察した結果を、Microsoft Lists のリスト（先生の「自分のリスト」）に1行で記録します。名前を入れてから、コピーまたは保存してください。</p>
+      <div class="field-row"><label for="listName">名前（出席番号）</label><input id="listName" maxlength="20" autocomplete="off" placeholder="例：3番 山本" style="width:12em"></div>
+      <div class="opt-row" id="listScope"><span class="lbl">送る内容</span>
+        <button class="chip" data-scope="now" aria-pressed="true">今回の結果（1行）</button>
+        <button class="chip" data-scope="all" aria-pressed="false">これまでの全記録</button>
+      </div>
+      <div class="table-scroll list-prev"><table class="doclist" id="listPreview"></table></div>
+      <p class="list-more" id="listMore"></p>
+      <div class="book-btns">
+        <button class="btn shu" id="btnListCopy">Lists用にコピー</button>
+        <button class="btn" id="btnListCsv">CSVファイルを保存</button>
+        <label class="chk"><input type="checkbox" id="listHead"> 見出し行もコピーする</label>
+      </div>
+      <p class="list-msg" id="listMsg" role="status"></p>
+      <textarea id="listFallback" class="list-fallback" readonly hidden aria-label="コピーする内容"></textarea>
+      <details class="list-howto">
+        <summary>Lists への取り込み方</summary>
+        <div class="howto-cols">
+          <div><h3>はじめて（リストを作る）</h3><ol>
+            <li>「CSVファイルを保存」を押します。</li>
+            <li>Microsoft Lists（Microsoft 365 のアプリ一覧の「Lists」）を開き、「新しいリスト」→「CSVから」を選んで、保存したファイルを読み込みます。</li>
+            <li>「考察」「次にやること」「解いた文書」の列は、種類を「複数行のテキスト」にします。</li>
+            <li>リストに名前を付け、保存先は<b>「自分のリスト」</b>を選んで「作成」を押します。</li>
+            <li>生徒が自分で行を足すときは、リストの「共有」で<b>編集できる</b>リンクを配ります。</li>
+          </ol></div>
+          <div><h3>2回目から（行を足す）</h3><ol>
+            <li>「Lists用にコピー」を押します。</li>
+            <li>Microsoft Lists で結果のリストを開き、「グリッドビューで編集」を選びます。</li>
+            <li>いちばん下の空いた行の「名前」のセルを選んで貼り付け（Ctrl+V）ます。</li>
+            <li>「グリッドビューを終了」で保存されます。列の順番は変えないでください。</li>
+          </ol></div>
+        </div>
+      </details>
+    </div>
+    <div class="card wide">
+      <h2>グラフで見る</h2>
+      <div class="charts">
+        <figure class="chart"><figcaption>誤りの種類ごとの発見率・訂正率<span class="legend"><i class="lg solid"></i>正しく訂正<i class="lg light"></i>見つけたが訂正ちがい<i class="lg dash"></i>目標80%</span></figcaption><canvas id="chCat" aria-label="誤りの種類ごとの発見率のグラフ"></canvas></figure>
+        <figure class="chart"><figcaption>文書の場所ごとの発見率<span class="legend"><i class="lg solid"></i>正しく訂正<i class="lg light"></i>訂正ちがい</span></figcaption><canvas id="chLoc" aria-label="場所ごとの発見率のグラフ"></canvas></figure>
+        <figure class="chart full"><figcaption>文書ごとの得点と時間<span class="legend"><i class="lg dash"></i>目標80点・下の数字はかかった時間</span></figcaption><canvas id="chDoc" aria-label="文書ごとの得点のグラフ"></canvas></figure>
+      </div>
+    </div>
+    <div class="card wide">
+      <h3>文書ごとの結果</h3>
+      <div class="table-scroll"><table class="doclist"><thead><tr><th>文書</th><th class="r">誤り</th><th class="r">発見</th><th class="r">正しく訂正</th><th class="r">誤訂正</th><th class="r">ヒント</th><th class="r">時間</th><th class="r">得点</th></tr></thead><tbody id="finDocs"></tbody></table></div>
+    </div>
+    <div class="card wide">
+      <div class="btnrow">
+        <button class="btn shu" id="btnRetry">見落としのあった文書をもう一度</button>
+        <button class="btn" id="btnAgain">同じ設定で新しい文書</button>
+        <button class="btn ghost" id="btnHome">設定にもどる</button>
+      </div>
+    </div>
+    <div class="card wide">
+      <h3>得点の推移</h3>
+      <canvas id="finChart" aria-label="得点の推移"></canvas>
+      <div class="table-scroll"><table class="doclist hist"><thead><tr><th>日時</th><th>難易度</th><th class="r">枚数</th><th class="r">発見率</th><th class="r">得点</th><th>ランク</th></tr></thead><tbody id="finHist"></tbody></table></div>
+    </div>
+  </section>
+</div>
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+(function(){
+'use strict';
+const LS_KEY='keiyaku-teisei-v1';
+const $=id=>document.getElementById(id);
+
+/* ---------- 乱数 ---------- */
+function mulberry32(a){return function(){a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
+const mkR=seed=>{const f=mulberry32(seed);return{f,int:(a,b)=>a+Math.floor(f()*(b-a+1)),pick:arr=>arr[Math.floor(f()*arr.length)],shuffle:arr=>{const a=arr.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(f()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}}};
+
+/* ---------- データ ---------- */
+const KOH={name:'あだち商事株式会社',rep:'足立 一郎',addr:'東京都足立区中央本町2丁目8番1号',tel:'03-3880-1234'};
+const STAFF=['佐藤 美穂','鈴木 翔太','高橋 恵','田中 亮'];
+const COMPANIES=[
+ {name:'ミナト工業株式会社',rep:'伊藤 健太',addr:'東京都江東区豊洲3丁目4番12号',goods:'事務用什器',items:[['スチール棚 W900',2,18000],['作業台 1200型',1,42000],['保管ボックス',10,1800]],work:'什器の搬入・組立業務'},
+ {name:'株式会社サクラ事務機',rep:'渡辺 美咲',addr:'東京都千代田区神田須田町1丁目5番8号',goods:'事務用消耗品',items:[['コピー用紙 A4 5000枚',3,3200],['トナーカートリッジ',2,12800],['ファイルボックス',20,450]],work:'複合機の保守点検業務'},
+ {name:'有限会社ひかり印刷',rep:'斉藤 大輔',addr:'東京都葛飾区立石6丁目2番15号',goods:'印刷物',items:[['名刺印刷 100枚',5,2200],['パンフレット A4 三つ折',500,48],['封筒 長3 社名印刷',1000,22]],work:'印刷物のデザイン・印刷業務'},
+ {name:'東都物流株式会社',rep:'中村 彩花',addr:'埼玉県川口市本町4丁目1番3号',goods:'梱包資材',items:[['段ボール 120サイズ',200,180],['パレット',10,2500],['緩衝材 ロール',6,3400]],work:'商品の配送業務'},
+ {name:'株式会社グリーンクリーン',rep:'小林 拓也',addr:'千葉県松戸市松戸1丁目10番6号',goods:'清掃用品',items:[['業務用洗剤 18L',4,5600],['モップ 替糸',12,780],['ゴミ袋 45L 100枚',30,650]],work:'事務所の日常清掃業務'},
+ {name:'あおば電設株式会社',rep:'加藤 信一',addr:'東京都足立区竹の塚2丁目7番9号',goods:'照明器具',items:[['LED照明器具',24,6800],['取付工事',1,96000],['配線材料一式',1,15000]],work:'照明設備の保守業務'},
+ {name:'株式会社ハマダ食品',rep:'吉田 恵子',addr:'神奈川県横浜市鶴見区鶴見中央1丁目3番4号',goods:'弁当・飲料',items:[['お弁当（日替わり）',120,520],['お茶 500ml',120,90],['配送料',1,3000]],work:'社員食の配達業務'},
+ {name:'日の出ソフトウェア株式会社',rep:'山本 直樹',addr:'東京都新宿区西新宿7丁目8番1号',goods:'業務ソフトウェア',items:[['勤怠管理システム 初期設定',1,80000],['操作研修',2,30000],['ライセンス 10名分',1,48000]],work:'勤怠管理システムの運用支援業務'},
+ {name:'株式会社まつもと園芸',rep:'松本 由美',addr:'東京都練馬区大泉学園町5丁目21番2号',goods:'観葉植物',items:[['観葉植物 大型',3,12000],['植替え作業',4,5500],['プランター',6,3800]],work:'観葉植物の設置・管理業務'},
+ {name:'北関東紙業株式会社',rep:'井上 誠',addr:'埼玉県さいたま市大宮区桜木町2丁目3番10号',goods:'紙製品',items:[['上質紙 A3 2500枚',4,6500],['色画用紙 八つ切 100枚',10,980],['厚紙 四六判',200,85]],work:'紙製品の定期納入業務'},
+ {name:'株式会社タカダ運送',rep:'高田 浩二',addr:'東京都江戸川区船堀2丁目9番6号',goods:'運送サービス',items:[['定期便（週2回）月額',1,66000],['チャーター便',2,28000],['保管料（月額）',1,15000]],work:'書類・物品の定期配送業務'},
+ {name:'有限会社やまと工芸',rep:'岡田 真理',addr:'東京都荒川区南千住5丁目1番7号',goods:'木製品',items:[['木製ベンチ',4,36000],['掲示板 900×1800',2,24000],['木製プレート',50,900]],work:'木製家具の製作・補修業務'},
+ {name:'株式会社ミドリ測量',rep:'藤田 健一',addr:'東京都墨田区錦糸3丁目2番1号',goods:'測量機器',items:[['レーザー距離計',3,24000],['三脚',3,8500],['測量用ポール',6,3200]],work:'敷地の測量業務'},
+ {name:'有限会社あさひ文具',rep:'石川 千尋',addr:'東京都台東区浅草橋4丁目11番5号',goods:'文房具',items:[['ボールペン 10本入',30,980],['クリアファイル 100枚',8,2400],['ホッチキス',15,760]],work:'文房具の定期配達業務'},
+ {name:'株式会社シンワ警備',rep:'前田 隆',addr:'東京都北区赤羽2丁目14番3号',goods:'防犯用品',items:[['防犯カメラ',4,28000],['録画装置',1,65000],['設置工事',1,48000]],work:'施設の警備業務'},
+ {name:'東邦リネン株式会社',rep:'村上 さおり',addr:'東京都板橋区大山町18番2号',goods:'リネン用品',items:[['作業服 上下',20,4800],['タオル 12枚組',10,1900],['エプロン',20,1200]],work:'作業服のクリーニング業務'},
+ {name:'株式会社オオタ精機',rep:'太田 修',addr:'東京都大田区蒲田4丁目9番2号',goods:'精密部品',items:[['ベアリング',100,320],['シャフト φ10',50,780],['ボルトセット',20,1500]],work:'部品の加工業務'},
+ {name:'株式会社ヒノデ電機',rep:'平野 学',addr:'埼玉県草加市高砂2丁目7番1号',goods:'電気部品',items:[['延長コード 5m',30,980],['LED電球',60,450],['配線モール',40,320]],work:'電気設備の点検業務'},
+ {name:'有限会社みどり造園',rep:'森田 一男',addr:'東京都足立区花畑4丁目3番18号',goods:'植木・園芸資材',items:[['植木 中木',5,8800],['腐葉土 40L',20,980],['剪定作業',2,22000]],work:'敷地内の植栽管理業務'},
+ {name:'株式会社スズラン看板',rep:'清水 恵美',addr:'東京都墨田区両国2丁目10番14号',goods:'看板・表示物',items:[['アクリル看板',2,38000],['案内表示シール',50,600],['取付作業',1,25000]],work:'看板の製作・設置業務'},
+ {name:'東京オフィスサプライ株式会社',rep:'山口 純',addr:'東京都中央区日本橋3丁目5番6号',goods:'オフィス家具',items:[['事務椅子',8,16500],['会議テーブル',2,48000],['書庫 両開き',3,29800]],work:'家具の配送・設置業務'},
+ {name:'株式会社あけぼのパック',rep:'林 達也',addr:'埼玉県八潮市中央1丁目14番5号',goods:'包装資材',items:[['ラッピング袋',500,35],['リボン',200,40],['ギフト箱',150,180]],work:'商品の包装業務'},
+ {name:'株式会社コスモ通信',rep:'坂本 涼',addr:'東京都千代田区内神田1丁目7番3号',goods:'通信機器',items:[['ビジネスフォン',6,24000],['ルーター',1,38000],['LANケーブル 10m',12,880]],work:'通信機器の保守業務'},
+ {name:'株式会社ひまわり福祉用品',rep:'菊地 さとみ',addr:'東京都足立区西新井栄町1丁目17番10号',goods:'福祉用品',items:[['車いす',2,42000],['手すり',6,8500],['ベッド用マット',3,19800]],work:'福祉用品のレンタル業務'},
+ {name:'千住ユニフォーム株式会社',rep:'長谷川 優',addr:'東京都足立区千住旭町40番1号',goods:'制服',items:[['事務服 ベスト',10,6800],['スラックス',10,5200],['名札',20,350]],work:'制服の貸与・クリーニング業務'},
+ {name:'株式会社ワカバ教材',rep:'若林 美紀',addr:'東京都文京区小石川2丁目3番23号',goods:'研修教材',items:[['ワークブック',40,880],['ホワイトボード',2,15800],['マーカー 12本',10,1200]],work:'研修の企画・運営業務'},
+ {name:'関東クリーンサービス株式会社',rep:'島田 和也',addr:'千葉県船橋市本町7丁目1番1号',goods:'衛生用品',items:[['ハンドソープ 4L',10,2200],['ペーパータオル',30,1600],['消毒液 5L',8,3800]],work:'衛生設備の管理業務'},
+ {name:'株式会社トキワ管理',rep:'小川 健',addr:'東京都葛飾区新小岩1丁目45番3号',goods:'建物用備品',items:[['合鍵',10,1500],['郵便受け',4,9800],['掲示板',1,32000]],work:'建物の管理業務'},
+ {name:'株式会社ナカノ設備',rep:'中野 剛',addr:'千葉県市川市八幡2丁目6番20号',goods:'空調設備',items:[['エアコン 2.8kW',3,78000],['取付工事',3,18000],['フィルター',6,2600]],work:'空調設備の点検・清掃業務'},
+ {name:'有限会社コトブキ商会',rep:'石井 久美子',addr:'東京都文京区本郷3丁目22番7号',goods:'贈答品',items:[['菓子折 詰合せ',40,1500],['のし紙・包装',40,120],['手提げ袋',40,60]],work:'贈答品の手配業務'}
+];
+const SURNAME_SWAP={'伊藤':'伊東','渡辺':'渡部','斉藤':'斎藤','中村':'中田','小林':'小森','加藤':'加納','吉田':'吉村','山本':'山元','松本':'松元','井上':'井下','高田':'高畑','岡田':'岡村','足立':'安達','佐藤':'佐野','鈴木':'鈴本','高橋':'高梁','田中':'田仲','藤田':'藤多','石川':'石河','前田':'前多','村上':'村神','中野':'仲野','石井':'石居','太田':'大田','平野':'平田','森田':'盛田','清水':'清永','山口':'山内','林':'森','坂本':'阪本','菊地':'菊池','長谷川':'長谷河','若林':'若森','島田':'嶋田','小川':'小山'};
+const WARDS=['足立区','葛飾区','江東区','江戸川区','墨田区','荒川区','北区','板橋区','台東区','文京区'];
+const BANKS=['みずほ銀行','三菱UFJ銀行','三井住友銀行','りそな銀行','東京東信用金庫'];
+const BRANCHES=['北千住支店','綾瀬支店','竹ノ塚支店','西新井支店','五反野支店'];
+const TERM_ALT={'翌月末日':['当月末日','翌々月末日'],'当月末日':['翌月末日','翌々月末日'],'以内':['以後','以降'],'以上':['以下','未満'],'以下':['以上','超'],'未満':['以下','以上'],'1年間':['2年間','3年間'],'2年間':['1年間','3年間'],'3年間':['2年間','5年間'],'5年間':['3年間','2年間'],'毎月末日':['毎月25日','毎月20日'],'毎月25日':['毎月末日','毎月20日'],'書面':['口頭'],'30日以内':['30日以後','60日以内'],'10日以内':['10日以後','20日以内'],'7日以内':['7日以後','14日以内'],'3か月前':['1か月前','6か月前'],'1か月前':['3か月前','2か月前'],'現金':['振込','小切手'],'振込':['現金','小切手'],'毎月1回':['毎年1回','隔月1回'],'1年以内':['1年以後','3か月以内'],'24時間以内':['24時間以後','72時間以内'],'48時間以内':['48時間以後','1週間以内'],'翌月10日':['翌月20日','当月10日'],'翌月5日':['翌月15日','当月5日'],'合格':['不合格','保留'],'直ちに':['後日','月末までに'],'普通':['当座'],'無償':['有償'],'毎週1回':['毎月1回','隔週1回'],'毎週2回':['毎週1回','毎週3回'],'2営業日以内':['2営業日以後','5営業日以内'],'3営業日以内':['3営業日以後','7営業日以内'],'3日以内':['3日以後','10日以内']};
+const KANJI_ALT={'有効期間':'有効機関','締結':'諦結','返還':'変換','協議':'協義','廃棄':'排棄','受領':'授領','検査':'険査','納入':'納人','秘密':'秘蜜','誠意':'誠異','振り込':'振り混','賃貸借':'賃貸惜','委託':'委宅','請負':'請追','解約':'解訳','補修':'捕修','承諾':'承喏','精算':'清算','賠償':'陪償','損害':'損割','更新':'更進','許諾':'許諸','運送':'連送','使用':'仕用','口座':'口坐','請求':'請救','貨物':'貸物','点検':'点険','報告':'報吿'};
+const KANJI_RE=new RegExp('('+Object.keys(KANJI_ALT).join('|')+')');
+const CAT_LABEL={money:'金額・数量',calc:'計算',date:'日付',name:'氏名・社名',addr:'住所・番号',role:'甲・乙',term:'条件・用語',num:'番号・順序',kanji:'誤字'};
+const LEVELS={
+ 1:{name:'初級',kinds:['estimate','quoteReq','order','acceptance','delivery','inspection','invoice','paynotice','receipt'],errs:[2,3],showCount:true,desc:'見積書・見積依頼書・発注書・注文請書・納品書・検収書・請求書・支払通知書・領収書の9種類。誤りは2〜3か所で、数が表示されます。金額・日付・番号・会社名が中心です。'},
+ 2:{name:'中級',kinds:['sales','outsourcing','nda','lease','contract','maintenance','loan','transport','license'],errs:[3,4],showCount:true,desc:'売買・業務委託・秘密保持・賃貸借・請負・保守・使用貸借・運送・ソフトウェア使用許諾の9種類の契約書。誤りは3〜4か所。甲乙の入れ違い、「翌月末日」などの条件、契約書の誤字も確認します。'},
+ 3:{name:'上級',kinds:['sales','outsourcing','nda','lease','contract','maintenance','loan','transport','license','memo','feememo','termination','renewal','acctchange'],errs:[4,5],showCount:false,desc:'中級の9種類に、代金変更の覚書・委託料変更の覚書・合意解約書・契約更新合意書・振込先口座変更届を加えた14種類。誤りは4〜5か所で、数は表示されません。西暦と令和の読みかえも必要です。'},
+ 4:{name:'発展',kinds:['basic','basicOut','basicMaint','basicTransport'],errs:[6,7],showCount:false,desc:'取引基本・業務委託基本・保守サービス基本・運送基本の4種類の基本契約書（8条＋別紙の価格表・料金表）。誤りは6〜7か所。メモにない項目は、計算・甲乙・条番号の整合性で見つけます。'}
+};
+
+/* ---------- ユーティリティ ---------- */
+const fmt=n=>n.toLocaleString('ja-JP');
+const nfkc=s=>(s||'').normalize('NFKC').replace(/\s+/g,'');
+const tax=sub=>Math.floor(sub*0.1);
+function wareki(d){return `令和${d.y-2018}年${d.m}月${d.d}日`}
+function seireki(d){return `${d.y}年${d.m}月${d.d}日`}
+function fmtDate(d,style){return style==='seireki'?seireki(d):wareki(d)}
+function parseDate(s){s=nfkc(s);let m=s.match(/^令和(\d+)年(\d+)月(\d+)日$/);if(m)return{y:2018+ +m[1],m:+m[2],d:+m[3]};m=s.match(/^(\d{4})年(\d+)月(\d+)日$/);if(m)return{y:+m[1],m:+m[2],d:+m[3]};m=s.match(/^R?(\d+)[.\/](\d+)[.\/](\d+)$/);if(m){const y=+m[1];return{y:y<100?2018+y:y,m:+m[2],d:+m[3]}}return null}
+function addMonths(d,k){let m=d.m-1+k,y=d.y+Math.floor(m/12);m=((m%12)+12)%12;return{y,m:m+1,d:d.d}}
+function endOfTerm(d,months){const e=addMonths(d,months);let dd=e.d-1,mm=e.m,yy=e.y;if(dd<1){mm-=1;if(mm<1){mm=12;yy-=1}dd=[31,28,31,30,31,30,31,31,30,31,30,31][mm-1]}return{y:yy,m:mm,d:dd}}
+function addDays(d,n){const t=new Date(d.y,d.m-1,d.d+n);return{y:t.getFullYear(),m:t.getMonth()+1,d:t.getDate()}}
+function endOfNextMonth(d){const e=addMonths(d,1);return{y:e.y,m:e.m,d:[31,28,31,30,31,30,31,31,30,31,30,31][e.m-1]}}
+function normVal(type,s){
+  s=nfkc(s);
+  if(type==='money'||type==='calc'||type==='qty'||type==='acct'){return s.replace(/[,，¥￥円金個枚本台式名人月額]/g,'')}
+  if(type==='date'){const d=parseDate(s);return d?`${d.y}-${d.m}-${d.d}`:s}
+  return s.replace(/[　 ]/g,'')
+}
+
+/* ---------- 誤りの作成 ---------- */
+function mutDigits(str,r){
+  const digits=str.replace(/\D/g,'');if(digits.length<1)return null;
+  const ops=[];
+  ops.push(()=>{const i=r.int(0,digits.length-1);let c;do{c=String(r.int(0,9))}while(c===digits[i]||(i===0&&c==='0'));return digits.slice(0,i)+c+digits.slice(i+1)});
+  if(digits.length>=2)ops.push(()=>{for(let k=0;k<6;k++){const i=r.int(0,digits.length-2);if(digits[i]!==digits[i+1]&&!(i===0&&digits[i+1]==='0'))return digits.slice(0,i)+digits[i+1]+digits[i]+digits.slice(i+2)}return null});
+  if(digits.length>=4)ops.push(()=>digits+'0');
+  if(digits.length>=5)ops.push(()=>{const i=r.int(1,digits.length-1);return digits.slice(0,i)+digits.slice(i+1)});
+  for(let k=0;k<8;k++){const out=r.pick(ops)();if(out&&out!==digits)return out}
+  return null;
+}
+function mutate(field,r,doc){
+  const c=field.correct;
+  switch(field.type){
+    case 'money':case 'calc':{const pre=c.startsWith('¥')?'¥':'';const d=mutDigits(c,r);return d?pre+fmt(+d):null}
+    case 'qty':{const d=mutDigits(c,r);return d?String(+d):null}
+    case 'acct':{const d=mutDigits(c,r);return d}
+    case 'date':{const d=parseDate(c);const ops=[];ops.push(()=>({...d,y:d.y+r.pick([-1,1])}));ops.push(()=>{let m;do{m=r.int(1,12)}while(m===d.m);return{...d,m}});ops.push(()=>{let dd;do{dd=r.int(1,28)}while(dd===d.d||Math.abs(dd-d.d)>12);return{...d,d:dd}});if(d.d<20)ops.push(()=>({...d,d:d.d+10}));const nd=r.pick(ops)();return fmtDate(nd,field.style||doc.dateStyle)}
+    case 'name':{const sn=c.split(/[ 　]/)[0];const alt=SURNAME_SWAP[sn];if(!alt)return null;return c.replace(sn,alt)}
+    case 'company':{if(c.startsWith('株式会社'))return r.f()<0.6?c.slice(4)+'株式会社':'有限会社'+c.slice(4);if(c.endsWith('株式会社'))return r.f()<0.6?'株式会社'+c.slice(0,-4):c.slice(0,-4)+'有限会社';if(c.startsWith('有限会社'))return r.f()<0.6?'株式会社'+c.slice(4):c.slice(4)+'有限会社';return null}
+    case 'addr':{const m=c.match(/(東京都)([^区]+区)/);if(m&&r.f()<0.5){let w;do{w=r.pick(WARDS)}while(w===m[2]);return c.replace(m[2],w)}const nums=[...c.matchAll(/\d+/g)];if(!nums.length)return null;const t=r.pick(nums);let v;do{v=String(r.int(1,30))}while(v===t[0]);return c.slice(0,t.index)+v+c.slice(t.index+t[0].length)}
+    case 'role':return c==='甲'?'乙':'甲';
+    case 'kanji':return KANJI_ALT[c]||null;
+    case 'code':{const idx=[...c].map((ch,i)=>/\d/.test(ch)?i:-1).filter(i=>i>=0);if(!idx.length)return null;const i=r.pick(idx);let v;do{v=String(r.int(0,9))}while(v===c[i]);return c.slice(0,i)+v+c.slice(i+1)}
+    case 'term':{const alts=TERM_ALT[c];if(alts)return r.pick(alts);const rules=[[/以内$/,'以後'],[/以上$/,'以下'],[/以上$/,'未満'],[/前$/,'後']].filter(x=>x[0].test(c));if(!rules.length)return null;const x=r.pick(rules);return c.replace(x[0],x[1])}
+    case 'num':{const n=+c.replace(/\D/g,'');const alt=r.f()<0.5&&n>1?n-1:n+1;return c.replace(String(n),String(alt))}
+  }
+  return null;
+}
+function explainFor(field,wrong,doc){
+  const c=field.correct;
+  switch(field.type){
+    case 'money':case 'qty':return `正しくは「${c}」。メモの数字と一桁ずつ、桁の数も見比べます。`;
+    case 'acct':return `正しくは「${c}」。口座番号などの番号は、桁数と並びをメモと照合します。`;
+    case 'calc':return `正しくは「${c}」。${field.formula||''}メモにない数字は、自分で計算して確かめます。`;
+    case 'date':{const d=parseDate(c);const w=parseDate(wrong);let s=`正しくは「${c}」。`;if((field.style||doc.dateStyle)==='seireki')s+=`令和${d.y-2018}年は西暦${d.y}年です。`;else if(w&&w.y!==d.y)s+='年（元号の数字）が違います。';else if(w&&w.m!==d.m)s+='月が違います。';else s+='日が違います。';return s}
+    case 'name':return `正しくは「${c}」。名字の漢字は一字ずつ確かめます（${wrong.split(/[ 　]/)[0]}≠${c.split(/[ 　]/)[0]}）。`;
+    case 'company':return `正しくは「${c}」。「株式会社」が前につくか後につくか、「有限会社」との違いも正確に。`;
+    case 'addr':return `正しくは「${c}」。住所は区名・丁目・番地まで照合します。`;
+    case 'role':return `正しくは「${c}」。${field.note||'甲＝当社、乙＝取引先。条文の「誰が・誰に」を取引の立場から考えましょう。'}`;
+    case 'kanji':return `正しくは「${c}」。「${wrong}」は誤字です。契約書によく出る言葉は、正しい漢字で覚えておきましょう。`;
+    case 'code':return `正しくは「${c}」。文書番号・注文番号は、数字を一字ずつ照合します。`;
+    case 'term':return `正しくは「${c}」。${field.note||'条件を表す言葉が1語違うと、意味が反対になります。'}`;
+    case 'num':return `正しくは「${c}」。条の番号は順番どおりに並びます。`;
+  }
+  return `正しくは「${c}」。`;
+}
+
+/* ---------- 文書の生成 ---------- */
+function makeDoc(level,seed,forceKind,focus,errSeed){
+  const r=mkR(seed),r0=r;const L=LEVELS[level];
+  const kind=forceKind||r.pick(L.kinds);
+  const co=r.pick(COMPANIES);
+  const staff=r.pick(STAFF);
+  const base={y:2026,m:r.int(1,12),d:r.int(1,28)};
+  const doc={kind,level,seed,fields:{},memo:[],blocks:[],dateStyle:(level>=3&&r.f()<0.5)?'seireki':'wareki',title:''};
+  const F=(key,type,correct,o={})=>{doc.fields[key]={key,type,correct,cat:o.cat||(type==='qty'?'money':type==='acct'||type==='code'?'addr':type==='company'?'name':type),grp:o.grp,note:o.note,formula:o.formula,style:o.style,memo:o.memo};if(o.memo)doc.memo.push({label:o.memo,value:o.memoValue||correct});return{f:key}};
+  const D=(key,d,o={})=>F(key,'date',fmtDate(d,doc.dateStyle),{...o,memoValue:o.memoValue||wareki(d)});
+  const mkList=a=>a.map(([name,qty,price],i)=>({name,qty,price,amt:qty*price,i}));
+  const items=mkList(co.items.map(it=>[it[0],it[1]>=2?it[1]*r.pick([1,1,2,3]):it[1],it[2]]));
+  const subtotal=items.reduce((s,x)=>s+x.amt,0),tx=tax(subtotal),total=subtotal+tx;
+  const R=(key,who,note)=>F(key,'role',who,{note});
+  const docNo=`${['M','H','S','N'][r.int(0,3)]}-${base.y}${String(base.m).padStart(2,'0')}-${String(r.int(1,99)).padStart(3,'0')}`;
+  const koh='あだち商事株式会社（以下「甲」という。）';
+
+  function itemTable(withTax=true,list=items,head=['品名','数量','単価（円）','金額（円）']){
+    const sub=list.reduce((t,x)=>t+x.amt,0),tx2=tax(sub),tot=sub+tx2;
+    doc.memo.push({label:`${head[0]}・${head[1]}・単価`,value:list.map(x=>`${x.name}　${x.qty}×${fmt(x.price)}円`).join('／')});
+    const rows=list.map((x,i)=>[[x.name],[F('qty'+i,'qty',String(x.qty),{grp:'row'+i})],[F('price'+i,'money',fmt(x.price),{grp:'row'+i})],[F('amt'+i,'calc',fmt(x.amt),{grp:'row'+i,formula:`${fmt(x.price)}円×${x.qty}＝${fmt(x.amt)}円。`})]]);
+    const foot=[['小計',F('subtotal','calc',fmt(sub),{grp:'sum',formula:`各行の金額の合計＝${fmt(sub)}円。`})]];
+    if(withTax){foot.push(['消費税（10%）',F('tax','calc',fmt(tx2),{grp:'sum',formula:`${fmt(sub)}円×10%＝${fmt(tx2)}円（1円未満切り捨て）。`})]);foot.push(['合計',F('total','calc',fmt(tot),{grp:'sum',formula:`${fmt(sub)}円＋${fmt(tx2)}円＝${fmt(tot)}円。`})])}
+    doc.blocks.push({type:'table',head,rows,foot});
+  }
+  function issuer(){doc.blocks.push({type:'issuer',lines:[[KOH.name],[F('kohAddr','addr',KOH.addr)],['TEL '+KOH.tel],['担当：',F('staff','name',staff,{memo:'当社担当'})]]})}
+  function signBlock(){doc.blocks.push({type:'sign',koh:{addr:[F('kohAddr','addr',KOH.addr)],name:[KOH.name],rep:['代表取締役　',F('kohRep','name',KOH.rep)]},otsu:{addr:[F('coAddr','addr',co.addr,{memo:'取引先住所'})],name:[F('coName2','company',co.name)],rep:['代表取締役　',F('coRep','name',co.rep,{memo:'取引先代表者'})]}})}
+  let kj=0;const KX=parts=>level<2?parts:parts.flatMap(p=>typeof p!=='string'?[p]:p.split(KANJI_RE).map((x,i)=>i%2?F('kj'+(kj++),'kanji',x):x).filter(x=>x!==''));
+  const CODE=label=>F('docNo','code',docNo,{memo:label});
+  const CLOSING='本契約の成立を証するため、本書2通を作成し、甲乙記名押印のうえ、各1通を保有する。';
+  const PERIOD=(n,start,end,notice,head='契約期間')=>C(n,head,'本契約の有効期間は、',D('start',start,{memo:'契約期間（開始）'}),'から',D('end',end,{memo:'契約期間（終了）',memoValue:wareki(end)+'（1年間）'}),'までとする。期間満了の',F('notice','term',notice,{memo:'更新しない旨の申し出',memoValue:'期間満了の'+notice+'まで'}),'までにいずれからも申し出がないときは、同一条件で',F('renew','term','1年間',{memo:'自動更新',memoValue:'1年間ずつ'}),'更新する。');
+  const P=(...parts)=>doc.blocks.push({type:'p',parts:KX(parts)});
+  const C=(n,head,...parts)=>doc.blocks.push({type:'clause',num:level>=4?F('cnum'+n,'num',`第${n}条`):`第${n}条`,head,parts:KX(parts)});
+  doc.memo.push({label:'取引先',value:co.name});
+  doc.memo.push({label:'当社',value:`${KOH.name}（代表取締役 ${KOH.rep}）${KOH.addr}`});
+
+  if(kind==='estimate'){
+    doc.title='御見積書';const valid=r.pick(['30日以内','60日以内']);const deliv={y:base.y,m:base.m,d:base.d};const dl=addMonths(deliv,1);
+    P({cls:'right'},'見積番号　',CODE('見積番号'));P({cls:'right'},'発行日　',D('issue',base,{memo:'発行日'}));
+    P(F('coName','company',co.name),'　御中');P('下記のとおりお見積り申し上げます。');
+    doc.blocks.push({type:'total',parts:['御見積金額　',F('bigTotal','calc','¥'+fmt(total),{grp:'sum',formula:`税込合計＝${fmt(total)}円。`}),'（税込）']});
+    itemTable(true);
+    P('納　期：',D('deliv',dl,{memo:'納期'}));P('有効期限：発行日より',F('valid','term',valid,{memo:'見積有効期限',note:'有効期限の日数はメモどおりに。'}));
+    P('支払条件：納品月の',F('pay','term','翌月末日',{memo:'支払条件',memoValue:'納品月の翌月末日まで'}),'までにお振込み');
+    issuer();
+  } else if(kind==='order'){
+    doc.title='発　注　書';const dl=addMonths(base,1);
+    P({cls:'right'},'発注番号　',CODE('発注番号'));P({cls:'right'},'発注日　',D('issue',base,{memo:'発注日'}));
+    P(F('coName','company',co.name),'　御中');P('下記のとおり発注いたします。');
+    itemTable(true);
+    P('納入期日：',D('deliv',dl,{memo:'納入期日'}));P('納入場所：',F('place','addr',KOH.addr,{memo:'納入場所',memoValue:'当社本社（'+KOH.addr+'）'}));
+    P('支払条件：検収月の',F('pay','term','翌月末日',{memo:'支払条件',memoValue:'検収月の翌月末日に振込'}),'に振込');
+    issuer();
+  } else if(kind==='invoice'){
+    doc.title='請　求　書';const due=endOfNextMonth(base);const acct=String(r.int(1000000,9999999));const bank=r.pick(BANKS),br=r.pick(BRANCHES);
+    doc.memo.length=0;doc.memo.push({label:'請求先',value:co.name});
+    P({cls:'right'},'請求番号　',CODE('請求番号'));P({cls:'right'},'請求日　',D('issue',base,{memo:'請求日'}));
+    P(F('coName','company',co.name),'　御中');P('下記のとおりご請求申し上げます。');
+    doc.blocks.push({type:'total',parts:['御請求金額　',F('bigTotal','calc','¥'+fmt(total),{grp:'sum',formula:`税込合計＝${fmt(total)}円。`}),'（税込）']});
+    itemTable(true);
+    P('お支払期限：',D('due',due,{memo:'支払期限',memoValue:wareki(due)+'（請求月の翌月末日）'}));
+    P('振込先：',bank,'　',br,'　普通　',F('acct','acct',acct,{memo:'振込口座',memoValue:`${bank} ${br} 普通 ${acct}`}),'　口座名義　アダチショウジ（カ');
+    issuer();
+  } else if(kind==='delivery'){
+    doc.title='納　品　書';
+    P({cls:'right'},'納品番号　',CODE('納品番号'));P({cls:'right'},'納品日　',D('issue',base,{memo:'納品日'}));
+    P(F('coName','company',co.name),'　御中');P('納品先：',F('coAddr','addr',co.addr,{memo:'納品先住所'}));P('下記のとおり納品いたしました。ご確認ください。');
+    itemTable(true);
+    P('受領者：',F('coRep','name',co.rep,{memo:'受領者（取引先）'}),'　様');
+    issuer();
+  } else if(kind==='sales'){
+    doc.title='売買契約書';const dl=addMonths(base,1);const start=base,end=endOfTerm(base,12);const insp=r.pick(['10日以内','7日以内']);
+    doc.memo.push({label:'契約の種類',value:'売買契約（甲＝当社が買主、乙＝取引先が売主）'});doc.memo.push({label:'商品',value:co.goods});
+    P(koh,'と',F('coName','company',co.name),'（以下「乙」という。）とは、',co.goods,'（以下「本商品」という。）の売買に関し、次のとおり契約を締結する。');
+    C(1,'目的',R('r1a','乙','売り渡すのは売主の乙（取引先）です。'),'は',R('r1b','甲','買い受けるのは買主の甲（当社）です。'),'に対し、別紙記載の本商品を売り渡し、',R('r1c','甲','買い受けるのは買主の甲（当社）です。'),'はこれを買い受ける。');
+    C(2,'代金','本商品の代金は、金',F('total','money',fmt(total),{memo:'代金（税込）',memoValue:fmt(total)+'円'}),'円（消費税込み）とする。');
+    C(3,'納入',R('r3a','乙','納入するのは売主の乙（取引先）です。'),'は、',D('deliv',dl,{memo:'納入期日'}),'までに、',R('r3b','甲','納入先を指定するのは買主の甲（当社）です。'),'の指定する場所に本商品を納入する。');
+    C(4,'検査',R('r4a','甲','検査をするのは買主の甲（当社）です。'),'は、納入後',F('insp','term',insp,{memo:'検査期間',memoValue:'納入後'+insp,note:'「以内」が「以後」になると、いつまでに検査するかが決まらなくなります。'}),'に本商品の検査を行い、不合格品があるときは',R('r4b','乙','不合格品を引き取るのは売主の乙です。'),'に通知する。');
+    C(5,'支払',R('r5a','甲','代金を支払うのは買主の甲（当社）です。'),'は、代金を納入月の',F('pay','term','翌月末日',{memo:'支払条件',memoValue:'納入月の翌月末日まで',note:'支払期限が1か月ずれると資金計画に影響します。'}),'までに、',R('r5b','乙','振込先の口座は売主の乙のものです。'),'の指定する銀行口座に振り込んで支払う。振込手数料は',R('r5c','甲','手数料は支払う側の甲が負担します。'),'の負担とする。');
+    C(6,'契約期間','本契約の有効期間は、',D('start',start,{memo:'契約期間（開始）'}),'から',D('end',end,{memo:'契約期間（終了）',memoValue:wareki(end)+'（1年間）'}),'までとする。');
+    P('本契約の成立を証するため、本書2通を作成し、甲乙記名押印のうえ、各1通を保有する。');
+    P({cls:'right'},D('date',base,{memo:'契約日'}));signBlock();
+  } else if(kind==='outsourcing'){
+    doc.title='業務委託契約書';const fee=r.pick([80000,120000,150000,95000,180000]);const start=addMonths({...base,d:1},1),end=endOfTerm(start,12);const rep=r.pick(['翌月末日','毎月末日']);
+    doc.memo.push({label:'契約の種類',value:'業務委託（甲＝当社が委託者、乙＝取引先が受託者）'});doc.memo.push({label:'委託業務',value:co.work});
+    P(koh,'と',F('coName','company',co.name),'（以下「乙」という。）とは、業務の委託に関し、次のとおり契約を締結する。');
+    C(1,'委託業務',R('r1a','甲','業務を委託するのは委託者の甲（当社）です。'),'は',R('r1b','乙','業務を受託するのは受託者の乙（取引先）です。'),'に対し、',co.work,'（以下「本業務」という。）を委託し、',R('r1c','乙','受託するのは乙です。'),'はこれを受託する。');
+    C(2,'委託料','本業務の委託料は、月額金',F('fee','money',fmt(fee),{memo:'委託料（月額・税別）',memoValue:fmt(fee)+'円'}),'円（消費税別）とする。');
+    C(3,'支払',R('r3a','甲','委託料を支払うのは甲（当社）です。'),'は、毎月の委託料を当月分について',F('pay','term',rep,{memo:'支払期日',memoValue:'当月分を'+rep+'に支払う',note:'支払期日はメモどおりに。'}),'までに、',R('r3b','乙','受け取るのは乙です。'),'の指定する口座に振り込む。');
+    C(4,'報告',R('r4a','乙','業務を行い報告するのは受託者の乙です。'),'は、本業務の実施状況を毎月',F('rep','term','書面',{memo:'報告方法',memoValue:'毎月、書面で報告',note:'報告の方法は「書面」。口頭では記録が残りません。'}),'により',R('r4b','甲','報告を受けるのは甲です。'),'に報告する。');
+    C(5,'秘密保持','甲及び乙は、本契約に関して知り得た相手方の秘密情報を、相手方の',F('consent','term','書面',{memo:'秘密情報の開示承諾',memoValue:'書面による承諾が必要',note:'承諾は「書面」による、が原則です。'}),'による承諾なく第三者に開示してはならない。');
+    C(6,'契約期間','本契約の有効期間は、',D('start',start,{memo:'契約期間（開始）'}),'から',D('end',end,{memo:'契約期間（終了）',memoValue:wareki(end)+'（1年間）'}),'までとする。ただし、期間満了の',F('notice','term','1か月前',{memo:'解約の申し出',memoValue:'期間満了の1か月前までに書面で',note:'申し出の期限はメモどおりに。'}),'までにいずれからも申し出がないときは、同一条件で',F('renew','term','1年間',{memo:'自動更新',memoValue:'1年間ずつ'}),'更新する。');
+    P('本契約の成立を証するため、本書2通を作成し、甲乙記名押印のうえ、各1通を保有する。');
+    P({cls:'right'},D('date',base,{memo:'契約日'}));signBlock();
+  } else if(kind==='nda'){
+    doc.title='秘密保持契約書';const years=r.pick(['2年間','3年間','5年間']);const ret=r.pick(['30日以内','10日以内']);
+    doc.memo.push({label:'契約の種類',value:'秘密保持契約（甲＝当社が開示者、乙＝取引先が受領者）'});doc.memo.push({label:'目的',value:co.goods+'の取引検討'});
+    P(koh,'と',F('coName','company',co.name),'（以下「乙」という。）とは、',co.goods,'の取引検討（以下「本目的」という。）に関し、次のとおり契約を締結する。');
+    C(1,'秘密情報','本契約において「秘密情報」とは、',R('r1a','甲','情報を開示するのは開示者の甲（当社）です。'),'が',R('r1b','乙','情報を受け取るのは受領者の乙（取引先）です。'),'に対し、本目的のために',F('how','term','書面',{memo:'開示の方法',memoValue:'書面で開示し、秘密である旨を明示',note:'秘密と明示できるのは書面の開示です。'}),'により開示し、秘密である旨を明示した情報をいう。');
+    C(2,'秘密保持義務',R('r2a','乙','秘密を守る義務を負うのは受領者の乙です。'),'は、秘密情報を厳に秘密として保持し、',R('r2b','甲','承諾を与えるのは開示者の甲です。'),'の事前の書面による承諾なく、第三者に開示又は漏洩してはならない。');
+    C(3,'目的外使用の禁止',R('r3a','乙','使用を制限されるのは受領者の乙です。'),'は、秘密情報を本目的以外の目的に使用してはならない。');
+    C(4,'返還',R('r4a','乙','返還するのは受領者の乙です。'),'は、',R('r4b','甲','返還を求めるのは開示者の甲です。'),'の求めがあったときは、求めを受けた日から',F('ret','term',ret,{memo:'返還期限',memoValue:'求めから'+ret,note:'返還期限の日数はメモどおりに。'}),'に秘密情報を返還又は廃棄する。');
+    C(5,'有効期間','本契約の有効期間は、',D('date2',base,{memo:'契約日'}),'から',F('years','term',years,{memo:'有効期間',memoValue:years,note:'秘密を守る期間はメモどおりに。'}),'とする。');
+    P('本契約の成立を証するため、本書2通を作成し、甲乙記名押印のうえ、各1通を保有する。');
+    P({cls:'right'},D('date',base));signBlock();
+  } else if(kind==='lease'){
+    doc.title='賃貸借契約書';const obj=r.pick(['複合機（カラー A3対応）1台','業務用冷蔵庫 1台','事務机・椅子 10セット','ノートパソコン 5台']);const fee=r.pick([18000,25000,32000,12000]);const start=addMonths({...base,d:1},1);const end=endOfTerm(start,r.pick([12,24,36]));const months=Math.round(((end.y-start.y)*12+(end.m-start.m)+1));
+    doc.memo.push({label:'契約の種類',value:'賃貸借契約（甲＝当社が借主、乙＝取引先が貸主）'});doc.memo.push({label:'物件',value:obj});
+    P(koh,'と',F('coName','company',co.name),'（以下「乙」という。）とは、次のとおり賃貸借契約を締結する。');
+    C(1,'目的',R('r1a','乙','貸すのは貸主の乙（取引先）です。'),'は',R('r1b','甲','借りるのは借主の甲（当社）です。'),'に対し、',obj,'（以下「本物件」という。）を賃貸し、',R('r1c','甲','借り受けるのは甲です。'),'はこれを賃借する。');
+    C(2,'賃料','本物件の賃料は、月額金',F('fee','money',fmt(fee),{memo:'賃料（月額・税別）',memoValue:fmt(fee)+'円'}),'円（消費税別）とし、',R('r2a','甲','賃料を払うのは借主の甲です。'),'は',F('payday','term','毎月末日',{memo:'支払日',memoValue:'毎月末日に翌月分を振込',note:'支払日が変わると入金の遅れになります。'}),'までに翌月分を',R('r2b','乙','受け取るのは貸主の乙です。'),'の指定する口座に振り込む。');
+    C(3,'賃貸借期間','賃貸借期間は、',D('start',start,{memo:'賃貸借期間（開始）'}),'から',D('end',end,{memo:'賃貸借期間（終了）',memoValue:wareki(end)+'（'+months+'か月）'}),'までとする。');
+    C(4,'善管注意義務',R('r4a','甲','使っている借主の甲が注意して管理します。'),'は、善良な管理者の注意をもって本物件を使用し、保管する。');
+    C(5,'返還',R('r5a','甲','期間が終わったら借主の甲が返します。'),'は、賃貸借期間が満了したときは、満了日から',F('ret','term','7日以内',{memo:'返還期限',memoValue:'満了日から7日以内',note:'返還期限の日数はメモどおりに。'}),'に本物件を',R('r5b','乙','貸主の乙に返還します。'),'に返還する。');
+    P('本契約の成立を証するため、本書2通を作成し、甲乙記名押印のうえ、各1通を保有する。');
+    P({cls:'right'},D('date',base,{memo:'契約日'}));signBlock();
+  } else if(kind==='memo'){
+    doc.title='覚　書';const orig={y:base.y-1,m:base.m,d:base.d};const newTotal=Math.floor(total*r.pick([1.05,1.1,0.95])/1000)*1000;const start=addMonths(base,1);const cn=r.pick([2,3,5]);
+    doc.memo.push({label:'原契約',value:wareki(orig)+'付 売買契約書'});doc.memo.push({label:'変更内容',value:`第${cn}条の代金を ${fmt(total)}円 → ${fmt(newTotal)}円（税込）に変更`});doc.memo.push({label:'適用開始',value:wareki(start)+'納入分から'});
+    P(koh,'と',F('coName','company',co.name),'（以下「乙」という。）とは、甲乙間の',D('orig',orig,{note:'原契約の日付'}),'付売買契約書（以下「原契約」という。）について、次のとおり合意し、本覚書を締結する。');
+    C(1,'変更','原契約',F('cn','num',`第${cn}条`,{note:'変更する条の番号はメモどおりに。'}),'に定める代金「金',F('old','money',fmt(total)),'円」を「金',F('new','money',fmt(newTotal)),'円」（いずれも消費税込み）に変更する。');
+    C(2,'適用','前条の変更は、',D('start',start),'以降に',R('r2a','乙','納入するのは売主の乙です。'),'が納入する本商品から適用する。');
+    C(3,'その他','本覚書に定めのない事項については、原契約の定めによる。本覚書と原契約の定めが異なるときは、本覚書を優先する。');
+    P('本覚書の成立を証するため、本書2通を作成し、甲乙記名押印のうえ、各1通を保有する。');
+    P({cls:'right'},D('date',base,{memo:'覚書締結日'}));signBlock();
+  } else if(kind==='basic'){
+    doc.title='取引基本契約書';const start=addMonths({...base,d:1},1),end=endOfTerm(start,12);const insp=r.pick(['10日以内','7日以内']);const minq=r.pick(['10','20','50']);
+    doc.memo.push({label:'契約の種類',value:'取引基本契約（甲＝当社が買主、乙＝取引先が売主）'});doc.memo.push({label:'商品',value:co.goods});
+    P(koh,'と',F('coName','company',co.name),'（以下「乙」という。）とは、',co.goods,'（以下「本商品」という。）の継続的売買に関し、次のとおり基本契約を締結する。');
+    C(1,'目的','本契約は、',R('r1a','甲','買主の甲（当社）'),'が',R('r1b','乙','売主の乙（取引先）'),'から本商品を継続的に購入するにあたり、個別契約に共通して適用される基本的事項を定める。');
+    C(2,'個別契約','個別契約は、',R('r2a','甲','注文するのは買主の甲です。'),'が',F('how','term','書面',{memo:'注文の方法',memoValue:'書面（注文書）',note:'注文は書面（発注書）で行います。'}),'による注文書を発し、',R('r2b','乙','承諾するのは売主の乙です。'),'が承諾したときに成立する。1回あたりの発注数量は',F('minq','term',minq+'個以上',{memo:'最低発注数量',memoValue:minq+'個以上',note:'「以上」が「以下」や「未満」になると条件が反対になります。'}),'とする。');
+    C(3,'価格','本商品の価格は、別紙価格表のとおりとする。価格の改定は、',R('r3a','乙','値上げ等を申し出るのは売主の乙です。'),'が改定希望日の',F('notice','term','3か月前',{memo:'価格改定の申し出',memoValue:'改定希望日の3か月前までに書面で',note:'申し出の期限はメモどおりに。'}),'までに書面で申し出、甲乙協議のうえ決定する。');
+    C(4,'納入',R('r4a','乙','納入するのは売主の乙です。'),'は、個別契約で定めた納期までに、',R('r4b','甲','納入先を指定するのは買主の甲です。'),'の指定する場所に本商品を納入する。');
+    C(5,'検査',R('r5a','甲','検査するのは買主の甲です。'),'は、納入後',F('insp','term',insp,{memo:'検査期間',memoValue:'納入後'+insp,note:'「以内」が「以後」になると期限が決まりません。'}),'に検査を行い、合格したものについて受領する。');
+    C(6,'支払',R('r6a','甲','支払うのは買主の甲です。'),'は、毎月末日に締め切った代金を',F('pay','term','翌月末日',{memo:'支払条件',memoValue:'毎月末日締め・翌月末日払い',note:'支払期限が1か月ずれると資金計画に影響します。'}),'までに、',R('r6b','乙','受け取るのは売主の乙です。'),'の指定する口座に振り込む。');
+    C(7,'有効期間','本契約の有効期間は、',D('start',start,{memo:'契約期間（開始）'}),'から',D('end',end,{memo:'契約期間（終了）',memoValue:wareki(end)+'（1年間）'}),'までとする。期間満了の',F('notice2','term','3か月前',{memo:'更新しない旨の申し出',memoValue:'期間満了の3か月前まで',note:'申し出の期限はメモどおりに。'}),'までにいずれからも申し出がないときは、同一条件で',F('renew','term','1年間',{memo:'自動更新',memoValue:'1年間ずつ'}),'更新する。');
+    C(8,'協議','本契約に定めのない事項又は疑義が生じた事項は、甲乙誠意をもって協議し解決する。');
+    P('本契約の成立を証するため、本書2通を作成し、甲乙記名押印のうえ、各1通を保有する。');
+    P({cls:'right'},D('date',base,{memo:'契約日'}));signBlock();
+    doc.blocks.push({type:'title2',text:'別紙　価格表（税別）'});
+    itemTable(false);
+  }
+
+  if(kind==='receipt'){
+    doc.title='領　収　書';const method=r.pick(['現金','振込']);
+    doc.memo.push({label:'但し書き',value:co.goods+'代として'});
+    P({cls:'right'},'No.　',CODE('領収書番号'));P({cls:'right'},'発行日　',D('issue',base,{memo:'発行日'}));
+    P(F('coName','company',co.name),'　様');
+    doc.blocks.push({type:'total',parts:['金額　',F('bigTotal','calc','¥'+fmt(total),{grp:'sum',formula:`税抜金額${fmt(subtotal)}円＋消費税${fmt(tx)}円＝${fmt(total)}円。`}),'－（税込）']});
+    P('但し　',co.goods,'代として');
+    P('上記の金額を',F('method','term',method,{memo:'受領方法',note:'受け取った方法はメモどおりに。'}),'にて正に領収いたしました。');
+    P('内訳　税抜金額　',F('sub','money',fmt(subtotal),{grp:'sum',memo:'代金（税抜）',memoValue:fmt(subtotal)+'円'}),'円');
+    P('　　　消費税額（10%）　',F('tax','calc',fmt(tx),{grp:'sum',formula:`${fmt(subtotal)}円×10%＝${fmt(tx)}円（1円未満切り捨て）。`}),'円');
+    if(total>=50000)P('（収入印紙　貼付欄）');
+    issuer();
+  }
+  if(kind==='acceptance'){
+    doc.title='注 文 請 書';const dl=addMonths(base,1);const ordNo='PO-'+r.int(10000,99999);
+    P({cls:'right'},'請書番号　',CODE('請書番号'));P({cls:'right'},'発行日　',D('issue',base,{memo:'発行日'}));
+    P(F('coName','company',co.name),'　御中');
+    P('貴社ご注文番号　',F('ordNo','code',ordNo,{memo:'貴社注文番号'}),'　のご注文を、下記のとおりお請けいたします。');
+    itemTable(true);
+    P('納　期：',D('deliv',dl,{memo:'納期'}));P('納入場所：',F('coAddr','addr',co.addr,{memo:'納入場所（取引先）'}));
+    P('お支払：納品月の',F('pay','term','翌月末日',{memo:'支払条件',memoValue:'納品月の翌月末日'}),'までにお振込み');
+    issuer();
+  }
+  if(kind==='contract'){
+    doc.title='請負契約書';const start=addMonths({...base,d:r.int(1,15)},1);const done={...addMonths(start,r.pick([1,2])),d:r.int(16,28)};const insp=r.pick(['10日以内','7日以内']);
+    doc.memo.push({label:'契約の種類',value:'請負契約（甲＝当社が注文者、乙＝取引先が請負人）'});doc.memo.push({label:'請負業務',value:co.work});
+    P(koh,'と',F('coName','company',co.name),'（以下「乙」という。）とは、',co.work,'（以下「本業務」という。）の請負に関し、次のとおり契約を締結する。');
+    C(1,'請負',R('r1a','甲','注文するのは注文者の甲（当社）です。'),'は本業務を',R('r1b','乙','請け負うのは請負人の乙（取引先）です。'),'に注文し、',R('r1c','乙','請け負うのは乙です。'),'はこれを請け負う。');
+    C(2,'請負代金','請負代金は、金',F('total','money',fmt(total),{memo:'請負代金（税込）',memoValue:fmt(total)+'円'}),'円（消費税込み）とする。');
+    C(3,'工期',R('r3a','乙','作業をするのは請負人の乙です。'),'は、',D('start',start,{memo:'着手日'}),'に着手し、',D('done',done,{memo:'完成期日'}),'までに本業務を完成させる。');
+    C(4,'検査及び引渡し',R('r4a','甲','完成したものを検査するのは注文者の甲です。'),'は、完成の通知を受けた日から',F('insp','term',insp,{memo:'完成検査',memoValue:'完成通知から'+insp}),'に検査を行い、合格したときに引渡しを受ける。');
+    C(5,'支払',R('r5a','甲','代金を払うのは注文者の甲です。'),'は、引渡しを受けた月の',F('pay','term','翌月末日',{memo:'支払条件',memoValue:'引渡し月の翌月末日'}),'までに、請負代金を',R('r5b','乙','受け取るのは請負人の乙です。'),'の指定する口座に振り込む。');
+    C(6,'契約不適合',R('r6a','乙','直すのは請負人の乙です。'),'は、引渡し後',F('warr','term','1年以内',{memo:'不具合の無償補修',memoValue:'引渡し後1年以内',note:'補修の期間はメモどおりに。'}),'に発見された不具合を、無償で補修する。');
+    P('本契約の成立を証するため、本書2通を作成し、甲乙記名押印のうえ、各1通を保有する。');
+    P({cls:'right'},D('date',base,{memo:'契約日'}));signBlock();
+  }
+  if(kind==='maintenance'){
+    doc.title='保守契約書';const obj=r.pick(['複合機 3台','業務用エアコン 5台','サーバー機器 一式','防犯カメラ設備 一式']);const fee=r.pick([15000,22000,30000,45000]);const start=addMonths({...base,d:1},1),end=endOfTerm(start,12);const resp=r.pick(['24時間以内','48時間以内']);
+    doc.memo.push({label:'契約の種類',value:'保守契約（甲＝当社が委託者、乙＝取引先が保守業者）'});doc.memo.push({label:'対象機器',value:obj});
+    P(koh,'と',F('coName','company',co.name),'（以下「乙」という。）とは、機器の保守に関し、次のとおり契約を締結する。');
+    C(1,'目的',R('r1a','甲','保守を頼むのは委託者の甲（当社）です。'),'は',R('r1b','乙','保守をするのは保守業者の乙（取引先）です。'),'に対し、',obj,'（以下「対象機器」という。）の保守を委託し、',R('r1c','乙','引き受けるのは乙です。'),'はこれを受託する。');
+    C(2,'定期点検',R('r2a','乙','点検するのは保守業者の乙です。'),'は、',F('freq','term','毎月1回',{memo:'定期点検',memoValue:'毎月1回'}),'、対象機器の定期点検を行い、その結果を',F('rep','term','書面',{memo:'点検結果の報告',memoValue:'書面で報告'}),'により',R('r2b','甲','報告を受けるのは甲です。'),'に報告する。');
+    C(3,'故障対応',R('r3a','乙','修理に行くのは乙です。'),'は、',R('r3b','甲','故障を連絡するのは機器を使っている甲です。'),'から故障の連絡を受けたときは、連絡から',F('resp','term',resp,{memo:'故障時の訪問',memoValue:'連絡から'+resp}),'に訪問し、修理を行う。');
+    C(4,'保守料','保守料は、月額金',F('fee','money',fmt(fee),{memo:'保守料（月額・税別）',memoValue:fmt(fee)+'円'}),'円（消費税別）とし、',R('r4a','甲','保守料を払うのは甲です。'),'は',F('payday','term','毎月末日',{memo:'支払日',memoValue:'毎月末日に当月分'}),'までに当月分を振り込む。');
+    C(5,'契約期間','本契約の有効期間は、',D('start',start,{memo:'契約期間（開始）'}),'から',D('end',end,{memo:'契約期間（終了）',memoValue:wareki(end)+'（1年間）'}),'までとする。ただし、期間満了の',F('notice','term','1か月前',{memo:'解約の申し出',memoValue:'期間満了の1か月前まで'}),'までにいずれからも申し出がないときは、同一条件で',F('renew','term','1年間',{memo:'自動更新',memoValue:'1年間ずつ'}),'更新する。');
+    P('本契約の成立を証するため、本書2通を作成し、甲乙記名押印のうえ、各1通を保有する。');
+    P({cls:'right'},D('date',base,{memo:'契約日'}));signBlock();
+  }
+  if(kind==='termination'){
+    doc.title='合意解約書';const orig={y:base.y-1,m:r.int(1,12),d:1};const settle=r.pick([80000,120000,150000,95000,66000]);const cn=r.pick([5,6,7]);const sy=r.pick(['2年間','3年間']);
+    doc.memo.push({label:'原契約',value:wareki(orig)+'付 業務委託契約書（'+co.work+'）'});doc.memo.push({label:'精算額（税込）',value:fmt(settle)+'円・解約日の翌月末日に振込'});doc.memo.push({label:'秘密保持の存続',value:`原契約第${cn}条を解約後${sy}有効とする`});
+    P(koh,'と',F('coName','company',co.name),'（以下「乙」という。）とは、甲乙間の',D('orig',orig),'付業務委託契約書（以下「原契約」という。）を、次のとおり合意により解約する。');
+    C(1,'合意解約','甲及び乙は、原契約を',D('endD',base,{memo:'解約日'}),'をもって解約する。');
+    C(2,'精算',R('r2a','甲','委託料を払うのは委託者の甲です。'),'は、解約日までに',R('r2b','乙','業務を行ったのは受託者の乙です。'),'が行った業務の委託料として、金',F('settle','money',fmt(settle)),'円（消費税込み）を、解約日の',F('pay','term','翌月末日'),'までに',R('r2c','乙','受け取るのは乙です。'),'の指定する口座に振り込む。');
+    C(3,'資料の返還',R('r3a','乙','預かった資料を返すのは乙です。'),'は、解約日から',F('ret','term','10日以内',{memo:'資料の返還',memoValue:'解約日から10日以内'}),'に、原契約に関して',R('r3b','甲','資料を渡したのは甲です。'),'から受け取った資料をすべて返還する。');
+    C(4,'存続条項','原契約',F('cn','num',`第${cn}条`,{note:'存続させる条の番号はメモどおりに。'}),'（秘密保持）の定めは、解約後も',F('sy','term',sy),'その効力を有する。');
+    C(5,'債権債務の確認','甲及び乙は、本書に定めるもののほか、甲乙間に何らの債権債務がないことを相互に確認する。');
+    P('本書の成立を証するため、本書2通を作成し、甲乙記名押印のうえ、各1通を保有する。');
+    P({cls:'right'},D('date',base,{memo:'締結日'}));signBlock();
+  }
+  if(kind==='feememo'){
+    doc.title='覚　書';const orig={y:base.y-1,m:r.int(1,12),d:1};const old=r.pick([80000,120000,150000,95000]);const nw=old+r.pick([5000,10000,-5000,15000]);const start={...addMonths(base,1),d:1};
+    doc.memo.push({label:'原契約',value:wareki(orig)+'付 業務委託契約書（'+co.work+'）'});doc.memo.push({label:'変更内容',value:`第2条の委託料（月額・税別）を ${fmt(old)}円 → ${fmt(nw)}円に変更`});doc.memo.push({label:'適用開始',value:`令和${start.y-2018}年${start.m}月分の委託料から`});
+    P(koh,'と',F('coName','company',co.name),'（以下「乙」という。）とは、甲乙間の',D('orig',orig),'付業務委託契約書（以下「原契約」という。）に関し、次のとおり覚書を締結する。');
+    C(1,'委託料の変更','原契約',F('cn','num','第2条',{note:'変更する条の番号はメモどおりに。'}),'に定める委託料「月額金',F('old','money',fmt(old)),'円」を「月額金',F('new','money',fmt(nw)),'円」（いずれも消費税別）に変更する。');
+    C(2,'適用期間','前条の変更は、',D('start',start),'以降の業務に係る委託料から適用する。');
+    C(3,'その他','本覚書に定めのない事項は、原契約の定めによる。');
+    P('本覚書の成立を証するため、本書2通を作成し、甲乙記名押印のうえ、各1通を保有する。');
+    P({cls:'right'},D('date',base,{memo:'覚書締結日'}));signBlock();
+  }
+  if(kind==='basicOut'){
+    doc.title='業務委託基本契約書';const start=addMonths({...base,d:1},1),end=endOfTerm(start,12);const rep=r.pick(['翌月10日','翌月5日']);
+    doc.memo.push({label:'契約の種類',value:'業務委託基本契約（甲＝当社が委託者、乙＝取引先が受託者）'});doc.memo.push({label:'委託業務',value:co.work});
+    P(koh,'と',F('coName','company',co.name),'（以下「乙」という。）とは、業務の継続的な委託に関し、次のとおり基本契約を締結する。');
+    C(1,'目的','本契約は、',R('r1a','甲','委託するのは委託者の甲（当社）です。'),'が',R('r1b','乙','受託するのは受託者の乙（取引先）です。'),'に',co.work,'（以下「本業務」という。）を継続して委託するにあたり、個別契約に共通する基本的事項を定める。');
+    C(2,'個別契約','個別契約は、',R('r2a','甲','発注するのは委託者の甲です。'),'が',F('how','term','書面',{memo:'発注の方法',memoValue:'書面（発注書）'}),'による発注書を発行し、',R('r2b','乙','承諾するのは受託者の乙です。'),'が承諾したときに成立する。');
+    C(3,'委託料','本業務の委託料は、別紙料金表のとおりとする。');
+    C(4,'報告',R('r4a','乙','業務の実績を報告するのは乙です。'),'は、毎月の業務実績を',F('rep','term',rep,{memo:'実績報告',memoValue:rep+'までに報告'}),'までに',R('r4b','甲','報告を受けるのは甲です。'),'に報告する。');
+    C(5,'支払',R('r5a','甲','委託料を払うのは甲です。'),'は、前条の報告を受けた月の',F('pay','term','翌月末日',{memo:'支払条件',memoValue:'報告を受けた月の翌月末日'}),'までに、委託料を',R('r5b','乙','受け取るのは乙です。'),'の指定する口座に振り込む。');
+    C(6,'再委託',R('r6a','乙','再委託を制限されるのは受託者の乙です。'),'は、',R('r6b','甲','承諾するのは委託者の甲です。'),'の事前の書面による承諾なく、本業務を第三者に再委託してはならない。');
+    C(7,'有効期間','本契約の有効期間は、',D('start',start,{memo:'契約期間（開始）'}),'から',D('end',end,{memo:'契約期間（終了）',memoValue:wareki(end)+'（1年間）'}),'までとする。期間満了の',F('notice','term','3か月前',{memo:'更新しない旨の申し出',memoValue:'期間満了の3か月前まで'}),'までにいずれからも申し出がないときは、同一条件で',F('renew','term','1年間',{memo:'自動更新',memoValue:'1年間ずつ'}),'更新する。');
+    C(8,'協議','本契約に定めのない事項又は疑義が生じた事項は、甲乙誠意をもって協議し解決する。');
+    P('本契約の成立を証するため、本書2通を作成し、甲乙記名押印のうえ、各1通を保有する。');
+    P({cls:'right'},D('date',base,{memo:'契約日'}));signBlock();
+    doc.blocks.push({type:'title2',text:'別紙　料金表'});
+    itemTable(true);
+  }
+
+  if(kind==='quoteReq'){
+    doc.title='見積依頼書';const due=addDays(base,7);const want=addMonths(base,1);
+    P({cls:'right'},'依頼番号　',CODE('依頼番号'));P({cls:'right'},'依頼日　',D('issue',base,{memo:'依頼日'}));
+    P(F('coName','company',co.name),'　御中');P('下記の商品について、お見積りをお願いいたします。');
+    doc.memo.push({label:'品名・数量',value:items.map(x=>`${x.name}　${x.qty}`).join('／')});
+    doc.blocks.push({type:'table',head:['品名','数量'],rows:items.map((x,i)=>[[x.name],[F('qty'+i,'qty',String(x.qty))]]),foot:[]});
+    P('希望納期：',D('want',want,{memo:'希望納期'}));
+    P('納入場所：',F('place','addr',KOH.addr,{memo:'納入場所',memoValue:'当社本社（'+KOH.addr+'）'}));
+    P('回答期限：',D('due',due,{memo:'回答期限'}));
+    P('支払条件：納品月の',F('pay','term','翌月末日',{memo:'支払条件',memoValue:'納品月の翌月末日に振込'}),'に振込');
+    issuer();
+  }
+  if(kind==='inspection'){
+    doc.title='検　収　書';const ins=addDays(base,r.int(2,5));const pay=endOfNextMonth(ins);
+    P({cls:'right'},'検収番号　',CODE('検収番号'));P({cls:'right'},'検収日　',D('insp',ins,{memo:'検収日'}));
+    P(F('coName','company',co.name),'　御中');
+    P(D('deliv',base,{memo:'納品日'}),'に納品された下記の商品について検収を行い、',F('result','term','合格',{memo:'検収結果',note:'合格と不合格では、支払いをするかどうかが変わります。'}),'としましたので通知いたします。');
+    itemTable(true);
+    P('お支払予定日：',D('payd',pay,{memo:'支払予定日',memoValue:wareki(pay)+'（検収月の翌月末日）'}));
+    issuer();
+  }
+  if(kind==='paynotice'){
+    doc.title='支払通知書';const pay=endOfNextMonth(base);const acct=String(r.int(1000000,9999999));const bank=r.pick(BANKS),br=r.pick(BRANCHES);
+    P({cls:'right'},'通知番号　',CODE('通知番号'));P({cls:'right'},'通知日　',D('issue',base,{memo:'通知日'}));
+    P(F('coName','company',co.name),'　御中');P('下記のとおりお支払いいたしますので、ご通知申し上げます。');
+    doc.blocks.push({type:'total',parts:['お支払金額　',F('bigTotal','calc','¥'+fmt(total),{grp:'sum',formula:`税込合計＝${fmt(total)}円。`}),'（税込）']});
+    itemTable(true);
+    P('お支払日：',D('payd',pay,{memo:'支払日',memoValue:wareki(pay)+'（通知月の翌月末日）'}));
+    P('お振込先：',bank,'　',br,'　普通　',F('acct','acct',acct,{memo:'取引先の振込口座',memoValue:`${bank} ${br} 普通 ${acct}`}));
+    issuer();
+  }
+  if(kind==='loan'){
+    doc.title='使用貸借契約書';const obj=r.pick(['プロジェクター 2台','展示用パネル 10枚','会議用テーブル 6台','イベント用テント 3張']);const use=r.pick(['展示会','社内研修','地域イベント','商品説明会']);const start=addMonths({...base,d:1},1);const end=endOfTerm(start,r.pick([3,6]));
+    doc.memo.push({label:'契約の種類',value:'使用貸借契約（甲＝当社が貸主、乙＝取引先が借主）'});doc.memo.push({label:'物件',value:obj});doc.memo.push({label:'使用目的',value:use});
+    P(koh,'と',F('coName','company',co.name),'（以下「乙」という。）とは、次のとおり使用貸借契約を締結する。');
+    C(1,'目的',R('r1a','甲','貸すのは貸主の甲（当社）です。'),'は',R('r1b','乙','借りるのは借主の乙（取引先）です。'),'に対し、',obj,'（以下「本物件」という。）を',F('free','term','無償',{memo:'料金',memoValue:'無償',note:'お金をもらわずに貸す約束です。'}),'で貸し渡し、',R('r1c','乙','借り受けるのは乙です。'),'はこれを借り受ける。');
+    C(2,'使用目的',R('r2a','乙','使うのは借主の乙です。'),'は、本物件を',use,'のためにのみ使用する。');
+    C(3,'期間','貸借期間は、',D('start',start,{memo:'貸借期間（開始）'}),'から',D('end',end,{memo:'貸借期間（終了）'}),'までとする。');
+    C(4,'費用','本物件の通常の維持に必要な費用は、',R('r4a','乙','使っている借主の乙が負担します。'),'の負担とする。');
+    C(5,'損傷',R('r5a','乙','借りている乙が報告します。'),'は、本物件を損傷したときは、',F('now','term','直ちに',{memo:'損傷したとき',memoValue:'直ちに甲へ報告'}),R('r5b','甲','報告する相手は貸主の甲です。'),'に報告しなければならない。');
+    C(6,'返還',R('r6a','乙','返すのは借主の乙です。'),'は、期間が満了したときは、満了日から',F('ret','term','3日以内',{memo:'返還期限',memoValue:'満了日から3日以内'}),'に本物件を',R('r6b','甲','返す相手は貸主の甲です。'),'に返還する。');
+    P(CLOSING);P({cls:'right'},D('date',base,{memo:'契約日'}));signBlock();
+  }
+  if(kind==='transport'){
+    doc.title='運送契約書';const fare=r.pick([12000,15000,18000,22000]);const start=addMonths({...base,d:1},1),end=endOfTerm(start,12);const freq=r.pick(['毎週1回','毎週2回']);
+    doc.memo.push({label:'契約の種類',value:'運送契約（甲＝当社が荷主、乙＝取引先が運送会社）'});
+    P(koh,'と',F('coName','company',co.name),'（以下「乙」という。）とは、商品の運送に関し、次のとおり契約を締結する。');
+    C(1,'目的',R('r1a','甲','運送を頼むのは荷主の甲（当社）です。'),'は',R('r1b','乙','運ぶのは運送会社の乙（取引先）です。'),'に対し、商品を',R('r1c','甲','届け先を指定するのは荷主の甲です。'),'の指定する納品先へ運送することを委託し、',R('r1d','乙','引き受けるのは乙です。'),'はこれを引き受ける。');
+    C(2,'運送の回数','運送は、',F('freq','term',freq,{memo:'運送の回数'}),'行う。');
+    C(3,'運賃','運賃は、1回あたり金',F('fare','money',fmt(fare),{memo:'運賃（1回・税別）',memoValue:fmt(fare)+'円'}),'円（消費税別）とし、',R('r3a','甲','運賃を払うのは荷主の甲です。'),'は、毎月末日に締め切り、',F('pay','term','翌月末日',{memo:'支払条件',memoValue:'毎月末日締め・翌月末日払い'}),'までに支払う。');
+    C(4,'事故',R('r4a','乙','運んでいる乙が報告します。'),'は、運送中の事故により商品に損害が生じたときは、',F('now','term','直ちに',{memo:'事故のとき',memoValue:'直ちに甲へ報告し、損害を賠償'}),R('r4b','甲','報告する相手は荷主の甲です。'),'に報告し、その損害を賠償する。');
+    PERIOD(5,start,end,'1か月前');
+    P(CLOSING);P({cls:'right'},D('date',base,{memo:'契約日'}));signBlock();
+  }
+  if(kind==='license'){
+    doc.title='ソフトウェア使用許諾契約書';const sw=r.pick(['会計ソフト「マネーノート」','在庫管理ソフト「ストックナビ」','名刺管理ソフト「カードボックス」','勤怠管理ソフト「タイムレコ」']);const users=r.pick([5,10,15,20,30]);const fee=users*r.pick([800,1000,1200]);const start=addMonths({...base,d:1},1),end=endOfTerm(start,12);const resp=r.pick(['2営業日以内','3営業日以内']);
+    doc.memo.push({label:'契約の種類',value:'使用許諾契約（甲＝当社が利用者、乙＝取引先が許諾者）'});doc.memo.push({label:'ソフトウェア',value:sw});
+    P(koh,'と',F('coName','company',co.name),'（以下「乙」という。）とは、',sw,'（以下「本ソフトウェア」という。）の使用許諾に関し、次のとおり契約を締結する。');
+    C(1,'使用許諾',R('r1a','乙','使用を許すのは許諾者の乙（取引先）です。'),'は',R('r1b','甲','使うのは利用者の甲（当社）です。'),'に対し、本ソフトウェアを',F('users','qty',String(users),{memo:'利用者数',memoValue:users+'名まで'}),'名まで使用することを許諾する。');
+    C(2,'使用料','使用料は、月額金',F('fee','money',fmt(fee),{memo:'使用料（月額・税別）',memoValue:fmt(fee)+'円'}),'円（消費税別）とし、',R('r2a','甲','払うのは利用者の甲です。'),'は',F('payday','term','毎月末日',{memo:'支払日',memoValue:'毎月末日に当月分'}),'までに当月分を振り込む。');
+    C(3,'禁止事項',R('r3a','甲','制限されるのは利用者の甲です。'),'は、',R('r3b','乙','承諾するのは許諾者の乙です。'),'の',F('consent','term','書面',{memo:'複製・第三者の利用',memoValue:'乙の書面による承諾が必要'}),'による承諾なく、本ソフトウェアを複製し、又は第三者に使用させてはならない。');
+    C(4,'問い合わせ',R('r4a','乙','回答するのは許諾者の乙です。'),'は、',R('r4b','甲','問い合わせるのは利用者の甲です。'),'からの問い合わせに対し、受付から',F('resp','term',resp,{memo:'問い合わせへの回答',memoValue:'受付から'+resp}),'に回答する。');
+    PERIOD(5,start,end,'1か月前');
+    P(CLOSING);P({cls:'right'},D('date',base,{memo:'契約日'}));signBlock();
+  }
+  if(kind==='renewal'){
+    doc.title='契約更新合意書';const orig={y:base.y-1,m:r.int(1,12),d:1};const start={...addMonths(base,1),d:1};const end=endOfTerm(start,12);const fee=r.pick([80000,95000,120000,150000]);
+    doc.memo.push({label:'原契約',value:wareki(orig)+'付 業務委託契約書（'+co.work+'）'});
+    P(koh,'と',F('coName','company',co.name),'（以下「乙」という。）とは、甲乙間の',D('orig',orig),'付業務委託契約書（以下「原契約」という。）の更新について、次のとおり合意する。');
+    C(1,'更新','甲及び乙は、原契約の有効期間を',D('start',start,{memo:'更新後の期間（開始）'}),'から',D('end',end,{memo:'更新後の期間（終了）',memoValue:wareki(end)+'（1年間）'}),'まで更新する。');
+    C(2,'委託料','更新後の委託料は、月額金',F('fee','money',fmt(fee),{memo:'更新後の委託料（月額・税別）',memoValue:fmt(fee)+'円'}),'円（消費税別）とし、',R('r2a','甲','委託料を払うのは委託者の甲です。'),'は当月分を',F('pay','term','翌月末日',{memo:'支払期日',memoValue:'当月分を翌月末日まで'}),'までに',R('r2b','乙','受け取るのは受託者の乙です。'),'の指定する口座に振り込む。');
+    C(3,'報告',R('r3a','乙','業務を行う乙が報告します。'),'は、毎月の業務実績を',F('rep','term','翌月10日',{memo:'実績報告',memoValue:'翌月10日までに書面で'}),'までに書面で',R('r3b','甲','報告を受けるのは甲です。'),'に報告する。');
+    C(4,'原契約の効力','本合意書に定めのない事項は、原契約の定めによる。');
+    P('本合意書の成立を証するため、本書2通を作成し、甲乙記名押印のうえ、各1通を保有する。');
+    P({cls:'right'},D('date',base,{memo:'合意日'}));signBlock();
+  }
+  if(kind==='acctchange'){
+    doc.title='振込先口座変更届';const oldA=String(r.int(1000000,9999999)),newA=String(r.int(1000000,9999999));const b1=r.pick(BANKS),br1=r.pick(BRANCHES),b2=r.pick(BANKS),br2=r.pick(BRANCHES);const apply={...addMonths(base,1),d:1};
+    doc.memo.push({label:'変更前の口座',value:`${b1} ${br1} 普通 ${oldA}`});doc.memo.push({label:'変更後の口座',value:`${b2} ${br2} 普通 ${newA}`});
+    P({cls:'right'},D('date',base,{memo:'届出日'}));
+    P(KOH.name,'　御中');
+    P('このたび、貴社からのお支払いの振込先口座を下記のとおり変更いたしましたので、お届けいたします。');
+    P('変更前　',b1,'　',br1,'　',F('type1','term','普通'),'預金　口座番号　',F('oldA','acct',oldA));
+    P('変更後　',b2,'　',br2,'　',F('type2','term','普通'),'預金　口座番号　',F('newA','acct',newA));
+    P('適用開始　',D('apply',apply,{memo:'適用開始',memoValue:wareki(apply)+'以降のお支払いから'}),'以降のお支払いから');
+    doc.blocks.push({type:'issuer',lines:[[F('coAddr','addr',co.addr,{memo:'取引先住所'})],[F('coName2','company',co.name)],['代表取締役　',F('coRep','name',co.rep,{memo:'取引先代表者'})]]});
+  }
+  if(kind==='basicMaint'){
+    doc.title='保守サービス基本契約書';const start=addMonths({...base,d:1},1),end=endOfTerm(start,12);const resp=r.pick(['24時間以内','48時間以内']);
+    doc.memo.push({label:'契約の種類',value:'保守サービス基本契約（甲＝当社が依頼者、乙＝取引先が保守業者）'});doc.memo.push({label:'保守の対象',value:co.goods});
+    P(koh,'と',F('coName','company',co.name),'（以下「乙」という。）とは、',co.goods,'（以下「対象機器」という。）の保守サービスに関し、次のとおり基本契約を締結する。');
+    C(1,'目的','本契約は、',R('r1a','乙','保守をするのは保守業者の乙です。'),'が',R('r1b','甲','保守を受けるのは依頼者の甲です。'),'に対して行う対象機器の保守サービスについて、基本的事項を定める。');
+    C(2,'定期点検',R('r2a','乙','点検するのは保守業者の乙です。'),'は、',F('freq','term','毎月1回',{memo:'定期点検',memoValue:'毎月1回'}),'、対象機器の定期点検を行う。');
+    C(3,'故障対応',R('r3a','乙','修理に行くのは乙です。'),'は、',R('r3b','甲','故障を連絡するのは甲です。'),'から故障の連絡を受けたときは、連絡から',F('resp','term',resp,{memo:'故障時の訪問',memoValue:'連絡から'+resp}),'に訪問し、修理を行う。');
+    C(4,'報告',R('r4a','乙','報告するのは乙です。'),'は、点検及び修理の結果を',F('rep','term','書面',{memo:'結果の報告',memoValue:'書面で報告'}),'により',R('r4b','甲','報告を受けるのは甲です。'),'に報告する。');
+    C(5,'料金','保守料金は、別紙料金表のとおりとする。');
+    C(6,'支払',R('r6a','甲','料金を払うのは依頼者の甲です。'),'は、毎月末日に締め切った料金を',F('pay','term','翌月末日',{memo:'支払条件',memoValue:'毎月末日締め・翌月末日払い'}),'までに、',R('r6b','乙','受け取るのは保守業者の乙です。'),'の指定する口座に振り込む。');
+    PERIOD(7,start,end,'3か月前','有効期間');
+    C(8,'協議','本契約に定めのない事項又は疑義が生じた事項は、甲乙誠意をもって協議し解決する。');
+    P(CLOSING);P({cls:'right'},D('date',base,{memo:'契約日'}));signBlock();
+    doc.blocks.push({type:'title2',text:'別紙　料金表'});
+    itemTable(true,mkList([['定期点検（1回）',1,r.pick([12000,15000,18000])],['出張修理（1回）',r.int(1,3),15000],['部品交換作業',r.int(2,5),r.pick([3000,4500])]]),['区分','回数','単価（円）','金額（円）']);
+  }
+  if(kind==='basicTransport'){
+    doc.title='運送基本契約書';const start=addMonths({...base,d:1},1),end=endOfTerm(start,12);
+    doc.memo.push({label:'契約の種類',value:'運送基本契約（甲＝当社が荷主、乙＝取引先が運送会社）'});
+    P(koh,'と',F('coName','company',co.name),'（以下「乙」という。）とは、貨物の運送に関し、次のとおり基本契約を締結する。');
+    C(1,'目的','本契約は、',R('r1a','甲','荷主の甲（当社）'),'が',R('r1b','乙','運送会社の乙（取引先）'),'に委託する貨物の運送について、個別の運送に共通する基本的事項を定める。');
+    C(2,'運送の依頼','個別の運送は、',R('r2a','甲','依頼するのは荷主の甲です。'),'が',F('how','term','書面',{memo:'依頼の方法',memoValue:'書面（運送依頼書）'}),'による運送依頼書を発行し、',R('r2b','乙','引き受けるのは乙です。'),'が引き受けたときに成立する。');
+    C(3,'運賃','運賃は、別紙運賃表のとおりとする。');
+    C(4,'事故',R('r4a','乙','運んでいる乙が報告します。'),'は、運送中の事故により貨物に損害が生じたときは、',F('now','term','直ちに',{memo:'事故のとき',memoValue:'直ちに甲へ報告し、損害を賠償'}),R('r4b','甲','報告する相手は荷主の甲です。'),'に報告し、その損害を賠償する。');
+    C(5,'受領確認',R('r5a','甲','受け取った甲が確認します。'),'は、貨物の到着後',F('insp','term','3日以内',{memo:'到着後の確認',memoValue:'到着後3日以内'}),'に数量及び状態を確認する。');
+    C(6,'支払',R('r6a','甲','運賃を払うのは荷主の甲です。'),'は、毎月末日に締め切った運賃を',F('pay','term','翌月末日',{memo:'支払条件',memoValue:'毎月末日締め・翌月末日払い'}),'までに、',R('r6b','乙','受け取るのは運送会社の乙です。'),'の指定する口座に振り込む。');
+    PERIOD(7,start,end,'3か月前','有効期間');
+    C(8,'協議','本契約に定めのない事項又は疑義が生じた事項は、甲乙誠意をもって協議し解決する。');
+    P(CLOSING);P({cls:'right'},D('date',base,{memo:'契約日'}));signBlock();
+    doc.blocks.push({type:'title2',text:'別紙　運賃表（税別）'});
+    itemTable(false,mkList([['定期便（1回）',r.int(4,8),r.pick([9000,12000])],['チャーター便（2t車）',r.int(1,3),28000],['待機料（1時間）',r.int(1,4),3000]]),['区分','回数','単価（円）','金額（円）']);
+  }
+  doc.showCount=L.showCount;doc.memoPartial=level>=4;
+  if(Object.values(doc.fields).some(f=>f.type==='role'))doc.memo.push({label:'甲・乙',value:'甲＝あだち商事（当社）／乙＝取引先'});
+
+  // 誤りの選択（errSeed があれば、文書は同じで誤りの場所だけ変える）
+  {const r=errSeed!=null?mkR(errSeed):r0;
+  const n=r.int(L.errs[0],L.errs[1]);
+  const byCat={};for(const f of Object.values(doc.fields)){(byCat[f.cat]=byCat[f.cat]||[]).push(f)}
+  for(const k in byCat)byCat[k]=r.shuffle(byCat[k]);
+  const catCount={},grpUsed=new Set();const errors=[];
+  const catMax={calc:1,role:2,num:1,term:2,date:2,money:2,name:2,addr:1,kanji:2};
+  let guard=0;
+  while(errors.length<n&&guard++<300){
+    const cats=Object.keys(byCat).filter(k=>byCat[k].length&&(catCount[k]||0)<(k===focus?3:(catMax[k]||2)));
+    if(!cats.length)break;
+    const fk=focus&&cats.includes(focus)&&(catCount[focus]||0)<3&&r.f()<0.65?focus:r.pick(cats);const f=byCat[fk].pop();
+    if(f.grp&&grpUsed.has(f.grp))continue;
+    const wrong=mutate(f,r,doc);if(!wrong||normVal(f.type,wrong)===normVal(f.type,f.correct))continue;
+    errors.push({key:f.key,wrong,type:f.type,cat:f.cat,explain:explainFor(f,wrong,doc)});
+    catCount[f.cat]=(catCount[f.cat]||0)+1;if(f.grp)grpUsed.add(f.grp);
+  }
+  doc.errors=errors;doc.errMap=Object.fromEntries(errors.map(e=>[e.key,e]));}
+  doc.errSeed=errSeed;
+  return doc;
+}
+
+/* ---------- 問題集（番号つき・各レベル50問） ---------- */
+const BOOK_N=50;const bookCache={};
+function bookDoc(level,no,errSeed){const kinds=LEVELS[level].kinds;const d=makeDoc(level,level*1000003+no*7919,kinds[(no-1)%kinds.length],null,errSeed);d.bookNo=no;return d}
+const errKey=d=>d.errors.map(e=>e.key).sort().join(',');
+const freshSeed=()=>(Date.now()%2147483647)^Math.floor(Math.random()*2147483647);
+/* 前回と誤りの場所がちがう文書を作る（同じ文書・同じ番号のまま） */
+function freshDoc(make,avoid){let d=null;for(let i=0;i<10;i++){d=make(freshSeed());if(!avoid||errKey(d)!==avoid)break}return d}
+function bookPlay(level,no){const rec=bookRec(level)[no];return freshDoc(es=>bookDoc(level,no,es),rec&&rec.k)}
+function bookInfo(level){if(!bookCache[level])bookCache[level]=Array.from({length:BOOK_N},(_,i)=>{const d=bookDoc(level,i+1);return{title:d.title.replace(/[ 　]/g,''),n:d.errors.length}});return bookCache[level]}
+function bookStatus(res){return res.missed===0&&res.wrongfix===0&&res.fp===0?'ok':res.missed===0?'so':'ng'}
+
+/* ---------- 状態 ---------- */
+const state={limit:0,deadline:0,timeUp:false,queue:null,limitTimer:null,level:1,n:5,surname:'山本',docs:[],idx:0,edits:{},hints:0,hintStep:null,hl:{block:-1,tok:null},t0:0,timer:null,results:[],mode:'play',confirmSubmit:false,retryOf:null,seedBase:0};
+let store={history:[],surname:'山本',book:{},mode:'book'};
+try{const s=JSON.parse(localStorage.getItem(LS_KEY)||'null');if(s&&Array.isArray(s.history))store=s}catch(e){}
+function bookRec(level){if(!store.book||typeof store.book!=='object')store.book={};return store.book[level]||(store.book[level]={})}
+function bookCounts(level){const rec=bookRec(level);const c={ok:0,so:0,ng:0,un:0};for(let i=1;i<=BOOK_N;i++){const x=rec[i];c[x?x.s:'un']++}return c}
+function save(){try{localStorage.setItem(LS_KEY,JSON.stringify(store))}catch(e){}}
+let toastT;function toast(msg){const t=$('toast');t.textContent=msg;t.classList.add('show');clearTimeout(toastT);toastT=setTimeout(()=>t.classList.remove('show'),2600)}
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+
+/* ---------- 画面切替 ---------- */
+function show(id){for(const s of ['scr-start','scr-play','scr-final','scr-teacher'])$(s).classList.toggle('hidden',s!==id);const play=id==='scr-play';$('lvlBadge').hidden=!play;$('progress').hidden=!play;$('timer').hidden=!play;if(id==='scr-start')drawHistory($('histChart'),$('histCard'),$('histSummary'))}
+
+/* ---------- 文書の描画 ---------- */
+let plainCounter=0;
+function tokenizePlain(s){return s.match(/[（「『]|[^、。（）「」『』　]+[、。）」』]?|[、。）」』　]/g)||[]}
+function tokHTML(id,text,editable){
+  const d=cur();const e=state.edits[id];
+  if(state.mode==='review'){
+    const err=d.errMap[id];
+    if(err){const ok=e!==undefined&&normVal(err.type,e)===normVal(err.type,d.fields[id].correct);
+      if(e===undefined)return `<span class="rv missed">${esc(text)}<span class="mark">✖</span>→<span class="cor">${esc(d.fields[id].correct)}</span></span>`;
+      if(ok)return `<span class="rv fixed"><span class="was">${esc(text)}</span>${esc(e)}<span class="mark">✔</span></span>`;
+      return `<span class="rv wrongfix"><span class="was">${esc(e)}</span><span class="mark">△</span>→<span class="cor">${esc(d.fields[id].correct)}</span></span>`}
+    if(e!==undefined)return `<span class="rv fp"><span class="was">${esc(e)}</span>${esc(text)}<span class="mark">？</span></span>`;
+    return esc(text);
+  }
+  const hl=state.hl.tok===id?' hl-tok':'';
+  if(e!==undefined)return `<span role="button" tabindex="0" class="tok edited${hl}" data-id="${id}" aria-label="訂正済み：${esc(text)}を${esc(e)}に"><span class="new">${esc(e)}</span><span class="old">${esc(text)}</span><span class="stamp">${esc(state.surname)}</span></span>`;
+  return `<span role="button" tabindex="0" class="tok${hl}" data-id="${id}">${esc(text)}</span>`;
+}
+function display(d,key){const err=d.errMap[key];return err?err.wrong:d.fields[key].correct}
+function partsHTML(d,parts){
+  let out='';
+  for(const p of parts){
+    if(p==null)continue;
+    if(typeof p==='string'){for(const t of tokenizePlain(p)){if(t==='　'){out+='　';continue}out+=tokHTML('_'+(plainCounter++),t)}}
+    else if(p.f){out+=tokHTML(p.f,display(d,p.f))}
+    else if(p.cls){/* options marker */}
+  }
+  return out;
+}
+function renderPaper(){
+  const d=cur();plainCounter=0;const parts=[];
+  const bk=(i,inner,cls='')=>`<div class="block${state.hl.block===i?' hl':''} ${cls}" data-b="${i}">${inner}</div>`;
+  parts.push(`<h2 class="dtitle">${esc(d.title)}</h2>`);
+  d.blocks.forEach((b,i)=>{
+    if(b.type==='p'){const opt=b.parts.find(p=>p&&p.cls);const cls=opt?opt.cls:'';parts.push(bk(i,`<p class="${cls}">${partsHTML(d,b.parts)}</p>`))}
+    else if(b.type==='clause'){const num=typeof b.num==='string'?esc(b.num):tokHTML(b.num.f,display(d,b.num.f));parts.push(bk(i,`<p class="clause"><span class="cnum">${num}</span><span class="chead">（${esc(b.head)}）</span>　${partsHTML(d,b.parts)}</p>`))}
+    else if(b.type==='total'){parts.push(bk(i,`<p class="big-total">${partsHTML(d,b.parts)}</p>`))}
+    else if(b.type==='title2'){parts.push(bk(i,`<h2 class="dtitle" style="font-size:1.15rem;margin-top:26px">${esc(b.text)}</h2>`))}
+    else if(b.type==='table'){
+      let t=`<div class="table-scroll"><table class="dtable"><thead><tr>${b.head.map(h=>`<th>${esc(h)}</th>`).join('')}</tr></thead><tbody>`;
+      for(const row of b.rows){t+='<tr>'+row.map((cell,ci)=>`<td${ci?' class="num"':''}>${partsHTML(d,cell)}</td>`).join('')+'</tr>'}
+      for(const f of b.foot){t+=`<tr><td colspan="${b.head.length-1}" style="text-align:right">${esc(f[0])}</td><td class="num">${partsHTML(d,[f[1]])}</td></tr>`}
+      t+='</tbody></table></div>';parts.push(bk(i,t));
+    }
+    else if(b.type==='issuer'){parts.push(bk(i,`<div style="text-align:right;margin-top:14px">${b.lines.map(l=>`<p>${partsHTML(d,l)}</p>`).join('')}</div>`))}
+    else if(b.type==='sign'){
+      const side=(who,s)=>`<div><p><span class="who">${who}</span>${partsHTML(d,s.addr)}</p><p class="indent">${partsHTML(d,s.name)}</p><p class="indent">${partsHTML(d,s.rep)}<span class="seal-box">印</span></p></div>`;
+      parts.push(bk(i,`<div class="sign">${side('甲',b.koh)}${side('乙',b.otsu)}</div>`));
+    }
+  });
+  $('paper').innerHTML=parts.join('');
+}
+function renderMemo(){
+  const d=cur();$('memo').innerHTML=d.memo.map(m=>`<dt>${esc(m.label)}</dt><dd>${esc(m.value)}</dd>`).join('');
+  $('memoNote').textContent=d.memoPartial?'メモにない項目（甲・乙、別紙の計算、条の番号など）は、文書の中の整合性で確かめます。':Object.values(d.fields).some(f=>f.type==='calc')?'小計・消費税・合計などの計算は、メモにありません。自分で計算して確かめます。':Object.values(d.fields).some(f=>f.type==='role')?'甲・乙は、各条文で「誰が・誰に」するのかを、取引の立場から考えて確かめます。':'番号・日付・会社名・口座番号は、メモと一字ずつ照合します。';
+}
+function renderStatus(){
+  const d=cur();const nE=Object.keys(state.edits).length;
+  $('nErr').textContent=d.showCount||state.hintStep==='count'?d.errors.length:'?';
+  $('nEdit').textContent=nE;$('nHint').textContent=state.hints;
+  const shown=state.limit?state.docs.slice(0,state.idx+1):state.docs;
+  const dots=shown.map((_,i)=>{const r=state.results[i];let c='dot';if(r)c+=r.missed===0&&r.fp===0&&r.wrongfix===0?' ok':r.found===r.total?' so':' ng';else if(i===state.idx)c+=' cur';return `<span class="${c}"></span>`}).join('');
+  $('progress').innerHTML=dots+`<span class="label">${state.limit?`${state.idx+1}枚目`:`${state.idx+1} / ${state.docs.length}`}</span>`;
+  $('lvlBadge').textContent=LEVELS[state.level].name+(d.bookNo?`・No.${d.bookNo}`:'')+(state.retryOf?'・再挑戦':'')+(state.focus?`・「${CAT_LABEL[state.focus]}」集中`:'')+(state.limit?`・制限${state.limit/60}分`:'');
+}
+function cur(){return state.docs[state.idx]}
+
+/* ---------- 編集 ---------- */
+function openEditor(btn0){
+  const id=btn0.dataset.id;
+  if(document.querySelector('.editing'))closeEditor(true);
+  const btn=document.querySelector(`#paper .tok[data-id="${id}"]`);if(!btn)return;const d=cur();
+  const orig=id.startsWith('_')?btn.querySelector('.old')?.textContent??btn.textContent:display(d,id);
+  const curVal=state.edits[id]!==undefined?state.edits[id]:orig;
+  const span=document.createElement('span');span.className='editing';span.dataset.id=id;span.dataset.orig=orig;
+  span.innerHTML=`<input type="text" value="${esc(curVal)}" aria-label="訂正後の文字" size="${Math.max(3,Math.min(24,curVal.length+1))}"><button type="button" class="ebtn ok" data-e="ok" title="確定（Enter）">✓</button>${state.edits[id]!==undefined?'<button type="button" class="ebtn undo" data-e="undo" title="訂正を取り消す">取消</button>':''}<button type="button" class="ebtn cancel" data-e="cancel" title="やめる（Esc）">✕</button>`;
+  btn.replaceWith(span);const inp=span.querySelector('input');inp.focus();inp.select();
+}
+function closeEditor(commit){
+  const span=document.querySelector('.editing');if(!span)return;
+  const id=span.dataset.id,orig=span.dataset.orig,val=span.querySelector('input').value;
+  if(commit){const v=val.trim();if(v&&nfkc(v)!==nfkc(orig))state.edits[id]=v;else if(v&&nfkc(v)===nfkc(orig))delete state.edits[id]}
+  renderPaper();renderStatus();state.confirmSubmit=false;$('btnSubmit').textContent='チェック完了';
+  const b=document.querySelector(`.tok[data-id="${id}"]`);if(b)b.focus();
+}
+document.addEventListener('click',e=>{
+  const eb=e.target.closest('.editing .ebtn');
+  if(eb){const span=eb.closest('.editing');if(eb.dataset.e==='ok')closeEditor(true);else if(eb.dataset.e==='undo'){delete state.edits[span.dataset.id];closeEditor(false)}else closeEditor(false);return}
+  if(e.target.closest('.editing'))return;
+  const tok=e.target.closest('.tok[data-id]');
+  if(tok&&state.mode==='play'&&tok.closest('#paper')){openEditor(tok);return}
+  if(document.querySelector('.editing')&&!e.target.closest('.editing'))closeEditor(true);
+});
+document.addEventListener('keydown',e=>{
+  const t=e.target.closest&&e.target.closest('#paper .tok[data-id]');
+  if(t&&state.mode==='play'&&(e.key==='Enter'||e.key===' ')){e.preventDefault();openEditor(t);return}
+  const inp=e.target.closest('.editing input');if(!inp)return;
+  if(e.isComposing||e.keyCode===229)return;
+  if(e.key==='Enter'){e.preventDefault();closeEditor(true)}else if(e.key==='Escape'){e.preventDefault();closeEditor(false)}
+});
+
+/* ---------- ヒント ---------- */
+function hint(){
+  const d=cur();if(state.mode!=='play')return;
+  const unfound=d.errors.filter(e=>state.edits[e.key]===undefined);
+  if(!unfound.length){$('hintMsg').textContent='誤りの箇所はすべて訂正されています。内容を見直して「チェック完了」を押しましょう。';return}
+  state.hints++;
+  if(!d.showCount&&state.hintStep!=='count'&&state.hintStep!=='block'&&state.hintStep!=='tok'){state.hintStep='count';$('hintMsg').textContent=`この文書の誤りは ${d.errors.length} か所です。`;renderStatus();return}
+  const target=unfound[0];
+  const bi=blockIndexOf(d,target.key);
+  if(state.hl.block!==bi||state.hintStep!=='block'){state.hl={block:bi,tok:null};state.hintStep='block';$('hintMsg').textContent=`黄色の段落に誤りがあります（${CAT_LABEL[target.cat]}）。メモと見比べましょう。`}
+  else{state.hl={block:bi,tok:target.key};state.hintStep='tok';$('hintMsg').textContent='黄色の文字が誤りです。正しい内容に打ち直しましょう。'}
+  renderPaper();renderStatus();
+}
+
+/* ---------- 採点 ---------- */
+function gradeDoc(d,edits,hints){
+  const total=d.errors.length;let found=0,fixed=0,wrongfix=0;const items=[];
+  for(const e of d.errors){const v=edits[e.key];if(v===undefined){items.push({st:'missed',e,v});continue}found++;if(normVal(e.type,v)===normVal(e.type,d.fields[e.key].correct)){fixed++;items.push({st:'fixed',e,v})}else{wrongfix++;items.push({st:'wrongfix',e,v})}}
+  let fp=0;for(const k of Object.keys(edits)){if(!d.errMap[k]){fp++;items.push({st:'fp',key:k,v:edits[k]})}}
+  const findPt=Math.round(50*found/total),fixPt=Math.round(30*fixed/total),accPt=Math.max(0,20-7*fp);
+  const score=Math.max(0,findPt+fixPt+accPt-5*hints);
+  return{total,found,fixed,wrongfix,missed:total-found,fp,findPt,fixPt,accPt,hints,score,items};
+}
+const rank=s=>s>=95?'S':s>=85?'A':s>=70?'B':s>=50?'C':'D';
+function submit(){
+  const d=cur();closeEditor(true);
+  const nE=Object.keys(state.edits).length;
+  if(!state.confirmSubmit){
+    let msg='';
+    if(nE===0)msg='まだ何も訂正していません。';
+    else if(d.showCount&&nE<d.errors.length)msg=`まだ ${d.errors.length-nE} か所見つかっていません。`;
+    if(msg){state.confirmSubmit=true;$('btnSubmit').textContent='それでも提出する（もう一度押す）';$('hintMsg').textContent=msg;return}
+  }
+  const elapsed=Math.round((Date.now()-state.t0)/1000);clearInterval(state.timer);
+  const res=gradeDoc(d,state.edits,state.hints);res.time=elapsed;res.edits={...state.edits};state.results[state.idx]=res;
+  if(d.bookNo){const rec=bookRec(d.level);const pv=rec[d.bookNo];rec[d.bookNo]={s:bookStatus(res),best:Math.max(pv?pv.best:0,res.score),n:(pv?pv.n:0)+1,t:Date.now(),k:errKey(d)};save()}
+  state.mode='review';state.hl={block:-1,tok:null};renderPaper();renderStatus();
+  $('ctlCard').hidden=true;$('resCard').hidden=false;
+  $('docScore').textContent=res.score;$('docRank').textContent=rank(res.score);$('docRank').className='rk '+rank(res.score);
+  $('docTime').textContent=`${Math.floor(elapsed/60)}分${elapsed%60}秒`;
+  $('bdFind').innerHTML=`${res.found}/${res.total}<small>${res.findPt}/50点</small>`;$('bdFix').innerHTML=`${res.fixed}/${res.total}<small>${res.fixPt}/30点</small>`;$('bdAcc').innerHTML=`誤訂正${res.fp}<small>${res.accPt}/20点${res.hints?`・ヒント−${5*res.hints}`:''}</small>`;
+  const ic={fixed:'✔',wrongfix:'△',missed:'✖',fp:'？'};
+  const order={missed:0,wrongfix:1,fp:2,fixed:3};
+  $('resList').innerHTML=res.items.sort((a,b)=>order[a.st]-order[b.st]).map(it=>{
+    if(it.st==='fp')return `<li class="fp"><span class="ic">？</span><span>「${esc(it.v)}」と直した箇所は、もとのままで正しい内容でした。<span class="exp">メモにある情報と、文書の文脈をもう一度確かめましょう。</span></span></li>`;
+    const head=it.st==='missed'?`見落とし：「${esc(it.e.wrong)}」`:it.st==='fixed'?`正しく訂正：「${esc(it.e.wrong)}」→「${esc(it.v)}」`:`訂正の内容が違う：「${esc(it.e.wrong)}」→「${esc(it.v)}」`;
+    return `<li class="${it.st}"><span class="ic">${ic[it.st]}</span><span><b>${CAT_LABEL[it.e.cat]}</b>　${head}<span class="exp">${esc(it.e.explain)}</span></span></li>`}).join('');
+  $('btnNext').textContent=state.limit?(state.timeUp?'成績を見る':'次の文書へ'):(state.idx+1<state.docs.length?'次の文書へ':'成績を見る');
+  $('btnEndNow').hidden=!state.limit||state.timeUp;
+  $('resCard').scrollIntoView({behavior:'smooth',block:'nearest'});
+}
+
+/* ---------- セッション ---------- */
+function genDoc(i){
+  const kinds=LEVELS[state.level].kinds;let d=null;
+  for(let k=0;k<kinds.length*4&&!d;k++){const kind=kinds[(i+k+Math.floor(state.seedBase/7))%kinds.length];const c=makeDoc(state.level,state.seedBase*31+i*7919+k*104729,kind,state.focus);if(!state.focus||c.errors.some(e=>e.cat===state.focus))d=c}
+  return d||makeDoc(state.level,state.seedBase*31+i*7919,kinds[i%kinds.length]);
+}
+function startSession(opts){
+  stopLimit();
+  Object.assign(state,{level:opts.level,retryOf:opts.retryOf||null,focus:opts.focus||null,book:!!opts.book,results:[],idx:0,limit:opts.limit||0,timeUp:false,queue:opts.queue||null});
+  state.seedBase=opts.seedBase||(Date.now()%1000000);
+  if(opts.docs)state.docs=opts.docs;else{state.docs=[];const n=state.limit?1:opts.n;for(let i=0;i<n;i++)state.docs.push(genDoc(i))}
+  show('scr-play');loadDoc();
+  if(state.limit)startLimit();
+}
+function stopLimit(){clearInterval(state.limitTimer);state.limitTimer=null;$('timer').classList.remove('limit','warn')}
+function startLimit(){
+  state.deadline=Date.now()+state.limit*1000;$('timer').classList.add('limit');
+  const tick=()=>{const left=Math.max(0,Math.ceil((state.deadline-Date.now())/1000));$('timer').textContent=`残り ${Math.floor(left/60)}:${String(left%60).padStart(2,'0')}`;$('timer').classList.toggle('warn',left<=60);if(left<=0)timeUp()};
+  tick();state.limitTimer=setInterval(tick,250);
+}
+function timeUp(){
+  if(state.timeUp)return;state.timeUp=true;stopLimit();$('timer').textContent='時間です';clearInterval(state.timer);
+  if(state.mode==='play'){
+    closeEditor(true);
+    if(Object.keys(state.edits).length){state.confirmSubmit=true;submit();toast('時間になりました。とちゅうの文書も採点しました。')}
+    else{state.docs.splice(state.idx);if(state.results.length)finish();else{show('scr-start');if(store.mode==='book')renderBook();toast('時間内に提出した文書がありませんでした。')}}
+  }else{$('btnNext').textContent='成績を見る';$('btnEndNow').hidden=true;toast('時間になりました。「成績を見る」を押してください。')}
+}
+function moreDoc(){
+  if(state.queue){const no=state.queue.shift();return no?bookPlay(state.level,no):null}
+  if(state.book)return null;
+  return genDoc(state.docs.length);
+}
+function loadDoc(){
+  state.edits={};state.hints=0;state.hintStep=null;state.hl={block:-1,tok:null};state.mode='play';state.confirmSubmit=false;
+  $('ctlCard').hidden=false;$('resCard').hidden=true;$('hintMsg').textContent='';$('btnSubmit').textContent='チェック完了';
+  renderPaper();renderMemo();renderStatus();
+  state.t0=Date.now();clearInterval(state.timer);
+  if(!state.limit){const tick=()=>{const s=Math.round((Date.now()-state.t0)/1000);$('timer').textContent=`${Math.floor(s/60)}:${String(s%60).padStart(2,'0')}`};tick();state.timer=setInterval(tick,1000)}
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+function next(){
+  if(state.limit){
+    if(state.timeUp)return finish();
+    if(state.idx+1>=state.docs.length){const d=moreDoc();if(!d){toast('用意した問題をすべて解きました。');return finish()}state.docs.push(d)}
+    state.idx++;loadDoc();return;
+  }
+  if(state.idx+1<state.docs.length){state.idx++;loadDoc()}else finish()
+}
+const RANK_CM={S:'メモとの照合・計算・甲乙の確認まで完ぺきです。提出前のチェックを任せられる水準です。',A:'ほとんどの誤りを見つけられています。残った見落としの「種類」をつぶせばSです。',B:'見つける力がついてきました。苦手な種類にしぼって、確かめ方を固めましょう。',C:'見落としが目立ちます。メモの項目を上から1つずつ文書で探す「チェックリスト方式」で進めましょう。',D:'これからが本番です。まず金額・日付・会社名の照合から、1枚ずつ慣れていきましょう。'};
+const RANK_MIN={S:95,A:85,B:70,C:50,D:0};
+const TARGET_SEC={1:150,2:240,3:300,4:420};
+const LOC_LABEL={head:'日付・番号欄',total:'金額欄',body:'本文・条文',table:'表・計算',issuer:'発行者欄',sign:'署名欄'};
+const LOC_ADV={head:'文書の右上（番号・日付）は読み飛ばしやすい場所です。最初にメモと照合しましょう。',total:'大きく書かれた金額ほど見落とします。表の合計と同じか確かめましょう。',body:'条文は1文ずつ区切り、「誰が・いつまでに・いくら」に印をつけながら読みましょう。',table:'表は1行ずつ、数量×単価＝金額を計算し、小計・消費税・合計まで確かめましょう。',issuer:'文書の最後の発行者欄まで読み切りましょう。担当者名・住所も確認対象です。',sign:'署名欄は最後に必ず確認。住所・社名・代表者名をメモと照合しましょう。'};
+const ADV={money:'金額や数量は、メモの数字を指でなぞりながら一桁ずつ照合しましょう。桁の数（コンマの数）を先に数えるのが近道です。',calc:'合計・消費税はメモにありません。小計→消費税（10%・切り捨て）→合計の順に、電卓で計算して書かれた数字と比べましょう。',date:'日付は年・月・日を分けて確認。西暦の文書は「令和＝西暦−2018」で読みかえます。契約期間の終了日は「開始から1年−1日」です。',name:'氏名・社名は一字ずつ。「伊藤／伊東」のような似た漢字、「株式会社」が前か後かに注意しましょう。',addr:'住所は区名・丁目・番地まで、番号は桁数と並びまで、メモと見比べましょう。',role:'「甲」は当社、「乙」は取引先。各条文で「誰が・誰に」するのかを、取引の立場（買主／売主など）から考えると見つけられます。',term:'「以内／以後」「以上／以下」「翌月／当月」は一語で意味が反対になります。条件の言葉はメモと一致しているか確かめましょう。',kanji:'「締結」「返還」「委託」など契約書によく出る言葉は、似た字に入れかわっていないか一字ずつ読みましょう。声に出して読むと気づきやすくなります。',num:'第1条、第2条…と番号が順番に並んでいるか、覚書で指す条番号が合っているかを確認しましょう。'};
+const fmtSec=s=>`${Math.floor(s/60)}分${String(Math.round(s%60)).padStart(2,'0')}秒`;
+const pct=(a,b)=>b?Math.round(100*a/b):0;
+function blockIndexOf(d,key){const pat='"f":"'+key+'"';return d.blocks.findIndex(b=>JSON.stringify(b).includes(pat))}
+function locOf(d,key){const b=d.blocks[blockIndexOf(d,key)];if(!b)return 'body';if(b.type==='p')return b.parts.some(p=>p&&p.cls==='right')?'head':'body';if(b.type==='clause')return 'body';return b.type}
+
+/* 結果の分析（純粋関数：描画と分離） */
+function analyzeSession(docs,results,level,history){
+  const rs=results,n=rs.length;
+  const sum=k=>rs.reduce((s,r)=>s+r[k],0);
+  const tot=sum('total'),found=sum('found'),fixed=sum('fixed'),wrongfix=sum('wrongfix'),missed=sum('missed'),fp=sum('fp'),hints=sum('hints'),time=sum('time');
+  const mean=f=>Math.round(rs.reduce((s,r)=>s+f(r),0)/n);
+  const pts={find:mean(r=>r.findPt),fix:mean(r=>r.fixPt),acc:mean(r=>r.accPt),hint:mean(r=>5*r.hints)};
+  const score=Math.max(0,Math.min(100,pts.find+pts.fix+pts.acc-pts.hint));
+  const rk=rank(score);
+  const cats={},locs={};
+  rs.forEach((r,i)=>{const d=docs[i];for(const e of d.errors){const v=r.edits[e.key];const ok=v!==undefined&&normVal(e.type,v)===normVal(e.type,d.fields[e.key].correct);
+    const c=cats[e.cat]||(cats[e.cat]={t:0,f:0,x:0});c.t++;if(v!==undefined)c.f++;if(ok)c.x++;
+    const lk=locOf(d,e.key);const l=locs[lk]||(locs[lk]={t:0,f:0,x:0});l.t++;if(v!==undefined)l.f++;if(ok)l.x++}});
+  const catList=Object.entries(cats).map(([k,c])=>({k,label:CAT_LABEL[k],...c,rate:c.f/c.t,xrate:c.x/c.t}));
+  const locList=Object.entries(locs).map(([k,c])=>({k,label:LOC_LABEL[k],...c,rate:c.f/c.t,xrate:c.x/c.t}));
+  const byWeak=(a,b)=>(a.xrate-b.xrate)||(b.t-a.t);
+  const weakCats=catList.filter(c=>c.x<c.t).sort(byWeak);
+  const strongCats=catList.filter(c=>c.x===c.t).sort((a,b)=>b.t-a.t);
+  const weakLocs=locList.filter(c=>c.f<c.t).sort((a,b)=>(a.rate-b.rate)||(b.t-a.t));
+  const avgTime=time/n,target=TARGET_SEC[level];
+  const docList=rs.map((r,i)=>({no:i+1,bookNo:docs[i].bookNo||null,title:docs[i].title.replace(/[ 　]/g,''),score:r.score,time:r.time,total:r.total,found:r.found,fixed:r.fixed,fp:r.fp,hints:r.hints}));
+  let halves=null;if(n>=4){const h=Math.floor(n/2);const m=a=>Math.round(a.reduce((s,r)=>s+r.score,0)/a.length);halves={first:m(rs.slice(0,h)),second:m(rs.slice(n-h))}}
+  const prev=[...(history||[])].reverse().find(h=>h.level===level)||null;
+  // 考察
+  const ins=[];
+  ins.push({tone:found===tot&&fixed===tot?'good':'info',tag:'全体',html:`${tot}か所の誤りのうち<b>${found}か所（${pct(found,tot)}%）</b>を見つけ、<b>${fixed}か所（${pct(fixed,tot)}%）</b>を正しく訂正しました。`});
+  if(weakCats.length){const w=weakCats[0];const st=strongCats.filter(c=>c.t>=2)[0]||strongCats[0];
+    ins.push({tone:'bad',tag:'苦手',html:`いちばんの課題は<b>「${w.label}」</b>です（正しく訂正 ${w.x}/${w.t}）。`+(st?`反対に<b>「${st.label}」</b>は ${st.t}/${st.t} すべて訂正でき、得意といえます。`:'')});}
+  else ins.push({tone:'good',tag:'種類',html:'どの種類の誤りも、すべて正しく訂正できました。'});
+  if(wrongfix>0){const wcat={};rs.forEach((r,i)=>{for(const e of docs[i].errors){const v=r.edits[e.key];if(v!==undefined&&normVal(e.type,v)!==normVal(e.type,docs[i].fields[e.key].correct))wcat[e.cat]=(wcat[e.cat]||0)+1}});const top=Object.entries(wcat).sort((a,b)=>b[1]-a[1])[0][0];
+    ins.push({tone:'warn',tag:'訂正',html:`見つけた${found}か所のうち<b>${wrongfix}か所は、直した内容がちがいました</b>（多いのは「${CAT_LABEL[top]}」）。誤りに気づく力はあるので、正しい値をメモから写すときの確認がポイントです。`});}
+  if(fp>0)ins.push({tone:'warn',tag:'誤訂正',html:`正しい箇所を<b>${fp}回</b>直してしまいました。根拠を確かめずに直すと、正しい書類を誤りにしてしまいます。`});
+  else if(found>0)ins.push({tone:'good',tag:'誤訂正',html:'正しい箇所を直してしまった回数は<b>0回</b>。根拠をもって訂正できています。'});
+  if(weakLocs.length){const l=weakLocs[0];ins.push({tone:'warn',tag:'場所',html:`見落としが多いのは<b>「${l.label}」</b>です（発見 ${l.f}/${l.t}）。`});}
+  const missRate=tot?missed/tot:0;
+  if(avgTime<target*0.6&&missRate>0.2)ins.push({tone:'warn',tag:'時間',html:`1枚平均<b>${fmtSec(avgTime)}</b>で、目安（${fmtSec(target)}）よりかなり速く進めています。見落としが${missed}か所あるので、速さより照合を優先しましょう。`});
+  else if(avgTime>target&&missRate<=0.1)ins.push({tone:'info',tag:'時間',html:`1枚平均<b>${fmtSec(avgTime)}</b>。ていねいに確認できています。次は目安の${fmtSec(target)}以内を目指しましょう。`});
+  else if(avgTime>target)ins.push({tone:'info',tag:'時間',html:`1枚平均<b>${fmtSec(avgTime)}</b>（目安 ${fmtSec(target)}）。時間をかけても見落としがあるので、探し方の順番を決めると速く正確になります。`});
+  else ins.push({tone:'good',tag:'時間',html:`1枚平均<b>${fmtSec(avgTime)}</b>で、目安（${fmtSec(target)}）以内に終えられています。`});
+  if(halves&&Math.abs(halves.second-halves.first)>=5){const up=halves.second>halves.first;ins.push({tone:up?'good':'warn',tag:'流れ',html:`後半の平均は前半より<b>${Math.abs(halves.second-halves.first)}点${up?'上がりました':'下がりました'}</b>（${halves.first}点→${halves.second}点）。`+(up?'練習しながらコツをつかめています。':'集中が続かなくなっているかもしれません。途中で一度休けいを入れましょう。')});}
+  if(prev){const df=score-prev.score;ins.push({tone:df>0?'good':df<0?'warn':'info',tag:'前回比',html:`前回の${LEVELS[level].name}（${prev.score}点）より<b>${df>0?'+':''}${df}点</b>${df>0?'。上達しています。':df<0?'。苦手な種類を確かめてから、もう一度挑戦しましょう。':'。'}`});}
+  if(hints>0)ins.push({tone:'info',tag:'ヒント',html:`ヒントを<b>${hints}回</b>使いました（1枚あたり平均 −${pts.hint}点）。`});
+  // 次にやること（伸びしろ順・最大3つ）
+  const todo=[];const gFind=50-pts.find,gAcc=20-pts.acc;const gFix=mean(r=>r.total?Math.round(30*r.wrongfix/r.total):0);
+  if(missed>0){const w=[...catList].filter(c=>c.f<c.t).sort((a,b)=>(a.rate-b.rate)||(b.t-a.t))[0];todo.push({gain:gFind,html:`<b>見落とし${missed}か所をなくす</b><span class="gain">最大 +${gFind}点</span><span class="why">特に「${w.label}」（発見 ${w.f}/${w.t}）。${ADV[w.k]}</span>`,act:'focus:'+w.k,btn:`「${w.label}」を集中練習`});}
+  if(wrongfix>0){const w=[...catList].filter(c=>c.x<c.f).sort((a,b)=>(b.f-b.x)-(a.f-a.x))[0];todo.push({gain:gFix,html:`<b>訂正の内容を正確にする（${wrongfix}か所）</b><span class="gain">最大 +${gFix}点</span><span class="why">直す前にメモの値を指さし確認。計算は電卓で2回たしかめましょう。${w?'特に「'+w.label+'」。':''}</span>`,act:'retry',btn:'間違えた文書をやり直す'});}
+  if(fp>0)todo.push({gain:gAcc,html:`<b>正しい箇所を直さない</b><span class="gain">最大 +${gAcc}点</span><span class="why">「メモのどこに書いてあるか」を言えるものだけ直しましょう。迷ったら直さずに次へ。</span>`,act:'retry',btn:'間違えた文書をやり直す'});
+  if(hints>0)todo.push({gain:pts.hint,html:`<b>ヒントなしで仕上げる</b><span class="gain">最大 +${pts.hint}点</span><span class="why">まずメモの項目を上から順に文書で探し、最後の確認でだけヒントを使いましょう。</span>`,act:'again',btn:'新しい文書で練習'});
+  todo.sort((a,b)=>b.gain-a.gain);
+  if(!todo.length){if(level<4)todo.push({gain:0,html:`<b>満点です。難易度を「${LEVELS[level+1].name}」に上げましょう</b><span class="why">${LEVELS[level+1].desc}</span>`,act:'levelup',btn:`${LEVELS[level+1].name}に挑戦`});
+    else todo.push({gain:0,html:'<b>最高難易度で満点です</b><span class="why">文書の数を増やし、目安時間の半分で終えることを目指しましょう。</span>',act:'again',btn:'新しい文書で練習'});}
+  const nextR=['C','B','A','S'].map(k=>({k,min:RANK_MIN[k]})).find(x=>x.min>score)||null;
+  return{n,tot,found,fixed,wrongfix,missed,fp,hints,time,avgTime,target,pts,score,rk,catList,locList,weakCats,docList,halves,prev,insights:ins,todo:todo.slice(0,3),nextR};
+}
+
+function finish(){
+  stopLimit();state.docs=state.docs.slice(0,state.results.length);
+  const A=analyzeSession(state.docs,state.results,state.level,store.history);state.analysis=A;
+  $('finScore').textContent=A.score;$('finRank').textContent=A.rk;$('finRank').className='rk '+A.rk;$('finComment').textContent=RANK_CM[A.rk];
+  $('finMeta').textContent=`${LEVELS[state.level].name}${state.focus?'・苦手集中':''}${state.limit?`・制限${state.limit/60}分`:''}・${A.n}枚・${fmtSec(A.time)}`;
+  if(state.limit){const m=state.limit/60;const pv=[...store.history].reverse().find(h=>h.level===state.level&&h.limit===state.limit);
+    A.insights.splice(1,0,{tone:pv&&A.n>pv.n?'good':'info',tag:'制限時間',html:`${m}分で<b>${A.n}枚</b>を解きました（1枚平均 ${fmtSec(A.time/A.n)}）。`+(pv?`前回の同じ${m}分（${pv.n}枚・${pv.score}点）`+(A.n>pv.n?`より<b>${A.n-pv.n}枚</b>多く解けました。`:A.n<pv.n?`より${pv.n-A.n}枚少なめでした。枚数より正確さを優先できていれば大丈夫です。`:'と同じ枚数です。'):'次は同じ時間で、正確さを保ったまま枚数を増やしましょう。')});}
+  $('finChips').innerHTML=`<span class="ov-chip">発見 ${A.pts.find}/50<small>${A.found}/${A.tot}か所</small></span><span class="ov-chip">訂正 ${A.pts.fix}/30<small>${A.fixed}/${A.tot}か所</small></span><span class="ov-chip">正確さ ${A.pts.acc}/20<small>誤訂正${A.fp}回</small></span>`+(A.hints?`<span class="ov-chip minus">ヒント −${A.pts.hint}<small>${A.hints}回</small></span>`:'');
+  if(state.book){const c=bookCounts(state.level);A.insights.push({tone:c.ok===BOOK_N?'good':'info',tag:'問題集',html:`${LEVELS[state.level].name}の問題集（全${BOOK_N}問）：<b>○ ${c.ok}問</b>・△ ${c.so}問・× ${c.ng}問・未挑戦 ${c.un}問。`+(c.ok===BOOK_N?'全問クリアです。':c.un?`あと${c.un}問、未挑戦の問題があります。`:'×と△を解き直して、全問○を目指しましょう。')})}
+  $('btnAgain').textContent=state.book?'問題集の続きへ':'同じ設定で新しい文書';
+  $('finInsights').innerHTML=A.insights.map(i=>`<li class="${i.tone}"><span class="tag">${i.tag}</span>${i.html}</li>`).join('');
+  $('finNext').innerHTML=A.nextR?`あと<b class="gap">${A.nextR.min-A.score}点</b>でランク<b>${A.nextR.k}</b>に上がります。伸びしろの大きい順に取り組みましょう。`:'最高ランク<b>S</b>です。この調子で、難易度や枚数を上げていきましょう。';
+  $('finTodo').innerHTML=A.todo.map(t=>`<li><span>${t.html}</span><button class="btn${t.act.startsWith('focus')?' shu':''}" data-act="${t.act}">${esc(t.btn)}</button></li>`).join('');
+  $('finDocs').innerHTML=A.docList.map(d=>`<tr class="${d.fixed<d.total||d.fp?'ng':''}"><td>${d.no}．${d.bookNo?'No.'+d.bookNo+' ':''}${esc(d.title)}</td><td class="r">${d.total}</td><td class="r">${d.found}</td><td class="r">${d.fixed}</td><td class="r">${d.fp}</td><td class="r">${d.hints}</td><td class="r">${fmtSec(d.time)}</td><td class="r">${d.score}</td></tr>`).join('');
+  const missDocs=state.results.filter(r=>r.missed||r.wrongfix||r.fp).length;
+  $('btnRetry').disabled=!missDocs;$('btnRetry').textContent=missDocs?`見落としのあった文書をもう一度（${missDocs}枚）`:'見落としなし';
+  const now=Date.now();state.listRow=makeListRow(A,now);
+  store.history.push({t:now,cat:Object.fromEntries(A.catList.map(c=>[c.k,{t:c.t,f:c.f,x:c.x}])),limit:state.limit||0,level:state.level,n:A.n,score:A.score,rank:A.rk,retry:!!state.retryOf,find:pct(A.found,A.tot),fix:pct(A.fixed,A.tot),fp:A.fp,time:A.time,row:state.listRow});store.history=store.history.slice(-60);save();
+  listScope='now';$('listName').value=store.studentName||'';listMsg('');renderListPreview();
+  show('scr-final');drawFinal();window.scrollTo({top:0});
+}
+function drawFinal(){const A=state.analysis;if(!A)return;
+  drawBars($('chCat'),A.catList.sort((a,b)=>b.t-a.t));drawBars($('chLoc'),A.locList.sort((a,b)=>Object.keys(LOC_LABEL).indexOf(a.k)-Object.keys(LOC_LABEL).indexOf(b.k)));drawDocs($('chDoc'),A.docList);drawHistory($('finChart'));
+  const h=store.history.slice(-8).reverse();const dt=t=>{const d=new Date(t);return `${d.getMonth()+1}/${d.getDate()} ${String(d.getHours()).padStart(2,'0')}:${String(d.getMinutes()).padStart(2,'0')}`};
+  $('finHist').innerHTML=h.map(x=>`<tr><td>${dt(x.t)}</td><td>${LEVELS[x.level].name}${x.retry?'（再）':''}</td><td class="r">${x.n}</td><td class="r">${x.find!=null?x.find+'%':'—'}</td><td class="r">${x.score}</td><td>${x.rank}</td></tr>`).join('');
+}
+function retryMissed(){const idx=state.results.map((r,i)=>r.missed||r.wrongfix||r.fp?i:-1).filter(i=>i>=0);if(!idx.length)return;const docs=idx.map(i=>{const o=state.docs[i];return o.bookNo?freshDoc(es=>bookDoc(o.level,o.bookNo,es),errKey(o)):freshDoc(es=>makeDoc(o.level,o.seed,o.kind,state.focus,es),errKey(o))});startSession({level:state.level,n:docs.length,docs,retryOf:true,book:state.book,seedBase:state.seedBase})}
+
+/* ---------- グラフ ---------- */
+const tk=n=>getComputedStyle(document.documentElement).getPropertyValue(n).trim();
+function setupCanvas(cv,H){if(!cv||typeof cv.getContext!=='function')return null;const c=cv.getContext('2d');if(!c)return null;const par=cv.parentElement;let W=600;if(par){const st=getComputedStyle(par);W=par.clientWidth-parseFloat(st.paddingLeft||0)-parseFloat(st.paddingRight||0)}W=Math.max(240,Math.floor(W));const dpr=Math.min(2,window.devicePixelRatio||1);cv.width=Math.round(W*dpr);cv.height=Math.round(H*dpr);cv.style.width='100%';cv.style.maxWidth=W+'px';cv.style.height=H+'px';c.setTransform(dpr,0,0,dpr,0,0);c.clearRect(0,0,W,H);c.font='11px '+tk('--font-ui');return{c,W,H}}
+function rateColor(r){return r>=0.8?tk('--ok'):r>=0.5?tk('--warn'):tk('--shu')}
+function grid(c,pad,W,ph,marks){c.strokeStyle=tk('--line');c.fillStyle=tk('--muted');c.lineWidth=1;c.textAlign='right';for(const y of marks){const yy=pad.t+ph*(1-y/100);c.beginPath();c.moveTo(pad.l,yy);c.lineTo(W-pad.r,yy);c.stroke();c.fillText(String(y),pad.l-6,yy+4)}}
+function dashLine(c,pad,W,ph,y){const yy=pad.t+ph*(1-y/100);c.save();c.setLineDash([6,4]);c.strokeStyle=tk('--accent');c.lineWidth=1.5;c.beginPath();c.moveTo(pad.l,yy);c.lineTo(W-pad.r,yy);c.stroke();c.restore()}
+function drawBars(cv,items){const g=setupCanvas(cv,244);if(!g)return;const{c,W,H}=g;const pad={l:34,r:8,t:18,b:52};const pw=W-pad.l-pad.r,ph=H-pad.t-pad.b;
+  grid(c,pad,W,ph,[0,25,50,75,100]);dashLine(c,pad,W,ph,80);
+  if(!items.length)return;const slot=pw/items.length,bw=Math.min(46,slot*0.6);
+  items.forEach((it,i)=>{const x=pad.l+slot*i+(slot-bw)/2;const col=rateColor(it.rate);const hF=ph*it.rate,hX=ph*it.xrate;
+    c.globalAlpha=.35;c.fillStyle=col;c.fillRect(x,pad.t+ph-hF,bw,hF);c.globalAlpha=1;c.fillRect(x,pad.t+ph-hX,bw,hX);
+    c.fillStyle=tk('--fg');c.textAlign='center';c.font='bold 12px '+tk('--font-ui');c.fillText(Math.round(it.rate*100)+'%',x+bw/2,pad.t+ph-hF-5);
+    c.font=(slot<64?'10px ':'11px ')+tk('--font-ui');c.fillStyle=tk('--fg');const two=slot<76&&it.label.includes('・');if(two){const [l1,l2]=it.label.split('・');c.fillText(l1+'・',x+bw/2,H-pad.b+15,slot-2);c.fillText(l2,x+bw/2,H-pad.b+28,slot-2)}else c.fillText(it.label,x+bw/2,H-pad.b+15,slot-2);c.fillStyle=tk('--muted');c.fillText(`${it.f}/${it.t}`,x+bw/2,H-pad.b+(two?43:30))});
+}
+function drawDocs(cv,docs){const g=setupCanvas(cv,220);if(!g)return;const{c,W,H}=g;const pad={l:34,r:8,t:18,b:40};const pw=W-pad.l-pad.r,ph=H-pad.t-pad.b;
+  grid(c,pad,W,ph,[0,25,50,75,100]);dashLine(c,pad,W,ph,80);
+  const slot=pw/docs.length,bw=Math.min(40,slot*0.62);const rc={S:tk('--ok'),A:tk('--ok'),B:tk('--accent'),C:tk('--warn'),D:tk('--shu')};
+  docs.forEach((d,i)=>{const x=pad.l+slot*i+(slot-bw)/2,h=ph*d.score/100;c.fillStyle=rc[rank(d.score)];c.fillRect(x,pad.t+ph-h,bw,h);
+    c.textAlign='center';c.fillStyle=tk('--fg');c.font='bold 11px '+tk('--font-ui');if(slot>=22)c.fillText(String(d.score),x+bw/2,pad.t+ph-h-4);
+    c.font='11px '+tk('--font-ui');c.fillText(String(d.no),x+bw/2,H-pad.b+15);c.fillStyle=tk('--muted');if(slot>=34)c.fillText(`${Math.floor(d.time/60)}:${String(d.time%60).padStart(2,'0')}`,x+bw/2,H-pad.b+30)});
+}
+function drawHistory(cv,card,summary){
+  const h=store.history;if(card)card.hidden=h.length===0;if(!h.length)return;
+  const g=setupCanvas(cv,200);if(!g)return;const{c,W,H}=g;const acc=tk('--accent'),muted=tk('--muted');
+  const data=h.slice(-20);const pad={l:34,r:76,t:16,b:24};const pw=W-pad.l-pad.r,ph=H-pad.t-pad.b;
+  grid(c,pad,W,ph,[0,50,70,85,100]);
+  const x=i=>data.length===1?pad.l+pw/2:pad.l+pw*i/(data.length-1);const y=v=>pad.t+ph*(1-v/100);
+  c.strokeStyle=acc;c.lineWidth=2;c.beginPath();data.forEach((p,i)=>{i?c.lineTo(x(i),y(p.score)):c.moveTo(x(i),y(p.score))});c.stroke();
+  data.forEach((p,i)=>{c.fillStyle=p.retry?tk('--panel'):acc;c.strokeStyle=acc;c.beginPath();c.arc(x(i),y(p.score),4,0,Math.PI*2);c.fill();c.stroke();c.fillStyle=muted;c.textAlign='center';c.fillText(LEVELS[p.level].name[0],x(i),H-6)});
+  const last=data[data.length-1];c.fillStyle=tk('--fg');c.textAlign='left';c.font='bold 12px '+tk('--font-ui');c.fillText(`${last.score}点（${last.rank}）`,x(data.length-1)+8,y(last.score)+4);
+  if(summary){const best=Math.max(...h.map(p=>p.score));summary.textContent=`${h.length}回練習・最高 ${best}点・前回 ${last.score}点（${LEVELS[last.level].name}）。横軸の文字は難易度（初・中・上・発）、白丸は再挑戦。`}
+}
+
+/* ---------- Microsoft Lists 用の書き出し ---------- */
+const LIST_COLS=['名前','日時','難易度','練習のしかた','枚数','得点','ランク','発見率(%)','訂正率(%)','誤訂正(回)','ヒント(回)','時間','苦手な種類','得意な種類','考察','次にやること','問題集の進み具合','解いた文書'];
+const plain=h=>String(h==null?'':h).replace(/<[^>]+>/g,'').replace(/[\t\r\n]+/g,' ').replace(/\s{2,}/g,' ').trim();
+function stamp(t){const d=new Date(t),z=n=>String(n).padStart(2,'0');return `${d.getFullYear()}/${z(d.getMonth()+1)}/${z(d.getDate())} ${z(d.getHours())}:${z(d.getMinutes())}`}
+function makeListRow(A,t){
+  const strong=A.catList.filter(c=>c.x===c.t).sort((a,b)=>b.t-a.t).slice(0,3).map(c=>c.label);
+  const todo=A.todo.map((x,i)=>`${i+1}. `+plain(x.html.replace(/<span class="why">[\s\S]*?<\/span>/,'').replace(/<span class="gain">/,'（').replace(/<\/span>/,'）')));
+  let book='';if(state.book){const c=bookCounts(state.level);book=`${LEVELS[state.level].name} ○${c.ok} △${c.so} ×${c.ng} 未挑戦${c.un}（全${BOOK_N}問）`}
+  return{'日時':stamp(t),'難易度':LEVELS[state.level].name,'練習のしかた':(state.book?'問題集':state.focus?`苦手集中（${CAT_LABEL[state.focus]}）`:'ランダム')+(state.retryOf?'・やり直し':'')+(state.limit?`・制限時間${state.limit/60}分`:''),'枚数':A.n,'得点':A.score,'ランク':A.rk,'発見率(%)':pct(A.found,A.tot),'訂正率(%)':pct(A.fixed,A.tot),'誤訂正(回)':A.fp,'ヒント(回)':A.hints,'時間':fmtSec(A.time),
+    '苦手な種類':A.weakCats.slice(0,3).map(c=>`${c.label}（${c.x}/${c.t}）`).join('、')||'なし','得意な種類':strong.join('、')||'なし',
+    '考察':A.insights.map(i=>`【${i.tag}】${plain(i.html)}`).join(' '),'次にやること':todo.join(' '),'問題集の進み具合':book,
+    '解いた文書':A.docList.map(d=>`${d.bookNo?'No.'+d.bookNo+' ':''}${d.title}（${d.score}点）`).join('、')};
+}
+let listScope='now';
+function listRows(){const name=$('listName').value.trim();const rows=listScope==='all'?store.history.filter(h=>h.row).map(h=>h.row):(state.listRow?[state.listRow]:[]);return rows.map(r=>({...r,'名前':name}))}
+const cell=v=>plain(v);
+function toTSV(rows,head){return (head?[LIST_COLS.join('\t')]:[]).concat(rows.map(r=>LIST_COLS.map(c=>cell(r[c])).join('\t'))).join('\r\n')}
+function toCSV(rows){const q=v=>'"'+cell(v).replace(/"/g,'""')+'"';return '\ufeff'+[LIST_COLS.map(q).join(',')].concat(rows.map(r=>LIST_COLS.map(c=>q(r[c])).join(','))).join('\r\n')+'\r\n'}
+function listMsg(t,cls){const m=$('listMsg');m.textContent=t;m.className='list-msg'+(cls?' '+cls:'')}
+function renderListPreview(){
+  const rows=listRows();const shown=rows.slice(-5);
+  $('listScope').querySelectorAll('.chip').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.scope===listScope)));
+  const nAll=store.history.filter(h=>h.row).length;$('listScope').querySelector('[data-scope="all"]').textContent=`これまでの全記録（${nAll}行）`;
+  $('listPreview').innerHTML='<thead><tr>'+LIST_COLS.map(c=>`<th>${esc(c)}</th>`).join('')+'</tr></thead><tbody>'+shown.map(r=>'<tr>'+LIST_COLS.map(c=>`<td title="${esc(cell(r[c]))}">${esc(cell(r[c]))||'<span style="color:var(--muted)">（空欄）</span>'}</td>`).join('')+'</tr>').join('')+'</tbody>';
+  $('listMore').textContent=rows.length>shown.length?`ほかに ${rows.length-shown.length} 行あります（表示は新しい5行）。`:`${rows.length}行・${LIST_COLS.length}列`;
+  $('listFallback').hidden=true;
+}
+function needName(){if($('listName').value.trim())return false;listMsg('名前（出席番号）を入れてください。だれの結果か分かるようにします。','ng');$('listName').focus();return true}
+function copyList(){
+  if(needName())return;const rows=listRows();if(!rows.length){listMsg('送る記録がありません。','ng');return}
+  const text=toTSV(rows,$('listHead').checked);
+  const fallback=()=>{const ta=$('listFallback');ta.hidden=false;ta.value=text;ta.focus();ta.select();listMsg('自動でコピーできませんでした。下の枠の中がすべて選ばれているので、Ctrl+C（iPadは「コピー」）でコピーしてください。','ng')};
+  try{if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(text).then(()=>{listMsg(`${rows.length}行をコピーしました。リストを「グリッドビューで編集」にして、空いた行の「名前」のセルに貼り付けてください。`,'ok')},fallback)}else fallback()}catch(e){fallback()}
+}
+async function saveListCsv(){
+  if(needName())return;const rows=listRows();if(!rows.length){listMsg('送る記録がありません。','ng');return}
+  const d=new Date(),z=n=>String(n).padStart(2,'0');const name=$('listName').value.trim().replace(/[\\/:*?"<>|\s]+/g,'_');
+  const filename=`契約文書訂正_結果_${name}_${d.getFullYear()}${z(d.getMonth()+1)}${z(d.getDate())}.csv`;const csv=toCSV(rows);
+  if(window.claude&&typeof window.claude.use==='function'){
+    let dl=null;try{dl=await window.claude.use('downloads')}catch(e){dl=null}
+    if(!dl){listMsg('この画面ではファイルを保存できません。「Lists用にコピー」を使ってください。','ng');return}
+    try{await dl.save({filename,data:csv});listMsg(`「${filename}」を保存しました。Microsoft Lists の「新しいリスト」→「CSVから」で読み込めます（保存先は「自分のリスト」）。`,'ok')}
+    catch(e){const c=e&&e.code;listMsg(c==='declined'?'保存を取りやめました。':c==='rate_limited'?'保存の確認画面がすでに開いています。少し待ってからもう一度押してください。':'この画面ではファイルを保存できません。「Lists用にコピー」を使ってください。','ng')}
+    return;
+  }
+  try{const url=URL.createObjectURL(new Blob([csv],{type:'text/csv'}));const a=document.createElement('a');a.href=url;a.download=filename;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),2000);listMsg(`「${filename}」を保存しました。`,'ok')}catch(e){listMsg('ファイルを保存できませんでした。「Lists用にコピー」を使ってください。','ng')}
+}
+$('listScope').addEventListener('click',e=>{const b=e.target.closest('.chip');if(!b)return;listScope=b.dataset.scope;renderListPreview();listMsg('')});
+$('listName').addEventListener('input',()=>{store.studentName=$('listName').value.trim();save();renderListPreview()});
+$('btnListCopy').addEventListener('click',copyList);
+$('btnListCsv').addEventListener('click',saveListCsv);
+$('listName').value=store.studentName||'';
+
+/* ---------- 先生用 ---------- */
+const TEACH_ADV={money:'金額・数量の照合で、桁の数（コンマの数）を先に数える方法を一緒に確認しましょう。',calc:'小計→消費税（切り捨て）→合計を電卓で確かめる手順を、横について一度見せましょう。',date:'年・月・日を分けて読む練習と、令和＝西暦−2018 の読みかえを確認しましょう。',name:'似た漢字の名字や「株式会社」の位置を、一字ずつ指でなぞって確認させましょう。',addr:'住所は区名・丁目・番地、番号は桁数まで照合する手順をそろえましょう。',role:'条文ごとに「誰が・誰に」を、買主・売主などの立場から言わせてみましょう。',term:'「以内／以後」「翌月／当月」など、意味が反対になる言葉をカードで確認しましょう。',kanji:'契約書によく出る言葉（締結・返還・委託など）の正しい漢字を確認しましょう。',num:'条番号が順番に並んでいるか、覚書が指す条番号が合っているかを確かめさせましょう。'};
+function histCats(){const m={};for(const h of store.history){if(h.cat){for(const k in h.cat){const a=m[k]||(m[k]={t:0,f:0,x:0});a.t+=h.cat[k].t;a.f+=h.cat[k].f;a.x+=h.cat[k].x}}}
+  return Object.entries(m).map(([k,c])=>({k,label:CAT_LABEL[k],...c,rate:c.t?c.f/c.t:0,xrate:c.t?c.x/c.t:0})).sort((a,b)=>b.t-a.t)}
+function renderTeacher(){
+  const h=store.history;const name=store.studentName||'（名前は未入力）';
+  $('tSub').textContent=`この端末の記録：${name}・${h.length}回`;
+  const sc=h.map(x=>x.score);const avgS=sc.length?Math.round(sc.reduce((a,b)=>a+b,0)/sc.length):0;const docs=h.reduce((a,x)=>a+(x.n||0),0);
+  const tl=h.filter(x=>x.limit);const bestT=tl.length?tl.reduce((a,x)=>x.n>a.n?x:a,tl[0]):null;
+  $('tChips').innerHTML=h.length?[`練習 ${h.length}回`,`解いた文書 ${docs}枚`,`平均 ${avgS}点（${rank(avgS)}）`,`最高 ${Math.max(...sc)}点`,bestT?`制限時間 最多 ${bestT.n}枚（${bestT.limit/60}分）`:null].filter(Boolean).map(x=>`<span class="ov-chip">${x}</span>`).join(''):'<span class="sub">この端末には、まだ記録がありません。</span>';
+  // 考察
+  const ins=[];const li=(tone,tag,html)=>ins.push(`<li class="${tone}"><span class="tag">${tag}</span>${html}</li>`);
+  if(!h.length)li('info','記録','練習をすると、ここに考察が出ます。');
+  else{
+    li('info','全体',`<b>${esc(name)}</b>は${h.length}回・${docs}枚を練習し、平均<b>${avgS}点</b>です。最新は${LEVELS[h[h.length-1].level].name}で${h[h.length-1].score}点（${h[h.length-1].rank}）でした。`);
+    if(h.length>=4){const k=Math.min(3,Math.floor(h.length/2));const av=a=>Math.round(a.reduce((s,x)=>s+x.score,0)/a.length);const a1=av(h.slice(0,k)),a2=av(h.slice(-k));const d=a2-a1;
+      li(d>=5?'good':d<=-5?'warn':'info','推移',d>=5?`はじめの${k}回（平均${a1}点）より、最近の${k}回（平均${a2}点）は<b>${d}点</b>上がっています。ひとつ上の難易度に進めてもよい時期です。`:d<=-5?`最近の${k}回（平均${a2}点）は、はじめの${k}回（平均${a1}点）より${-d}点下がっています。難易度を上げた直後か、記録の一覧で確かめましょう。`:`得点はほぼ横ばいです（はじめ${a1}点 → 最近${a2}点）。苦手な種類にしぼった練習が効果的です。`)}
+    const cats=histCats().filter(c=>c.t>=2);const weak=cats.filter(c=>c.xrate<0.8).sort((a,b)=>a.xrate-b.xrate);
+    if(weak.length){const w=weak[0];li('bad','苦手',`いちばんの課題は<b>「${w.label}」</b>です（正しく訂正 ${w.x}/${w.t}・${Math.round(100*w.xrate)}%）。`+(weak[1]?`次は「${weak[1].label}」（${Math.round(100*weak[1].xrate)}%）。`:'')+`<br>${TEACH_ADV[w.k]||''}`)}
+    else if(cats.length)li('good','苦手','どの種類の誤りも、8割以上正しく訂正できています。');
+    const strong=cats.filter(c=>c.xrate>=0.9).map(c=>c.label);if(strong.length)li('good','得意',`「${strong.slice(0,3).join('」「')}」は9割以上正しく訂正できています。`);
+    const fpA=h.reduce((a,x)=>a+(x.fp||0),0)/h.length;if(fpA>=1)li('warn','誤訂正',`正しい箇所を直してしまう回数が、1回あたり平均${fpA.toFixed(1)}回あります。「メモのどこに書いてあるか言えるものだけ直す」を約束しましょう。`);
+    if(tl.length>=2){const last=tl[tl.length-1],prev=[...tl].slice(0,-1).reverse().find(x=>x.limit===last.limit);if(prev)li(last.n>prev.n?'good':'info','速さ',`制限時間${last.limit/60}分で、前回${prev.n}枚 → 今回${last.n}枚（${last.score}点）。`)}
+  }
+  $('tIns').innerHTML=ins.join('');
+  // 問題集
+  $('tBook').innerHTML=[1,2,3,4].map(l=>{const c=bookCounts(l);return `<div class="lv"><b>${LEVELS[l].name}</b><div class="book-bar">${['ok','so','ng'].map(k=>c[k]?`<i class="${k}" style="width:${100*c[k]/BOOK_N}%"></i>`:'').join('')}</div><span class="num">○${c.ok} △${c.so} ×${c.ng} 未${c.un}</span></div>`}).join('');
+  // 一覧
+  const dt=t=>{const d=new Date(t),z=n=>String(n).padStart(2,'0');return `${d.getMonth()+1}/${d.getDate()} ${z(d.getHours())}:${z(d.getMinutes())}`};
+  $('tHist').innerHTML=h.slice().reverse().map(x=>`<tr><td>${dt(x.t)}</td><td>${LEVELS[x.level].name}</td><td>${esc(x.row?x.row['練習のしかた']:(x.retry?'やり直し':''))}</td><td class="r">${x.n}</td><td class="r">${x.find!=null?x.find+'%':'—'}</td><td class="r">${x.fix!=null?x.fix+'%':'—'}</td><td class="r">${x.score}</td><td>${x.rank}</td></tr>`).join('')||'<tr><td colspan="8" class="sub">記録はありません。</td></tr>';
+  $('tMsg').textContent='';$('tSetMsg').textContent='';
+  show('scr-teacher');drawTeacher();window.scrollTo({top:0});
+}
+function drawTeacher(){
+  const card=null;drawHistory($('tTrend'),card,null);if(!store.history.length){const c=$('tTrend').getContext&&$('tTrend').getContext('2d');if(c)c.clearRect(0,0,$('tTrend').width,$('tTrend').height)}
+  const cats=histCats();drawBars($('tCat'),cats);
+  const old=store.history.filter(x=>!x.cat).length;$('tCatNote').textContent=cats.length?(old?`種類ごとの集計は、この機能を入れたあとの記録（${store.history.length-old}回分）から計算しています。`:''):'まだ種類ごとの記録がありません。';
+}
+function tMsg(id,t,cls){const m=$(id);m.textContent=t;m.className='list-msg'+(cls?' '+cls:'')}
+$('btnTEnter').addEventListener('click',()=>{const v=$('tPass').value.trim();if(v===(store.tpass||'1234')){$('tPass').value='';tMsg('tGateMsg','');renderTeacher()}else{tMsg('tGateMsg','パスコードがちがいます。','ng');$('tPass').select()}});
+$('tPass').addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.isComposing){e.preventDefault();$('btnTEnter').click()}});
+$('btnTBack').addEventListener('click',()=>{show('scr-start');if(store.mode==='book')renderBook()});
+$('btnTPass').addEventListener('click',()=>{const v=$('tNewPass').value.trim();if(!/^\d{4,12}$/.test(v)){tMsg('tSetMsg','パスコードは4〜12けたの数字にしてください。','ng');return}store.tpass=v;save();$('tNewPass').value='';tMsg('tSetMsg','パスコードを変えました。','ok')});
+let tResetArm=0;
+$('btnTReset').addEventListener('click',()=>{if(Date.now()-tResetArm>4000){tResetArm=Date.now();$('btnTReset').textContent='本当に消す（もう一度押す）';setTimeout(()=>{$('btnTReset').textContent='この端末の記録をすべて消す'},4000);return}
+  store.history=[];store.book={};store.studentName='';save();$('btnTReset').textContent='この端末の記録をすべて消す';renderTeacher();tMsg('tSetMsg','この端末の記録をすべて消しました。','ok')});
+$('btnTCopy').addEventListener('click',()=>{const rows=store.history.filter(h=>h.row).map(h=>({...h.row,'名前':store.studentName||''}));if(!rows.length){tMsg('tMsg','送る記録がありません。','ng');return}
+  const text=toTSV(rows,false);const fb=()=>tMsg('tMsg','自動でコピーできませんでした。生徒の成績画面の「Lists用にコピー」を使ってください。','ng');
+  try{if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(text).then(()=>tMsg('tMsg',`${rows.length}行をコピーしました。リストを「グリッドビューで編集」にして、空いた行の「名前」のセルに貼り付けてください。`+(store.studentName?'':'（名前が未入力です）'),'ok'),fb);else fb()}catch(e){fb()}});
+
+/* ---------- 問題集の画面 ---------- */
+const bookSel=new Set();
+function bookNextNos(level,n){const rec=bookRec(level),out=[];for(let i=1;i<=BOOK_N&&out.length<n;i++)if(!rec[i])out.push(i);return out}
+function bookRedoNos(level,n){const rec=bookRec(level),ng=[],so=[];for(let i=1;i<=BOOK_N;i++){const x=rec[i];if(x&&x.s==='ng')ng.push(i);else if(x&&x.s==='so')so.push(i)}return ng.concat(so).slice(0,n)}
+function renderBook(){
+  const lv=state.level,info=bookInfo(lv),rec=bookRec(lv),c=bookCounts(lv);
+  $('bookTitle').textContent=`${LEVELS[lv].name} 問題集 No.1〜${BOOK_N}`;
+  $('bookCount').textContent=`○ ${c.ok}　△ ${c.so}　× ${c.ng}　未挑戦 ${c.un}`;
+  $('bookBar').innerHTML=['ok','so','ng'].map(k=>c[k]?`<i class="${k}" style="width:${100*c[k]/BOOK_N}%"></i>`:'').join('');
+  const mark={ok:'○',so:'△',ng:'×'};
+  $('bookGrid').innerHTML=info.map((it,i)=>{const no=i+1,x=rec[no];const st=x?x.s:'';const tip=`No.${no} ${it.title}（誤り${LEVELS[lv].errs.join('〜')}か所・毎回ちがう場所）`+(x?`・最高${x.best}点・${x.n}回`:'・未挑戦');return `<button type="button" class="${st}" data-no="${no}" aria-pressed="${bookSel.has(no)}" title="${esc(tip)}" aria-label="${esc(tip)}">${no}<span class="m">${st?mark[st]:''}</span></button>`}).join('');
+  const nx=bookNextNos(lv,state.lim?BOOK_N:state.n),rd=bookRedoNos(lv,state.lim?BOOK_N:state.n),allRedo=c.ng+c.so;const lt=state.lim?`制限時間${state.lim/60}分`:'';
+  $('btnBookNext').disabled=!nx.length;$('btnBookNext').textContent=nx.length?`続きから No.${nx[0]}〜（${lt||nx.length+'問'}）`:'未挑戦の問題はありません';
+  $('btnBookRedo').disabled=!rd.length;$('btnBookRedo').textContent=rd.length?`×・△を解き直す（${lt?lt+'・'+rd.length+'問から':rd.length+'問'}${!lt&&allRedo>rd.length?` / 全${allRedo}問`:''}）`:'×・△の問題はありません';
+  $('btnBookSel').disabled=!bookSel.size;$('btnBookSel').textContent=bookSel.size?`選んだ問題を解く（${bookSel.size}問${lt?'・'+lt:''}）`:'選んだ問題を解く';
+  const all=[1,2,3,4].map(l=>({l,c:bookCounts(l)}));const okAll=all.reduce((t,x)=>t+x.c.ok,0);
+  $('bookAll').textContent=`全レベル合計：○ ${okAll} / ${BOOK_N*4}問（`+all.map(x=>`${LEVELS[x.l].name} ${x.c.ok}`).join('・')+'）';
+}
+function setMode(m){store.mode=m;save();$('modeRow').querySelectorAll('.chip').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.mode===m)));$('bookPanel').hidden=m!=='book';$('btnStart').hidden=m==='book';if(m==='book')renderBook()}
+function saveSurname(){state.surname=($('surname').value.trim()||'山本').slice(0,3);store.surname=state.surname;save()}
+function startBook(nos){if(!nos.length)return;saveSurname();bookSel.clear();if(state.lim)startSession({level:state.level,n:1,docs:[bookPlay(state.level,nos[0])],queue:nos.slice(1),book:true,limit:state.lim});else startSession({level:state.level,n:nos.length,docs:nos.map(no=>bookPlay(state.level,no)),book:true})}
+const perRound=()=>state.lim?BOOK_N:state.n;
+function again(){if(state.book){const nx=bookNextNos(state.level,perRound());if(nx.length)startBook(nx);else{const rd=bookRedoNos(state.level,perRound());if(rd.length)startBook(rd);else{show('scr-start');toast('この難易度の問題集は全問○です。次の難易度に進みましょう。')}}}else startSession({level:state.level,n:state.n,limit:state.lim})}
+$('modeRow').addEventListener('click',e=>{const b=e.target.closest('.chip');if(b)setMode(b.dataset.mode)});
+$('bookGrid').addEventListener('click',e=>{const b=e.target.closest('button[data-no]');if(!b)return;const no=+b.dataset.no;if(bookSel.has(no))bookSel.delete(no);else bookSel.add(no);renderBook();const nb=$('bookGrid').querySelector(`[data-no="${no}"]`);if(nb)nb.focus()});
+$('btnBookNext').addEventListener('click',()=>startBook(bookNextNos(state.level,perRound())));
+$('btnBookRedo').addEventListener('click',()=>startBook(bookRedoNos(state.level,perRound())));
+$('btnBookSel').addEventListener('click',()=>startBook([...bookSel].sort((a,b)=>a-b)));
+
+/* ---------- イベント ---------- */
+function setLvl(l){state.level=l;$('lvlRow').querySelectorAll('.chip').forEach(b=>b.setAttribute('aria-pressed',String(+b.dataset.lvl===l)));$('lvlDesc').textContent=LEVELS[l].desc;bookSel.clear();if(store.mode==='book')renderBook()}
+$('lvlRow').addEventListener('click',e=>{const b=e.target.closest('.chip');if(b)setLvl(+b.dataset.lvl)});
+function setN(n){state.n=n;store.n=n;save();$('numRow').querySelectorAll('.chip').forEach(x=>x.setAttribute('aria-pressed',String(+x.dataset.n===n)))}
+$('numRow').addEventListener('click',e=>{const b=e.target.closest('.chip');if(!b)return;setN(+b.dataset.n);if(store.mode==='book')renderBook()});
+function setLim(v){state.lim=v;store.lim=v;save();$('limitRow').querySelectorAll('.chip').forEach(x=>x.setAttribute('aria-pressed',String(+x.dataset.lim===v)));$('numRow').classList.toggle('dim',v>0);$('limitDesc').hidden=!v;$('btnStart').textContent=v?`制限時間${v/60}分で始める`:'練習を始める';if(store.mode==='book')renderBook()}
+$('limitRow').addEventListener('click',e=>{const b=e.target.closest('.chip');if(b)setLim(+b.dataset.lim)});
+$('btnEndNow').addEventListener('click',()=>{if(state.mode==='review')finish()});
+$('surname').value=store.surname||'山本';
+$('btnStart').addEventListener('click',()=>{saveSurname();startSession({level:state.level,n:state.n,limit:state.lim})});
+$('btnHint').addEventListener('click',hint);
+$('btnSubmit').addEventListener('click',submit);
+$('btnNext').addEventListener('click',next);
+$('btnRetry').addEventListener('click',retryMissed);
+$('btnAgain').addEventListener('click',again);
+$('btnHome').addEventListener('click',()=>{stopLimit();show('scr-start');if(store.mode==='book')renderBook()});
+let rzT;window.addEventListener('resize',()=>{clearTimeout(rzT);rzT=setTimeout(()=>{if(!$('scr-start').classList.contains('hidden'))drawHistory($('histChart'),$('histCard'),$('histSummary'));if(!$('scr-final').classList.contains('hidden'))drawFinal();if(!$('scr-teacher').classList.contains('hidden'))drawTeacher()},120)});
+$('finTodo').addEventListener('click',e=>{const b=e.target.closest('[data-act]');if(!b)return;const a=b.dataset.act;if(a==='retry'){retryMissed()}else if(a==='again'){again()}else if(a==='levelup'){setLvl(state.level+1);again()}else if(a.startsWith('focus:')){startSession({level:state.level,n:3,focus:a.slice(6)})}});
+if([1,3,5,8,10,15,20].includes(store.n))setN(store.n);
+state.lim=0;setLim([180,300,600,900,1200].includes(store.lim)?store.lim:0);
+setLvl(1);setMode(store.mode==='random'?'random':'book');show('scr-start');
+
+/* テスト用フック */
+window.__trainer={state,renderTeacher,histCats,setLim,timeUp,toTSV,toCSV,listRows,LIST_COLS,bookDoc,bookCounts,bookRec,BOOK_N,setMode,renderBook,makeDoc,gradeDoc,normVal,startSession,submit,next,hint,retryMissed,LEVELS,analyzeSession,locOf,store:()=>store,setEdit:(id,v)=>{state.edits[id]=v;renderPaper();renderStatus()},cur};
+})();
+</script>
+
+</body></html>

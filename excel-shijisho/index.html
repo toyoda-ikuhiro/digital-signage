@@ -1,0 +1,1992 @@
+<!DOCTYPE html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>Excel作業指示書トレーナー2_1130</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=BIZ+UDGothic&family=BIZ+UDPGothic:wght@400;700&family=BIZ+UDPMincho:wght@400;700&display=swap">
+<style>
+/* レイアウト：左に課題一覧、右に「業務指示書（紙の書類）」→ 提出 → 採点結果 の縦の流れ */
+:root{
+  --bg:#eceeea; --paper:#fdfdfb; --ink:#1d2733; --muted:#5b6672; --line:#c6ccd1; --line-soft:#e1e5e7;
+  --ai:#24497a; --ai-ink:#ffffff; --ai-soft:#e2e9f3;
+  --shu:#c23b2a; --shu-soft:#fbe8e4; --ok:#1c7445; --ok-soft:#e0f1e6; --warn:#8f5b00; --warn-soft:#fbefd6;
+  --grid-head:#e8ebed; --target:#fff3c4; --target-ink:#6f5200;
+  --f-doc:"BIZ UDPMincho","Yu Mincho","Hiragino Mincho ProN",serif;
+  --f-ui:"BIZ UDPGothic","Hiragino Sans","Yu Gothic","Meiryo",sans-serif;
+  --f-mono:"BIZ UDGothic","Osaka-Mono","MS Gothic",ui-monospace,monospace;
+  color-scheme:light;
+}
+@media (prefers-color-scheme: dark){ :root:not([data-theme="light"]){
+  --bg:#11151a; --paper:#192028; --ink:#e3e7eb; --muted:#9ba6b1; --line:#36414b; --line-soft:#28313a;
+  --ai:#8db1e6; --ai-ink:#0e1620; --ai-soft:#1e2d42;
+  --shu:#f08371; --shu-soft:#3b211d; --ok:#64c58e; --ok-soft:#173225; --warn:#e3b45c; --warn-soft:#3a2c12;
+  --grid-head:#232b33; --target:#3b3317; --target-ink:#f0d68b; color-scheme:dark; } }
+:root[data-theme="dark"]{
+  --bg:#11151a; --paper:#192028; --ink:#e3e7eb; --muted:#9ba6b1; --line:#36414b; --line-soft:#28313a;
+  --ai:#8db1e6; --ai-ink:#0e1620; --ai-soft:#1e2d42;
+  --shu:#f08371; --shu-soft:#3b211d; --ok:#64c58e; --ok-soft:#173225; --warn:#e3b45c; --warn-soft:#3a2c12;
+  --grid-head:#232b33; --target:#3b3317; --target-ink:#f0d68b; color-scheme:dark; }
+[hidden]{display:none !important}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font-family:var(--f-ui);font-size:16px;line-height:1.7;
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:0 48px}
+button,input{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid var(--ai);outline-offset:2px}
+.wrap{max-width:1240px;margin:0 auto}
+
+/* ヘッダー */
+.top{display:flex;flex-wrap:wrap;align-items:center;gap:12px 24px;padding-block:18px 14px;border-bottom:2px solid var(--ink);margin-bottom:20px}
+.brand{font-family:var(--f-doc);font-weight:700;font-size:1.45rem;letter-spacing:.06em;margin:0;text-wrap:balance}
+.brand small{display:block;font-family:var(--f-ui);font-weight:400;font-size:.8rem;letter-spacing:.04em;color:var(--muted)}
+.who{display:flex;align-items:center;gap:8px;margin-left:auto}
+.who label{font-size:.85rem;color:var(--muted)}
+.who input{width:11em;padding:6px 10px;border:1px solid var(--line);border-radius:6px;background:var(--paper)}
+.prog{display:flex;align-items:center;gap:10px;min-width:220px}
+.prog-bar{flex:1;height:10px;border-radius:5px;background:var(--line-soft);overflow:hidden;min-width:120px}
+.prog-bar i{display:block;height:100%;background:var(--ok);transition:width .4s}
+.prog b{font-variant-numeric:tabular-nums;white-space:nowrap;font-size:.9rem}
+
+.layout{display:grid;grid-template-columns:270px minmax(0,1fr);gap:24px;align-items:start}
+@media (max-width:860px){.layout{grid-template-columns:minmax(0,1fr)}}
+
+/* 課題一覧 */
+.side{position:sticky;top:12px;display:flex;flex-direction:column;gap:14px}
+@media (max-width:860px){.side{position:static}}
+.filters{display:flex;gap:6px;flex-wrap:wrap}
+.filters button{border:1px solid var(--line);background:var(--paper);border-radius:999px;padding:3px 12px;font-size:.85rem}
+.filters button[aria-pressed="true"]{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+.lv h3{margin:0 0 6px;font-size:.8rem;letter-spacing:.12em;color:var(--muted);font-weight:700}
+.lv ul{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:6px}
+.tk{width:100%;text-align:left;display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:2px 10px;align-items:center;
+  padding:9px 12px;border:1px solid var(--line);border-radius:8px;background:var(--paper)}
+.tk[aria-current="true"]{border-color:var(--ai);box-shadow:inset 0 0 0 1px var(--ai);background:var(--ai-soft)}
+.tk .no{font-family:var(--f-mono);font-size:.8rem;color:var(--muted)}
+.tk .nm{font-weight:700;font-size:.95rem;line-height:1.4}
+.tk .meta{grid-column:2/4;font-size:.75rem;color:var(--muted);font-variant-numeric:tabular-nums}
+.chip{font-size:.72rem;font-weight:700;padding:1px 8px;border-radius:999px;white-space:nowrap;border:1px solid transparent}
+.chip.done{background:var(--ok-soft);color:var(--ok);border-color:var(--ok)}
+.chip.retry{background:var(--shu-soft);color:var(--shu);border-color:var(--shu)}
+.chip.new{background:transparent;color:var(--muted);border-color:var(--line)}
+.side-foot{font-size:.8rem;color:var(--muted);display:flex;flex-direction:column;gap:6px}
+.linkbtn{background:none;border:0;padding:0;color:var(--muted);text-decoration:underline;font-size:.8rem;text-align:left}
+.reset-confirm{display:flex;gap:6px;flex-wrap:wrap;align-items:center}
+.reset-confirm button{font-size:.8rem;padding:2px 10px;border-radius:6px;border:1px solid var(--line);background:var(--paper)}
+.reset-confirm .danger{border-color:var(--shu);color:var(--shu)}
+
+/* 業務指示書 */
+.main{display:flex;flex-direction:column;gap:20px;min-width:0}
+.doc{background:var(--paper);border:1px solid var(--line);padding:28px clamp(16px,4vw,44px) 30px;box-shadow:0 1px 0 var(--line-soft),0 8px 24px -18px rgba(0,0,0,.35)}
+.doc-top{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;font-size:.85rem;color:var(--muted);font-variant-numeric:tabular-nums}
+.addr{display:flex;justify-content:space-between;align-items:flex-end;gap:12px;flex-wrap:wrap;margin-top:14px}
+.to{font-family:var(--f-doc);font-size:1.1rem;margin:0;border-bottom:1px solid var(--ink);padding-bottom:2px}
+.from{margin:0;text-align:right;font-size:.95rem}
+.from span{display:block;font-size:.8rem;color:var(--muted)}
+.doc-title{font-family:var(--f-doc);font-weight:700;text-align:center;font-size:1.7rem;letter-spacing:.5em;text-indent:.5em;margin:22px 0 6px}
+.lvtag{display:block;text-align:center;font-size:.8rem;color:var(--muted);letter-spacing:.1em;margin-bottom:12px}
+.subject{font-family:var(--f-doc);font-size:1.15rem;font-weight:700;margin:6px 0 10px;text-align:center;text-wrap:balance}
+.intro{max-width:44em;margin:0 auto 6px}
+.ki{text-align:center;font-family:var(--f-doc);font-size:1.1rem;margin:18px 0 6px}
+.doc h3{font-size:1rem;margin:18px 0 8px;padding-bottom:4px;border-bottom:1px solid var(--line-soft)}
+.steps{margin:0;padding-left:1.6em;display:flex;flex-direction:column;gap:6px;max-width:48em}
+.steps li::marker{font-weight:700;color:var(--ai)}
+.rsnote{margin:0 0 10px;padding:8px 12px;border-left:4px solid var(--ai);background:color-mix(in srgb,var(--ai) 9%,transparent);border-radius:6px;font-size:.92rem;line-height:1.7;max-width:48em}
+code,.mono{font-family:var(--f-mono);font-size:.92em}
+code{background:var(--ai-soft);padding:0 5px;border-radius:4px;white-space:nowrap}
+.save-list{margin:0;padding-left:1.4em}
+.ijo{text-align:right;font-family:var(--f-doc);margin:18px 0 0}
+
+/* Excel風 完成イメージ */
+.gridbox{overflow-x:auto;border:1px solid var(--line);background:var(--paper)}
+table.xl{border-collapse:collapse;font-size:.88rem;font-variant-numeric:tabular-nums;min-width:100%}
+table.xl th,table.xl td{border:1px solid var(--line-soft);padding:3px 8px;height:28px;white-space:nowrap}
+table.xl th{background:var(--grid-head);color:var(--muted);font-weight:400;font-family:var(--f-mono);font-size:.78rem;text-align:center;min-width:34px}
+table.xl td{min-width:64px}
+table.xl td.n{text-align:right}
+table.xl td.bd{border:2px solid var(--ink)}
+table.xl td.t{background:var(--target);color:var(--target-ink);text-align:center;font-family:var(--f-mono)}
+table.xl td.t.ok{background:var(--ok-soft);color:var(--ok)}
+table.xl td.t.ng{background:var(--shu-soft);color:var(--shu);font-weight:700}
+.legend{display:flex;gap:16px;flex-wrap:wrap;font-size:.8rem;color:var(--muted);margin-top:6px}
+.legend i{display:inline-block;width:14px;height:14px;vertical-align:-2px;margin-right:4px;border:1px solid var(--line)}
+
+/* 道具・ヒント */
+.tools{display:flex;gap:10px;flex-wrap:wrap}
+.btn{border:1px solid var(--line);background:var(--paper);border-radius:8px;padding:9px 16px;font-weight:700}
+.btn.pri{background:var(--ai);color:var(--ai-ink);border-color:var(--ai)}
+.btn:disabled{opacity:.5;cursor:not-allowed}
+.hintbox{background:var(--warn-soft);border:1px solid var(--warn);border-radius:8px;padding:14px 18px;display:flex;flex-direction:column;gap:10px}
+.hintbox h4{margin:0;color:var(--warn);font-size:.95rem}
+.hint{margin:0}
+.hint b{color:var(--warn)}
+.ans{margin:0;padding-left:1.2em}
+.lock{font-size:.85rem;color:var(--muted)}
+.note{font-size:.85rem;color:var(--muted);margin:0}
+
+/* 提出 */
+.panel{background:var(--paper);border:1px solid var(--line);border-radius:10px;padding:18px clamp(14px,3vw,24px)}
+.panel h2{margin:0 0 10px;font-size:1.1rem}
+.drop{border:2px dashed var(--line);border-radius:10px;padding:26px 16px;text-align:center;display:flex;flex-direction:column;gap:10px;align-items:center;transition:background .15s,border-color .15s}
+.drop.over{border-color:var(--ai);background:var(--ai-soft)}
+.drop p{margin:0}
+.err{color:var(--shu);font-weight:700;margin:8px 0 0}
+
+/* 結果 */
+.res-head{display:flex;gap:22px;align-items:center;flex-wrap:wrap}
+.stamp{width:104px;height:104px;border-radius:50%;border:4px solid currentColor;display:grid;place-items:center;font-family:var(--f-doc);font-weight:700;
+  font-size:1.55rem;letter-spacing:.08em;transform:rotate(-9deg);flex:none;line-height:1.1;text-align:center}
+.stamp small{display:block;font-size:.62rem;letter-spacing:.2em;font-weight:400}
+.stamp.ok{color:var(--shu)}
+.stamp.ng{color:var(--muted);border-style:dashed}
+@media (prefers-reduced-motion:no-preference){.stamp.pop{animation:pop .45s cubic-bezier(.2,1.6,.4,1)}@keyframes pop{from{transform:rotate(-9deg) scale(1.6);opacity:0}to{transform:rotate(-9deg) scale(1);opacity:1}}}
+.score{font-size:2.6rem;font-weight:700;line-height:1;font-variant-numeric:tabular-nums}
+.score small{font-size:1rem;margin-left:2px}
+.rank{font-weight:700;margin-top:6px}
+.res-meta{font-size:.82rem;color:var(--muted);margin-top:4px;word-break:break-all}
+.res-msg{margin:14px 0 0;font-weight:700}
+.fix{list-style:none;margin:10px 0 0;padding:0;display:flex;flex-direction:column;gap:6px}
+.fix li{display:grid;grid-template-columns:auto auto minmax(0,1fr);gap:8px;align-items:baseline;padding:8px 10px;border-radius:6px;background:var(--shu-soft)}
+.fix .cat{font-size:.72rem;font-weight:700;color:var(--shu);border:1px solid var(--shu);border-radius:4px;padding:0 6px;white-space:nowrap}
+.fix .cell{font-family:var(--f-mono);font-weight:700;white-space:nowrap}
+.fix .msg{min-width:0}
+.fix li.warn{background:var(--warn-soft)}
+.fix li.warn .cat{color:var(--warn);border-color:var(--warn)}
+details{margin-top:14px}
+summary{cursor:pointer;font-weight:700}
+.tblbox{overflow-x:auto;margin-top:8px}
+table.det{border-collapse:collapse;font-size:.85rem;min-width:100%}
+table.det th,table.det td{border-bottom:1px solid var(--line-soft);padding:6px 8px;text-align:left;white-space:nowrap}
+table.det th{color:var(--muted);font-weight:700;font-size:.78rem}
+table.det td.mono{font-family:var(--f-mono)}
+.okm{color:var(--ok);font-weight:700}.ngm{color:var(--shu);font-weight:700}
+.after{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}
+
+/* 成績・分析 */
+.statbtn{display:flex;align-items:center;gap:10px;width:100%;padding:10px 12px;border:1px solid var(--ai);border-radius:8px;background:var(--paper);color:var(--ai);font-weight:700;text-align:left}
+.statbtn[aria-pressed="true"]{background:var(--ai);color:var(--ai-ink)}
+.sb-ic{width:18px;height:16px;flex:none;background:linear-gradient(currentColor,currentColor) 0 100%/4px 45% no-repeat,linear-gradient(currentColor,currentColor) 7px 100%/4px 100% no-repeat,linear-gradient(currentColor,currentColor) 14px 100%/4px 70% no-repeat}
+.st-head{display:flex;justify-content:space-between;align-items:baseline;flex-wrap:wrap;gap:6px 16px;border-bottom:1px solid var(--line);padding-bottom:8px}
+.st-head h2{margin:0;font-family:var(--f-doc);font-size:1.4rem;letter-spacing:.08em}
+.st-head span{font-size:.85rem;color:var(--muted)}
+.tiles{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+@media (max-width:640px){.tiles{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.tile{background:var(--paper);border:1px solid var(--line);border-radius:10px;padding:12px 14px}
+.tile .k{font-size:.78rem;color:var(--muted);letter-spacing:.06em}
+.tile .v{font-size:1.9rem;font-weight:700;line-height:1.2;font-variant-numeric:tabular-nums}
+.tile .v small{font-size:.9rem;font-weight:400;color:var(--muted);margin-left:3px}
+.charts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+@media (max-width:900px){.charts{grid-template-columns:minmax(0,1fr)}}
+.chart{background:var(--paper);border:1px solid var(--line);border-radius:10px;padding:14px 16px;min-width:0}
+.chart.wide{grid-column:1/-1}
+.chart h3{margin:0 0 2px;font-size:1rem}
+.chart p.sub{margin:0 0 8px;font-size:.8rem;color:var(--muted)}
+.chart canvas{display:block;width:100%}
+.ckey{display:flex;gap:14px;flex-wrap:wrap;font-size:.78rem;color:var(--muted);margin-top:6px}
+.ckey i{display:inline-block;width:12px;height:12px;border-radius:2px;vertical-align:-1px;margin-right:4px}
+.ckey i.dot{border-radius:50%}
+.analysis{display:flex;flex-direction:column;gap:12px}
+.an{display:grid;grid-template-columns:7.5em minmax(0,1fr);gap:4px 16px;padding:12px 0;border-top:1px solid var(--line-soft)}
+.an:first-of-type{border-top:0}
+.an h4{margin:0;font-size:.9rem;color:var(--ai)}
+.an p{margin:0}
+.an .adv{margin-top:4px;padding:8px 12px;background:var(--warn-soft);border-radius:6px;font-size:.92rem}
+@media (max-width:560px){.an{grid-template-columns:minmax(0,1fr)}}
+.fn{display:flex;flex-wrap:wrap;gap:6px}
+.fn span{font-family:var(--f-mono);font-size:.82rem;padding:2px 9px;border-radius:999px;border:1px solid var(--line)}
+.fn .got{background:var(--ok-soft);color:var(--ok);border-color:var(--ok)}
+.fn .try{background:var(--warn-soft);color:var(--warn);border-color:var(--warn)}
+.fn .yet{color:var(--muted)}
+.empty{padding:28px 16px;text-align:center;color:var(--muted)}
+
+.imeline{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:14px 0 0;font-size:.92rem}
+.imebadge{font-family:var(--f-mono);font-weight:700;font-size:.82rem;padding:2px 10px;border-radius:6px;border:1.5px solid currentColor}
+.imeline.ok .imebadge{color:var(--ok);background:var(--ok-soft)}
+.imeline.ng .imebadge{color:var(--shu);background:var(--shu-soft)}
+.evalbox{margin-top:16px;padding-top:12px;border-top:1px solid var(--line-soft)}
+.evalbox h3{margin:0;font-size:1rem}
+.evalbox .sub{margin:2px 0 6px;font-size:.8rem;color:var(--muted)}
+.evalgrid{display:flex;flex-wrap:wrap;align-items:center;gap:8px 28px}
+.evalgrid canvas{display:block;max-width:100%}
+.evallist{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:auto auto;gap:4px 18px;font-variant-numeric:tabular-nums}
+.evallist li{display:contents}
+.evallist b{text-align:right}
+
+.lmsg{margin:8px 0 0;font-size:.88rem;min-height:1.4em}
+.lmsg.ok{color:var(--ok);font-weight:700}.lmsg.ng{color:var(--shu);font-weight:700}
+.lfb{width:100%;min-height:6em;margin-top:8px;font:12px/1.4 var(--f-mono);border:1px solid var(--line);border-radius:6px;background:var(--bg);color:var(--ink);padding:8px}
+.lhow{margin-top:12px;border-top:1px dashed var(--line);padding-top:10px;font-size:.88rem}
+.lhow summary{color:var(--ai)}
+.lcols{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px;margin-top:8px}
+@media (max-width:700px){.lcols{grid-template-columns:minmax(0,1fr)}}
+.lcols h4{margin:0 0 4px;font-size:.88rem}
+.lcols ol{margin:0;padding-left:1.3em;display:grid;gap:3px}
+#listPreview td{max-width:18em;overflow:hidden;text-overflow:ellipsis}
+
+.tmr{position:fixed;z-index:20;bottom:calc(env(safe-area-inset-bottom,0px) + 16px);right:max(16px,env(safe-area-inset-right,0px));box-shadow:0 6px 18px -6px rgba(0,0,0,.35);display:flex;align-items:baseline;gap:8px;padding:4px 14px;border:2px solid var(--ai);border-radius:999px;background:var(--paper);font-variant-numeric:tabular-nums}
+.tmr-k{font-size:.78rem;color:var(--muted);font-weight:700}
+.tmr b{font-family:var(--f-mono);font-size:1.35rem;color:var(--ai);min-width:3.6em;text-align:right}
+.tmr.warn{border-color:var(--warn)}.tmr.warn b{color:var(--warn)}
+.tmr.over{border-color:var(--shu);background:var(--shu-soft)}.tmr.over b{color:var(--shu)}
+.timeset{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;background:var(--paper);border:1px solid var(--line);border-radius:10px;padding:10px 14px}
+.ts-k{font-weight:700;font-size:.9rem}
+.timeset .filters{gap:6px}
+.timeset .note{flex-basis:100%}
+.timeup{background:var(--shu-soft);border:2px solid var(--shu);color:var(--shu);border-radius:10px;padding:12px 16px;font-weight:700}
+.timeline{margin:8px 0 0;font-size:.92rem;font-variant-numeric:tabular-nums}
+.timeline b.over{color:var(--shu)}.timeline b.in{color:var(--ok)}
+
+.stp-h{display:flex;justify-content:space-between;align-items:baseline;gap:12px}
+.ckinfo{font-size:.85rem;font-weight:700;color:var(--muted);font-variant-numeric:tabular-nums;white-space:nowrap}
+.ckinfo .clr{margin-left:10px;font-weight:400}
+.steps{max-width:none}
+.stp{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:14px;align-items:start;cursor:pointer;padding:4px 0;border-bottom:1px dashed var(--line-soft)}
+.stx{min-width:0}
+.ckcell{display:grid;place-items:center;width:2.4em;border-left:1px solid var(--line);padding-left:10px;align-self:stretch}
+.ck{appearance:none;-webkit-appearance:none;width:24px;height:24px;margin:2px 0 0;border:2px solid var(--ink);border-radius:3px;background:var(--paper);cursor:pointer;display:grid;place-items:center}
+.ck:checked{border-color:var(--shu)}
+.ck:checked::after{content:"";width:7px;height:13px;border:solid var(--shu);border-width:0 3px 3px 0;transform:translateY(-2px) rotate(45deg)}
+.stp:has(.ck:checked) .stx{color:var(--muted)}
+.ckdone{margin:10px 0 0;padding:8px 12px;border-radius:8px;background:var(--ok-soft);color:var(--ok);font-weight:700}
+
+.steps.judged .stp{grid-template-columns:minmax(0,1fr) auto auto}
+.sjcell{display:grid;place-items:center;width:2.2em;font-weight:700;font-size:1.6rem;line-height:1;font-family:var(--f-ui);align-self:stretch;border-left:1px solid var(--line);padding-left:8px}
+.sjcell.ok{color:var(--ok)}.sjcell.ng{color:var(--shu)}.sjcell.na{color:var(--muted);font-size:1rem}
+.sjmsg{display:block;margin-top:4px;padding:4px 10px;border-radius:6px;background:var(--shu-soft);color:var(--shu);font-size:.85rem}
+.sjmsg b{display:block}
+.stp:has(.ck:checked) .sjmsg{color:var(--shu)}
+.sjnote{font-size:.8rem;color:var(--muted);margin:8px 0 0}
+.sjlist{list-style:none;margin:8px 0 0;padding:0;display:grid;gap:4px;font-size:.9rem}
+.sjlist li{display:grid;grid-template-columns:1.6em minmax(0,1fr);gap:6px;padding:5px 10px;border-radius:6px}
+.sjlist li.ok{background:var(--ok-soft)}.sjlist li.ng{background:var(--shu-soft)}.sjlist li.na{color:var(--muted)}
+.sjm{font-weight:700;font-size:1.15rem;line-height:1.3;font-family:var(--f-ui)}
+.sjt{color:var(--muted);font-size:.82rem;display:block}
+.sjlist li.ok .sjm{color:var(--ok)}.sjlist li.ng .sjm{color:var(--shu)}
+
+.icbox{margin-top:14px;padding:12px 14px;border:1px solid var(--line);border-radius:10px;background:var(--bg)}
+.icbox h3{margin:0 0 6px;font-size:1rem;display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.icsum{font-size:.82rem;padding:1px 10px;border-radius:999px;border:1.5px solid currentColor}
+.icsum.ok{color:var(--ok);background:var(--ok-soft)}.icsum.ng{color:var(--shu);background:var(--shu-soft)}
+.icgrid{display:grid;gap:8px;margin-top:8px}
+.icrow{display:grid;grid-template-columns:minmax(0,13em) minmax(0,1fr) auto;gap:10px;align-items:center}
+@media (max-width:600px){.icrow{grid-template-columns:minmax(0,1fr) auto}.icl{grid-column:1/-1}}
+.icl{font-size:.88rem;font-weight:700}
+.icin{font-family:var(--f-mono);font-size:1rem;padding:6px 10px;border:1px solid var(--line);border-radius:6px;background:var(--paper);min-width:0}
+.icbadge{font-family:var(--f-mono);font-weight:700;font-size:.82rem;padding:2px 10px;border-radius:6px;border:1.5px solid var(--ok);color:var(--ok);background:var(--ok-soft);white-space:nowrap}
+.icbadge.on{border-color:var(--shu);color:var(--shu);background:var(--shu-soft)}
+.iclist{list-style:none;margin:6px 0 8px;padding:0;display:grid;gap:4px;font-size:.9rem}
+.iclist li{display:grid;grid-template-columns:2em minmax(0,1fr);gap:6px;padding:5px 10px;border-radius:6px;align-items:baseline}
+.iclist li.ok{background:var(--ok-soft)}.iclist li.ng{background:var(--shu-soft)}
+.icm{font-family:var(--f-mono);font-weight:700}
+.iclist li.ok .icm{color:var(--ok)}.iclist li.ng .icm{color:var(--shu)}
+
+body:has(#tmr:not([hidden])){padding-bottom:96px}
+.tmr-lim{display:inline-flex;align-items:baseline;gap:8px;margin-left:6px;padding-left:12px;border-left:1px solid var(--line)}
+.tsel{flex-basis:100%;display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 10px;font-variant-numeric:tabular-nums}
+.tsel-k{font-size:.85rem;font-weight:700;color:var(--muted)}
+.tsel b{font-family:var(--f-mono);font-size:1.6rem;color:var(--ai);line-height:1.1}
+.tsel-sub{font-size:.88rem;color:var(--muted)}
+.tsel.warn b{color:var(--warn)}.tsel.over b,.tsel.over .tsel-sub{color:var(--shu)}
+.tsbar{flex-basis:100%;height:8px;border-radius:4px;background:var(--line-soft);overflow:hidden}
+.tsbar i{display:block;height:100%;background:var(--ai);transition:width .4s linear}
+.tsel.warn .tsbar i{background:var(--warn)}.tsel.over .tsbar i{background:var(--shu)}
+
+/* =========================================================
+   誌面デザイン（InDesign風）：ペーストボード／トンボ／柱・ノンブル／見出し罫
+   ========================================================= */
+:root{--paste:#d9dcd6;--rule:#1d2733;--kicker:#c23b2a}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--paste:#0b0e12;--rule:#e3e7eb;--kicker:#f08371}}
+:root[data-theme="dark"]{--paste:#0b0e12;--rule:#e3e7eb;--kicker:#f08371}
+body{background:var(--paste)}
+.top{border-bottom:0;position:relative;padding-bottom:18px}
+.top::after{content:"";position:absolute;left:0;right:0;bottom:0;height:5px;border-top:2px solid var(--rule);border-bottom:.5px solid var(--rule)}
+.brand{display:flex;align-items:center;gap:14px;font-size:1.5rem}
+.brand .logo{width:58px;height:58px;flex:none}
+.brand small{margin-top:2px}
+.brand .kick{display:block;font-family:var(--f-ui);font-size:.68rem;letter-spacing:.32em;color:var(--kicker);font-weight:700}
+
+/* ページ（紙）にトンボをつける */
+.doc{position:relative;border:0;box-shadow:0 1px 2px rgba(0,0,0,.12),0 18px 40px -22px rgba(0,0,0,.45);
+  padding:0 clamp(18px,5vw,64px) 40px;margin:18px 10px 10px;font-family:var(--f-doc);line-height:1.9}
+.doc::before,.doc::after{content:"";position:absolute;width:22px;height:22px;pointer-events:none;opacity:.55}
+.doc::before{left:-14px;top:-14px;border-right:.75px solid var(--ink);border-bottom:.75px solid var(--ink)}
+.doc::after{right:-14px;bottom:-14px;border-left:.75px solid var(--ink);border-top:.75px solid var(--ink)}
+.runhead{display:flex;justify-content:space-between;align-items:stretch;margin:0 calc(-1*clamp(18px,5vw,64px)) 0;border-bottom:.75px solid var(--rule);font-family:var(--f-ui)}
+.runhead .rh-l{display:flex;align-items:center;gap:10px;padding:10px clamp(18px,5vw,64px);font-size:.72rem;letter-spacing:.28em;color:var(--muted)}
+.runhead .rh-l b{color:var(--kicker);letter-spacing:.2em}
+.runhead .folio{background:var(--rule);color:var(--paper);font-family:var(--f-mono);font-size:1.6rem;font-weight:700;padding:4px 22px;display:grid;place-items:center;line-height:1}
+.runhead .folio small{display:block;font-size:.55rem;letter-spacing:.3em;font-weight:400;text-align:center}
+.doc-top{margin-top:16px}
+.doc-title{font-size:1.9rem;margin:26px 0 4px}
+.doc-title + .lvtag{margin-bottom:16px}
+.lvtag::before,.lvtag::after{content:"";display:inline-block;width:3em;height:0;border-top:.75px solid var(--muted);vertical-align:middle;margin:0 .8em}
+.subject{font-size:1.2rem;padding:10px 0;border-top:2px solid var(--rule);border-bottom:.5px solid var(--rule);margin:8px auto 14px;max-width:40em}
+.intro{font-size:1.02rem;text-indent:1em}
+.doc h3{font-family:var(--f-ui);font-size:1.05rem;border-bottom:0;padding:0;margin:30px 0 12px;display:flex;align-items:center;gap:12px}
+.doc h3 .sn{display:inline-grid;place-items:center;width:2em;height:2em;background:var(--rule);color:var(--paper);font-family:var(--f-mono);font-size:.9rem;flex:none}
+.doc h3::after{content:"";flex:1;height:5px;border-top:1.5px solid var(--rule);border-bottom:.5px solid var(--rule);min-width:2em}
+.doc h3.stp-h::after{display:none}
+.doc h3.stp-h{border-bottom:1.5px solid var(--rule);padding-bottom:6px}
+.rsnote{display:grid;grid-template-columns:34px minmax(0,1fr);gap:10px;align-items:start;border-left:0;border-radius:0;border-top:.5px solid var(--ai);border-bottom:.5px solid var(--ai);font-family:var(--f-ui)}
+.rsnote svg{width:34px;height:34px}
+.steps{font-family:var(--f-ui)}
+.save-list{font-family:var(--f-ui)}
+.ijo{margin-top:26px}
+.gridbox{border-color:var(--rule)}
+
+/* =========================================================
+   計算のしくみと解説
+   ========================================================= */
+.flowtbl{width:100%;border-collapse:collapse;font-family:var(--f-ui);font-size:.92rem;margin:4px 0 6px}
+.flowtbl caption{text-align:left;font-weight:700;font-size:.85rem;color:var(--muted);letter-spacing:.1em;padding-bottom:4px}
+.flowtbl th,.flowtbl td{padding:8px 10px;text-align:left;vertical-align:top;border-bottom:.5px solid var(--line)}
+.flowtbl thead th{border-top:1.5px solid var(--rule);border-bottom:.75px solid var(--rule);font-size:.78rem;color:var(--muted);letter-spacing:.08em;white-space:nowrap}
+.flowtbl tbody tr:last-child td,.flowtbl tbody tr:last-child th{border-bottom:1.5px solid var(--rule)}
+.flowtbl .fl-n{font-weight:700;white-space:nowrap}
+.flowtbl .fl-c{font-family:var(--f-mono);white-space:nowrap;color:var(--target-ink)}
+.flowtbl .fl-c span{background:var(--target);padding:1px 6px}
+.flowtbl .eq{display:inline-block;font-family:var(--f-doc);font-weight:700;color:var(--ai);background:var(--ai-soft);padding:0 8px;margin-bottom:2px}
+.toolchip{display:inline-block;font-family:var(--f-mono);font-size:.74rem;padding:0 7px;border:1px solid var(--ai);color:var(--ai);margin:1px 3px 1px 0;white-space:nowrap}
+.toolchip.abs{border-color:var(--shu);color:var(--shu)}
+.pointbox{display:grid;grid-template-columns:auto minmax(0,1fr);gap:14px;align-items:start;margin:16px 0 8px;padding:14px 16px;background:var(--warn-soft);font-family:var(--f-ui);position:relative}
+.pointbox::before{content:"";position:absolute;left:0;top:0;bottom:0;width:4px;background:var(--warn)}
+.pointbox .pb-k{font-family:var(--f-doc);font-weight:700;color:var(--paper);background:var(--warn);letter-spacing:.12em;font-size:.85rem;padding:2px 10px;white-space:nowrap;margin-left:6px}
+.pointbox ul{margin:0;padding-left:1.2em;display:grid;gap:4px}
+.ex-head{display:flex;justify-content:space-between;align-items:baseline;gap:10px;flex-wrap:wrap;margin:20px 0 8px;font-family:var(--f-ui)}
+.ex-head h4{margin:0;font-size:.98rem;letter-spacing:.06em}
+.ex-head h4::before{content:"■";color:var(--kicker);margin-right:6px}
+.cards{display:grid;gap:10px}
+details.xcard{margin:0;border:.75px solid var(--line);background:var(--paper);font-family:var(--f-ui)}
+details.xcard[open]{border-color:var(--rule);box-shadow:0 6px 18px -14px rgba(0,0,0,.5)}
+details.xcard>summary{list-style:none;display:grid;grid-template-columns:72px minmax(0,1fr) auto;gap:14px;align-items:center;padding:8px 14px 8px 8px}
+details.xcard>summary::-webkit-details-marker{display:none}
+details.xcard>summary .thumb{width:72px;height:46px;background:var(--bg);display:grid;place-items:center;overflow:hidden}
+details.xcard>summary .thumb svg{width:72px;height:45px}
+details.xcard>summary .xt{font-size:1rem;line-height:1.4}
+details.xcard>summary .xt small{display:block;font-size:.78rem;color:var(--muted);font-weight:400}
+details.xcard>summary .tg{font-size:.75rem;color:var(--ai);border:1px solid var(--ai);padding:0 8px;white-space:nowrap}
+details.xcard[open]>summary .tg{background:var(--ai);color:var(--ai-ink)}
+.xbody{display:grid;grid-template-columns:minmax(0,300px) minmax(0,1fr);gap:22px;padding:6px 18px 18px;border-top:.5px solid var(--line-soft)}
+@media (max-width:760px){.xbody{grid-template-columns:minmax(0,1fr)}}
+.xfig{margin:12px 0 0}
+.xfig svg{width:100%;height:auto;display:block;background:var(--bg)}
+.xfig figcaption{font-size:.75rem;color:var(--muted);margin-top:4px;letter-spacing:.04em}
+.xfig figcaption::before{content:"図 ";font-weight:700;color:var(--ink)}
+.xtext{padding-top:10px;display:flex;flex-direction:column;gap:10px;font-size:.93rem;line-height:1.85;min-width:0}
+.xtext p{margin:0}
+.xtext .what{font-family:var(--f-doc);font-size:1.02rem}
+.xtext .form{font-family:var(--f-mono);background:var(--ai-soft);color:var(--ai);padding:6px 10px;font-weight:700;overflow-x:auto;white-space:nowrap}
+.xtext .form small{display:block;font-family:var(--f-ui);font-weight:400;color:var(--muted);white-space:normal}
+.xtext h5{margin:4px 0 0;font-size:.8rem;letter-spacing:.14em;color:var(--muted);border-bottom:.5px solid var(--line);padding-bottom:2px}
+.xtext ol,.xtext ul{margin:0;padding-left:1.4em;display:grid;gap:3px}
+.xtext .ng li::marker{content:"✕ ";color:var(--shu);font-weight:700}
+.xtext .ex{border-left:3px solid var(--ok);padding:4px 10px;background:var(--ok-soft)}
+.xtext .ex code{background:transparent;padding:0}
+.ill text{font-family:var(--f-ui);fill:var(--ink)}
+.ill .mono{font-family:var(--f-mono)}
+.ill .p{fill:var(--paper);stroke:var(--ink);stroke-width:1}
+.ill .h{fill:var(--grid-head);stroke:var(--ink);stroke-width:1}
+.ill .t{fill:var(--target);stroke:var(--ink);stroke-width:1}
+.ill .as{fill:var(--ai-soft);stroke:var(--ai);stroke-width:1.2}
+.ill .a{fill:var(--ai)}
+.ill .rs{fill:var(--shu-soft);stroke:var(--shu);stroke-width:1.2}
+.ill .r{fill:var(--shu)}
+.ill .gs{fill:var(--ok-soft);stroke:var(--ok);stroke-width:1.2}
+.ill .g{fill:var(--ok)}
+.ill .ws{fill:var(--warn-soft);stroke:var(--warn);stroke-width:1.2}
+.ill .w{fill:var(--warn)}
+.ill .ln{fill:none;stroke:var(--ink);stroke-width:1.4}
+.ill .la{fill:none;stroke:var(--ai);stroke-width:2}
+.ill .lr{fill:none;stroke:var(--shu);stroke-width:2}
+.ill .lg{fill:none;stroke:var(--ok);stroke-width:2}
+.ill .dash{stroke-dasharray:4 3}
+.ill .ti{fill:var(--ai-ink)}
+.ill .tr{fill:var(--shu)}
+.ill .ta{fill:var(--ai)}
+.ill .tg{fill:var(--ok)}
+.ill .tm{fill:var(--muted)}
+.ill .tw{fill:var(--warn)}
+.ill .key{fill:var(--paper);stroke:var(--ink);stroke-width:1.2}
+.ill .keysh{fill:var(--ink);opacity:.25}
+.stamp.ok{color:var(--shu)}
+table.xl td.dok{background:var(--ok-soft)}
+table.xl td.dng{background:var(--shu-soft);color:var(--shu);font-weight:700;position:relative}
+table.xl td.dime{background:var(--warn-soft);color:var(--warn);position:relative}
+table.xl td .dmk{font-style:normal;font-size:.7rem;font-weight:700;margin-left:6px;color:inherit}
+.cellcheck{margin-top:16px;padding:12px 14px;border:1px solid var(--line);background:var(--bg)}
+.cellcheck h3{margin:0 0 4px;font-size:1rem;display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.ccwarn{margin:8px 0;padding:8px 12px;background:var(--shu-soft);color:var(--shu);font-weight:700}
+.ccgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:8px;margin-top:8px}
+.ccm{background:var(--paper);border:1px solid var(--line);padding:8px 10px;display:grid;gap:2px}
+.ccm .k{font-size:.78rem;color:var(--muted)}
+.ccm b{font-size:1.2rem;font-variant-numeric:tabular-nums}
+.ccm .bar{height:6px;background:var(--line-soft);overflow:hidden}
+.ccm .bar i{display:block;height:100%;background:var(--ok)}
+.cclist{list-style:none;margin:10px 0 0;padding:0;display:grid;gap:4px;font-size:.88rem}
+.cclist li{display:grid;grid-template-columns:4.5em minmax(0,1fr);gap:8px;padding:4px 10px;background:var(--shu-soft)}
+.cclist .cell{font-family:var(--f-mono);font-weight:700;color:var(--shu)}
+</style>
+<svg width="0" height="0" style="position:absolute" class="ill" aria-hidden="true"><defs><marker id="mA" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" style="fill:var(--ai)"/></marker><marker id="mR" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" style="fill:var(--shu)"/></marker><marker id="mK" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" style="fill:var(--ink)"/></marker><marker id="mG" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" style="fill:var(--ok)"/></marker></defs></svg>
+<div class="wrap">
+  <header class="top">
+    <h1 class="brand"><svg class="logo" viewBox="0 0 58 58" aria-hidden="true"><rect x="3" y="6" width="40" height="48" fill="var(--paper)" stroke="var(--ink)" stroke-width="1.5"/><path d="M9 16h28M9 22h28M9 28h20" stroke="var(--muted)" stroke-width="1.5"/><g stroke="var(--ink)" stroke-width="1"><rect x="9" y="34" width="28" height="14" fill="var(--target)"/><path d="M18 34v14M27 34v14M9 41h28"/></g><circle cx="44" cy="40" r="11" fill="var(--paper)" stroke="var(--shu)" stroke-width="2.2" transform="rotate(-12 44 40)"/><text x="44" y="40" text-anchor="middle" dominant-baseline="central" font-size="8" font-weight="700" fill="var(--shu)" transform="rotate(-12 44 40)" font-family="BIZ UDPMincho,serif">合格</text><path d="M44 4 l10 6 l-14 14 l-6 1 l1 -6z" fill="var(--ai)"/></svg><span><span class="kick">EXCEL WORK ORDER TRAINER</span>Excel作業指示書トレーナー<small>指示書を読んで、Excelで関数入りの表を作り、ファイルを提出して採点します</small></span></h1>
+    <div class="prog" aria-label="進みぐあい"><div class="prog-bar"><i id="progBar" style="width:0%"></i></div><b id="progTxt">0 / 0 クリア</b></div>
+    <div class="tmr" id="tmr" hidden role="timer" aria-live="off"><span class="tmr-k">経過時間</span><b id="tmrE">0:00</b><span class="tmr-lim" id="tmrL" hidden><span class="tmr-k" id="tmrK">残り</span><b id="tmrV">0:00</b></span></div>
+    <div class="who"><label for="stuName">名前</label><input id="stuName" type="text" autocomplete="off" placeholder="名前を入力"></div>
+  </header>
+
+  <div class="layout">
+    <aside class="side">
+      <div class="filters" role="group" aria-label="表示する課題">
+        <button type="button" data-act="filter" data-f="all" aria-pressed="true">すべて</button>
+        <button type="button" data-act="filter" data-f="todo" aria-pressed="false">やり直し・未挑戦</button>
+        <button type="button" data-act="filter" data-f="done" aria-pressed="false">クリア</button>
+      </div>
+      <button type="button" class="statbtn" data-act="stats" id="statBtn" aria-pressed="false"><span class="sb-ic" aria-hidden="true"></span>成績グラフと分析</button>
+      <div id="taskList"></div>
+      <div class="side-foot">
+        <span>記録はこのブラウザに保存されます。</span>
+        <div id="resetArea"><button type="button" class="linkbtn" data-act="reset1">記録をすべて消す</button></div>
+      </div>
+    </aside>
+
+    <main class="main" id="stats" hidden></main>
+    <main class="main" id="taskView">
+      <div class="timeset" role="group" aria-labelledby="limH">
+        <span class="ts-k" id="limH">制限時間</span>
+        <div class="filters" id="limRow">
+          <button type="button" data-lim="0" aria-pressed="true">なし</button>
+          <button type="button" data-lim="600" aria-pressed="false">10分</button>
+          <button type="button" data-lim="900" aria-pressed="false">15分</button>
+          <button type="button" data-lim="1200" aria-pressed="false">20分</button>
+          <button type="button" data-lim="1800" aria-pressed="false">30分</button>
+        </div>
+        <button type="button" class="btn pri" id="tStart" data-act="tstart">作業開始</button>
+        <div class="tsel" id="tsEl" hidden><span class="tsel-k">経過時間</span><b id="tsElV">0:00</b><span class="tsel-sub" id="tsElS"></span><div class="tsbar" id="tsBar" hidden><i id="tsBarI"></i></div></div>
+        <span class="note" id="tNote">「作業開始」を押すと時間を計ります。データ入りファイルを受け取ったときも自動で始まります。</span>
+      </div>
+      <div class="timeup" id="timeUp" hidden role="alert"></div>
+      <article class="doc" id="doc"></article>
+      <div class="tools">
+        <button type="button" class="btn" data-act="starter">データ入りファイルを受け取る</button>
+        <button type="button" class="btn" data-act="hint" id="hintBtn">ヒントを見る</button>
+      </div>
+      <div class="hintbox" id="hintBox" hidden></div>
+      <section class="panel" aria-labelledby="subH">
+        <h2 id="subH">提出する</h2>
+        <div class="drop" id="drop">
+          <p>完成したExcelファイル（.xlsx）をここにドラッグするか、ボタンで選んでください。</p>
+          <button type="button" class="btn pri" data-act="pick">ファイルを選んで提出</button>
+          <input type="file" id="fileIn" accept=".xlsx,.xlsm,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet" hidden>
+          <p class="note">Excelで上書き保存してから提出しましょう。保存していないと答えが読み取れません。</p>
+        </div>
+        <p class="err" id="subErr" hidden></p>
+      </section>
+      <section class="panel" id="result" hidden aria-live="polite"></section>
+      <section class="panel" id="listCard" hidden aria-labelledby="listH">
+        <h2 id="listH">Microsoft Lists に送る</h2>
+        <p class="note" style="margin-bottom:10px">採点と評価の結果を、Microsoft Lists のリスト（先生の「自分のリスト」）に1行で記録します。上の「名前」欄に名前（出席番号）を入れてから、コピーまたは保存してください。</p>
+        <div class="filters" id="listScope" role="group" aria-label="送る内容" style="margin-bottom:8px">
+          <button type="button" data-scope="now" aria-pressed="true">今回の提出（1行）</button>
+          <button type="button" data-scope="all" aria-pressed="false">これまでの全記録</button>
+        </div>
+        <div class="tblbox"><table class="det" id="listPreview"></table></div>
+        <p class="note" id="listMore"></p>
+        <div class="tools" style="margin-top:10px;align-items:center">
+          <button type="button" class="btn pri" id="btnListCopy">Lists用にコピー</button>
+          <button type="button" class="btn" id="btnListCsv">CSVファイルを保存</button>
+          <label class="note" style="display:inline-flex;gap:6px;align-items:center"><input type="checkbox" id="listHead"> 見出し行もコピーする</label>
+        </div>
+        <p class="lmsg" id="listMsg" role="status"></p>
+        <textarea id="listFallback" class="lfb" readonly hidden aria-label="コピーする内容"></textarea>
+        <details class="lhow"><summary>Lists への取り込み方</summary>
+          <div class="lcols">
+            <div><h4>はじめて（リストを作る）</h4><ol>
+              <li>「CSVファイルを保存」を押します。</li>
+              <li>Microsoft Lists（Microsoft 365 のアプリ一覧の「Lists」）を開き、「新しいリスト」→「CSVから」を選んで、保存したファイルを読み込みます。</li>
+              <li>「つまずき」「直すところ」「考察」「次にやること」の列は、種類を「複数行のテキスト」にします。</li>
+            <li>リストに名前を付け、保存先は<b>「自分のリスト」</b>を選んで「作成」を押します。</li>
+            <li>生徒が自分で行を足すときは、リストの「共有」で<b>編集できる</b>リンクを配ります。</li>
+            </ol></div>
+            <div><h4>2回目から（行を足す）</h4><ol>
+              <li>「Lists用にコピー」を押します。</li>
+              <li>Microsoft Lists で結果のリストを開き、「グリッドビューで編集」を選びます。</li>
+              <li>いちばん下の空いた行の「名前」のセルを選んで貼り付け（Ctrl+V）ます。</li>
+              <li>「グリッドビューを終了」で保存されます。列の順番は変えないでください。</li>
+            </ol></div>
+          </div>
+        </details>
+      </section>
+    </main>
+  </div>
+</div>
+
+<script>
+'use strict';
+/* =========================================================
+   セル番地の道具
+   ========================================================= */
+function col2n(s){let n=0;for(const ch of s)n=n*26+(ch.charCodeAt(0)-64);return n}
+function n2col(n){let s='';while(n>0){const m=(n-1)%26;s=String.fromCharCode(65+m)+s;n=Math.floor((n-1)/26)}return s}
+function pa(a){const m=/^([A-Z]+)(\d+)$/.exec(a);return {c:col2n(m[1]),r:+m[2]}}
+function ad(c,r){return n2col(c)+r}
+function sh(a,dc,dr){const p=pa(a);return ad(p.c+dc,p.r+dr)}
+function put(d,start,rows){const p=pa(start);rows.forEach((row,i)=>row.forEach((v,j)=>{if(v!==null&&v!==undefined)d[ad(p.c+j,p.r+i)]=v}))}
+function serial(m,dd){return Math.round((Date.UTC(2026,m-1,dd)-Date.UTC(1899,11,30))/86400000)}
+function dt(m,dd){return {v:serial(m,dd),w:m+'/'+dd,z:'m/d',skip:true}}
+const norm=s=>String(s==null?'':s).normalize('NFKC').replace(/\s+/g,'');
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const reEsc=s=>s.replace(/[.*+?^${}()|[\]\\]/g,'\\$&');
+
+/* =========================================================
+   課題データ
+   targets: a=セル, v=正しい答え, f=解答例, need=使う関数, pats=参照の条件
+   ========================================================= */
+const FMT_COMMA={re:/#,##0/,name:'桁区切り（,）'};
+const FMT_PCT={re:/%/,name:'パーセント（%）'};
+const TASKS=[];
+const RS=r=>`データを入力する範囲（${r}）を<b>先に範囲選択</b>する。範囲の中では <b>Tabキー</b>で右へ進み、行の終わりで次の行の左へ自動でもどる（たて1列のときは <b>Enterキー</b>で下へ進む）。マウスを使ってセルを選び直さない。`;
+
+/* 1 発注書 */
+(()=>{const d={A1:'文房具 発注書'};put(d,'A3',[['品名','単価','数量','金額']]);
+ const it=[['ボールペン',120,30],['ノート',180,20],['クリアファイル',50,100],['付せん',210,15],['ホッチキスの針',98,12]];
+ put(d,'A4',it);d.A9='合計';
+ const t=it.map((x,i)=>({a:'D'+(4+i),v:x[1]*x[2],f:`=B${4+i}*C${4+i}`,label:'金額'}));
+ t.push({a:'D9',v:t.reduce((s,x)=>s+x.v,0),f:'=SUM(D4:D8)',need:['SUM'],label:'合計'});
+ TASKS.push({id:'t1',level:'基礎',title:'文房具の発注書',dept:'総務課',person:'佐藤',anchor:'A3',fileKey:'発注書',
+  subject:'文房具の発注書（明細）の作成について',
+  intro:'来月使う文房具をまとめて注文します。下の内容で発注書の明細を作り、金額と合計を計算してください。',
+  steps:['A1 に表のタイトル「文房具 発注書」を入力する。',
+   'A3〜D3 を<b>範囲選択</b>して、見出しを入力する。', 'A4〜C8 を<b>範囲選択</b>して、品名・単価・数量を完成イメージのとおりに入力する。',
+   'D4 に「単価 × 数量」の数式を入れ、D8 までコピーする。',
+   'A9 に「合計」と入力し、D9 に <b>SUM関数</b> で金額の合計を求める。',
+   'D4〜D9 に <b>桁区切りスタイル（,）</b> を設定する。'],
+  data:d,targets:t,formats:[{cells:['D4','D5','D6','D7','D8','D9'],...FMT_COMMA,label:'D4〜D9 の金額'}],
+  hints:['金額は「単価 × 数量」です。Excelでは × のかわりに <code>*</code>（アスタリスク）を使います。数式は必ず <code>=</code> から書きはじめます。',
+   '金額は <code>=□4*□4</code> の□にセルの列を入れます。合計は <code>=SUM(はじめのセル:おわりのセル)</code> の形です。']});
+})();
+
+/* 2 支店別売上 */
+(()=>{const d={A1:'第1四半期 支店別売上（単位：千円）'};put(d,'A3',[['支店','4月','5月','6月','合計','平均']]);
+ const it=[['東京',1250,1380,1420],['大阪',980,1050,1120],['名古屋',760,810,790],['福岡',640,700,735]];
+ put(d,'A4',it);d.A8='合計';const t=[];
+ it.forEach((x,i)=>{const r=4+i;t.push({a:'E'+r,v:x[1]+x[2]+x[3],f:`=SUM(B${r}:D${r})`,need:['SUM'],label:'合計'})});
+ it.forEach((x,i)=>{const r=4+i;t.push({a:'F'+r,v:(x[1]+x[2]+x[3])/3,f:`=AVERAGE(B${r}:D${r})`,need:['AVERAGE'],label:'平均'})});
+ ['B','C','D','E'].forEach((c,k)=>{const v=it.reduce((s,x)=>s+(k<3?x[k+1]:x[1]+x[2]+x[3]),0);t.push({a:c+'8',v,f:`=SUM(${c}4:${c}7)`,need:['SUM'],label:'月の合計'})});
+ TASKS.push({id:'t2',level:'基礎',title:'支店別の売上集計',dept:'営業部',person:'田中',anchor:'A3',fileKey:'支店別売上',
+  subject:'第1四半期 支店別売上表の作成について',
+  intro:'4月から6月までの支店ごとの売上をまとめます。支店ごとの合計と平均、月ごとの合計を関数で求めてください。',
+  steps:['A1 にタイトルを入力する。', 'A3〜F3 を<b>範囲選択</b>して、見出しを入力する。', 'A4〜D7 を<b>範囲選択</b>して、支店名と売上を入力する。',
+   'E4 に <b>SUM関数</b> で東京の3か月の合計を求め、E7 までコピーする。',
+   'F4 に <b>AVERAGE関数</b> で東京の3か月の平均を求め、F7 までコピーする。',
+   'A8 に「合計」と入力し、B8 に <b>SUM関数</b> で4月の合計を求め、E8 まで右へコピーする。'],
+  data:d,targets:t,formats:[],
+  hints:['SUM は合計、AVERAGE は平均を求める関数です。どちらも「どこからどこまで」をカッコの中に書きます。',
+   '東京の合計は <code>=SUM(B4:□4)</code>、4月の合計は <code>=SUM(B4:B□)</code> の形です。平均は SUM を AVERAGE にかえます。']});
+})();
+
+/* 3 来店者数 */
+(()=>{const d={A1:'来店者数 記録表（10月第1週）'};put(d,'A3',[['日付','曜日','来店者数']]);
+ const days=[[1,'水',128],[2,'木',96],[3,'金',154],[4,'土',212],[5,'日','休業'],[6,'月',88],[7,'火',105]];
+ days.forEach((x,i)=>{d['A'+(4+i)]=dt(10,x[0]);d['B'+(4+i)]=x[1];d['C'+(4+i)]=x[2]});
+ put(d,'E3',[['項目','結果'],['合計'],['平均'],['最高'],['最低'],['営業日数']]);
+ const nums=days.map(x=>x[2]).filter(v=>typeof v==='number');
+ const t=[{a:'F4',v:nums.reduce((s,v)=>s+v,0),f:'=SUM(C4:C10)',need:['SUM'],label:'合計'},
+  {a:'F5',v:nums.reduce((s,v)=>s+v,0)/nums.length,f:'=AVERAGE(C4:C10)',need:['AVERAGE'],label:'平均'},
+  {a:'F6',v:Math.max(...nums),f:'=MAX(C4:C10)',need:['MAX'],label:'最高'},
+  {a:'F7',v:Math.min(...nums),f:'=MIN(C4:C10)',need:['MIN'],label:'最低'},
+  {a:'F8',v:nums.length,f:'=COUNT(C4:C10)',need:['COUNT'],label:'営業日数'}];
+ TASKS.push({id:'t3',level:'基礎',title:'来店者数の記録',dept:'店舗運営課',person:'鈴木',anchor:'A3',fileKey:'来店者数',
+  subject:'10月第1週 来店者数のまとめについて',
+  intro:'1週間の来店者数を記録しました。5日（日）は休業です。合計・平均・最高・最低と、営業した日数を関数で求めてください。',
+  steps:['A3〜C3 を<b>範囲選択</b>して、見出しを入力する。', 'A4〜C10 を<b>範囲選択</b>して、日付・曜日・来店者数を入力する。日付は <code>10/1</code> のように入力する。C8 には「休業」と入力する。',
+   'E3〜E8 を<b>範囲選択</b>して、項目名を入力する。F3 に「結果」と入力する。',
+   'F4 に <b>SUM</b>、F5 に <b>AVERAGE</b>、F6 に <b>MAX</b>、F7 に <b>MIN</b> で、C4〜C10 の合計・平均・最高・最低を求める。',
+   'F8 に <b>COUNT関数</b> で、数字が入っている日（営業日）の数を求める。'],
+  data:d,targets:t,formats:[],
+  hints:['MAX は一番大きい数、MIN は一番小さい数、COUNT は「数字が入っているセルの数」を数える関数です。「休業」のような文字は数えません。',
+   'どれも範囲は同じ <code>C4:C10</code> です。たとえば最高は <code>=MAX(C4:C10)</code>。ほかも関数名だけかえます。']});
+})();
+
+/* 4 見積書（絶対参照） */
+(()=>{const d={A1:'お見積書 明細',A3:'消費税率',B3:{v:0.1,w:'10%',z:'0%'}};put(d,'A5',[['品名','単価','数量','金額','消費税','税込金額']]);
+ const it=[['コピー用紙A4',2480,4],['トナーカートリッジ',12800,1],['ファイルボックス',680,6],['封筒 長形3号',1150,3],['電卓',1980,2]];
+ put(d,'A6',it);d.A11='合計';const t=[];
+ const D=it.map(x=>x[1]*x[2]),E=D.map(v=>Math.floor(v*0.1)),F=D.map((v,i)=>v+E[i]);
+ it.forEach((x,i)=>{const r=6+i;t.push({a:'D'+r,v:D[i],f:`=B${r}*C${r}`,label:'金額'})});
+ it.forEach((x,i)=>{const r=6+i;t.push({a:'E'+r,v:E[i],f:`=ROUNDDOWN(D${r}*$B$3,0)`,need:['ROUNDDOWN'],
+   pats:[{ref:'B3',mode:'absRow',msg:'税率のセル B3 が絶対参照（$B$3）になっていません。コピーするとずれてしまいます'}],label:'消費税'})});
+ it.forEach((x,i)=>{const r=6+i;t.push({a:'F'+r,v:F[i],f:`=D${r}+E${r}`,label:'税込金額'})});
+ const S=a=>a.reduce((s,v)=>s+v,0);
+ t.push({a:'D11',v:S(D),f:'=SUM(D6:D10)',need:['SUM'],label:'合計'},{a:'E11',v:S(E),f:'=SUM(E6:E10)',need:['SUM'],label:'合計'},{a:'F11',v:S(F),f:'=SUM(F6:F10)',need:['SUM'],label:'合計'});
+ const cells=[];for(const c of 'DEF')for(let r=6;r<=11;r++)cells.push(c+r);
+ TASKS.push({id:'t4',level:'標準',title:'見積書の消費税',dept:'経理課',person:'高橋',anchor:'A3',fileKey:'見積明細',
+  subject:'お見積書（明細）の作成について',
+  intro:'取引先へ出す見積書の明細です。消費税は1円未満を切り捨てます。税率は B3 のセルを使い、税率が変わっても B3 を直すだけで計算が変わるようにしてください。',
+  steps:['A3〜B3 を<b>範囲選択</b>して、「消費税率」と <code>10%</code> を入力する。',
+   'A5〜F5 を<b>範囲選択</b>して、見出しを入力する。', 'A6〜C10 を<b>範囲選択</b>して、品名・単価・数量を入力する。',
+   'D6 に「単価 × 数量」の数式を入れ、D10 までコピーする。',
+   'E6 に <b>ROUNDDOWN関数</b> で「金額 × 消費税率」の1円未満を切り捨てた額を求める。税率のセルは <b>絶対参照 <code>$B$3</code></b> にして E10 までコピーする。',
+   'F6 に「金額 ＋ 消費税」を求め、F10 までコピーする。',
+   'A11 に「合計」と入力し、D11〜F11 に <b>SUM関数</b> で合計を求める。',
+   'D6〜F11 に <b>桁区切りスタイル（,）</b> を設定する。'],
+  data:d,targets:t,formats:[{cells,...FMT_COMMA,label:'D6〜F11 の金額'}],
+  hints:['ROUNDDOWN は切り捨ての関数です。<code>=ROUNDDOWN(数値, 0)</code> で1円未満を切り捨てます。コピーしても動かしたくないセルは、F4キーを押して <code>$B$3</code> にします。',
+   '消費税は <code>=ROUNDDOWN(D6*$B$□,0)</code> の形です。税込金額は <code>=D6+□6</code>。']});
+})();
+
+/* 5 検定結果（IF・COUNTIF・ROUND） */
+(()=>{const d={A1:'社内パソコン検定 結果一覧',A3:'合格点',B3:70};put(d,'A5',[['社員番号','氏名','筆記','実技','合計','判定']]);
+ const it=[[1001,'青木 健',38,40],[1002,'石田 美咲',30,35],[1003,'上野 翔',42,45],[1004,'江口 さくら',25,30],[1005,'小川 大輔',35,36],[1006,'加藤 由美',40,28]];
+ put(d,'A6',it);d.A13='合格者数';d.A14='平均点';const t=[];
+ const E=it.map(x=>x[2]+x[3]);
+ it.forEach((x,i)=>{const r=6+i;t.push({a:'E'+r,v:E[i],f:`=SUM(C${r}:D${r})`,label:'合計'})});
+ it.forEach((x,i)=>{const r=6+i;t.push({a:'F'+r,v:E[i]>=70?'合格':'不合格',f:`=IF(E${r}>=$B$3,"合格","不合格")`,need:['IF'],
+   pats:[{ref:'B3',mode:'absRow',msg:'合格点のセル B3 が絶対参照（$B$3）になっていません'}],label:'判定'})});
+ t.push({a:'B13',v:E.filter(v=>v>=70).length,f:'=COUNTIF(F6:F11,"合格")',need:['COUNTIF'],label:'合格者数'});
+ t.push({a:'B14',v:Math.round(E.reduce((s,v)=>s+v,0)/E.length*10)/10,f:'=ROUND(AVERAGE(E6:E11),1)',need:['ROUND','AVERAGE'],label:'平均点'});
+ TASKS.push({id:'t5',level:'標準',title:'検定の合否判定',dept:'人事課',person:'伊藤',anchor:'A3',fileKey:'検定結果',
+  subject:'社内パソコン検定 結果一覧の作成について',
+  intro:'社内検定の結果をまとめます。合計点が合格点（B3）以上なら「合格」、そうでなければ「不合格」と表示し、合格者数と平均点も求めてください。',
+  steps:['A3〜B3 を<b>範囲選択</b>して、「合格点」と <code>70</code> を入力する。', 'A5〜F5 を<b>範囲選択</b>して、見出しを入力する。', 'A6〜D11 を<b>範囲選択</b>して、社員の点数を入力する。',
+   'E6 に筆記と実技の合計を求め、E11 までコピーする。',
+   'F6 に <b>IF関数</b> で、合計が B3 以上なら「合格」、そうでなければ「不合格」と表示する。B3 は <b>絶対参照</b> にして F11 までコピーする。',
+   'A13 に「合格者数」と入力し、B13 に <b>COUNTIF関数</b> で「合格」の人数を数える。',
+   'A14 に「平均点」と入力し、B14 に <b>ROUND関数</b> と <b>AVERAGE関数</b> を組み合わせて、合計の平均を小数第1位まで求める。'],
+  data:d,targets:t,formats:[],
+  hints:['IF は <code>=IF(条件, 合うとき, 合わないとき)</code>。文字は <code>"合格"</code> のように " で囲みます。COUNTIF は <code>=COUNTIF(範囲, 数える条件)</code>。ROUND は <code>=ROUND(数値, けた)</code>。',
+   '判定は <code>=IF(E6&gt;=$B$3,"□□","□□□")</code>、合格者数は <code>=COUNTIF(F6:F11,"□□")</code>、平均点は <code>=ROUND(AVERAGE(E6:E11),□)</code> の形です。']});
+})();
+
+/* 6 営業成績（RANK・%・IF） */
+(()=>{const d={A1:'上半期 営業成績表（単位：千円）'};put(d,'A3',[['担当者','目標','実績','達成率','順位','評価']]);
+ const it=[['森田',5000,5600],['林',4500,4230],['中村',6000,6300],['斉藤',4000,3720],['藤井',5500,5885],['山口',4800,5280]];
+ put(d,'A4',it);const t=[];const R=it.map(x=>x[2]/x[1]);
+ it.forEach((x,i)=>{const r=4+i;t.push({a:'D'+r,v:R[i],f:`=C${r}/B${r}`,label:'達成率'})});
+ it.forEach((x,i)=>{const r=4+i;t.push({a:'E'+r,v:1+R.filter(v=>v>R[i]).length,f:`=RANK.EQ(D${r},$D$4:$D$9)`,need:['RANK.EQ|RANK'],
+   pats:[{ref:'D4:D9',mode:'absRow',msg:'順位の範囲 D4:D9 が絶対参照（$D$4:$D$9）になっていません'}],label:'順位'})});
+ it.forEach((x,i)=>{const r=4+i;t.push({a:'F'+r,v:R[i]>=1?'達成':'未達',f:`=IF(D${r}>=1,"達成","未達")`,need:['IF'],label:'評価'})});
+ TASKS.push({id:'t6',level:'標準',title:'営業成績の順位',dept:'営業部',person:'渡辺',anchor:'A3',fileKey:'営業成績',
+  subject:'上半期 営業成績表の作成について',
+  intro:'担当者ごとの目標と実績から達成率を出し、達成率の高い順に順位をつけます。達成率が100%以上なら「達成」と評価してください。',
+  steps:['A1 にタイトルを入力する。', 'A3〜F3 を<b>範囲選択</b>して、見出しを入力する。', 'A4〜C9 を<b>範囲選択</b>して、担当者・目標・実績を入力する。',
+   'D4 に「実績 ÷ 目標」で達成率を求め、D9 までコピーする。D4〜D9 を <b>パーセントスタイル（%）</b> にする。',
+   'E4 に <b>RANK.EQ関数</b> で、達成率の高い順に順位を求める。範囲は <b>絶対参照 <code>$D$4:$D$9</code></b> にして E9 までコピーする。',
+   'F4 に <b>IF関数</b> で、達成率が 1（100%）以上なら「達成」、そうでなければ「未達」と表示し、F9 までコピーする。'],
+  data:d,targets:t,formats:[{cells:['D4','D5','D6','D7','D8','D9'],...FMT_PCT,label:'D4〜D9 の達成率'}],
+  hints:['割り算は <code>/</code> を使います。RANK.EQ は <code>=RANK.EQ(順位を知りたい数, 比べる範囲)</code> で、大きい順に 1, 2, 3… と順位をつけます。',
+   '順位は <code>=RANK.EQ(D4,$D$□:$D$□)</code>、評価は <code>=IF(D4&gt;=1,"□□","□□")</code> の形です。']});
+})();
+
+/* 7 納品書（VLOOKUP） */
+(()=>{const d={A1:'納品書 明細',H2:'商品マスタ'};put(d,'A3',[['商品コード','品名','単価','数量','金額']]);
+ const M=[['A101','ボールペン（黒）',110],['A102','蛍光ペン',150],['A103','修正テープ',280],['A104','のり（スティック）',160],['A105','はさみ',420]];
+ put(d,'H3',[['コード','商品名','単価'],...M]);
+ const od=[['A102',10],['A105',3],['A101',25],['A104',8],['A103',12]];
+ od.forEach((x,i)=>{d['A'+(4+i)]=x[0];d['D'+(4+i)]=x[1]});d.A9='合計';
+ const look=c=>M.find(m=>m[0]===c);const t=[];
+ const absM={ref:'H4:J8',mode:'absRow',msg:'商品マスタの範囲 H4:J8 が絶対参照（$H$4:$J$8）になっていません'};
+ const exact={re:',\\s*(FALSE(\\(\\))?|0)\\s*\\)',msg:'最後の引数に FALSE（完全一致）を指定していません'};
+ od.forEach((x,i)=>{const r=4+i;t.push({a:'B'+r,v:look(x[0])[1],f:`=VLOOKUP(A${r},$H$4:$J$8,2,FALSE)`,need:['VLOOKUP'],pats:[absM,exact],label:'品名'})});
+ od.forEach((x,i)=>{const r=4+i;t.push({a:'C'+r,v:look(x[0])[2],f:`=VLOOKUP(A${r},$H$4:$J$8,3,FALSE)`,need:['VLOOKUP'],pats:[absM,exact],label:'単価'})});
+ const E=od.map(x=>look(x[0])[2]*x[1]);
+ od.forEach((x,i)=>{const r=4+i;t.push({a:'E'+r,v:E[i],f:`=C${r}*D${r}`,label:'金額'})});
+ t.push({a:'E9',v:E.reduce((s,v)=>s+v,0),f:'=SUM(E4:E8)',need:['SUM'],label:'合計'});
+ TASKS.push({id:'t7',level:'応用',title:'納品書の自動入力',dept:'販売管理課',person:'山本',anchor:'A3',fileKey:'納品書',sheetName:'納品書',
+  subject:'納品書（明細）の作成について',
+  intro:'商品コードを入れるだけで品名と単価が出る納品書を作ります。品名と単価は右側の商品マスタから VLOOKUP関数で取り出してください。',
+  steps:['H2 に「商品マスタ」と入力する。', 'H3〜J3 を<b>範囲選択</b>して、見出しを入力する。', 'H4〜J8 を<b>範囲選択</b>して、商品マスタ（コード・商品名・単価）を入力する。',
+    'A3〜E3 を<b>範囲選択</b>して、見出しを入力する。', 'A4〜A8 を<b>範囲選択</b>して、商品コードを入力する。', 'D4〜D8 を<b>範囲選択</b>して、数量を入力する。',
+   'B4 に <b>VLOOKUP関数</b> で商品コードから品名を取り出す。範囲は <b>絶対参照 <code>$H$4:$J$8</code></b>、列番号は 2、検索方法は <b>FALSE</b> にして B8 までコピーする。',
+   'C4 に同じように単価（列番号 3）を取り出し、C8 までコピーする。',
+   'E4 に「単価 × 数量」を求めて E8 までコピーし、A9 に「合計」、E9 に <b>SUM関数</b> で合計を求める。',
+   'C4〜C8 と E4〜E9 に <b>桁区切りスタイル（,）</b> を設定する。',
+   'シート名を「<b>納品書</b>」に変更する。'],
+  data:d,targets:t,formats:[{cells:['C4','C5','C6','C7','C8','E4','E5','E6','E7','E8','E9'],...FMT_COMMA,label:'単価と金額'}],
+  hints:['VLOOKUP は <code>=VLOOKUP(さがす値, 表の範囲, 何列目, FALSE)</code>。表の一番左の列から「さがす値」を見つけて、指定した列の値を取り出します。',
+   '品名は <code>=VLOOKUP(A4,$H$4:$J$8,□,FALSE)</code>、単価は列番号だけを □ にかえます。']});
+})();
+
+/* 8 経費集計（COUNTIF・SUMIF） */
+(()=>{const d={A1:'10月 経費精算一覧'};put(d,'A3',[['日付','部署','費目','金額']]);
+ const it=[[2,'総務','交通費',1240],[3,'営業','交通費',3580],[6,'営業','接待費',12000],[8,'経理','消耗品',2650],[9,'総務','消耗品',980],
+  [14,'営業','交通費',2760],[16,'経理','交通費',860],[20,'総務','交通費',1540],[23,'営業','消耗品',1890],[28,'経理','接待費',8500]];
+ it.forEach((x,i)=>{const r=4+i;d['A'+r]=dt(10,x[0]);d['B'+r]=x[1];d['C'+r]=x[2];d['D'+r]=x[3]});
+ put(d,'F3',[['部署','件数','合計金額'],['総務'],['営業'],['経理'],['合計']]);
+ const deps=['総務','営業','経理'];const t=[];
+ const absB={ref:'B4:B13',mode:'absRow',msg:'部署の範囲 B4:B13 が絶対参照（$B$4:$B$13）になっていません'};
+ deps.forEach((dp,i)=>{const r=4+i;t.push({a:'G'+r,v:it.filter(x=>x[1]===dp).length,f:`=COUNTIF($B$4:$B$13,F${r})`,need:['COUNTIF'],
+   pats:[absB,{ref:'F'+r,mode:'any',msg:`条件に部署名のセル F${r} を使っていません（"${dp}" と直接書かずにセルを指定しましょう）`}],label:'件数'})});
+ deps.forEach((dp,i)=>{const r=4+i;t.push({a:'H'+r,v:it.filter(x=>x[1]===dp).reduce((s,x)=>s+x[3],0),f:`=SUMIF($B$4:$B$13,F${r},$D$4:$D$13)`,need:['SUMIF'],
+   pats:[absB,{ref:'F'+r,mode:'any',msg:`条件に部署名のセル F${r} を使っていません`},{ref:'D4:D13',mode:'absRow',msg:'合計する範囲 D4:D13 が絶対参照（$D$4:$D$13）になっていません'}],label:'合計金額'})});
+ t.push({a:'G7',v:it.length,f:'=SUM(G4:G6)',need:['SUM'],label:'合計'},{a:'H7',v:it.reduce((s,x)=>s+x[3],0),f:'=SUM(H4:H6)',need:['SUM'],label:'合計'});
+ TASKS.push({id:'t8',level:'応用',title:'部署別の経費集計',dept:'経理課',person:'中島',anchor:'A3',fileKey:'経費集計',sheetName:'10月',
+  subject:'10月分 経費精算の部署別集計について',
+  intro:'10月に精算した経費を部署ごとにまとめます。件数は COUNTIF関数、金額の合計は SUMIF関数で求めてください。部署名は F列のセルを条件に使います。',
+  steps:['A3〜D3 を<b>範囲選択</b>して、見出しを入力する。', 'A4〜D13 を<b>範囲選択</b>して、経費精算の一覧を入力する。日付は <code>10/2</code> のように入力する。',
+   'F3〜H3 を<b>範囲選択</b>して、見出しを入力する。', 'F4〜F7 を<b>範囲選択</b>して、部署名と「合計」を入力する。',
+   'G4 に <b>COUNTIF関数</b> で総務の件数を数える。範囲は <b>絶対参照 <code>$B$4:$B$13</code></b>、条件は <b>F4</b> にして G6 までコピーする。',
+   'H4 に <b>SUMIF関数</b> で総務の金額の合計を求める。範囲と合計範囲（<code>$D$4:$D$13</code>）は絶対参照にして H6 までコピーする。',
+   'G7・H7 に <b>SUM関数</b> で合計を求める。',
+   'H4〜H7 に <b>桁区切りスタイル（,）</b> を設定する。',
+   'シート名を「<b>10月</b>」に変更する。'],
+  data:d,targets:t,formats:[{cells:['H4','H5','H6','H7'],...FMT_COMMA,label:'H4〜H7 の合計金額'}],
+  hints:['COUNTIF は <code>=COUNTIF(範囲, 条件)</code> で条件に合うセルを数えます。SUMIF は <code>=SUMIF(範囲, 条件, 合計範囲)</code> で、条件に合う行の金額だけを足します。',
+   '件数は <code>=COUNTIF($B$4:$B$13,□4)</code>、合計金額は <code>=SUMIF($B$4:$B$13,F4,$□$4:$□$13)</code> の形です。']});
+})();
+
+/* 9 交通費の精算（基礎） */
+(()=>{const d={A1:'10月 交通費精算書'};put(d,'A3',[['氏名','片道運賃','出勤日数','交通費']]);
+ const it=[['青木',230,20],['石田',410,18],['上野',180,22],['江口',520,15],['小川',300,19]];put(d,'A4',it);d.A9='合計';
+ const t=it.map((x,i)=>({a:'D'+(4+i),v:x[1]*2*x[2],f:`=B${4+i}*2*C${4+i}`,label:'交通費'}));
+ t.push({a:'D9',v:t.reduce((s,x)=>s+x.v,0),f:'=SUM(D4:D8)',need:['SUM'],label:'合計'});
+ TASKS.push({id:'t9',level:'基礎',title:'交通費の精算',dept:'総務課',person:'木村',anchor:'A3',fileKey:'交通費精算',
+  subject:'10月分 交通費精算書の作成について',
+  intro:'10月の通勤交通費を精算します。交通費は「片道運賃 × 2（往復）× 出勤日数」です。全員分と合計を求めてください。',
+  steps:['A1 にタイトルを入力する。', 'A3〜D3 を<b>範囲選択</b>して、見出しを入力する。', 'A4〜C8 を<b>範囲選択</b>して、氏名・片道運賃・出勤日数を入力する。',
+   'D4 に「片道運賃 × 2 × 出勤日数」の数式で交通費を求め、D8 までコピーする。',
+   'A9 に「合計」と入力し、D9 に <b>SUM関数</b> で交通費の合計を求める。',
+   'D4〜D9 に <b>桁区切りスタイル（,）</b> を設定する。'],
+  data:d,targets:t,formats:[{cells:['D4','D5','D6','D7','D8','D9'],...FMT_COMMA,label:'D4〜D9 の交通費'}],
+  hints:['往復なので片道運賃を2倍します。数式は <code>=</code> から書き、かけ算は <code>*</code> です。',
+   '交通費は <code>=B4*2*□4</code>、合計は <code>=SUM(D4:D□)</code> の形です。']});
+})();
+
+/* 10 小テストの集計（基礎） */
+(()=>{const d={A1:'小テスト結果（10点満点）'};put(d,'A3',[['氏名','第1回','第2回','第3回','合計','平均']]);
+ const it=[['足立',7,8,9],['伊藤',6,5,8],['宇野',10,9,9],['遠藤',4,6,7],['大橋',8,8,6],['川口',5,7,10]];put(d,'A4',it);d.A10='最高';d.A11='最低';
+ const t=[];it.forEach((x,i)=>{const r=4+i;t.push({a:'E'+r,v:x[1]+x[2]+x[3],f:`=SUM(B${r}:D${r})`,need:['SUM'],label:'合計'})});
+ it.forEach((x,i)=>{const r=4+i;t.push({a:'F'+r,v:(x[1]+x[2]+x[3])/3,f:`=AVERAGE(B${r}:D${r})`,need:['AVERAGE'],label:'平均'})});
+ ['B','C','D'].forEach((c,k)=>{const col=it.map(x=>x[k+1]);t.push({a:c+'10',v:Math.max(...col),f:`=MAX(${c}4:${c}9)`,need:['MAX'],label:'最高'})});
+ ['B','C','D'].forEach((c,k)=>{const col=it.map(x=>x[k+1]);t.push({a:c+'11',v:Math.min(...col),f:`=MIN(${c}4:${c}9)`,need:['MIN'],label:'最低'})});
+ TASKS.push({id:'t10',level:'基礎',title:'小テストの集計',dept:'教育研修課',person:'森',anchor:'A3',fileKey:'小テスト',
+  subject:'新人研修 小テスト結果の集計について',
+  intro:'新人研修で行った小テスト3回分の結果です。一人ずつの合計と平均、回ごとの最高点と最低点を関数で求めてください。',
+  steps:['A1 にタイトルを入力する。', 'A3〜F3 を<b>範囲選択</b>して、見出しを入力する。', 'A4〜D9 を<b>範囲選択</b>して、氏名と点数を入力する。',
+   'E4〜E9 に <b>SUM関数</b> で一人ずつの合計を求める。',
+   'F4〜F9 に <b>AVERAGE関数</b> で一人ずつの平均を求める。',
+   'A10 に「最高」と入力し、B10〜D10 に <b>MAX関数</b> で回ごとの最高点を求める。',
+   'A11 に「最低」と入力し、B11〜D11 に <b>MIN関数</b> で回ごとの最低点を求める。'],
+  data:d,targets:t,formats:[],
+  hints:['合計は SUM、平均は AVERAGE、最高は MAX、最低は MIN。どれも <code>=関数名(はじめ:おわり)</code> の形です。',
+   '一人の合計は <code>=SUM(B4:D4)</code>（横の範囲）、回ごとの最高は <code>=MAX(B4:B□)</code>（たての範囲）です。']});
+})();
+
+/* 11 備品の在庫と発注判定（標準） */
+(()=>{const d={A1:'備品在庫表'};put(d,'A5',[['品名','単価','在庫数','発注点','在庫金額','判定']]);
+ const it=[['コピー用紙',520,12,10],['ボールペン',110,25,30],['クリアファイル',45,80,50],['付せん',190,8,10],['電池（単3）',98,40,20],['ガムテープ',260,5,6]];
+ put(d,'A6',it);d.A12='合計';d.A13='発注する品目数';d.A3='判定のきまり';d.B3='在庫数が発注点以下なら「発注」';
+ const t=[];const E=it.map(x=>x[1]*x[2]);
+ it.forEach((x,i)=>{const r=6+i;t.push({a:'E'+r,v:E[i],f:`=B${r}*C${r}`,label:'在庫金額'})});
+ it.forEach((x,i)=>{const r=6+i;t.push({a:'F'+r,v:x[2]<=x[3]?'発注':'OK',f:`=IF(C${r}<=D${r},"発注","OK")`,need:['IF'],label:'判定'})});
+ t.push({a:'E12',v:E.reduce((s,v)=>s+v,0),f:'=SUM(E6:E11)',need:['SUM'],label:'合計'});
+ t.push({a:'B13',v:it.filter(x=>x[2]<=x[3]).length,f:'=COUNTIF(F6:F11,"発注")',need:['COUNTIF'],label:'発注する品目数'});
+ TASKS.push({id:'t11',level:'標準',title:'備品の在庫と発注判定',dept:'総務課',person:'斉藤',anchor:'A5',fileKey:'在庫表',
+  subject:'備品在庫表の作成と発注判定について',
+  intro:'備品の在庫を確認し、足りなくなりそうな品目を発注します。在庫数が発注点以下の品目には「発注」、それ以外は「OK」と表示してください。',
+  steps:['A1 にタイトルを入力する。', 'A3〜B3 を<b>範囲選択</b>して、「判定のきまり」ときまりの文を入力する。',
+   'A5〜F5 を<b>範囲選択</b>して、見出しを入力する。', 'A6〜D11 を<b>範囲選択</b>して、品名・単価・在庫数・発注点を入力する。',
+   'E6〜E11 に「単価 × 在庫数」で在庫金額を求める。',
+   'F6〜F11 に <b>IF関数</b> で、在庫数が発注点以下なら「発注」、そうでなければ「OK」と表示する。',
+   'A12 に「合計」と入力し、E12 に <b>SUM関数</b> で在庫金額の合計を求める。',
+   'A13 に「発注する品目数」と入力し、B13 に <b>COUNTIF関数</b> で「発注」の数を数える。',
+   'B6〜B11 と E6〜E12 に <b>桁区切りスタイル（,）</b> を設定する。'],
+  data:d,targets:t,formats:[{cells:['B6','B7','B8','B9','B10','B11','E6','E7','E8','E9','E10','E11','E12'],...FMT_COMMA,label:'単価と在庫金額'}],
+  hints:['「以下」は <code>&lt;=</code> で表します。IF は <code>=IF(条件,"合うとき","合わないとき")</code> です。',
+   '判定は <code>=IF(C6&lt;=D6,"□□","OK")</code>、品目数は <code>=COUNTIF(F6:F11,"□□")</code> の形です。']});
+})();
+
+/* 12 アンケートの集計（標準） */
+(()=>{const d={A1:'研修アンケート集計'};put(d,'A3',[['No.','回答']]);
+ const ans=['満足','普通','満足','不満','満足','普通','満足','満足','普通','不満','満足','普通'];
+ ans.forEach((a,i)=>{d['A'+(4+i)]=i+1;d['B'+(4+i)]=a});
+ put(d,'D3',[['回答','人数','割合'],['満足'],['普通'],['不満'],['合計']]);
+ const kinds=['満足','普通','不満'];const cnt=kinds.map(k=>ans.filter(a=>a===k).length);const t=[];
+ const absB={ref:'B4:B15',mode:'absRow',msg:'回答の範囲 B4:B15 が絶対参照（$B$4:$B$15）になっていません'};
+ kinds.forEach((k,i)=>{const r=4+i;t.push({a:'E'+r,v:cnt[i],f:`=COUNTIF($B$4:$B$15,D${r})`,need:['COUNTIF'],pats:[absB,{ref:'D'+r,mode:'any',msg:`条件に回答のセル D${r} を使っていません`}],label:'人数'})});
+ t.push({a:'E7',v:ans.length,f:'=SUM(E4:E6)',need:['SUM'],label:'合計'});
+ kinds.forEach((k,i)=>{const r=4+i;t.push({a:'F'+r,v:cnt[i]/ans.length,f:`=E${r}/$E$7`,pats:[{ref:'E7',mode:'absRow',msg:'合計のセル E7 が絶対参照（$E$7）になっていません'}],label:'割合'})});
+ TASKS.push({id:'t12',level:'標準',title:'アンケートの集計',dept:'人事課',person:'岡田',anchor:'A3',fileKey:'アンケート',
+  subject:'研修アンケートの集計について',
+  intro:'研修後のアンケート12件をまとめます。回答ごとの人数と、全体に対する割合を求めてください。',
+  steps:['A3〜B3 を<b>範囲選択</b>して、見出しを入力する。', 'A4〜B15 を<b>範囲選択</b>して、番号と回答を入力する。',
+   'D3〜F3 を<b>範囲選択</b>して、見出しを入力する。', 'D4〜D7 を<b>範囲選択</b>して、回答の種類と「合計」を入力する。',
+   'E4〜E6 に <b>COUNTIF関数</b> で回答ごとの人数を数える。範囲は <b>絶対参照 <code>$B$4:$B$15</code></b>、条件は D4 のセルを使う。',
+   'E7 に <b>SUM関数</b> で人数の合計を求める。',
+   'F4〜F6 に「人数 ÷ 合計」で割合を求める。合計のセルは <b>絶対参照 <code>$E$7</code></b> にする。',
+   'F4〜F6 を <b>パーセントスタイル（%）</b> にする。'],
+  data:d,targets:t,formats:[{cells:['F4','F5','F6'],...FMT_PCT,label:'F4〜F6 の割合'}],
+  hints:['COUNTIF は <code>=COUNTIF(範囲,条件)</code>。割合は「部分 ÷ 全体」で、全体のセルはコピーしても動かないように $ をつけます。',
+   '人数は <code>=COUNTIF($B$4:$B$15,D□)</code>、割合は <code>=E4/$E$□</code> の形です。']});
+})();
+
+/* 13 担当者別の売上日報（応用） */
+(()=>{const d={A1:'11月第1週 売上日報'};put(d,'A3',[['日付','担当','商品','金額']]);
+ const it=[[4,'佐藤','プリンター',38000],[4,'鈴木','トナー',12800],[5,'高橋','用紙',6400],[5,'佐藤','用紙',3200],[6,'鈴木','プリンター',38000],
+  [6,'佐藤','トナー',25600],[7,'高橋','プリンター',42000],[7,'鈴木','用紙',9600],[8,'佐藤','用紙',6400],[8,'高橋','トナー',12800]];
+ it.forEach((x,i)=>{const r=4+i;d['A'+r]=dt(11,x[0]);d['B'+r]=x[1];d['C'+r]=x[2];d['D'+r]=x[3]});
+ put(d,'F3',[['担当','件数','売上合計','1件平均'],['佐藤'],['鈴木'],['高橋'],['合計']]);
+ const ps=['佐藤','鈴木','高橋'];const t=[];
+ const absB={ref:'B4:B13',mode:'absRow',msg:'担当の範囲 B4:B13 が絶対参照（$B$4:$B$13）になっていません'};
+ const C=ps.map(p=>it.filter(x=>x[1]===p).length),H=ps.map(p=>it.filter(x=>x[1]===p).reduce((s,x)=>s+x[3],0));
+ ps.forEach((p,i)=>{const r=4+i;t.push({a:'G'+r,v:C[i],f:`=COUNTIF($B$4:$B$13,F${r})`,need:['COUNTIF'],pats:[absB,{ref:'F'+r,mode:'any',msg:`条件に担当のセル F${r} を使っていません`}],label:'件数'})});
+ ps.forEach((p,i)=>{const r=4+i;t.push({a:'H'+r,v:H[i],f:`=SUMIF($B$4:$B$13,F${r},$D$4:$D$13)`,need:['SUMIF'],pats:[absB,{ref:'D4:D13',mode:'absRow',msg:'金額の範囲 D4:D13 が絶対参照（$D$4:$D$13）になっていません'}],label:'売上合計'})});
+ ps.forEach((p,i)=>{const r=4+i;t.push({a:'I'+r,v:Math.round(H[i]/C[i]),f:`=ROUND(H${r}/G${r},0)`,need:['ROUND'],label:'1件平均'})});
+ t.push({a:'G7',v:it.length,f:'=SUM(G4:G6)',need:['SUM'],label:'合計'},{a:'H7',v:it.reduce((s,x)=>s+x[3],0),f:'=SUM(H4:H6)',need:['SUM'],label:'合計'});
+ TASKS.push({id:'t13',level:'応用',title:'担当者別の売上日報',dept:'営業部',person:'石川',anchor:'A3',fileKey:'売上日報',
+  subject:'11月第1週 担当者別売上のまとめについて',
+  intro:'1週間の売上明細から、担当者ごとの件数・売上合計・1件あたりの平均を求めます。平均は1円未満を四捨五入してください。',
+  steps:['A3〜D3 を<b>範囲選択</b>して、見出しを入力する。', 'A4〜D13 を<b>範囲選択</b>して、売上明細を入力する。日付は <code>11/4</code> のように入力する。',
+   'F3〜I3 を<b>範囲選択</b>して、見出しを入力する。', 'F4〜F7 を<b>範囲選択</b>して、担当者名と「合計」を入力する。',
+   'G4〜G6 に <b>COUNTIF関数</b> で担当者ごとの件数を数える。範囲は <b>絶対参照</b>、条件は F4 のセルを使う。',
+   'H4〜H6 に <b>SUMIF関数</b> で担当者ごとの売上合計を求める。範囲と合計範囲は <b>絶対参照</b> にする。',
+   'I4〜I6 に <b>ROUND関数</b> で「売上合計 ÷ 件数」を整数に四捨五入する。',
+   'G7・H7 に <b>SUM関数</b> で合計を求める。',
+   'D4〜D13 と H4〜I7 に <b>桁区切りスタイル（,）</b> を設定する。'],
+  data:d,targets:t,formats:[{cells:['D4','D5','D6','D7','D8','D9','D10','D11','D12','D13','H4','H5','H6','H7','I4','I5','I6'],...FMT_COMMA,label:'金額と売上'}],
+  hints:['SUMIF は <code>=SUMIF(条件の範囲,条件,合計する範囲)</code>。ROUND は <code>=ROUND(数値,0)</code> で整数に四捨五入します。',
+   '件数は <code>=COUNTIF($B$4:$B$13,F4)</code>、売上合計は <code>=SUMIF($B$4:$B$13,F4,$D$4:$D$□)</code>、平均は <code>=ROUND(H4/G4,□)</code>。']});
+})();
+
+/* 14 請求書の作成（応用） */
+(()=>{const d={A1:'請求書',H2:'商品一覧'};put(d,'A3',[['コード','品名','数量','単価','金額']]);
+ const M=[['P01','A4コピー用紙（500枚）',520],['P02','ボールペン（10本）',980],['P03','クリアファイル（50枚）',1250],['P04','ホッチキス',760],['P05','修正テープ',280],['P06','付せん（10冊）',1480]];
+ put(d,'H3',[['コード','品名','単価'],...M]);
+ const od=[['P03',4],['P01',10],['P06',2],['P05',6],['P02',3]];
+ od.forEach((x,i)=>{d['A'+(4+i)]=x[0];d['C'+(4+i)]=x[1]});d.A9='小計';d.A10='消費税（10%）';d.A11='請求金額';
+ const look=c=>M.find(m=>m[0]===c);const t=[];
+ const absM={ref:'H4:J9',mode:'absRow',msg:'商品一覧の範囲 H4:J9 が絶対参照（$H$4:$J$9）になっていません'};
+ const exact={re:',\\s*(FALSE(\\(\\))?|0)\\s*\\)',msg:'最後の引数に FALSE（完全一致）を指定していません'};
+ od.forEach((x,i)=>{const r=4+i;t.push({a:'B'+r,v:look(x[0])[1],f:`=VLOOKUP(A${r},$H$4:$J$9,2,FALSE)`,need:['VLOOKUP'],pats:[absM,exact],label:'品名'})});
+ od.forEach((x,i)=>{const r=4+i;t.push({a:'D'+r,v:look(x[0])[2],f:`=VLOOKUP(A${r},$H$4:$J$9,3,FALSE)`,need:['VLOOKUP'],pats:[absM,exact],label:'単価'})});
+ const E=od.map(x=>look(x[0])[2]*x[1]);const sub=E.reduce((s,v)=>s+v,0),tax=Math.floor(sub*0.1);
+ od.forEach((x,i)=>{const r=4+i;t.push({a:'E'+r,v:E[i],f:`=C${r}*D${r}`,label:'金額'})});
+ t.push({a:'E9',v:sub,f:'=SUM(E4:E8)',need:['SUM'],label:'小計'},{a:'E10',v:tax,f:'=ROUNDDOWN(E9*0.1,0)',need:['ROUNDDOWN'],label:'消費税'},{a:'E11',v:sub+tax,f:'=E9+E10',label:'請求金額'});
+ TASKS.push({id:'t14',level:'応用',title:'請求書の作成',dept:'経理課',person:'松本',anchor:'A3',fileKey:'請求書',sheetName:'請求書',
+  subject:'取引先あて請求書（明細）の作成について',
+  intro:'商品コードと数量から請求書の明細を作ります。品名と単価は商品一覧から VLOOKUP関数で取り出し、消費税は1円未満を切り捨ててください。',
+  steps:['H2 に「商品一覧」と入力する。', 'H3〜J3 を<b>範囲選択</b>して、見出しを入力する。', 'H4〜J9 を<b>範囲選択</b>して、商品一覧（コード・品名・単価）を入力する。',
+    'A3〜E3 を<b>範囲選択</b>して、見出しを入力する。', 'A4〜A8 を<b>範囲選択</b>して、コードを入力する。', 'C4〜C8 を<b>範囲選択</b>して、数量を入力する。',
+   'B4〜B8 に <b>VLOOKUP関数</b> で品名を取り出す。範囲は <b>絶対参照 <code>$H$4:$J$9</code></b>、検索方法は <b>FALSE</b>。',
+   'D4〜D8 に同じように単価（3列目）を取り出す。',
+   'E4〜E8 に「数量 × 単価」で金額を求める。',
+   'A9 に「小計」と入力し、E9 に <b>SUM関数</b> で小計を求める。',
+   'A10 に「消費税（10%）」と入力し、E10 に <b>ROUNDDOWN関数</b> で「小計 × 0.1」の1円未満を切り捨てる。',
+   'A11 に「請求金額」と入力し、E11 に「小計 ＋ 消費税」を求める。',
+   'D4〜D8 と E4〜E11 に <b>桁区切りスタイル（,）</b> を設定する。',
+   'シート名を「<b>請求書</b>」に変更する。'],
+  data:d,targets:t,formats:[{cells:['D4','D5','D6','D7','D8','E4','E5','E6','E7','E8','E9','E10','E11'],...FMT_COMMA,label:'単価と金額'}],
+  hints:['VLOOKUP は <code>=VLOOKUP(さがす値,表の範囲,何列目,FALSE)</code>。ROUNDDOWN は <code>=ROUNDDOWN(数値,0)</code> で切り捨てます。',
+   '品名は <code>=VLOOKUP(A4,$H$4:$J$9,2,FALSE)</code>、消費税は <code>=ROUNDDOWN(E9*0.1,□)</code> の形です。']});
+})();
+
+/* 15 アルバイト給与の計算（実践） */
+(()=>{const d={A1:'11月 アルバイト給与計算表',A3:'時給',B3:1150,A4:'交通費（1日）',B4:400};put(d,'A6',[['氏名','勤務日数','勤務時間','基本給','交通費','支給額']]);
+ const it=[['井上',12,62.5],['加藤',15,78],['北村',8,36.5],['小島',18,91.5],['佐野',10,47]];put(d,'A7',it);d.A12='合計';
+ const D=it.map(x=>Math.floor(x[2]*1150)),E=it.map(x=>x[1]*400),F=D.map((v,i)=>v+E[i]);const t=[];
+ it.forEach((x,i)=>{const r=7+i;t.push({a:'D'+r,v:D[i],f:`=ROUNDDOWN(C${r}*$B$3,0)`,need:['ROUNDDOWN'],pats:[{ref:'B3',mode:'absRow',msg:'時給のセル B3 が絶対参照（$B$3）になっていません'}],label:'基本給'})});
+ it.forEach((x,i)=>{const r=7+i;t.push({a:'E'+r,v:E[i],f:`=B${r}*$B$4`,pats:[{ref:'B4',mode:'absRow',msg:'交通費のセル B4 が絶対参照（$B$4）になっていません'}],label:'交通費'})});
+ it.forEach((x,i)=>{const r=7+i;t.push({a:'F'+r,v:F[i],f:`=D${r}+E${r}`,label:'支給額'})});
+ const S_=a=>a.reduce((s,v)=>s+v,0);
+ t.push({a:'D12',v:S_(D),f:'=SUM(D7:D11)',need:['SUM'],label:'合計'},{a:'E12',v:S_(E),f:'=SUM(E7:E11)',need:['SUM'],label:'合計'},{a:'F12',v:S_(F),f:'=SUM(F7:F11)',need:['SUM'],label:'合計'});
+ const cells=[];for(const c of 'DEF')for(let r=7;r<=12;r++)cells.push(c+r);cells.push('B3','B4');
+ TASKS.push({id:'t15',level:'実践',title:'アルバイト給与の計算',dept:'人事課',person:'林',anchor:'A6',fileKey:'給与計算',
+  subject:'11月分 アルバイト給与計算表の作成について',
+  intro:'今月のアルバイト5名の給与を計算します。基本給は「勤務時間 × 時給」で1円未満は切り捨て、交通費は「勤務日数 × 1日の交通費」です。時給や交通費が変わっても、B3・B4 を直すだけで全員分が計算し直されるように作ってください。',
+  steps:['A3〜B4 を<b>範囲選択</b>して、「時給」・1150・「交通費（1日）」・400 の順に入力する。',
+   'A6〜F6 を<b>範囲選択</b>して、見出しを入力する。', 'A7〜C11 を<b>範囲選択</b>して、氏名・勤務日数・勤務時間を入力する。',
+   'D7〜D11 に <b>ROUNDDOWN関数</b> で基本給（勤務時間 × 時給、1円未満切り捨て）を求める。時給は <b>絶対参照</b> にする。',
+   'E7〜E11 に交通費（勤務日数 × 1日の交通費）を求める。1日の交通費は <b>絶対参照</b> にする。',
+   'F7〜F11 に支給額（基本給 ＋ 交通費）を求める。',
+   'A12 に「合計」と入力し、D12〜F12 に <b>SUM関数</b> で合計を求める。',
+   'B3・B4 と D7〜F12 に <b>桁区切りスタイル（,）</b> を設定する。'],
+  data:d,targets:t,formats:[{cells,...FMT_COMMA,label:'金額のセル'}],
+  hints:['時給（B3）や交通費（B4）は全員で同じセルを使うので、F4キーで $ をつけます。切り捨ては <code>=ROUNDDOWN(数値,0)</code>。',
+   '基本給は <code>=ROUNDDOWN(C7*$B$□,0)</code>、交通費は <code>=B7*$B$□</code>、支給額は <code>=D7+E7</code>。']});
+})();
+
+/* 16 部署別の予算管理（実践） */
+(()=>{const d={A1:'上期 部署別予算管理表'};put(d,'A3',[['部署','予算','実績','差額','執行率','判定']]);
+ const it=[['総務部',1200000,1085000],['営業部',2500000,2640000],['経理部',800000,762000],['人事部',950000,1012000],['製造部',3200000,2980000],['情報システム部',1500000,1495000]];
+ put(d,'A4',it);d.A10='合計';d.A12='予算を超えた部署数';const t=[];
+ it.forEach((x,i)=>{const r=4+i;t.push({a:'D'+r,v:x[1]-x[2],f:`=B${r}-C${r}`,label:'差額'})});
+ it.forEach((x,i)=>{const r=4+i;t.push({a:'E'+r,v:x[2]/x[1],f:`=C${r}/B${r}`,label:'執行率'})});
+ it.forEach((x,i)=>{const r=4+i;t.push({a:'F'+r,v:x[2]>x[1]?'超過':'範囲内',f:`=IF(C${r}>B${r},"超過","範囲内")`,need:['IF'],label:'判定'})});
+ const sb=it.reduce((s,x)=>s+x[1],0),sc=it.reduce((s,x)=>s+x[2],0);
+ t.push({a:'B10',v:sb,f:'=SUM(B4:B9)',need:['SUM'],label:'合計'},{a:'C10',v:sc,f:'=SUM(C4:C9)',need:['SUM'],label:'合計'},{a:'D10',v:sb-sc,f:'=SUM(D4:D9)',need:['SUM'],label:'合計'},{a:'E10',v:sc/sb,f:'=C10/B10',label:'執行率'});
+ t.push({a:'B12',v:it.filter(x=>x[2]>x[1]).length,f:'=COUNTIF(F4:F9,"超過")',need:['COUNTIF'],label:'超過部署数'});
+ const cm=[];for(const c of 'BCD')for(let r=4;r<=10;r++)cm.push(c+r);
+ TASKS.push({id:'t16',level:'実践',title:'部署別の予算管理',dept:'経営企画室',person:'前田',anchor:'A3',fileKey:'予算管理',sheetName:'上期',
+  subject:'上期 部署別予算の執行状況のまとめについて',
+  intro:'上期の部署ごとの予算と実績をまとめ、会議資料にします。差額と執行率（実績 ÷ 予算）を出し、実績が予算を上回った部署は「超過」と表示してください。',
+  steps:['A1 にタイトルを入力する。', 'A3〜F3 を<b>範囲選択</b>して、見出しを入力する。', 'A4〜C9 を<b>範囲選択</b>して、部署・予算・実績を入力する。',
+   'D4〜D9 に差額（予算 − 実績）を求める。',
+   'E4〜E9 に執行率（実績 ÷ 予算）を求める。',
+   'F4〜F9 に <b>IF関数</b> で、実績が予算より大きければ「超過」、そうでなければ「範囲内」と表示する。',
+   'A10 に「合計」と入力し、B10〜D10 に <b>SUM関数</b> で合計、E10 に全体の執行率を求める。',
+   'A12 に「予算を超えた部署数」と入力し、B12 に <b>COUNTIF関数</b> で「超過」の数を数える。',
+   'B4〜D10 に <b>桁区切りスタイル（,）</b>、E4〜E10 に <b>パーセントスタイル（%）</b> を設定する。',
+   'シート名を「<b>上期</b>」に変更する。'],
+  data:d,targets:t,formats:[{cells:cm,...FMT_COMMA,label:'B4〜D10 の金額'},{cells:['E4','E5','E6','E7','E8','E9','E10'],...FMT_PCT,label:'E4〜E10 の執行率'}],
+  hints:['引き算は <code>-</code>、割り算は <code>/</code>。「より大きい」は <code>&gt;</code> です。',
+   '判定は <code>=IF(C4&gt;B4,"超過","□□□")</code>、部署数は <code>=COUNTIF(F4:F9,"□□")</code>、全体の執行率は <code>=C10/B10</code>。']});
+})();
+
+/* 17 店舗別の月次売上報告（実践） */
+(()=>{const d={A1:'下期 店舗別売上報告（単位：千円）'};put(d,'A3',[['店舗','10月','11月','12月','合計','構成比','順位']]);
+ const it=[['北千住店',4820,5130,6240],['綾瀬店',3150,3320,3980],['西新井店',4410,4280,5020],['竹ノ塚店',2870,3010,3460],['梅島店',2240,2390,2810]];
+ put(d,'A4',it);d.A9='合計';const t=[];const E=it.map(x=>x[1]+x[2]+x[3]);const tot=E.reduce((s,v)=>s+v,0);
+ it.forEach((x,i)=>{const r=4+i;t.push({a:'E'+r,v:E[i],f:`=SUM(B${r}:D${r})`,need:['SUM'],label:'合計'})});
+ ['B','C','D'].forEach((c,k)=>t.push({a:c+'9',v:it.reduce((s,x)=>s+x[k+1],0),f:`=SUM(${c}4:${c}8)`,need:['SUM'],label:'月の合計'}));
+ t.push({a:'E9',v:tot,f:'=SUM(E4:E8)',need:['SUM'],label:'総合計'});
+ it.forEach((x,i)=>{const r=4+i;t.push({a:'F'+r,v:E[i]/tot,f:`=E${r}/$E$9`,pats:[{ref:'E9',mode:'absRow',msg:'総合計のセル E9 が絶対参照（$E$9）になっていません'}],label:'構成比'})});
+ it.forEach((x,i)=>{const r=4+i;t.push({a:'G'+r,v:1+E.filter(v=>v>E[i]).length,f:`=RANK.EQ(E${r},$E$4:$E$8)`,need:['RANK.EQ|RANK'],pats:[{ref:'E4:E8',mode:'absRow',msg:'順位の範囲 E4:E8 が絶対参照（$E$4:$E$8）になっていません'}],label:'順位'})});
+ const cm=[];for(const c of 'BCDE')for(let r=4;r<=9;r++)cm.push(c+r);
+ TASKS.push({id:'t17',level:'実践',title:'店舗別の月次売上報告',dept:'営業企画課',person:'坂本',anchor:'A3',fileKey:'売上報告',sheetName:'下期',
+  subject:'下期（10〜12月）店舗別売上報告書の作成について',
+  intro:'5店舗の3か月分の売上をまとめ、店長会議の資料にします。店舗ごとの合計、全体に占める割合（構成比）、売上の順位を出してください。',
+  steps:['A1 にタイトルを入力する。', 'A3〜G3 を<b>範囲選択</b>して、見出しを入力する。', 'A4〜D8 を<b>範囲選択</b>して、店舗名と月ごとの売上を入力する。',
+   'E4〜E8 に <b>SUM関数</b> で店舗ごとの3か月の合計を求める。',
+   'A9 に「合計」と入力し、B9〜E9 に <b>SUM関数</b> で月ごとの合計と総合計を求める。',
+   'F4〜F8 に構成比（店舗の合計 ÷ 総合計）を求める。総合計は <b>絶対参照 <code>$E$9</code></b> にする。',
+   'G4〜G8 に <b>RANK.EQ関数</b> で合計の大きい順に順位をつける。範囲は <b>絶対参照</b> にする。',
+   'B4〜E9 に <b>桁区切りスタイル（,）</b>、F4〜F8 に <b>パーセントスタイル（%）</b> を設定する。',
+   'シート名を「<b>下期</b>」に変更する。'],
+  data:d,targets:t,formats:[{cells:cm,...FMT_COMMA,label:'B4〜E9 の売上'},{cells:['F4','F5','F6','F7','F8'],...FMT_PCT,label:'F4〜F8 の構成比'}],
+  hints:['構成比は「部分 ÷ 全体」。全体（E9）はコピーしても動かないように $ をつけます。RANK.EQ は <code>=RANK.EQ(数値,範囲)</code>。',
+   '構成比は <code>=E4/$E$□</code>、順位は <code>=RANK.EQ(E4,$E$4:$E$□)</code> の形です。']});
+})();
+
+/* 18 顧客別の請求一覧（実践） */
+(()=>{const d={A1:'11月 顧客別請求一覧'};put(d,'A3',[['日付','顧客コード','金額']]);
+ const it=[[1,'C02',18500],[2,'C01',42000],[5,'C03',9800],[6,'C02',26400],[8,'C04',15200],[9,'C01',31800],[12,'C03',12600],[14,'C02',8900],[16,'C01',22500],[19,'C04',40300],[22,'C03',17400],[26,'C02',11200]];
+ it.forEach((x,i)=>{const r=4+i;d['A'+r]=dt(11,x[0]);d['B'+r]=x[1];d['C'+r]=x[2]});
+ const M=[['C01','東都商事株式会社'],['C02','有限会社みどり園芸'],['C03','株式会社サクラ事務機'],['C04','あおば電設株式会社']];
+ put(d,'E3',[['顧客コード','顧客名'],...M]);
+ put(d,'H3',[['顧客コード','顧客名','取引回数','請求額','消費税','請求合計'],['C01'],['C02'],['C03'],['C04'],['合計']]);
+ const t=[];const absB={ref:'B4:B15',mode:'absRow',msg:'顧客コードの範囲 B4:B15 が絶対参照（$B$4:$B$15）になっていません'};
+ const exact={re:',\\s*(FALSE(\\(\\))?|0)\\s*\\)',msg:'最後の引数に FALSE（完全一致）を指定していません'};
+ const K=M.map(m=>it.filter(x=>x[1]===m[0]).length),L=M.map(m=>it.filter(x=>x[1]===m[0]).reduce((s,x)=>s+x[2],0)),T=L.map(v=>Math.floor(v*0.1));
+ M.forEach((m,i)=>{const r=4+i;t.push({a:'I'+r,v:m[1],f:`=VLOOKUP(H${r},$E$4:$F$7,2,FALSE)`,need:['VLOOKUP'],pats:[{ref:'E4:F7',mode:'absRow',msg:'顧客一覧の範囲 E4:F7 が絶対参照（$E$4:$F$7）になっていません'},exact],label:'顧客名'})});
+ M.forEach((m,i)=>{const r=4+i;t.push({a:'J'+r,v:K[i],f:`=COUNTIF($B$4:$B$15,H${r})`,need:['COUNTIF'],pats:[absB,{ref:'H'+r,mode:'any',msg:`条件に顧客コードのセル H${r} を使っていません`}],label:'取引回数'})});
+ M.forEach((m,i)=>{const r=4+i;t.push({a:'K'+r,v:L[i],f:`=SUMIF($B$4:$B$15,H${r},$C$4:$C$15)`,need:['SUMIF'],pats:[absB,{ref:'C4:C15',mode:'absRow',msg:'金額の範囲 C4:C15 が絶対参照（$C$4:$C$15）になっていません'}],label:'請求額'})});
+ M.forEach((m,i)=>{const r=4+i;t.push({a:'L'+r,v:T[i],f:`=ROUNDDOWN(K${r}*0.1,0)`,need:['ROUNDDOWN'],label:'消費税'})});
+ M.forEach((m,i)=>{const r=4+i;t.push({a:'M'+r,v:L[i]+T[i],f:`=K${r}+L${r}`,label:'請求合計'})});
+ const S_=a=>a.reduce((s,v)=>s+v,0);
+ t.push({a:'J8',v:S_(K),f:'=SUM(J4:J7)',need:['SUM'],label:'合計'},{a:'K8',v:S_(L),f:'=SUM(K4:K7)',need:['SUM'],label:'合計'},{a:'L8',v:S_(T),f:'=SUM(L4:L7)',need:['SUM'],label:'合計'},{a:'M8',v:S_(L)+S_(T),f:'=SUM(M4:M7)',need:['SUM'],label:'合計'});
+ const cm=['C4','C5','C6','C7','C8','C9','C10','C11','C12','C13','C14','C15'];for(const c of 'KLM')for(let r=4;r<=8;r++)cm.push(c+r);
+ TASKS.push({id:'t18',level:'実践',title:'顧客別の請求一覧',dept:'経理課',person:'村上',anchor:'A3',fileKey:'請求一覧',sheetName:'11月',
+  subject:'11月分 顧客別請求一覧の作成について',
+  intro:'11月の取引明細から、顧客ごとの請求額をまとめます。顧客名は顧客一覧から取り出し、消費税は1円未満を切り捨ててください。月末に各社へ請求書を送るための資料です。',
+  steps:['A3〜C3 を<b>範囲選択</b>して、見出しを入力する。', 'A4〜C15 を<b>範囲選択</b>して、取引明細（日付・顧客コード・金額）を入力する。日付は <code>11/1</code> のように入力する。',
+    'E3〜F3 を<b>範囲選択</b>して、見出しを入力する。', 'E4〜F7 を<b>範囲選択</b>して、顧客一覧（顧客コード・顧客名）を入力する。',
+   'H3〜M3 を<b>範囲選択</b>して、見出しを入力する。', 'H4〜H8 を<b>範囲選択</b>して、顧客コードと「合計」を入力する。',
+   'I4〜I7 に <b>VLOOKUP関数</b> で顧客名を取り出す。範囲は <b>絶対参照</b>、検索方法は <b>FALSE</b>。',
+   'J4〜J7 に <b>COUNTIF関数</b> で取引回数を数える。範囲は <b>絶対参照</b>、条件は H4 のセルを使う。',
+   'K4〜K7 に <b>SUMIF関数</b> で請求額を求める。範囲と合計範囲は <b>絶対参照</b> にする。',
+   'L4〜L7 に <b>ROUNDDOWN関数</b> で消費税（請求額 × 0.1、1円未満切り捨て）を求め、M4〜M7 に請求合計（請求額 ＋ 消費税）を求める。',
+   'J8〜M8 に <b>SUM関数</b> で合計を求める。',
+   'C4〜C15 と K4〜M8 に <b>桁区切りスタイル（,）</b> を設定する。',
+   'シート名を「<b>11月</b>」に変更する。'],
+  data:d,targets:t,formats:[{cells:cm,...FMT_COMMA,label:'金額のセル'}],
+  hints:['VLOOKUP・COUNTIF・SUMIF は、どれも探す範囲を $ で固定します。条件には H4 のような顧客コードのセルを使います。',
+   '顧客名は <code>=VLOOKUP(H4,$E$4:$F$7,2,FALSE)</code>、請求額は <code>=SUMIF($B$4:$B$15,H4,$C$4:$C$□)</code>、消費税は <code>=ROUNDDOWN(K4*0.1,0)</code>。']});
+})();
+
+/* 罫線（格子）を引く範囲 */
+const BORDERS={t1:['A3:D9'],t2:['A3:F8'],t3:['A3:C10','E3:F8'],t4:['A5:F11'],t5:['A5:F11'],t6:['A3:F9'],t7:['A3:E9','H3:J8'],t8:['A3:D13','F3:H7'],t9:['A3:D9'],t10:['A3:F11'],t11:['A5:F12'],t12:['A3:B15','D3:F7'],t13:['A3:D13','F3:I7'],t14:['A3:E11','H3:J9'],t15:['A6:F12'],t16:['A3:F10'],t17:['A3:G9'],t18:['A3:C15','E3:F7','H3:M8']};
+const rng=r=>r.replace(':','〜');
+/* データ入力は範囲を選んでから入力する */
+const INPUTS={t1:['A4:C8'],t2:['A4:D7'],t3:['A4:C10'],t4:['A6:C10'],t5:['A6:D11'],t6:['A4:C9'],t7:['H4:J8','A4:A8','D4:D8'],t8:['A4:D13'],t9:['A4:C8'],t10:['A4:D9'],t11:['A6:D11'],t12:['A4:B15'],t13:['A4:D13'],t14:['H4:J9','A4:A8','C4:C8'],t15:['A7:C11'],t16:['A4:C9'],t17:['A4:D8'],t18:['A4:C15','E4:F7']};
+TASKS.forEach(t=>{t.borders=BORDERS[t.id]||[];if(t.borders.length)t.steps.push(`${t.borders.map(rng).join(' と ')} に <b>格子の罫線</b> を引く（［ホーム］→ 罫線ボタンの ▼ →「格子」）。`)});
+function rangeCells(r){const [a,b]=r.split(':').map(pa);const out=[];for(let rr=a.r;rr<=b.r;rr++)for(let c=a.c;c<=b.c;c++)out.push(ad(c,rr));return out}
+
+/* =========================================================
+   ZIP / XLSX 読み取り（外部ライブラリなし）
+   ========================================================= */
+async function inflateRaw(u8){
+  const ds=new DecompressionStream('deflate-raw');
+  const s=new Blob([u8]).stream().pipeThrough(ds);
+  return new Uint8Array(await new Response(s).arrayBuffer());
+}
+function unzip(buf){
+  const u8=new Uint8Array(buf),dv=new DataView(buf);
+  let e=-1;for(let i=u8.length-22;i>=Math.max(0,u8.length-65558);i--){if(dv.getUint32(i,true)===0x06054b50){e=i;break}}
+  if(e<0)throw new Error('notzip');
+  const n=dv.getUint16(e+10,true);let p=dv.getUint32(e+16,true);const files={};const td=new TextDecoder();
+  for(let k=0;k<n;k++){
+    if(dv.getUint32(p,true)!==0x02014b50)break;
+    const method=dv.getUint16(p+10,true),csize=dv.getUint32(p+20,true),nl=dv.getUint16(p+28,true),xl=dv.getUint16(p+30,true),cl=dv.getUint16(p+32,true),lho=dv.getUint32(p+42,true);
+    files[td.decode(u8.subarray(p+46,p+46+nl))]={method,csize,lho};p+=46+nl+xl+cl;
+  }
+  return {has:nm=>!!files[nm],async text(nm){const f=files[nm];if(!f)return null;
+    const ln=dv.getUint16(f.lho+26,true),le=dv.getUint16(f.lho+28,true),st=f.lho+30+ln+le,data=u8.subarray(st,st+f.csize);
+    const out=f.method===0?data:await inflateRaw(data);return td.decode(out)}};
+}
+const xmlDoc=s=>new DOMParser().parseFromString(s,'application/xml');
+const kids=(el,name)=>Array.from(el.children).filter(c=>c.localName===name);
+const all=(el,name)=>Array.from(el.getElementsByTagNameNS('*',name));
+const BUILTIN_FMT={1:'0',2:'0.00',3:'#,##0',4:'#,##0.00',5:'"¥"#,##0;"¥"-#,##0',6:'"¥"#,##0;[Red]"¥"-#,##0',7:'"¥"#,##0.00',8:'"¥"#,##0.00',
+  9:'0%',10:'0.00%',11:'0.00E+00',14:'yyyy/m/d',37:'#,##0 ;(#,##0)',38:'#,##0 ;[Red](#,##0)',39:'#,##0.00;(#,##0.00)',40:'#,##0.00;[Red](#,##0.00)',
+  41:'_ * #,##0_ ;_ * -#,##0_ ;_ * "-"_ ;_ @_ ',42:'_ "¥"* #,##0_ ;_ "¥"* -#,##0_ ',43:'_ * #,##0.00_ ;_ * -#,##0.00_ ',44:'_ "¥"* #,##0.00_ ',49:'@'};
+function shiftFormula(f,dc,dr){
+  return f.split('"').map((seg,i)=>i%2?seg:seg.replace(/(\$?)([A-Z]{1,3})(\$?)(\d+)/g,(m,d1,c,d2,r,off,str)=>{
+    const prev=off>0?str[off-1]:'';const next=str[off+m.length]||'';
+    if(/[A-Za-z0-9_.]/.test(prev)||/[A-Za-z0-9_(]/.test(next))return m;
+    const nc=d1?c:n2col(col2n(c)+dc),nr=d2?r:String(+r+dr);return d1+nc+d2+nr;
+  })).join('"');
+}
+function resolvePath(base,target){if(target.startsWith('/'))return target.slice(1);const parts=(base+target).split('/');const o=[];for(const p of parts){if(p==='..')o.pop();else if(p!=='.')o.push(p)}return o.join('/')}
+async function readXlsx(buf){
+  const head=new Uint8Array(buf.slice(0,4));
+  if(head[0]===0xD0&&head[1]===0xCF)throw new Error('oldxls');
+  const z=unzip(buf);
+  const wbx=await z.text('xl/workbook.xml');if(!wbx)throw new Error('notxlsx');
+  const relx=await z.text('xl/_rels/workbook.xml.rels');const rels={};
+  if(relx)all(xmlDoc(relx),'Relationship').forEach(r=>rels[r.getAttribute('Id')]=r.getAttribute('Target'));
+  const sst=[];const ssx=await z.text('xl/sharedStrings.xml');
+  if(ssx)kids(xmlDoc(ssx).documentElement,'si').forEach(si=>{
+    let s='';const walk=el=>{for(const c of el.children){if(c.localName==='rPh'||c.localName==='phoneticPr')continue;if(c.localName==='t')s+=c.textContent;else walk(c)}};walk(si);sst.push(s)});
+  const xfFmt=[],xfBd=[];const stx=await z.text('xl/styles.xml');
+  if(stx){const sd=xmlDoc(stx);const custom={};all(sd,'numFmt').forEach(n=>custom[n.getAttribute('numFmtId')]=n.getAttribute('formatCode'));
+    const bds=[];const bdsEl=all(sd,'borders')[0];
+    if(bdsEl)kids(bdsEl,'border').forEach(bd=>{const side=n=>{const e=kids(bd,n)[0];const st=e&&e.getAttribute('style');return !!st&&st!=='none'};
+      bds.push({l:side('left')||side('start'),r:side('right')||side('end'),t:side('top'),b:side('bottom')})});
+    const cx=all(sd,'cellXfs')[0];if(cx)kids(cx,'xf').forEach(x=>{const id=x.getAttribute('numFmtId')||'0';xfFmt.push(custom[id]||BUILTIN_FMT[id]||'General');xfBd.push(bds[+(x.getAttribute('borderId')||0)]||null)})}
+  const sheets=[];
+  for(const s of all(xmlDoc(wbx),'sheet')){
+    const rid=s.getAttributeNS('http://schemas.openxmlformats.org/officeDocument/2006/relationships','id')||s.getAttribute('r:id');
+    const path=rels[rid]?resolvePath('xl/',rels[rid]):null;if(!path)continue;
+    const sx=await z.text(path);if(!sx)continue;
+    const cells={};const shared={};
+    for(const c of all(xmlDoc(sx),'c')){
+      const a=c.getAttribute('r');if(!a)continue;const t=c.getAttribute('t')||'n';const sIdx=+(c.getAttribute('s')||0);
+      const fe=kids(c,'f')[0],ve=kids(c,'v')[0];let f=null;
+      if(fe){const ft=fe.getAttribute('t');const txt=fe.textContent;
+        if(ft==='shared'){const si=fe.getAttribute('si');if(txt){shared[si]={f:txt,a};f=txt}else if(shared[si]){const m=pa(shared[si].a),me=pa(a);f=shiftFormula(shared[si].f,me.c-m.c,me.r-m.r)}}
+        else if(txt)f=txt}
+      let v,typ='n';const raw=ve?ve.textContent:null;
+      if(t==='s'){if(raw!=null){v=sst[+raw];typ='s'}}
+      else if(t==='inlineStr'){const is=kids(c,'is')[0];v=is?all(is,'t').map(x=>x.textContent).join(''):'';typ='s'}
+      else if(t==='str'){if(raw!=null){v=raw;typ='s'}}
+      else if(t==='b'){if(raw!=null){v=raw==='1';typ='b'}}
+      else if(t==='e'){if(raw!=null){v=raw;typ='e'}}
+      else if(raw!=null&&raw!==''){v=parseFloat(raw);typ='n'}
+      const bd=xfBd[sIdx];
+      if(v===undefined&&!f){if(bd&&(bd.l||bd.r||bd.t||bd.b))cells[a]={t:'z',bd};continue}
+      cells[a]={v,t:typ,f,z:xfFmt[sIdx]||'General',bd};
+    }
+    sheets.push({name:s.getAttribute('name'),cells});
+  }
+  return sheets;
+}
+
+/* =========================================================
+   XLSX 書き出し（データ入り練習ファイル）
+   ========================================================= */
+const CRC=(()=>{const t=new Uint32Array(256);for(let n=0;n<256;n++){let c=n;for(let k=0;k<8;k++)c=c&1?0xEDB88320^(c>>>1):c>>>1;t[n]=c>>>0}return t})();
+function crc32(u8){let c=0xFFFFFFFF;for(let i=0;i<u8.length;i++)c=CRC[(c^u8[i])&255]^(c>>>8);return (c^0xFFFFFFFF)>>>0}
+function zipStore(files){
+  const te=new TextEncoder();const chunks=[];const central=[];let off=0;
+  for(const [name,content] of files){
+    const nb=te.encode(name),db=te.encode(content),crc=crc32(db);
+    const lh=new DataView(new ArrayBuffer(30));
+    lh.setUint32(0,0x04034b50,true);lh.setUint16(4,20,true);lh.setUint16(6,0x0800,true);lh.setUint16(8,0,true);
+    lh.setUint32(14,crc,true);lh.setUint32(18,db.length,true);lh.setUint32(22,db.length,true);lh.setUint16(26,nb.length,true);
+    chunks.push(new Uint8Array(lh.buffer),nb,db);
+    const ch=new DataView(new ArrayBuffer(46));
+    ch.setUint32(0,0x02014b50,true);ch.setUint16(4,20,true);ch.setUint16(6,20,true);ch.setUint16(8,0x0800,true);
+    ch.setUint32(16,crc,true);ch.setUint32(20,db.length,true);ch.setUint32(24,db.length,true);ch.setUint16(28,nb.length,true);ch.setUint32(42,off,true);
+    central.push(new Uint8Array(ch.buffer),nb);off+=30+nb.length+db.length;
+  }
+  const csize=central.reduce((s,c)=>s+c.length,0);
+  const eo=new DataView(new ArrayBuffer(22));eo.setUint32(0,0x06054b50,true);eo.setUint16(8,files.length,true);eo.setUint16(10,files.length,true);
+  eo.setUint32(12,csize,true);eo.setUint32(16,off,true);
+  return new Blob([...chunks,...central,new Uint8Array(eo.buffer)],{type:'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'});
+}
+const xe=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+function buildStarter(task){
+  const rows={};let maxC=1,maxR=1;
+  for(const [a,val] of Object.entries(task.data)){const p=pa(a);(rows[p.r]=rows[p.r]||[]).push([p.c,a,val]);maxC=Math.max(maxC,p.c);maxR=Math.max(maxR,p.r)}
+  task.targets.forEach(t=>{const p=pa(t.a);maxC=Math.max(maxC,p.c);maxR=Math.max(maxR,p.r)});
+  const fmtIdx={'0%':1,'m/d':2};
+  let sd='';
+  Object.keys(rows).map(Number).sort((a,b)=>a-b).forEach(r=>{
+    sd+=`<row r="${r}">`;rows[r].sort((a,b)=>a[0]-b[0]).forEach(([c,a,val])=>{
+      const o=(val&&typeof val==='object')?val:{v:val};const s=o.z?` s="${fmtIdx[o.z]||0}"`:'';
+      if(typeof o.v==='number')sd+=`<c r="${a}"${s}><v>${o.v}</v></c>`;
+      else sd+=`<c r="${a}" t="inlineStr"${s}><is><t xml:space="preserve">${xe(o.v)}</t></is></c>`;
+    });sd+='</row>';});
+  const widths=[];for(let c=1;c<=maxC;c++){let w=8;for(const [a,val] of Object.entries(task.data)){if(pa(a).c!==c||pa(a).r===1)continue;const o=(val&&typeof val==='object')?val:{v:val};const s=String(o.w||o.v);let len=0;for(const ch of s)len+=ch.charCodeAt(0)>255?2:1;w=Math.max(w,len+2)}widths.push(`<col min="${c}" max="${c}" width="${Math.min(w,24)}" customWidth="1"/>`)}
+  const NS='xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main"';
+  const sheet=`<?xml version="1.0" encoding="UTF-8" standalone="yes"?><worksheet ${NS} xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships"><dimension ref="A1:${ad(maxC,maxR)}"/><cols>${widths.join('')}</cols><sheetData>${sd}</sheetData></worksheet>`;
+  const styles=`<?xml version="1.0" encoding="UTF-8" standalone="yes"?><styleSheet ${NS}><numFmts count="1"><numFmt numFmtId="164" formatCode="m/d"/></numFmts><fonts count="1"><font><sz val="11"/><name val="游ゴシック"/><family val="3"/><charset val="128"/></font></fonts><fills count="2"><fill><patternFill patternType="none"/></fill><fill><patternFill patternType="gray125"/></fill></fills><borders count="1"><border><left/><right/><top/><bottom/><diagonal/></border></borders><cellStyleXfs count="1"><xf numFmtId="0" fontId="0" fillId="0" borderId="0"/></cellStyleXfs><cellXfs count="3"><xf numFmtId="0" fontId="0" fillId="0" borderId="0" xfId="0"/><xf numFmtId="9" fontId="0" fillId="0" borderId="0" xfId="0" applyNumberFormat="1"/><xf numFmtId="164" fontId="0" fillId="0" borderId="0" xfId="0" applyNumberFormat="1"/></cellXfs><cellStyles count="1"><cellStyle name="標準" xfId="0" builtinId="0"/></cellStyles></styleSheet>`;
+  return zipStore([
+    ['[Content_Types].xml',`<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Override PartName="/xl/workbook.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet.main+xml"/><Override PartName="/xl/worksheets/sheet1.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.worksheet+xml"/><Override PartName="/xl/styles.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.styles+xml"/></Types>`],
+    ['_rels/.rels',`<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument" Target="xl/workbook.xml"/></Relationships>`],
+    ['xl/workbook.xml',`<?xml version="1.0" encoding="UTF-8" standalone="yes"?><workbook ${NS} xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships"><sheets><sheet name="Sheet1" sheetId="1" r:id="rId1"/></sheets></workbook>`],
+    ['xl/_rels/workbook.xml.rels',`<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/worksheet" Target="worksheets/sheet1.xml"/><Relationship Id="rId2" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/styles" Target="styles.xml"/></Relationships>`],
+    ['xl/worksheets/sheet1.xml',sheet],['xl/styles.xml',styles]]);
+}
+
+/* =========================================================
+   採点
+   ========================================================= */
+const W={value:2,formula:2,data:0.25,ime:2,format:2,border:2,place:2,save:1};
+const CAT={value:'答え',formula:'数式',data:'入力',ime:'英数',border:'罫線',format:'書式',place:'位置',save:'保存'};
+function dval(val){return (val&&typeof val==='object')?val:{v:val}}
+/* 英数入力の判別：全角英数字（Ａ・１・＝ など）を見つける */
+const FW=/[\uFF01-\uFF5E]/g;
+function fwChars(got,exp){const e=String(exp==null?'':exp);return [...new Set((String(got).match(FW)||[]).filter(ch=>!e.includes(ch)))]}
+function toHalf(s){return String(s).replace(FW,ch=>String.fromCharCode(ch.charCodeAt(0)-0xFEE0)).replace(/\u3000/g,' ')}
+function cleanF(f){return f.toUpperCase().replace(/_XLFN\.|_XLWS\./g,'').replace(/"[^"]*"/g,'""')}
+function hasFunc(F,alts){return alts.split('|').some(n=>new RegExp('(^|[^A-Z0-9_.])'+reEsc(n)+'\\(').test(F))}
+function refRe(spec,dc,dr){
+  const part=a=>{const p=pa(a);const C=n2col(p.c+dc),R=p.r+dr;
+    if(spec.mode==='any')return `\\$?${C}\\$?${R}`;if(spec.mode==='absRow')return `\\$?${C}\\$${R}`;return `\\$${C}\\$${R}`};
+  return new RegExp(`(^|[^A-Z0-9$])${spec.ref.split(':').map(part).join(':')}(?![0-9])`);
+}
+function valueEq(c,exp){
+  if(!c||c.v===undefined)return false;
+  if(typeof exp==='number')return c.t==='n'&&Math.abs(c.v-exp)<=1e-6*Math.max(1,Math.abs(exp));
+  return norm(c.v)===norm(exp);
+}
+function showV(c){if(!c||c.v===undefined)return '（空）';if(c.t==='n')return String(Math.round(c.v*1e6)/1e6);if(c.t==='b')return c.v?'TRUE':'FALSE';return String(c.v)}
+function showExp(v){return typeof v==='number'?String(Math.round(v*1e6)/1e6):String(v)}
+function locate(sheets,task){
+  const want=norm(dval(task.data[task.anchor]).v);
+  for(const s of sheets){const c=s.cells[task.anchor];if(c&&norm(c.v)===want)return {sheet:s,dc:0,dr:0,found:true}}
+  const ap=pa(task.anchor);
+  for(const s of sheets)for(const [a,c] of Object.entries(s.cells)){if(c.t==='s'&&norm(c.v)===want){const p=pa(a);return {sheet:s,dc:p.c-ap.c,dr:p.r-ap.r,found:true}}}
+  return {sheet:sheets[0],dc:0,dr:0,found:false};
+}
+function grade(sheets,task,fileName){
+  if(!sheets.length)return {error:'シートが見つかりませんでした。'};
+  const L=locate(sheets,task);const {sheet,dc,dr}=L;const cells=sheet.cells;const items=[];const rows=[];const cellState={};
+  // 位置
+  items.push({cat:'place',tag:'place',ok:dc===0&&dr===0,cell:task.anchor,
+    msg:L.found?`表が指示とちがう位置にあります。「${dval(task.data[task.anchor]).v}」は ${task.anchor} に入力します（いまは ${sh(task.anchor,dc,dr)}）`:`「${dval(task.data[task.anchor]).v}」が ${task.anchor} に見つかりません。指示書どおりの位置に表を作りましょう`});
+  // 入力データ
+  const ime=[];let imeChk=0;const dataState={},dataInfo={},dataExact={},exactInfo={};
+  for(const [a,val] of Object.entries(task.data)){const o=dval(val);const c=cells[sh(a,dc,dr)];
+    const alnum=typeof o.v==='number'||/[A-Za-z0-9]/.test(String(o.v));if(alnum)imeChk++;
+    if(c&&c.t==='s'&&fwChars(c.v,o.skip?'':o.v).length){
+      const asNum=typeof o.v==='number'&&Math.abs(parseFloat(norm(c.v).replace(/,/g,''))-o.v)<1e-9;
+      ime.push({a,got:c.v,fix:toHalf(c.v),num:typeof o.v==='number'||o.skip});
+      if(o.skip||asNum||norm(c.v)===norm(o.v)){dataState[a]='ime';dataInfo[a]={exp:o.w||o.v,got:c.v,msg:'全角で入力されています（英数入力で入力し直す）'};continue}}
+    const ok=o.skip?(c&&((c.t==='n'&&Math.abs(c.v-o.v)<1e-9)||norm(c.v)===norm(o.w))):typeof o.v==='number'?(c&&c.t==='n'&&Math.abs(c.v-o.v)<1e-9):(c&&norm(c.v)===norm(o.v));
+    const emsg=!c||c.v===undefined?`${o.w||o.v} が入っていません`:(typeof o.v==='number'&&c.t==='s'&&!o.skip&&Math.abs(parseFloat(norm(c.v).replace(/,/g,''))-o.v)<1e-9)?'数字が文字として入っています':`入力ミス（正：${o.w||o.v}／いま：${showV(c)}）`;
+    dataState[a]=ok?'ok':'ng';dataInfo[a]={exp:o.w||o.v,got:showV(c),msg:ok?'':emsg};
+    if(dc||dr){const c0=cells[a];const ok0=c0&&(o.skip?((c0.t==='n'&&Math.abs(c0.v-o.v)<1e-9)||norm(c0.v)===norm(o.w)):typeof o.v==='number'?(c0.t==='n'&&Math.abs(c0.v-o.v)<1e-9):norm(c0.v)===norm(o.v));
+      dataExact[a]=ok0?'ok':'ng';if(!ok0)exactInfo[a]=`${a} に「${o.w||o.v}」がありません（いま：${showV(c0)}）。${sh(a,dc,dr)} に入っています`}
+    items.push({cat:'data',tag:'typo',ok:!!ok,cell:a,msg:ok?'':emsg})}
+  // 指示にないセルへの入力（表の外にはみ出した入力・ずれた入力）
+  {const want=new Set([...Object.keys(task.data),...task.targets.map(t=>t.a)].map(a=>sh(a,dc,dr)));
+   const extra=Object.entries(cells).filter(([a,c])=>c.t!=='z'&&c.v!==undefined&&String(c.v).trim()!==''&&!want.has(a)).map(([a,c])=>({a,v:showV(c)}));
+   if(extra.length)items.push({cat:'place',tag:'extra',ok:false,warn:true,cell:extra.slice(0,4).map(x=>x.a).join('・')+(extra.length>4?' ほか':''),
+     msg:`指示書にないセルに入力があります：${extra.slice(0,5).map(x=>`${x.a}「${x.v.length>10?x.v.slice(0,9)+'…':x.v}」`).join('、')}${extra.length>5?` ほか${extra.length-5}セル`:''}。不要なら消し、入力する位置を完成イメージで確かめましょう`});
+   var extraCells=extra}
+  // 数式と答え
+  for(const t of task.targets){
+    const at=sh(t.a,dc,dr);const c=cells[at];const vOk=valueEq(c,t.v);let fOk=false,fMsg='',fTag='';
+    if(!c){fMsg='何も入力されていません';fTag='empty'}
+    else if(!c.f&&c.t==='s'&&/^[=＝]/.test(String(c.v).trim())){fMsg=`数式が文字として入力されています（${c.v}）。英数入力に切りかえて、半角で ${toHalf(String(c.v).trim()).replace(/^＝/,'=')} と入力しましょう`;fTag='ime';ime.push({a:t.a,got:c.v,fix:toHalf(c.v),f:true})}
+    else if(!c.f&&c.t==='s'&&typeof t.v==='number'&&fwChars(c.v,'').length){fMsg='全角の数字が入っていて、数式も入っていません。英数入力に切りかえて = から数式を入れましょう';fTag='ime';ime.push({a:t.a,got:c.v,fix:toHalf(c.v),num:true})}
+    else if(!c.f){fMsg=vOk?'答えは合っていますが、数字を直接入力しています。= で始まる数式を入れましょう':'数式が入っていません';fTag='hard'}
+    else if(fwChars(String(c.f).split('"').filter((x,i)=>i%2===0).join(''),'').length){fMsg=`数式の中に全角の文字があります（=${c.f}）。英数入力で入力し直しましょう`;fTag='ime';ime.push({a:t.a,got:'='+c.f,fix:'='+toHalf(c.f),f:true})}
+    else{const F=cleanF(c.f);
+      if(!/\$?[A-Z]{1,3}\$?\d+/.test(F)){fMsg='セルを参照していません。数字ではなくセル番地を使いましょう';fTag='noref'}
+      else{const miss=(t.need||[]).filter(n=>!hasFunc(F,n));
+        if(miss.length){fMsg=miss.map(n=>n.split('|')[0]+'関数').join('・')+'を使いましょう';fTag='func'}
+        else{const bad=(t.pats||[]).find(p=>p.re?!new RegExp(p.re).test(F):!refRe(p,dc,dr).test(F));if(bad){fMsg=bad.msg;fTag=bad.re?'exact':bad.mode==='any'?'cellref':'abs'}else fOk=true}}}
+    let vMsg='';
+    if(!vOk){if(c&&c.t==='e')vMsg=`エラー（${c.v}）になっています`;else if(c&&c.f&&c.v===undefined)vMsg='答えが保存されていません。Excelで開いて上書き保存してから提出しましょう';else vMsg=`答えがちがいます（正：${showExp(t.v)}／いま：${showV(c)}）`}
+    items.push({cat:'value',ok:vOk,cell:t.a,msg:vMsg,tag:vOk?'':(c&&c.t==='e'?'err':'wrong')});items.push({cat:'formula',ok:fOk,cell:t.a,msg:fMsg,tag:fTag});
+    cellState[t.a]=vOk&&fOk?'ok':'ng';
+    rows.push({a:t.a,label:t.label,exp:showExp(t.v),got:showV(c),f:c&&c.f?'='+c.f:'',vOk,fOk});
+  }
+  // 書式
+  for(const fm of task.formats||[]){const bad=fm.cells.filter(a=>{const c=cells[sh(a,dc,dr)];return !c||!fm.re.test(c.z||'')});
+    items.push({cat:'format',tag:'fmt',ok:bad.length===0,cell:fm.cells[0]+'〜'+fm.cells[fm.cells.length-1],warn:true,msg:`${fm.label}に${fm.name}が設定されていません（${bad.slice(0,4).join('・')}${bad.length>4?' ほか':''}）`})}
+  // 罫線（自分の辺 または となりのセルの向かい合う辺 にあればOK）
+  if(task.borders&&task.borders.length){const side=(a,k)=>{const c=cells[a];return !!(c&&c.bd&&c.bd[k])};
+    const miss=[];let edges=0,okE=0;
+    task.borders.forEach(r=>rangeCells(r).forEach(a0=>{const a=sh(a0,dc,dr);const p=pa(a);const lack=[];
+      [['t','b',0,-1,'上'],['b','t',0,1,'下'],['l','r',-1,0,'左'],['r','l',1,0,'右']].forEach(([k,ok2,ddc,ddr,nm])=>{
+        edges++;const nb=(p.c+ddc>=1&&p.r+ddr>=1)?ad(p.c+ddc,p.r+ddr):null;if(side(a,k)||(nb&&side(nb,ok2)))okE++;else lack.push(nm)});
+      if(lack.length)miss.push(a0+(lack.length===4?'':'の'+lack.join('・')))}));
+    const pct=Math.round(okE/edges*100);
+    items.push({cat:'border',tag:'border',ok:miss.length===0,part:okE/edges,warn:true,cell:task.borders.map(rng).join('・'),
+      msg:okE===0?`罫線が引かれていません。${task.borders.map(rng).join(' と ')} に格子の罫線を引きましょう`:`罫線がたりないところがあります（${pct}% 引けています）：${miss.slice(0,5).join('、')}${miss.length>5?` ほか${miss.length-5}セル`:''}`})}
+  // 保存
+  items.push({cat:'save',tag:'fname',ok:norm(fileName).includes(norm(task.fileKey)),cell:'ファイル名',warn:true,msg:`ファイル名に「${task.fileKey}」が入っていません（いま：${fileName}）`});
+  if(task.sheetName&&fwChars(sheet.name,task.sheetName).length)ime.push({a:'シート名',got:sheet.name,fix:toHalf(sheet.name)});
+  if(fwChars(fileName.replace(/\.[^.]+$/,''),task.fileKey).length)ime.push({a:'ファイル名',got:fileName,fix:toHalf(fileName)});
+  if(imeChk||ime.length)items.push({cat:'ime',tag:'ime',ok:ime.length===0,n:ime.length,cell:ime.slice(0,3).map(x=>x.a).join('・')+(ime.length>3?' ほか':''),
+    msg:`英数入力（半角）で入力するところが全角になっています：${ime.slice(0,4).map(x=>`${x.a}「${x.got}」→「${x.fix}」`).join('、')}${ime.length>4?` ほか${ime.length-4}か所`:''}。［半角/全角］キーで英数入力に切りかえてから入力しましょう`});
+  if(task.sheetName)items.push({cat:'save',tag:'sname',ok:norm(sheet.name)===norm(task.sheetName),cell:'シート名',warn:true,msg:`シート名を「${task.sheetName}」にしましょう（いま：${sheet.name}）`});
+  let got=0,tot=0;items.forEach(i=>{tot+=W[i.cat];got+=W[i.cat]*(i.ok?1:(i.part||0))});
+  const allOk=items.every(i=>i.ok);const score=allOk?100:Math.min(99,Math.round(got/tot*100));
+  const cleared=items.filter(i=>i.cat==='value'||i.cat==='formula').every(i=>i.ok);
+  const rank=score>=100?'S':score>=90?'A':score>=75?'B':score>=60?'C':'D';
+  return {score,rank,cleared,items,rows,cellState,dataState:(dc||dr)?dataExact:dataState,dataInfo,exactInfo,extraCells,sheetName:sheet.name,fileName,dc,dr,ime,imeChk};
+}
+
+/* =========================================================
+   記録（localStorage）
+   ========================================================= */
+const KEY='excelShijiTrainer.v1';
+let S={name:'',cur:'t1',filter:'all',tasks:{}};
+try{const j=JSON.parse(localStorage.getItem(KEY)||'null');if(j&&j.tasks)S=Object.assign(S,j)}catch(e){}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
+function ts(id){return S.tasks[id]||(S.tasks[id]={best:null,cleared:false,attempts:0,fails:0,hint:0,hist:[]})}
+const lastRes={};
+
+/* =========================================================
+   画面
+   ========================================================= */
+const $=id=>document.getElementById(id);
+const LEVELS=['基礎','標準','応用','実践'];
+function status(id){const s=ts(id);return s.cleared?'done':s.attempts?'retry':'new'}
+function today(){const d=new Date();return `${d.getFullYear()}年${d.getMonth()+1}月${d.getDate()}日`}
+function renderProg(){const n=TASKS.filter(t=>ts(t.id).cleared).length;$('progBar').style.width=(n/TASKS.length*100)+'%';$('progTxt').textContent=`${n} / ${TASKS.length} クリア`}
+function renderList(){
+  document.querySelectorAll('[data-act="filter"]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.f===S.filter)));
+  let h='';
+  LEVELS.forEach(lv=>{const list=TASKS.filter(t=>t.level===lv).filter(t=>S.filter==='all'||(S.filter==='done'?status(t.id)==='done':status(t.id)!=='done'));
+    if(!list.length)return;
+    h+=`<div class="lv"><h3>${lv}</h3><ul>`;
+    list.forEach(t=>{const s=ts(t.id),st=status(t.id),i=TASKS.indexOf(t)+1;
+      const chip=st==='done'?'<span class="chip done">クリア</span>':st==='retry'?'<span class="chip retry">やり直し</span>':'<span class="chip new">未挑戦</span>';
+      const meta=s.attempts?`最高 ${s.best}点 ・ 提出 ${s.attempts}回`:'まだ提出していません';
+      h+=`<li><button type="button" class="tk" data-act="task" data-id="${t.id}" aria-current="${S.view!=='stats'&&t.id===S.cur}"><span class="no">No.${i}</span><span class="nm">${esc(t.title)}</span>${chip}<span class="meta">${meta}</span></button></li>`});
+    h+='</ul></div>'});
+  $('taskList').innerHTML=h||'<p class="note">この条件の課題はありません。</p>';
+}
+function cellText(o){if(typeof o.v==='number')return o.w||String(o.v);return o.v}
+function renderGrid(task,state,dstate){
+  let maxC=1,maxR=1;const all=[...Object.keys(task.data),...task.targets.map(t=>t.a)];
+  all.forEach(a=>{const p=pa(a);maxC=Math.max(maxC,p.c);maxR=Math.max(maxR,p.r)});
+  const tg={};task.targets.forEach(t=>tg[t.a]=t);
+  const inB=new Set();(task.borders||[]).forEach(r=>rangeCells(r).forEach(a=>inB.add(a)));
+  let h='<table class="xl"><tbody>';
+  for(let r=1;r<=maxR;r++){h+=`<tr>`;for(let c=1;c<=maxC;c++){const a=ad(c,r);
+    const bc=inB.has(a)?' bd':'';
+    if(tg[a]){const st=state&&state[a]?' '+state[a]:'';h+=`<td class="t${st}${bc}" title="${esc(tg[a].label)}：数式を入れる">${st===' ok'?'○':st===' ng'?'×':'＝'}</td>`}
+    else if(task.data[a]!==undefined){const o=dval(task.data[a]);const ds=dstate&&dstate[a]?' d'+dstate[a]:'';h+=`<td class="${typeof o.v==='number'?'n':''}${bc}${ds}">${esc(cellText(o))}${ds===' dng'?'<i class="dmk">×</i>':ds===' dime'?'<i class="dmk">あ</i>':''}</td>`}
+    else h+=`<td class="${bc.trim()}"></td>`}h+='</tr>'}
+  return h+'</tbody></table>';
+}
+
+/* =========================================================
+   図解（Illustrator風のベクター図）と くわしい解説
+   ========================================================= */
+const SV=(inner,w=240,h=150)=>`<svg class="ill" viewBox="0 0 ${w} ${h}" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">${inner}</svg>`;
+const R_=(x,y,w,h,c,rx=0)=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${rx}" class="${c}"/>`;
+const T_=(x,y,s,o={})=>`<text x="${x}" y="${y}" font-size="${o.fs||11}" text-anchor="${o.a||'middle'}" dominant-baseline="central" class="${o.c||''}"${o.w?' font-weight="700"':''}>${s}</text>`;
+const C_=(x,y,w,h,c,s,o={})=>R_(x,y,w,h,c)+T_(x+w/2,y+h/2,s,o);
+const P_=(d,c,mk)=>`<path d="${d}" class="${c}"${mk?` marker-end="url(#${mk})"`:''}/>`;
+const KEYC=(x,y,w,s,fs=11)=>R_(x+1.5,y+2.5,w,22,'keysh',4)+R_(x,y,w,22,'key',4)+T_(x+w/2,y+11,s,{fs,w:1});
+const ILL={
+ range:()=>{let s='';for(let r=0;r<3;r++)for(let c=0;c<3;c++)s+=R_(24+c*50,14+r*30,50,30,'as');
+  s+=`<rect x="24" y="14" width="150" height="90" fill="none" stroke="var(--ai)" stroke-width="2.4"/>`;
+  [29,59,89].forEach((y,i)=>{s+=P_(`M36 ${y} H160`,'la','mA');if(i<2)s+=P_(`M162 ${y} C186 ${y+6} 186 ${y+24} 38 ${y+30}`,'la dash','mA')});
+  s+=KEYC(186,40,42,'Tab')+T_(207,74,'右へ',{fs:10,c:'tm'})+KEYC(186,86,42,'Enter',9)+T_(207,120,'たて1列',{fs:9,c:'tm'});
+  s+=T_(99,124,'① 先に範囲を選ぶ　② Tabで右へ',{fs:10})+T_(99,139,'③ 行のおわりで次の行の左へもどる',{fs:10});return SV(s)},
+ arith:()=>{let s=C_(14,10,60,20,'h','単価')+C_(74,10,60,20,'h','数量')+C_(134,10,92,20,'h','金額');
+  s+=C_(14,30,60,26,'p','120',{c:'mono'})+C_(74,30,60,26,'p','30',{c:'mono'})+C_(134,30,92,26,'t','=B4*C4',{c:'mono',w:1});
+  s+=P_('M44 58 C60 80 140 80 170 60','la dash')+P_('M104 58 C112 70 150 72 172 62','la dash')+P_('M180 58 V72','la','mA');
+  s+=C_(140,76,80,22,'gs','3,600',{w:1,c:'tg'})+T_(70,88,'答えは自動で計算',{fs:10,c:'tm'});
+  [['×','*'],['÷','/'],['＋','+'],['－','-']].forEach(([a,b],i)=>{const x=14+i*56;s+=T_(x+10,122,a,{fs:13,c:'tm'})+P_(`M${x+18} 122 H${x+24}`,'ln')+KEYC(x+26,111,24,b,13)});
+  s+=T_(120,143,'計算の記号は半角（英数入力）で',{fs:9.5,c:'tm'});return SV(s)},
+ sum:()=>{let s=C_(30,8,64,20,'h','売上');[120,80,150,90].forEach((v,i)=>s+=C_(30,28+i*24,64,24,'as',String(v),{c:'mono'}));
+  s+=P_('M100 30 Q110 30 110 40 V66 Q110 76 120 76 Q110 76 110 86 V112 Q110 122 100 122','ln');
+  s+=P_('M124 76 H146','la','mA')+C_(150,62,82,28,'t','=SUM(B2:B5)',{c:'mono',fs:10,w:1})+C_(150,92,82,22,'gs','440',{w:1,c:'tg'});
+  s+=T_(120,140,'はじめのセル : おわりのセル を全部たす',{fs:10});return SV(s)},
+ average:()=>{let s='';const v=[60,100,80,40],base=112;s+=P_('M20 112 H220','ln');
+  v.forEach((h,i)=>{const x=30+i*45;const hh=h*0.8;s+=R_(x,base-hh,32,hh,'as')+T_(x+16,base-hh-8,String(h),{fs:10,c:'mono'})});
+  s+=P_('M22 56 H218','lr dash')+T_(218,48,'平均 70',{fs:10,c:'tr',w:1,a:'end'});
+  s+=T_(120,128,'(60+100+80+40) ÷ 4 = 70',{fs:11})+T_(120,144,'でこぼこを平らにならした高さ',{fs:9.5,c:'tm'});return SV(s)},
+ maxmin:()=>{let s='';const v=[70,100,40,85,55],base=112;s+=P_('M16 112 H224','ln');
+  v.forEach((h,i)=>{const x=24+i*40;const c=h===100?'gs':h===40?'rs':'as';s+=R_(x,base-h+10,28,h-10,c)+T_(x+14,base+10,String(h/10),{fs:10,c:'mono'})});
+  s+=`<path d="M70 14 l6 8 l6 -8 l6 8 l6 -8 v12 h-24z" class="w"/>`+T_(82,4+0,'',{})+T_(108,20,'MAX',{fs:10,c:'tg',w:1,a:'start'});
+  s+=P_('M118 52 V68','lr','mR')+T_(126,48,'MIN',{fs:10,c:'tr',w:1,a:'start'});
+  s+=T_(120,140,'一番大きい数 / 一番小さい数を取り出す',{fs:10});return SV(s)},
+ count:()=>{let s=C_(40,4,70,18,'h','来店者数');['128','96','154','212','休業','88','105'].forEach((v,i)=>{const t=v==='休業';s+=C_(40,22+i*16,70,16,t?'rs':'gs',v,{fs:10,c:t?'tr':'mono'})+T_(124,30+i*16,t?'×':'✓',{fs:12,c:t?'tr':'tg',w:1})});
+  s+=P_('M138 76 H160','la','mA')+C_(164,62,66,28,'t','=COUNT()',{c:'mono',fs:10,w:1})+C_(164,92,66,22,'gs','6',{w:1,c:'tg'});
+  s+=T_(176,128,'文字は数えない',{fs:9.5,c:'tm'});return SV(s)},
+ rounddown:()=>{let s='';const d=['1','2','3','4','.','5','6'];d.forEach((c,i)=>s+=C_(18+i*22,24,22,32,i<4?'as':'rs',c,{fs:15,c:'mono',w:1}));
+  s+=P_('M106 12 V68','lr dash');
+  s+=`<g transform="translate(106 72)"><circle cx="-7" cy="10" r="5" class="p"/><circle cx="7" cy="10" r="5" class="p"/><path d="M-4 6 L6 -10 M4 6 L-6 -10" class="ln"/></g>`;
+  s+=T_(178,34,'ここから下は',{fs:9,c:'tr',a:'start'})+T_(178,48,'すてる',{fs:9,c:'tr',a:'start'});
+  s+=P_('M62 92 V104','la','mA')+C_(32,108,60,24,'gs','1234',{c:'mono',w:1,fs:13})+T_(170,120,'けた数 0 ＝ 整数',{fs:10});
+  s+=T_(120,143,'消費税・給与の「1円未満切り捨て」',{fs:9.5,c:'tm'});return SV(s)},
+ round:()=>{let s='';const d=['1','2','.','3','6'];d.forEach((c,i)=>s+=C_(30+i*28,24,28,32,i<4?'as':'ws',c,{fs:16,c:'mono',w:1}));
+  s+=T_(198,32,'6 は 5以上',{fs:10,c:'tw',a:'middle'})+T_(198,48,'→ 切り上げ',{fs:10,c:'tw'});
+  s+=P_('M156 20 C156 4 130 4 128 20','lr','mR');
+  s+=P_('M86 62 V78','la','mA')+C_(54,82,64,26,'gs','12.4',{c:'mono',w:1,fs:14})+T_(178,95,'けた数 1 ＝ 小数第1位',{fs:10});
+  s+=T_(120,128,'=ROUND( AVERAGE(…) , 1 )',{fs:10.5,c:'mono'})+T_(120,144,'内側から計算 → 外側で四捨五入',{fs:9.5,c:'tm'});return SV(s)},
+ abs:()=>{let s=C_(12,14,40,20,'h','税率')+C_(52,14,48,20,'rs','10%',{c:'mono',w:1})+T_(76,6,'B3',{fs:9,c:'tm'});
+  s+=`<g transform="translate(96 10)"><circle r="6" class="r"/><path d="M0 6 V16" stroke="var(--shu)" stroke-width="2"/></g>`;
+  ['D6','D7','D8'].forEach((d,i)=>{const y=52+i*26;s+=C_(12,y,56,24,'as',d,{c:'mono',fs:10})+C_(110,y,118,24,'t',`=${d}*$B$3`,{c:'mono',fs:10.5,w:1})+P_(`M70 ${y+12} H106`,'la','mA')+P_(`M112 ${y+6} C96 ${y-14} 92 44 80 36`,'lr dash','mR')});
+  s+=T_(122,38,'$B$3 は動かない（固定）',{fs:9.5,c:'tr',a:'start'})+KEYC(196,4,34,'F4')+T_(120,142,'D6→D7→D8 は ずれる（相対参照）',{fs:9.5,c:'ta'});return SV(s)},
+ if:()=>{let s=`<polygon points="70,20 120,55 70,90 20,55" class="as"/>`+T_(70,48,'合計が',{fs:10})+T_(70,62,'70以上？',{fs:10,w:1});
+  s+=P_('M120 55 H140 V30 H150','lg','mG')+T_(132,22,'はい',{fs:9.5,c:'tg'})+C_(154,18,72,26,'gs','"合格"',{w:1,c:'tg'});
+  s+=P_('M120 55 H140 V80 H150','lr','mR')+T_(132,92,'いいえ',{fs:9.5,c:'tr'})+C_(154,68,72,26,'rs','"不合格"',{w:1,c:'tr'});
+  s+=T_(120,116,'=IF(条件, 合うとき, 合わないとき)',{fs:10.5,w:1})+T_(120,136,'>= 以上　<= 以下　> より大きい　< 未満',{fs:9.5,c:'tm'});return SV(s)},
+ countif:()=>{let s=C_(24,6,64,18,'h','部署');const v=['総務','営業','総務','経理','総務','営業'];
+  v.forEach((d,i)=>{const m=d==='総務';s+=C_(24,24+i*18,64,18,m?'ws':'p',d,{fs:10,c:m?'tw':''});if(m)s+=P_(`M92 ${33+i*18} L120 ${50}`,'lr dash')});
+  s+=C_(124,36,60,26,'ws','総務',{w:1,c:'tw'})+T_(154,28,'条件（F4）',{fs:9,c:'tm'});
+  s+=P_('M186 49 H198','la','mA')+C_(200,36,32,26,'gs','3',{w:1,c:'tg',fs:14});
+  s+=T_(120,140,'条件に合うセルだけを数える',{fs:10});return SV(s)},
+ sumif:()=>{let s=C_(14,6,56,18,'h','部署')+C_(70,6,56,18,'h','金額');const v=[['総務',1240],['営業',3580],['総務',980],['経理',2650],['総務',1540]];
+  v.forEach(([d,a],i)=>{const m=d==='総務',y=24+i*20;s+=C_(14,y,56,20,m?'ws':'p',d,{fs:10,c:m?'tw':''})+C_(70,y,56,20,m?'gs':'p',a.toLocaleString(),{fs:10,c:m?'mono tg':'mono'});if(m)s+=P_(`M128 ${y+10} C150 ${y+10} 156 74 170 74`,'lg dash')});
+  s+=C_(172,60,60,28,'gs','3,760',{w:1,c:'tg',fs:13})+T_(202,52,'総務の合計',{fs:9,c:'tm'});
+  s+=T_(14,132,'① 条件の範囲（部署）',{fs:9.5,c:'tw',a:'start'})+T_(14,146,'③ 合計する範囲（金額）',{fs:9.5,c:'tg',a:'start'})+T_(200,110,'② 条件',{fs:9.5,c:'tw'});return SV(s)},
+ rank:()=>{let s=P_('M20 120 H220','ln');[[2,40,70,'108%'],[1,95,95,'112%'],[3,150,50,'105%']].forEach(([n,x,h,v])=>{s+=R_(x,120-h,50,h,n===1?'gs':'as')+T_(x+25,120-h+18,String(n),{fs:20,w:1,c:n===1?'tg':'ta'})+T_(x+25,120-h-10,v,{fs:10,c:'mono'})});
+  s+=T_(120,138,'大きい順に 1・2・3…（範囲は $ で固定）',{fs:10});return SV(s)},
+ vlookup:()=>{let s=C_(8,30,48,24,'t','A103',{c:'mono',w:1,fs:10})+T_(32,20,'さがす値',{fs:9,c:'tm'});
+  const M=[['A101','ボールペン'],['A102','蛍光ペン'],['A103','修正テープ'],['A104','のり']];s+=C_(92,8,48,18,'h','コード')+C_(140,8,84,18,'h','商品名');
+  M.forEach(([c,n],i)=>{const y=26+i*20,hit=i===2;s+=C_(92,y,48,20,hit?'ws':'as',c,{c:'mono',fs:9.5})+C_(140,y,84,20,hit?'gs':'p',n,{fs:9.5,c:hit?'tg':''})});
+  s+=P_('M58 42 C76 42 78 76 90 76','la','mA')+`<g transform="translate(70 108)"><circle r="8" class="p"/><path d="M6 6 L13 13" class="ln" stroke-width="3"/></g>`;
+  s+=P_('M118 66 H150','lg','mG')+T_(32,70,'①左の列で',{fs:9,c:'ta'})+T_(32,82,'さがす',{fs:9,c:'ta'})+T_(182,116,'②2列目を取り出す',{fs:9,c:'tg'});
+  s+=T_(120,140,'=VLOOKUP(値, $表$, 列番号, FALSE)',{fs:10,w:1});return SV(s)},
+ pct:()=>{let s=C_(16,40,60,30,'as','0.75',{c:'mono',fs:14,w:1})+P_('M80 55 H100','la','mA')+KEYC(104,44,26,'%',13)+P_('M134 55 H150','la','mA');
+  s+=`<circle cx="190" cy="55" r="30" class="p"/><path d="M190 55 V25 A30 30 0 1 1 160 55 Z" class="g"/>`+T_(190,104,'75%',{fs:14,w:1,c:'tg'});
+  s+=T_(120,128,'割合 ＝ 部分 ÷ 全体（1 ＝ 100%）',{fs:10.5})+T_(120,144,'×100 はしない',{fs:9.5,c:'tr'});return SV(s)},
+ comma:()=>{let s=C_(20,30,90,30,'p','1234567',{c:'mono',fs:13})+P_('M114 45 H130','la','mA')+KEYC(134,34,24,',',14)+P_('M162 45 H170','la','mA');
+  s+=C_(150,70,84,30,'gs','1,234,567',{c:'mono',fs:13,w:1})+P_('M180 48 V66','la','mA');
+  s+=T_(120,122,'3けたごとに区切って読みやすく',{fs:10.5})+T_(120,140,'値は変わらない（見た目だけ）',{fs:9.5,c:'tm'});return SV(s)},
+ border:()=>{let s='';for(let r=0;r<4;r++)for(let c=0;c<3;c++)s+=R_(16+c*40,16+r*22,40,22,r===0?'h':'p');
+  s+=`<rect x="16" y="16" width="120" height="88" fill="none" stroke="var(--ink)" stroke-width="2.2"/>`;
+  s+=R_(156,16,72,22,'key',3)+T_(180,27,'田',{fs:12,w:1})+T_(212,27,'▼',{fs:9})+P_('M200 16 V38','ln');
+  s+=R_(156,44,72,60,'p')+T_(192,56,'下罫線',{fs:9,c:'tm'})+R_(158,66,68,18,'as')+T_(192,75,'格子',{fs:10,w:1,c:'ta'})+T_(192,94,'外枠',{fs:9,c:'tm'});
+  s+=T_(120,128,'表全体を選んで → ▼ → 格子',{fs:10.5})+T_(120,144,'見出しの行・合計の行も入れる',{fs:9.5,c:'tm'});return SV(s)},
+ save:()=>{let s=`<path d="M30 14 H86 L104 32 V112 H30 Z" class="p"/><path d="M86 14 V32 H104" class="ln"/>`+R_(42,44,50,30,'gs')+T_(67,59,'XLSX',{fs:11,w:1,c:'tg'});
+  s+=T_(172,40,'発注書_山田.xlsx',{fs:10.5,w:1})+T_(172,56,'指定の名前_自分の名前',{fs:9,c:'tm'});
+  s+=`<path d="M118 92 H190 L198 104 H118 Z" class="as"/>`+T_(156,98,'納品書',{fs:10,w:1,c:'ta'})+T_(170,118,'シート見出しをダブルクリック',{fs:9,c:'tm'});
+  s+=T_(120,140,'Ctrl+S で上書き保存してから提出',{fs:10});return SV(s)}
+};
+const XP={
+ range:{t:'範囲選択してから入力する',s:'入力のきまり',what:'先に入力する範囲を選んでおくと、Tab や Enter で動いても選んだ範囲の外へ出ません。マウスに持ちかえる回数がへり、入力ミスも少なくなります。',
+  how:['入力する範囲の左上のセルから右下のセルまでドラッグする','左上のセルから入力し、Tabキーで右のセルへ進む','行の終わりで Tab を押すと、自動で次の行の左はしにもどる','たて1列の範囲は、Enterキーで下へ進む'],
+  ng:['とちゅうでマウスを使ってセルを選び直す（範囲選択が外れる）','矢印キーで移動する（範囲選択が外れる）'],cap:'範囲選択と Tab・Enter の動き'},
+ arith:{t:'数式の基本（四則演算）',s:'= から書きはじめる',what:'Excel の計算は「=」から書きはじめます。数字を直接書かずに、数字が入っているセル番地を使うと、元の数字が変わったときに答えも自動で変わります。',
+  form:'=B4*C4',fs:'かけ算 *　わり算 /　たし算 +　ひき算 -（すべて半角）',ex:'単価 250（B5）× 数量 4（C5）→ <code>=B5*C5</code> → 1000',
+  how:['答えを出したいセルを選ぶ','英数入力（半角）で = を入力する','セルをクリックするか番地を入力し、あいだに記号をはさむ','Enter で確定し、セルの右下の■（フィルハンドル）をドラッグしてコピーする'],
+  ng:['=250*4 のように数字を直接書く（元の数字が変わっても直らない）','× や ÷、全角の ＝ を使う（Excel の数式では使えない）'],cap:'セル番地を使った数式'},
+ sum:{t:'SUM関数（合計）',s:'たくさんのセルをまとめてたす',what:'範囲の数字をまとめてたします。「どこからどこまで」をコロン「:」でつなぎます。',
+  form:'=SUM(はじめのセル:おわりのセル)',ex:'B2〜B6 の合計 → <code>=SUM(B2:B6)</code>',
+  how:['合計を出すセルを選ぶ','=SUM( と入力する','たす範囲をドラッグして選ぶ（B2:B6 のように入る）',') を入力して Enter','［ホーム］の Σ（オートSUM）でも入力できるが、選ばれた範囲が正しいか必ず確かめる'],
+  ng:['合計のセル自身を範囲に入れる（循環参照の警告が出る）','横の合計とたての合計で、範囲の向きをまちがえる'],cap:'範囲をまとめてたす'},
+ average:{t:'AVERAGE関数（平均）',s:'たして、個数でわる',what:'範囲の数字を全部たして、数字の個数でわります。文字や空のセルは個数に入りません。',
+  form:'=AVERAGE(はじめのセル:おわりのセル)',ex:'80・70・90 → (80+70+90)÷3 → 80',
+  how:['平均を出すセルを選ぶ','=AVERAGE( と入力し、範囲をドラッグする',') を入力して Enter'],
+  ng:['となりの「合計」の列まで範囲に入れる（平均が大きくなりすぎる）','=SUM(…)/3 のように個数を手で書く（データが増えると合わない）'],cap:'平均はでこぼこをならした高さ'},
+ maxmin:{t:'MAX関数・MIN関数（最高・最低）',s:'一番大きい数・小さい数',what:'MAX は範囲の中で一番大きい数を、MIN は一番小さい数を取り出します。',
+  form:'=MAX(範囲)　　=MIN(範囲)',ex:'7・10・4・8 → MAX は 10、MIN は 4',
+  how:['=MAX( または =MIN( と入力する','範囲をドラッグして ) で閉じる'],
+  ng:['MAX と MIN を逆に使う','目で見て一番大きい数を打ちこむ（数式にならない）'],cap:'最高（MAX）と最低（MIN）'},
+ count:{t:'COUNT関数（数字の個数）',s:'数字が入ったセルを数える',what:'範囲の中で「数字が入っているセル」の数を数えます。「休業」のような文字や空のセルは数えません。',
+  form:'=COUNT(範囲)',ex:'128・96・休業・88 → 3',
+  how:['=COUNT( と入力する','範囲をドラッグして ) で閉じる'],
+  ng:['文字も数えたいのに COUNT を使う（文字も数えるのは COUNTA）'],cap:'COUNT は数字だけを数える'},
+ rounddown:{t:'ROUNDDOWN関数（切り捨て）',s:'1円未満を切り捨てる',what:'指定したけたより下を切り捨てます。消費税や給与のように「1円未満は切り捨て」と決まっているときに使います。',
+  form:'=ROUNDDOWN(数値, けた数)',fs:'けた数 0 → 整数にする　／　1 → 小数第1位まで残す',ex:'1234.56 → <code>=ROUNDDOWN(1234.56,0)</code> → 1234',
+  how:['=ROUNDDOWN( と入力する','1つ目に計算式（例：金額 × 税率）を入れる','カンマのあとに 0 を入れて ) で閉じる'],
+  ng:['表示形式で小数をかくしただけにする（見た目だけで値は小数のまま。合計がずれる）','けた数の 0 を書き忘れる'],cap:'けた数 0 で整数に切り捨て'},
+ round:{t:'ROUND関数（四捨五入）',s:'関数を組み合わせる（入れ子）',what:'指定したけたで四捨五入します。関数の中に別の関数を入れる「入れ子」にすると、計算してからそのまま四捨五入できます。',
+  form:'=ROUND(数値, けた数)',ex:'<code>=ROUND(AVERAGE(B2:B9),1)</code> → 平均を出し、小数第1位までに四捨五入',
+  how:['内側の関数（AVERAGE など）から考える','外側を ROUND( で包む','最後に ,けた数) をつける','開いたかっこ「(」と閉じたかっこ「)」の数が同じか数える'],
+  ng:['かっこの数が合わない','ROUNDDOWN（切り捨て）とまちがえる'],cap:'5以上は切り上げ、4以下は切り捨て'},
+ abs:{t:'絶対参照（$）',s:'コピーしても動かない番地',what:'数式をコピーすると、セル番地はコピーした方向へずれます（相対参照）。税率・合格点・合計・表の範囲など「全員が同じセルを見る」ときは、$ をつけて番地を固定します。',
+  form:'$B$3',fs:'番地を入力した直後に F4キーを押すと $ がつく（押すたびに $B$3 → B$3 → $B3 → B3）',ex:'C2 に <code>=B2*$F$1</code> → 下へコピー → C3 は <code>=B3*$F$1</code>（B2 はずれ、$F$1 は動かない）',
+  how:['数式の中で、固定したい番地を入力する','すぐに F4キーを1回押す','コピーしたら、下のセルの数式を数式バーで確かめる'],
+  ng:['$ をつけずにコピーし、空のセルを参照してしまう（答えが 0 になる）','範囲の片方だけに $ をつける（$D$4:D9 など）'],cap:'固定する番地と、ずれる番地'},
+ if:{t:'IF関数（条件で表示を分ける）',s:'合う／合わないで2つに分ける',what:'条件に合うかどうかで、表示を2つに分けます。くらべる記号の向きと「=」がつくかどうかで、ちょうどの数の結果が変わります。',
+  form:'=IF(条件, 合うとき, 合わないとき)',fs:'>= 以上　<= 以下　> より大きい　< 未満（より小さい）　= 等しい　<> 等しくない',ex:'<code>=IF(C2>=60,"OK","要確認")</code> → 60 ちょうどは OK',
+  how:['条件を「C2>=60」のように書く','表示したい文字は "（半角のダブルクォーテーション）で囲む','合うとき → 合わないとき の順番を守る'],
+  ng:['「以上（>=）」と「より大きい（>）」を取りちがえる','文字を " で囲まない','全角の ＞ や ＝ を使う'],cap:'条件で2つに分かれる'},
+ countif:{t:'COUNTIF関数（条件に合う数）',s:'条件に合うセルだけ数える',what:'範囲の中から、条件に合うセルだけを数えます。条件は文字で書くより、条件が入っているセルを指定すると、コピーだけで全部の項目が数えられます。',
+  form:'=COUNTIF(範囲, 条件)',ex:'<code>=COUNTIF($C$2:$C$20,G2)</code> → G2 と同じ文字のセルの数',
+  how:['1つ目：数える列の範囲（コピーするので $ で固定）','2つ目：条件のセル（G2 など。$ はつけない）','下へコピーすると、条件だけが G3・G4 とずれていく'],
+  ng:['範囲に $ をつけ忘れ、コピーで範囲が下へずれる','条件の文字に空白が入っていて一致しない'],cap:'条件に合うものだけ数える'},
+ sumif:{t:'SUMIF関数（条件に合う行の合計）',s:'範囲が2つ出てくる',what:'条件の列でさがし、条件に合う行の金額だけをたします。「さがす列」と「たす列」の2つの範囲を使うのがポイントです。',
+  form:'=SUMIF(条件の範囲, 条件, 合計する範囲)',ex:'<code>=SUMIF($C$2:$C$20,G2,$E$2:$E$20)</code> → G2 と同じ行の E列だけ合計',
+  how:['1つ目：さがす列（部署・担当・コードなど）','2つ目：条件のセル','3つ目：たしたい列（1つ目と同じ行の範囲にする）','1つ目と3つ目は $ で固定する'],
+  ng:['1つ目と3つ目の行の範囲がそろっていない','3つ目の範囲を書き忘れる（文字の列をたそうとして 0 になる）'],cap:'合う行の金額だけをたす'},
+ rank:{t:'RANK.EQ関数（順位）',s:'大きい順に何番目か',what:'範囲の中で、その数が大きい順に何番目かを出します。同じ数は同じ順位になります。',
+  form:'=RANK.EQ(数値, 範囲)',fs:'3つ目に 1 を入れると小さい順（今回は入れない）',ex:'<code>=RANK.EQ(C2,$C$2:$C$11)</code>',
+  how:['1つ目：順位を知りたいセル（$ はつけない）','2つ目：くらべる全員の範囲（$ で固定）'],
+  ng:['範囲に $ をつけず、コピーするとくらべる範囲がずれる（順位が重なる・1位がいない）'],cap:'大きい順の順位'},
+ vlookup:{t:'VLOOKUP関数（表から取り出す）',s:'コードから品名・単価を出す',what:'商品マスタのような表の一番左の列から値をさがし、同じ行の、指定した列の値を取り出します。コードを入れるだけで品名や単価が出るので、入力ミスがへります。',
+  form:'=VLOOKUP(さがす値, 表の範囲, 列番号, FALSE)',fs:'列番号は表の左はしを 1 として数える。FALSE は「完全に同じものだけ」をさがす指定',ex:'<code>=VLOOKUP(B2,$F$2:$H$9,3,FALSE)</code> → B2 を F列でさがし、左から3列目を取り出す',
+  how:['① さがす値（コードのセル）','② 表の範囲（見出しの行は入れず、$ で固定）','③ 取り出したい列が左から何列目か','④ FALSE'],
+  ng:['FALSE を書き忘れ、ちがう商品が出る','表の範囲に $ をつけず、コピーで表がずれて #N/A になる','コードを全角で入力して見つからない（#N/A）'],cap:'左の列でさがし、右の列を取り出す'},
+ pct:{t:'パーセントスタイル（%）',s:'割合は 部分 ÷ 全体',what:'割合は「部分 ÷ 全体」で求めます。答えは 0.75 のような小数で、% ボタンを押すと 75% と表示されます。100% は 1 です。',
+  form:'=部分/全体　→　［ホーム］の %',ex:'達成率 5600 ÷ 5000 = 1.12 → 112%',
+  how:['割り算の数式を入れる','セルを範囲選択して［ホーム］の % を押す'],
+  ng:['×100 してから % にする（11200% と表示される）'],cap:'小数を % で表示する'},
+ comma:{t:'桁区切りスタイル（,）',s:'金額を読みやすく',what:'金額などを 3けたごとに「,」で区切って読みやすくします。値は変わらず、見た目だけが変わります。',
+  form:'［ホーム］→「,」（桁区切りスタイル）',ex:'1234567 → 1,234,567',
+  how:['金額のセルを範囲選択する（合計のセルも忘れずに）','［ホーム］の「,」ボタンを押す'],
+  ng:['数字を「1,234」と手で打ちこむ','合計のセルだけ設定し忘れる'],cap:'3けたごとの区切り'},
+ border:{t:'格子の罫線',s:'表全体に一度で線を引く',what:'表全体を範囲選択してから「格子」を選ぶと、外わくも内側の線も一度に引けます。',
+  form:'［ホーム］→ 罫線ボタンの ▼ →「格子」',
+  how:['見出しの行から合計の行まで、表全体をドラッグする','罫線ボタンの ▼ をクリックする','「格子」を選ぶ'],
+  ng:['見出しの行や合計の行を範囲に入れ忘れる','「外枠」だけを引いて、内側の線がない'],cap:'格子は内側も外側も引ける'},
+ save:{t:'ファイル名・シート名と保存',s:'だれが見ても分かる名前に',what:'仕事では、だれが見ても中身が分かる名前で保存します。指示書の「保存のしかた」のとおりに名前をつけ、最後に上書き保存してから提出します。',
+  how:['シート見出し（Sheet1）をダブルクリックして名前を変える','［ファイル］→［名前を付けて保存］','ファイル名を「指定の名前_自分の名前」にし、種類は Excel ブック（.xlsx）','提出の前に Ctrl+S で上書き保存する'],
+  ng:['上書き保存しないまま提出する（答えが読み取れない）','ファイル名に全角の英数字がまざる'],cap:'ファイル名とシート名'}
+};
+const FNMAP={SUM:'sum',AVERAGE:'average',MAX:'maxmin',MIN:'maxmin',COUNT:'count',ROUNDDOWN:'rounddown',ROUND:'round',IF:'if',COUNTIF:'countif',SUMIF:'sumif','RANK.EQ|RANK':'rank',VLOOKUP:'vlookup'};
+/* 課題ごとの「計算の流れ」（ことばの式）と「ここがポイント」 */
+const FLOW={
+ t1:{f:{'金額':'単価 × 数量（1行ずつ）','合計':'金額の列（D4〜D8）を全部たす'},p:['数式は必ず <b>=</b> から。かけ算の記号は <b>*</b>（半角）です。','D4 に1つ数式を入れたら、オートフィルで下へコピーします。1行ずつ打ちこむ必要はありません。']},
+ t2:{f:{'合計':'4月 ＋ 5月 ＋ 6月（横にたす）','平均':'3か月の合計 ÷ 3（横の平均）','月の合計':'4支店の売上をたてにたす'},p:['合計と平均は<b>横</b>の範囲、月の合計は<b>たて</b>の範囲です。向きに気をつけましょう。','F列の平均の範囲に、E列（合計）を入れないようにします。','B8 に入れた数式を右へコピーすると、E8 まで一度に作れます。']},
+ t3:{f:{'合計':'営業日の来店者数をたす','平均':'合計 ÷ 営業した日数','最高':'一番多い日','最低':'一番少ない日','営業日数':'数字が入っている日を数える'},p:['範囲はどれも同じ <b>C4〜C10</b> です。「休業」は文字なので、SUM・AVERAGE・COUNT は自動で計算から外します。','平均は 7日ではなく、営業した <b>6日</b> でわった値になります。']},
+ t4:{f:{'金額':'単価 × 数量','消費税':'金額 × 税率（B3）、1円未満は切り捨て','税込金額':'金額 ＋ 消費税','合計':'それぞれの列をたてにたす'},p:['税率を B3 の1か所にまとめておくと、税率が変わっても B3 を直すだけで全部の計算が変わります。','そのために税率は <b>$B$3</b>（絶対参照）にします。$ がないと、コピーした E7 は B4 を見てしまいます。']},
+ t5:{f:{'合計':'筆記 ＋ 実技','判定':'合計が合格点（B3）以上なら「合格」','合格者数':'判定の列で「合格」を数える','平均点':'合計の平均を小数第1位までに四捨五入'},p:['「以上」なので <b>&gt;=</b> を使います。70点ちょうどの人は「合格」です。','平均点は ROUND の中に AVERAGE を入れる「入れ子」です。内側から考えましょう。']},
+ t6:{f:{'達成率':'実績 ÷ 目標','順位':'達成率の高い順','評価':'達成率が 1（100%）以上なら「達成」'},p:['100% は数字では <b>1</b> です。IF の条件は D4&gt;=1 になります。','順位の範囲は全員分を固定します（$D$4:$D$9）。']},
+ t7:{f:{'品名':'商品コードを商品マスタでさがし、2列目を取り出す','単価':'同じく 3列目を取り出す','金額':'単価 × 数量','合計':'金額をたてにたす'},p:['先に右側の商品マスタ（H3〜J8）を作っておくと、VLOOKUP の結果をすぐ確かめられます。','列番号はマスタの左はし（コード）を 1 として数えます。品名は 2、単価は 3 です。']},
+ t8:{f:{'件数':'部署（F列）と同じ部署の行を数える','合計金額':'部署（F列）と同じ部署の行の金額をたす','合計':'部署ごとの数をたてにたす'},p:['条件に "総務" と書かずに <b>F4</b> を指定すると、下へコピーするだけで営業・経理も計算できます。','G7・H7 の合計が、明細の件数（10件）・金額の合計と同じになるか確かめましょう。']},
+ t9:{f:{'交通費':'片道運賃 × 2（往復）× 出勤日数','合計':'交通費をたてにたす'},p:['かけ算は3つ続けて書けます（○*2*○）。','2 は「往復」という決まった数なので、数式の中に書いてかまいません。']},
+ t10:{f:{'合計':'3回分の点数を横にたす','平均':'3回分の平均（横）','最高':'その回の一番高い点（たて）','最低':'その回の一番低い点（たて）'},p:['一人ずつは<b>横</b>、回ごとは<b>たて</b>の範囲です。','B10 に入れた MAX を右へコピーすると、C10・D10 もできます。']},
+ t11:{f:{'在庫金額':'単価 × 在庫数','判定':'在庫数が発注点以下なら「発注」','合計':'在庫金額をたてにたす','発注する品目数':'判定の列で「発注」を数える'},p:['「以下」なので <b>&lt;=</b> を使います。在庫数と発注点が同じ品目も「発注」です。','くらべるのは「在庫数（C列）」と「発注点（D列）」です。単価とくらべないように。']},
+ t12:{f:{'人数':'回答の列で、D列と同じ答えを数える','合計':'人数をたてにたす','割合':'人数 ÷ 合計の人数（E7）'},p:['割合は「部分 ÷ 全体」。全体の E7 は全員が使うので <b>$E$7</b> にします。','割合の3つを合わせると 100% になるか確かめましょう。']},
+ t13:{f:{'件数':'担当（F列）と同じ担当の行を数える','売上合計':'担当と同じ行の金額をたす','1件平均':'売上合計 ÷ 件数、整数に四捨五入','合計':'担当ごとの数をたてにたす'},p:['COUNTIF と SUMIF の条件は同じセル（F4）です。','1件平均は、すでに出した H列 ÷ G列 を ROUND で包みます。']},
+ t14:{f:{'品名':'コードを商品一覧でさがし、2列目を取り出す','単価':'同じく 3列目を取り出す','金額':'数量 × 単価','小計':'金額をたてにたす','消費税':'小計 × 0.1、1円未満は切り捨て','請求金額':'小計 ＋ 消費税'},p:['この請求書は、数量が C列、単価が D列です。No.7 の納品書と列の順番がちがうので注意しましょう。','消費税は1行ずつではなく、<b>小計</b>にまとめてかけます。']},
+ t15:{f:{'基本給':'勤務時間 × 時給（B3）、1円未満は切り捨て','交通費':'勤務日数 × 1日の交通費（B4）','支給額':'基本給 ＋ 交通費','合計':'それぞれの列をたてにたす'},p:['時給と交通費は全員が同じセルを見るので、<b>$B$3</b>・<b>$B$4</b> にします。','勤務時間に 0.5 時間（30分）があるので、基本給は ROUNDDOWN で切り捨てます。']},
+ t16:{f:{'差額':'予算 − 実績','執行率':'実績 ÷ 予算','判定':'実績が予算より大きければ「超過」','合計':'予算・実績・差額をたてにたす','超過部署数':'判定の列で「超過」を数える'},p:['全体の執行率（E10）は、執行率の平均ではなく <b>実績の合計 ÷ 予算の合計</b> で求めます。','差額がマイナスの部署は、予算を超えた部署です。判定と合っているか確かめましょう。']},
+ t17:{f:{'合計':'3か月分を横にたす','月の合計':'5店舗の売上をたてにたす','総合計':'5店舗の合計をたてにたす','構成比':'店舗の合計 ÷ 総合計（E9）','順位':'合計の大きい順'},p:['構成比は全員が総合計を見るので <b>$E$9</b>。5店舗の構成比を合わせると 100% になります。','順位と構成比の大きい順は同じになるはずです。見くらべて確かめましょう。']},
+ t18:{f:{'顧客名':'顧客コードを顧客一覧でさがし、2列目を取り出す','取引回数':'明細で同じ顧客コードの行を数える','請求額':'同じ顧客コードの行の金額をたす','消費税':'請求額 × 0.1、1円未満は切り捨て','請求合計':'請求額 ＋ 消費税','合計':'それぞれの列をたてにたす'},p:['VLOOKUP・COUNTIF・SUMIF の3つとも、条件は H列の顧客コードです。範囲はすべて $ で固定します。','J8 の合計が明細の件数（12件）、K8 が明細の金額の合計と同じになるか確かめましょう。']}
+};
+function conceptsOf(t){
+  const ks=['range'];const add=k=>{if(!ks.includes(k))ks.push(k)};
+  if(t.targets.some(x=>!x.need))add('arith');
+  t.targets.forEach(x=>(x.need||[]).forEach(n=>FNMAP[n]&&add(FNMAP[n])));
+  if(t.targets.some(x=>(x.pats||[]).some(p=>p.mode==='absRow')))add('abs');
+  (t.formats||[]).forEach(f=>add(f.name.includes('%')?'pct':'comma'));
+  if(t.borders&&t.borders.length)add('border');add('save');return ks;
+}
+function flowGroups(t){
+  const g=[];t.targets.forEach(x=>{const l=g[g.length-1];if(l&&l.label===x.label){const a=pa(l.last.a),b=pa(x.a);if((a.c===b.c&&b.r===a.r+1)||(a.r===b.r&&b.c===a.c+1)){l.last=x;return}}g.push({label:x.label,first:x,last:x})});
+  return g;
+}
+function renderExplain(t){
+  const F=FLOW[t.id]||{f:{},p:[]};
+  const rows=flowGroups(t).map(g=>{const x=g.first;const tools=[...new Set((x.need||[]).map(n=>n.split('|')[0]+'関数'))];if(!tools.length)tools.push('数式');
+    const abs=(x.pats||[]).some(p=>p.mode==='absRow');
+    return `<tr><th scope="row" class="fl-n">${esc(g.label)}</th><td class="fl-c"><span>${g.first.a}${g.first===g.last?'':'〜'+g.last.a}</span></td><td><span class="eq">${esc(F.f[g.label]||'')}</span></td><td>${tools.map(s=>`<span class="toolchip">${s}</span>`).join('')}${abs?'<span class="toolchip abs">$ 固定</span>':''}</td></tr>`}).join('');
+  const ks=conceptsOf(t);
+  const card=(k,i)=>{const x=XP[k];return `<details class="xcard"${i===0&&false?' open':''}><summary><span class="thumb">${ILL[k]()}</span><span class="xt">${esc(x.t)}<small>${esc(x.s)}</small></span><span class="tg">解説</span></summary>
+    <div class="xbody"><figure class="xfig">${ILL[k]()}<figcaption>${esc(x.cap)}</figcaption></figure><div class="xtext">
+    <p class="what">${x.what}</p>
+    ${x.form?`<div class="form">${esc(x.form)}${x.fs?`<small>${esc(x.fs)}</small>`:''}</div>`:''}
+    ${x.ex?`<div class="ex"><b>例</b>　${x.ex}</div>`:''}
+    ${x.how?`<h5>操作の手順</h5><ol>${x.how.map(s=>`<li>${s}</li>`).join('')}</ol>`:''}
+    ${x.ng?`<h5>よくあるまちがい</h5><ul class="ng">${x.ng.map(s=>`<li>${s}</li>`).join('')}</ul>`:''}
+    </div></div></details>`};
+  return `<h3><span class="sn">3</span>計算のしくみと解説</h3>
+   <table class="flowtbl"><caption>計算の流れ（ことばの式）</caption><thead><tr><th>項目</th><th>求めるセル</th><th>考え方</th><th>使うもの</th></tr></thead><tbody>${rows}</tbody></table>
+   ${F.p.length?`<div class="pointbox"><span class="pb-k">ここがポイント</span><ul>${F.p.map(s=>`<li>${s}</li>`).join('')}</ul></div>`:''}
+   <div class="ex-head"><h4>この課題で使う操作と関数の解説（${ks.length}項目）</h4><button type="button" class="linkbtn" data-act="xall">すべて開く</button></div>
+   <div class="cards" id="xcards">${ks.map(card).join('')}</div>`;
+}
+
+function renderDoc(){
+  const t=TASKS.find(x=>x.id===S.cur);const i=TASKS.indexOf(t)+1;const res=lastRes[t.id];
+  $('doc').innerHTML=`
+   <div class="runhead"><div class="rh-l"><b>WORK ORDER</b>業務指示書　／　${esc(t.dept)}</div><div class="folio"><small>No.</small>${String(i).padStart(2,'0')}</div></div>
+   <div class="doc-top"><span>指示書 No.${i}</span><span>${today()}</span></div>
+   <div class="addr"><p class="to">${esc(S.name||'情報処理担当')} 様</p><p class="from">${esc(t.dept)}　${esc(t.person)}<span>（依頼者）</span></p></div>
+   <h2 class="doc-title">業務指示書</h2><span class="lvtag">レベル：${t.level}</span>
+   <p class="subject">件名：${esc(t.subject)}</p>
+   <p class="intro">${esc(t.intro)}</p>
+   <div class="ki">記</div>
+   <h3 class="stp-h"><span style="display:flex;align-items:center;gap:12px"><span class="sn">1</span>作業内容</span><span class="ckinfo" id="ckInfo"></span></h3>
+   <div class="rsnote"><svg viewBox="0 0 34 34" aria-hidden="true"><rect x="2" y="9" width="30" height="20" fill="var(--ai-soft)" stroke="var(--ai)" stroke-width="1.4"/><path d="M6 15h20M6 21h20" stroke="var(--ai)" stroke-dasharray="3 2"/><path d="M24 14 l5 4 -5 4" fill="none" stroke="var(--ai)" stroke-width="1.6"/><circle cx="8" cy="6" r="4.5" fill="var(--shu)"/><path d="M8 10v6" stroke="var(--shu)" stroke-width="1.6"/></svg><p style="margin:0"><b>表の入力のきまり</b>：「範囲選択して」とある手順は、入力するセルの範囲を<b>先にドラッグで範囲選択</b>してから入力します。範囲の中では <b>Tabキー</b>で右へ進み、行の終わりで次の行の左へ自動でもどります（たて1列のときは <b>Enterキー</b>で下へ進む）。とちゅうで、マウスを使ってセルを選び直さないこと。</p></div>
+   <ol class="steps${ts(t.id).sj?' judged':''}">${t.steps.map((st,i)=>{const j=(ts(t.id).sj||[])[i];const ck=(ts(t.id).chk||[])[i];return `<li><label class="stp"><span class="stx">${st}${j&&j.st==='ng'?`<span class="sjmsg">${ck?'<b>チェックしたけれど、できていません。</b>':''}${esc(j.msg)}</span>`:''}</span>${ts(t.id).sj?`<span class="sjcell ${j?j.st:'na'}" title="${esc(j&&j.msg||'')}">${!j||j.st==='na'?'—':j.st==='ok'?'○':'×'}</span>`:''}<span class="ckcell"><input type="checkbox" class="ck" data-ck="${i}" aria-label="手順${i+1}ができたらチェック"${ck?' checked':''}></span></label></li>`}).join('')}</ol>
+   ${ts(t.id).sj?'<p class="sjnote">○×は、最後に提出したファイルを手順ごとに判定した結果です（—はファイルからは判定できない手順）。</p>':''}
+   <p class="ckdone" id="ckDone" hidden>すべての手順にチェックがつきました。上書き保存して、提出しましょう。</p>
+   <h3><span class="sn">2</span>完成イメージ</h3>
+   <div class="gridbox">${renderGrid(t,res&&res.cellState,res&&res.dataState)}</div>
+   <div class="legend"><span><i style="background:var(--target)"></i>「＝」は数式・関数を入れるセル</span>${t.borders.length?'<span><i style="border:2px solid var(--ink)"></i>太い線は罫線（格子）を引くところ</span>':''}${res?'<span><i style="background:var(--ok-soft)"></i>○ 正解</span><span><i style="background:var(--shu-soft)"></i>× 直すセル</span>':''}</div>
+   ${renderExplain(t)}
+   <h3><span class="sn">4</span>保存のしかた</h3>
+   <ul class="save-list"><li>ファイル名：「<b>${esc(t.fileKey)}_自分の名前</b>」</li>${t.sheetName?`<li>シート名：「<b>${esc(t.sheetName)}</b>」</li>`:''}<li>ファイルの種類：Excel ブック（.xlsx）</li></ul>
+   <p class="ijo">以上</p>`;
+}
+function answerList(t){
+  const groups=[];t.targets.forEach(x=>{const g=groups[groups.length-1];if(g&&g.label===x.label&&g.last){const a=pa(g.last.a),b=pa(x.a);if((a.c===b.c&&b.r===a.r+1)||(a.r===b.r&&b.c===a.c+1)){g.last=x;return}}groups.push({label:x.label,first:x,last:x})});
+  return groups.map(g=>{const a=pa(g.first.a),b=pa(g.last.a);const cp=g.first===g.last?'':(a.c===b.c?` → ${g.last.a} まで下へコピー`:` → ${g.last.a} まで右へコピー`);
+    return `<li><b>${esc(g.label)}</b>　${g.first.a}：<code>${esc(g.first.f)}</code>${cp}</li>`}).join('');
+}
+function renderHint(){
+  const t=TASKS.find(x=>x.id===S.cur);const s=ts(t.id);const box=$('hintBox');const unlock=s.fails>=2||s.cleared;
+  if(!s.hint){box.hidden=true;$('hintBtn').textContent='ヒントを見る';$('hintBtn').disabled=false;return}
+  box.hidden=false;let h=`<h4>ヒント</h4><p class="hint"><b>ヒント1</b>　${t.hints[0]}</p>`;
+  if(s.hint>=2)h+=`<p class="hint"><b>ヒント2</b>　${t.hints[1]}</p>`;
+  if(s.hint>=3)h+=`<div><p class="hint"><b>答えの数式</b></p><ul class="ans">${answerList(t)}</ul></div>`;
+  else if(s.hint>=2&&!unlock)h+=`<p class="lock">答えの数式は、2回まちがえて提出すると見られます（あと${2-s.fails}回）。</p>`;
+  box.innerHTML=h;
+  const btn=$('hintBtn');
+  if(s.hint===1){btn.textContent='次のヒント';btn.disabled=false}
+  else if(s.hint===2){btn.textContent='答えの数式を見る';btn.disabled=!unlock}
+  else{btn.textContent='ヒントを閉じる';btn.disabled=false}
+}
+function cellCheckHtml(t,r){
+  if(!r.dataState)return '';
+  const da=Object.keys(t.data),dOk=da.filter(a=>r.dataState[a]==='ok').length;
+  const ta=t.targets.map(x=>x.a),tOk=(r.dc||r.dr)?0:ta.filter(a=>r.cellState[a]==='ok').length;
+  const bd=r.items.find(i=>i.cat==='border');const bdp=bd?Math.round(100*(bd.ok?1:(bd.part||0))):null;
+  const shifted=r.dc||r.dr;const ex=r.extraCells||[];
+  const ng=da.filter(a=>r.dataState[a]!=='ok').map(a=>`<li><span class="cell">${a}</span><span>${esc(shifted?(r.exactInfo[a]||''):r.dataInfo[a].msg)}</span></li>`);
+  const gm=new Map();ta.filter(a=>r.cellState[a]!=='ok').forEach(a=>{const it=r.items.find(i=>i.cell===a&&(i.cat==='formula'||i.cat==='value')&&!i.ok&&i.msg);const m=it?it.msg:'数式・答えを直しましょう';if(!gm.has(m))gm.set(m,[]);gm.get(m).push(a)});
+  const tng=[...gm.entries()].map(([m,cs])=>`<li><span class="cell">${cs.length>1?cs[0]+'〜':cs[0]}</span><span>${cs.length>1?`<b>${cs.join('・')}</b>：`:''}${esc(m)}</span></li>`);
+  const all=da.length+ta.length,okAll=dOk+tOk;
+  const meter=(k,n,d,cls)=>`<div class="ccm"><span class="k">${k}</span><b class="${n===d?'okm':'ngm'}">${n} / ${d}</b><span class="bar"><i style="width:${d?100*n/d:0}%"></i></span></div>`;
+  return `<section class="cellcheck"><h3>指定セルの判定<span class="icsum ${okAll===all&&!shifted&&!ex.length&&(bdp===null||bdp===100)?'ok':'ng'}">${okAll} / ${all} セル ○</span></h3>
+   <p class="note">指示書の完成イメージと同じセルに、同じ文字・数字・数式が入っているかを1セルずつ調べました。上の完成イメージにも ○×（入力セルは赤い ×）を表示しています。</p>
+   ${shifted?`<p class="ccwarn">表全体が指示とちがう位置（${r.dc?`横に ${r.dc>0?'右へ':'左へ'}${Math.abs(r.dc)}列`:''}${r.dc&&r.dr?'・':''}${r.dr?`たてに ${r.dr>0?'下へ':'上へ'}${Math.abs(r.dr)}行`:''}）にずれています。「${esc(String(dval(t.data[t.anchor]).v))}」を ${t.anchor} に置き、完成イメージと同じ位置に作り直しましょう。</p>`:''}
+   <div class="ccgrid">${meter(shifted?'文字・数字（指定セル）':'文字・数字の入力',dOk,da.length)}${meter('数式のセル',tOk,ta.length)}${bdp!==null?`<div class="ccm"><span class="k">表の罫線</span><b class="${bdp===100?'okm':'ngm'}">${bdp}%</b><span class="bar"><i style="width:${bdp}%"></i></span></div>`:''}<div class="ccm"><span class="k">指示にないセル</span><b class="${ex.length?'ngm':'okm'}">${ex.length?ex.length+' セル':'なし'}</b></div></div>
+   ${ng.length||tng.length?`<ul class="cclist">${ng.slice(0,12).join('')}${ng.length>12?`<li><span></span><span>ほか ${ng.length-12} セル</span></li>`:''}${tng.slice(0,6).join('')}</ul>`:'<p class="okm" style="margin:6px 0 0">すべてのセルが指示書どおりの位置・内容です。</p>'}
+  </section>`;
+}
+function renderResult(){
+  const t=TASKS.find(x=>x.id===S.cur);const r=lastRes[t.id];const box=$('result');
+  if(!r){box.hidden=true;box.innerHTML='';return}
+  box.hidden=false;
+  const ng=r.items.filter(i=>!i.ok&&i.msg);const main=ng.filter(i=>!i.warn),sub=ng.filter(i=>i.warn);
+  const order={place:0,formula:1,ime:2,value:3,data:4,format:5,border:6,save:7};main.sort((a,b)=>order[a.cat]-order[b.cat]);
+  const li=i=>`<li class="${i.warn?'warn':''}"><span class="cat">${CAT[i.cat]}</span><span class="cell">${esc(i.cell)}</span><span class="msg">${esc(i.msg)}</span></li>`;
+  const idx=TASKS.indexOf(t);const next=TASKS.slice(idx+1).concat(TASKS.slice(0,idx)).find(x=>!ts(x.id).cleared);
+  box.innerHTML=`<h2>採点結果</h2>
+   <div class="res-head"><div class="stamp ${r.cleared?'ok':'ng'} pop">${r.cleared?'<span>合格<small>検印</small></span>':'<span>再提出</span>'}</div>
+    <div><div class="score">${r.score}<small>点</small></div><div class="rank">ランク ${r.rank}</div>
+    <div class="res-meta">${esc(S.name||'')}${S.name?'　':''}${esc(r.fileName)}／シート「${esc(r.sheetName)}」／${new Date().toLocaleTimeString('ja-JP',{hour:'2-digit',minute:'2-digit'})}</div></div></div>
+   ${r.time!=null?`<p class="timeline">作業時間 <b class="${r.over?'over':r.limit?'in':''}">${fmtT(r.time)}</b>${r.limit?`／制限時間 ${r.limit/60}分 → ${r.over?`<b class="over">${fmtT(r.time-r.limit)} こえました</b>`:'<b class="in">時間内にできました</b>'}`:''}${r.cleared?'':'（合格するまで時間は続きます）'}</p>`:''}
+   <p class="imeline ${r.ime.length?'ng':'ok'}"><span class="imebadge">${r.ime.length?'あ 全角あり':'A 英数OK'}</span>${r.ime.length?`英数入力で打つところに全角が ${r.ime.length}か所 ありました。`:`英数字・数式はすべて英数入力（半角）で入力できています。`}</p>
+   ${cellCheckHtml(t,r)}
+   <div id="imeCheck"></div>
+   <p class="res-msg">${r.cleared?(r.score===100?'すべて指示どおりにできました。':'数式と答えはすべて正解です。黄色の「仕上げ」も直すと満点です。'):'赤い「直すところ」を直して、上書き保存してからもう一度提出しましょう。'}</p>
+   ${r.steps?(()=>{const js=r.steps,ok=js.filter(x=>x.st==='ok').length,jd=js.filter(x=>x.st!=='na').length;const ck=ts(t.id).chk||[];
+     return `<h3 style="margin:14px 0 0;font-size:1rem">手順ごとの判定（${jd}手順中 ${ok}手順 ○）</h3><ol class="sjlist">${js.map((x,i)=>`<li class="${x.st}"><span class="sjm">${x.st==='ok'?'○':x.st==='ng'?'×':'—'}</span><span><b>手順${i+1}</b>${x.st==='ng'?`：${ck[i]?'<b>チェックしたけれど、できていません。</b>':''}${esc(x.msg)}`:x.st==='na'?'：ファイルからは判定できません':''}<span class="sjt">${esc((()=>{const p=t.steps[i].replace(/<[^>]+>/g,'');return p.length>44?p.slice(0,43)+'…':p})())}</span></span></li>`).join('')}</ol>`})():''}
+   ${main.length?`<h3 style="margin:14px 0 0;font-size:1rem">直すところ（${main.length}）</h3><ul class="fix">${main.map(li).join('')}</ul>`:''}
+   ${sub.length?`<h3 style="margin:14px 0 0;font-size:1rem">仕上げ（${sub.length}）</h3><ul class="fix">${sub.map(li).join('')}</ul>`:''}
+   ${r.cleared?`<section class="evalbox"><h3>評価グラフ</h3><p class="sub">観点ごとにできた割合です。外側ほどよくできています。${r.prev&&EVAL_AX.every(([k])=>!r.items.some(i=>i.cat===k)||(r.prev[k]&&r.prev[k][1]))?'点線は前回の提出です。':''}</p>
+    <div class="evalgrid"><canvas id="cvEval" role="img" aria-label="観点別の評価レーダーチャート"></canvas><ul class="evallist" id="evalList"></ul></div></section>`:''}
+   <details><summary>くわしい採点表</summary><div class="tblbox"><table class="det"><thead><tr><th>セル</th><th>項目</th><th>正しい答え</th><th>あなたの答え</th><th>入っている数式</th><th>答え</th><th>数式</th></tr></thead><tbody>
+    ${r.rows.map(x=>`<tr><td class="mono">${x.a}</td><td>${esc(x.label)}</td><td class="mono">${esc(x.exp)}</td><td class="mono">${esc(x.got)}</td><td class="mono">${esc(x.f||'（なし）')}</td><td class="${x.vOk?'okm':'ngm'}">${x.vOk?'○':'×'}</td><td class="${x.fOk?'okm':'ngm'}">${x.fOk?'○':'×'}</td></tr>`).join('')}
+   </tbody></table></div></details>
+   <div class="after">${r.cleared&&next?`<button type="button" class="btn pri" data-act="task" data-id="${next.id}">次の課題へ（${esc(next.title)}）</button>`:''}
+    ${!r.cleared?'<button type="button" class="btn pri" data-act="pick">直したファイルを提出</button>':''}</div>`;
+  renderImeCheck(t);
+  if(r.cleared)drawEval(r);
+}
+const EVAL_AX=[['value','答え'],['formula','数式'],['ime','英数'],['data','入力'],['format','書式'],['border','罫線'],['place','位置'],['save','保存']];
+function catPct(items){const c={};items.forEach(i=>{const x=c[i.cat]||(c[i.cat]=[0,0]);x[1]++;x[0]+=i.ok?1:(i.part||0)});return c}
+function drawEval(r){
+  const now=catPct(r.items);const ax=EVAL_AX.filter(([k])=>now[k]);const pv=r.prev||null;
+  const pct=(o,k)=>o&&o[k]&&o[k][1]?o[k][0]/o[k][1]:null;
+  $('evalList').innerHTML=ax.map(([k,n])=>{const v=Math.round(pct(now,k)*100);return `<li><span>${n}</span><b class="${v>=100?'okm':v>=70?'':'ngm'}">${v}%</b></li>`}).join('');
+  const box=$('cvEval');const avail=box.parentElement.clientWidth||360;const size=Math.min(300,avail-80);box.style.width=(size+80)+'px';
+  const g=cv('cvEval',size);if(!g)return;const {x,w,h}=g;const cx=w/2,cy=h/2,R0=h/2-30,n=ax.length;
+  const pt=(i,f)=>{const a=-Math.PI/2+i*2*Math.PI/n;return [cx+Math.cos(a)*R0*f,cy+Math.sin(a)*R0*f]};
+  x.strokeStyle=cssv('--line');x.lineWidth=1;
+  [.25,.5,.75,1].forEach(f=>{x.beginPath();ax.forEach((_,i)=>{const [px,py]=pt(i,f);i?x.lineTo(px,py):x.moveTo(px,py)});x.closePath();x.stroke()});
+  ax.forEach((_,i)=>{const [px,py]=pt(i,1);x.beginPath();x.moveTo(cx,cy);x.lineTo(px,py);x.stroke()});
+  const poly=(o,stroke,fill,dash)=>{x.beginPath();ax.forEach(([k],i)=>{const v=pct(o,k);const [px,py]=pt(i,v==null?0:v);i?x.lineTo(px,py):x.moveTo(px,py)});x.closePath();
+    if(fill){x.globalAlpha=.2;x.fillStyle=fill;x.fill();x.globalAlpha=1}x.setLineDash(dash||[]);x.strokeStyle=stroke;x.lineWidth=2;x.stroke();x.setLineDash([])};
+  if(pv&&ax.every(([k])=>pv[k]&&pv[k][1]))poly(pv,cssv('--muted'),null,[5,4]);
+  poly(now,cssv('--ok'),cssv('--ok'));
+  ax.forEach(([k],i)=>{const v=pct(now,k);const [px,py]=pt(i,v);x.fillStyle=v>=1?cssv('--ok'):cssv('--shu');x.beginPath();x.arc(px,py,4,0,7);x.fill()});
+  x.font='bold 13px '+cssv('--f-ui');x.fillStyle=cssv('--ink');
+  ax.forEach(([,nm],i)=>{const [px,py]=pt(i,1.17);x.textAlign=Math.abs(px-cx)<8?'center':px<cx?'right':'left';x.fillText(nm,px,py)});
+}
+
+/* =========================================================
+   成績グラフと分析
+   ========================================================= */
+const TAG={ime:['全角で入力（英数入力の切りかえ忘れ）','数字・英字・数式は［半角/全角］キーで英数入力（A）にしてから入力します。全角の数字は計算に使えず、全角のコードは VLOOKUP で見つかりません。'],
+ abs:['絶対参照（$）のつけ忘れ','コピーしても動かしたくないセル（税率・範囲など）は、セル番地を入力した直後に F4キーを押して $ をつけましょう。コピーしたあとは下のセルの数式を見て、ずれていないか確かめます。'],
+ func:['指示された関数を使っていない','指示書の太字の関数名に印をつけてから作業しましょう。同じ答えでも、指示された関数で作ることが大切です。'],
+ hard:['数式を入れずに数字を入力','電卓で計算した答えを打ちこむと、元の数字が変わったときに直りません。かならず = から始まる数式を入れましょう。'],
+ noref:['セル番地を使っていない','=120*30 のように数字を書かず、=B4*C4 のようにセル番地で式を作りましょう。'],
+ cellref:['条件にセルを指定していない','"総務" と直接書かず、部署名が入っているセル（F4 など）を条件にすると、コピーするだけで全部の部署が計算できます。'],
+ exact:['VLOOKUP の FALSE の指定もれ','VLOOKUP の最後には FALSE（完全一致）を必ず入れます。入れないと、ちがう商品が出ることがあります。'],
+ empty:['未入力のセル','指示書の「＝」のセルを1つずつ確認し、入れ忘れがないかチェックしましょう。'],
+ wrong:['答えのまちがい','数式のセル番地や範囲（どこからどこまで）がずれていないか、数式バーで確かめましょう。'],
+ err:['エラー表示（#N/A など）','エラーが出たら、参照しているセルや範囲が正しいか、文字のつづりが表と同じかを確かめましょう。'],
+ typo:['データの入力ミス','入力が終わったら、指示書の表と1行ずつ見比べましょう。「データ入りファイル」を使うと関数の練習に集中できます。'],
+ border:['罫線のたりない・引き忘れ','表全体を範囲選択してから、［ホーム］の罫線ボタンの ▼ →「格子」を選ぶと、一度で全部のマスに線が引けます。範囲の選びもれ（合計の行など）に気をつけましょう。'],
+ fmt:['書式（, や %）の設定もれ','金額は［ホーム］の「,」（桁区切り）、割合は「%」ボタンで表示を整えましょう。'],
+ fname:['ファイル名のまちがい','保存のときに、指示書の「保存のしかた」のファイル名を確かめましょう。'],
+ sname:['シート名の変更もれ','シート見出しをダブルクリックすると名前を変えられます。'],
+ extra:['指示にないセルへの入力','完成イメージと同じ位置にだけ入力し、いらない入力は消しましょう。表がずれていないかも確かめます。'],
+ place:['表の位置のずれ','指示書の完成イメージの行番号・列番号を見て、同じ位置に作りましょう。']};
+const CATN=[['value','答え'],['formula','数式'],['ime','英数'],['data','入力'],['format','書式'],['border','罫線'],['place','位置'],['save','保存']];
+function cssv(n){return getComputedStyle(document.documentElement).getPropertyValue(n).trim()}
+function cv(id,h){const c=$(id);if(!c)return null;const w=c.clientWidth||600;const dpr=window.devicePixelRatio||1;c.width=w*dpr;c.height=h*dpr;c.style.height=h+'px';
+  const x=c.getContext('2d');x.setTransform(dpr,0,0,dpr,0,0);x.clearRect(0,0,w,h);x.font='12px '+cssv('--f-ui');x.textBaseline='middle';return {x,w,h}}
+function yAxis(x,L,T,W,H,ticks){x.strokeStyle=cssv('--line-soft');x.fillStyle=cssv('--muted');x.lineWidth=1;x.textAlign='right';
+  ticks.forEach(v=>{const y=T+H-(v/100)*H;x.beginPath();x.moveTo(L,Math.round(y)+.5);x.lineTo(L+W,Math.round(y)+.5);x.stroke();x.fillText(v,L-6,y)})}
+function drawTaskBars(){const g=cv('cvTask',240);if(!g)return;const {x,w,h}=g;const L=34,T=14,B=30,W=w-L-8,H=h-T-B;yAxis(x,L,T,W,H,[0,25,50,75,100]);
+  const n=TASKS.length,bw=W/n;
+  TASKS.forEach((t,i)=>{const s=ts(t.id);const cx=L+bw*i+bw/2;const first=(S.log||[]).find(l=>l.id===t.id);
+    x.fillStyle=cssv('--muted');x.textAlign='center';x.fillText('No.'+(i+1),cx,h-B+14);
+    if(!s.attempts){x.fillText('未',cx,T+H-10);return}
+    const bh=H*s.best/100,bwid=Math.min(36,bw*.55);x.fillStyle=s.cleared?cssv('--ok'):cssv('--shu');x.fillRect(cx-bwid/2,T+H-bh,bwid,bh);
+    x.fillStyle=cssv('--ink');x.font='bold 12px '+cssv('--f-ui');x.fillText(s.best,cx,T+H-bh-8);x.font='12px '+cssv('--f-ui');
+    if(first&&first.sc!==s.best){const fy=T+H-H*first.sc/100;x.fillStyle=cssv('--paper');x.strokeStyle=cssv('--ink');x.lineWidth=2;x.beginPath();x.arc(cx,fy,4.5,0,7);x.fill();x.stroke()}});}
+function drawTrend(){const g=cv('cvTrend',220);if(!g)return;const {x,w,h}=g;const L=34,T=14,B=28,W=w-L-14,H=h-T-B;yAxis(x,L,T,W,H,[0,50,100]);
+  const lg=(S.log||[]).slice(-40);if(!lg.length){x.fillStyle=cssv('--muted');x.textAlign='center';x.fillText('提出するとグラフが表示されます',L+W/2,T+H/2);return}
+  const px=i=>lg.length===1?L+W/2:L+W*i/(lg.length-1),py=v=>T+H-H*v/100;
+  x.beginPath();lg.forEach((l,i)=>i?x.lineTo(px(i),py(l.sc)):x.moveTo(px(i),py(l.sc)));
+  const ln=new Path2D();lg.forEach((l,i)=>i?ln.lineTo(px(i),py(l.sc)):ln.moveTo(px(i),py(l.sc)));
+  x.lineTo(px(lg.length-1),T+H);x.lineTo(px(0),T+H);x.closePath();x.globalAlpha=.12;x.fillStyle=cssv('--ai');x.fill();x.globalAlpha=1;
+  x.strokeStyle=cssv('--ai');x.lineWidth=2;x.stroke(ln);
+  lg.forEach((l,i)=>{x.fillStyle=l.ok?cssv('--ok'):cssv('--shu');x.beginPath();x.arc(px(i),py(l.sc),i===lg.length-1?6:4,0,7);x.fill()});
+  x.fillStyle=cssv('--muted');x.textAlign='center';const step=Math.ceil(lg.length/10);
+  lg.forEach((l,i)=>{if(i%step===0||i===lg.length-1)x.fillText((S.log.length-lg.length+i+1)+'回',px(i),h-B+14)});}
+function hbars(id,rows,max,unit,colorFn){const rowH=30,h=Math.max(rows.length,1)*rowH+10;const g=cv(id,h);if(!g)return;const {x,w}=g;
+  const L=Math.min(200,w*.42),W=w-L-48;
+  if(!rows.length){x.fillStyle=cssv('--muted');x.textAlign='left';x.fillText('まだデータがありません',4,h/2);return}
+  rows.forEach((r,i)=>{const y=6+i*rowH;x.textAlign='right';x.fillStyle=cssv('--ink');x.fillText(r[0],L-8,y+rowH/2-2);
+    x.fillStyle=cssv('--line-soft');x.fillRect(L,y+5,W,rowH-14);
+    const bw=max?W*r[1]/max:0;x.fillStyle=colorFn(r);x.fillRect(L,y+5,bw,rowH-14);
+    x.textAlign='left';x.fillStyle=cssv('--ink');x.fillText(r[1]+unit,L+bw+6,y+rowH/2-2)})}
+function statsData(){
+  const log=S.log||[];const cat={},tag={};
+  log.forEach(l=>{for(const k in l.c){const a=cat[k]||(cat[k]=[0,0]);a[0]+=l.c[k][0];a[1]+=l.c[k][1]}for(const k in l.g)tag[k]=(tag[k]||0)+l.g[k]});
+  const catRows=CATN.filter(([k])=>cat[k]&&cat[k][1]).map(([k,n])=>[n,Math.round(cat[k][0]/cat[k][1]*100),k]);
+  const tagRows=Object.entries(tag).sort((a,b)=>b[1]-a[1]).map(([k,v])=>[TAG[k]?TAG[k][0]:k,v,k]);
+  return {log,catRows,tagRows};
+}
+function renderStats(){
+  const {log,catRows,tagRows}=statsData();
+  const cleared=TASKS.filter(t=>ts(t.id).cleared).length,tried=TASKS.filter(t=>ts(t.id).attempts).length;
+  const avg=log.length?Math.round(log.reduce((s,l)=>s+l.sc,0)/log.length):0;
+  const firstOk=TASKS.filter(t=>{const f=log.find(l=>l.id===t.id);return f&&f.ok}).length;
+  // 分析文
+  const an=[];
+  if(!log.length){an.push(['まずは提出','まだ提出がありません。課題を1つ選んで、作ったファイルを提出してみましょう。提出するたびに、ここにグラフと分析がたまっていきます。'])}
+  else{
+    let trend='';if(log.length>=4){const hf=Math.floor(log.length/2);const a1=log.slice(0,hf).reduce((s,l)=>s+l.sc,0)/hf,a2=log.slice(hf).reduce((s,l)=>s+l.sc,0)/(log.length-hf);
+      const d=Math.round(a2-a1);trend=d>=5?`前半より後半の平均が ${d}点 上がっていて、力がついてきています。`:d<=-5?`後半の平均が ${-d}点 下がっています。難しい課題に進んだためかもしれません。ヒントを使って確実に進めましょう。`:'点数は安定しています。'}
+    an.push(['全体',`${TASKS.length}題中 ${cleared}題 クリア（挑戦 ${tried}題）、提出 ${log.length}回、平均 ${avg}点です。${firstOk?`1回目の提出で合格した課題が ${firstOk}題 あります。`:''}${trend}`]);
+    const good=catRows.filter(r=>r[1]>=90).map(r=>r[0]),weak=catRows.slice().sort((a,b)=>a[1]-b[1])[0];
+    an.push(['得意なところ',good.length?`「${good.join('」「')}」の正答率が90%以上で、よくできています。`:'まだ90%をこえる観点はありません。1つずつ確実に直していきましょう。']);
+    if(weak&&weak[1]<90)an.push(['苦手なところ',`「${weak[0]}」の正答率が ${weak[1]}% で、一番低くなっています。`]);
+    if(tagRows.length){const top=tagRows.slice(0,2);an.push(['よくあるミス',top.map(r=>`「${r[0]}」が ${r[1]}回`).join('、')+'ありました。',top.map(r=>TAG[r[2]]?TAG[r[2]][1]:'').join('<br>')])}
+    const lv=LEVELS.map(L=>{const ts_=TASKS.filter(t=>t.level===L);return `${L} ${ts_.filter(t=>ts(t.id).cleared).length}/${ts_.length}`}).join('、');
+    an.push(['レベル別',`クリア数は ${lv} です。`]);
+    const icl=log.filter(l=>l.ic&&l.ic.n);if(icl.length){const n=icl.reduce((a,l)=>a+l.ic.n,0),okn=icl.reduce((a,l)=>a+l.ic.ok,0);
+      an.push(['英数チェック',`打ち直しの英数入力チェックは ${icl.length}回、${n}問中 ${okn}問を日本語入力オフのまま打てました（${Math.round(100*okn/n)}%）。`,okn<n?TAG.ime[1]:''])}
+    const tl=log.filter(l=>l.tm!=null);if(tl.length){const withL=tl.filter(l=>l.lim);const over=withL.filter(l=>l.tm>l.lim).length;const okT=tl.filter(l=>l.ok);
+      an.push(['時間',`時間を計った提出は ${tl.length}回、合格した提出の平均作業時間は ${okT.length?fmtT(Math.round(okT.reduce((a,l)=>a+l.tm,0)/okT.length)):'—'} です。`+(withL.length?`制限時間つきの提出 ${withL.length}回のうち、時間内は ${withL.length-over}回、時間オーバーは ${over}回でした。`:'')+(over?'':'')])}
+  }
+  const retry=TASKS.filter(t=>ts(t.id).attempts&&!ts(t.id).cleared).sort((a,b)=>ts(a.id).best-ts(b.id).best)[0];
+  const untried=TASKS.find(t=>!ts(t.id).attempts);
+  const nextT=retry||untried;
+  if(nextT)an.push(['次にやること',retry?`「No.${TASKS.indexOf(retry)+1} ${retry.title}」（最高 ${ts(retry.id).best}点）をやり直しましょう。採点結果の「直すところ」を見ながら直すと合格に近づきます。`:`次は「No.${TASKS.indexOf(untried)+1} ${untried.title}」（${untried.level}）に挑戦しましょう。`]);
+  else an.push(['次にやること','全課題クリアです。満点でない課題は、書式やファイル名などの「仕上げ」まで仕上げて満点をめざしましょう。']);
+  // 関数の習得
+  const fnState={};TASKS.forEach(t=>{const st=status(t.id);t.targets.forEach(x=>(x.need||[]).forEach(n=>{const k=n.split('|')[0];const cur=fnState[k];
+    const v=st==='done'?2:st==='retry'?1:0;if(cur===undefined||v>cur)fnState[k]=v}))});
+  const fnHtml=Object.entries(fnState).map(([k,v])=>`<span class="${['yet','try','got'][v]}">${k}</span>`).join('');
+  $('stats').innerHTML=`
+   <div class="st-head"><h2>成績グラフと分析</h2><span>${esc(S.name||'名前未入力')}　${today()} 現在</span></div>
+   <div class="tiles">
+    <div class="tile"><div class="k">クリア</div><div class="v">${cleared}<small>/ ${TASKS.length}題</small></div></div>
+    <div class="tile"><div class="k">提出回数</div><div class="v">${log.length}<small>回</small></div></div>
+    <div class="tile"><div class="k">平均点</div><div class="v">${log.length?avg:'—'}<small>${log.length?'点':''}</small></div></div>
+    <div class="tile"><div class="k">1回で合格</div><div class="v">${firstOk}<small>題</small></div></div>
+   </div>
+   <div class="charts">
+    <section class="chart wide"><h3>課題ごとの最高点</h3><p class="sub">棒が最高点、白い丸が1回目の点数です。</p><canvas id="cvTask" role="img" aria-label="課題ごとの最高点の棒グラフ"></canvas>
+     <div class="ckey"><span><i style="background:var(--ok)"></i>クリア</span><span><i style="background:var(--shu)"></i>やり直し</span><span><i class="dot" style="background:var(--paper);border:2px solid var(--ink)"></i>1回目の点数</span></div></section>
+    <section class="chart wide"><h3>提出ごとの点数の変化</h3><p class="sub">左から古い順（最新40回）。緑は合格、赤は再提出です。</p><canvas id="cvTrend" role="img" aria-label="提出ごとの点数の折れ線グラフ"></canvas></section>
+    <section class="chart"><h3>観点別の正答率</h3><p class="sub">これまでの全提出で、チェック項目が合っていた割合</p><canvas id="cvCat" role="img" aria-label="観点別の正答率"></canvas></section>
+    <section class="chart wide"><h3>英数入力の判定（課題別）</h3><p class="sub">「ファイル」は提出したファイルに全角が残っていなかった割合、「打ち直し」は英数入力チェックで日本語入力がオフのまま打てた割合です。</p><canvas id="cvIme" role="img" aria-label="課題別の英数入力の判定"></canvas>
+     <div class="ckey"><span><i style="background:var(--ai)"></i>ファイル</span><span><i style="background:var(--ok)"></i>打ち直し</span><span>— は未判定</span></div></section>
+    <section class="chart"><h3>つまずきの種類</h3><p class="sub">まちがいとして見つかった回数（セルごと）</p><canvas id="cvTag" role="img" aria-label="つまずきの種類ごとの回数"></canvas></section>
+   </div>
+   <section class="panel"><h2>分析</h2><div class="analysis">
+    ${an.map(a=>`<div class="an"><h4>${a[0]}</h4><div><p>${esc(a[1])}</p>${a[2]?`<p class="adv">${a[2]}</p>`:''}</div></div>`).join('')}
+    <div class="an"><h4>関数の習得</h4><div><div class="fn">${fnHtml}</div><div class="ckey"><span><i style="background:var(--ok-soft);border:1px solid var(--ok)"></i>使えた（クリア）</span><span><i style="background:var(--warn-soft);border:1px solid var(--warn)"></i>練習中</span><span><i style="border:1px solid var(--line)"></i>まだ</span></div></div></div>
+   </div></section>
+   ${nextT?`<div class="after"><button type="button" class="btn pri" data-act="task" data-id="${nextT.id}">「${esc(nextT.title)}」へ進む</button></div>`:''}`;
+  drawCharts(catRows,tagRows);
+}
+function drawCharts(catRows,tagRows){
+  if(!catRows){const d=statsData();catRows=d.catRows;tagRows=d.tagRows}
+  drawTaskBars();drawTrend();
+  hbars('cvCat',catRows,100,'%',r=>r[1]>=90?cssv('--ok'):r[1]>=70?cssv('--ai'):cssv('--shu'));
+  hbars('cvTag',tagRows.slice(0,8),tagRows.length?tagRows[0][1]:1,'回',()=>cssv('--warn'));
+  drawImeBars();
+}
+function imeByTask(){return TASKS.map(t=>{const lg=(S.log||[]).filter(l=>l.id===t.id);
+  const f=lg.filter(l=>l.c&&l.c.ime&&l.c.ime[1]);const k=lg.filter(l=>l.ic&&l.ic.n);
+  return{no:TASKS.indexOf(t)+1,file:f.length?Math.round(100*f.reduce((a,l)=>a+l.c.ime[0]/l.c.ime[1],0)/f.length):null,fn:f.length,
+    re:k.length?Math.round(100*k.reduce((a,l)=>a+l.ic.ok/l.ic.n,0)/k.length):null,rn:k.length}})}
+function drawImeBars(){const g=cv('cvIme',230);if(!g)return;const {x,w,h}=g;const L=34,T=16,B=30,W=w-L-8,H=h-T-B;yAxis(x,L,T,W,H,[0,25,50,75,100]);
+  const d=imeByTask();const slot=W/d.length,bw=Math.min(22,slot*0.3);
+  d.forEach((r,i)=>{const cx=L+slot*i+slot/2;x.fillStyle=cssv('--muted');x.textAlign='center';x.fillText('No.'+r.no,cx,h-B+14);
+    [[r.file,cssv('--ai'),-1],[r.re,cssv('--ok'),1]].forEach(([v,col,sgn])=>{const bx=cx+(sgn<0?-bw-4:4);
+      if(v==null){x.fillStyle=cssv('--muted');x.fillText('—',bx+bw/2,T+H-8);return}
+      const bh=H*v/100;x.fillStyle=col;x.fillRect(bx,T+H-bh,bw,bh);x.fillStyle=cssv('--ink');x.font='bold 11px '+cssv('--f-ui');x.fillText(v,bx+bw/2,T+H-bh-7);x.font='12px '+cssv('--f-ui')})})}
+let rzT;window.addEventListener('resize',()=>{clearTimeout(rzT);rzT=setTimeout(()=>{if(S.view==='stats')drawCharts()},150)});
+matchMedia('(prefers-color-scheme: dark)').addEventListener('change',()=>{if(S.view==='stats')drawCharts();else{const r=lastRes[S.cur];if(r&&r.cleared)drawEval(r)}});
+new MutationObserver(()=>{if(S.view==='stats')drawCharts()}).observe(document.documentElement,{attributes:true,attributeFilter:['data-theme']});
+
+/* =========================================================
+   ファイルの保存（公開ページでは downloads、ローカルでは a[download]）
+   ========================================================= */
+async function saveFile(filename,data){
+  if(window.claude&&typeof window.claude.use==='function'){
+    let dl=null;try{dl=await window.claude.use('downloads')}catch(e){dl=null}
+    if(!dl)return{ok:false,msg:'この画面ではファイルを保存できません。'};
+    try{await dl.save({filename,data});return{ok:true,msg:`「${filename}」を保存しました。`}}
+    catch(e){const c=e&&e.code;return{ok:false,msg:c==='declined'?'保存を取りやめました。':c==='rate_limited'?'保存の確認画面がすでに開いています。少し待ってからもう一度押してください。':'この画面ではファイルを保存できません。'}}
+  }
+  try{const blob=data instanceof Blob?data:new Blob([data],{type:'text/csv'});const url=URL.createObjectURL(blob);const a=document.createElement('a');a.href=url;a.download=filename;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),2000);return{ok:true,msg:`「${filename}」を保存しました。`}}
+  catch(e){return{ok:false,msg:'ファイルを保存できませんでした。'}}
+}
+
+/* =========================================================
+   Microsoft Lists 用の書き出し（1回の提出＝1行）
+   ========================================================= */
+const LIST_COLS=['名前','日時','レベル','課題','得点','ランク','判定','回目','答え(%)','数式(%)','英数(%)','入力(%)','書式(%)','罫線(%)','位置(%)','保存(%)','つまずき','直すところ','考察','次にやること','ファイル名','作業時間','制限時間','英数チェック(%)'];
+const CAT_COL={value:'答え(%)',formula:'数式(%)',ime:'英数(%)',data:'入力(%)',format:'書式(%)',border:'罫線(%)',place:'位置(%)',save:'保存(%)'};
+const plainT=h=>String(h==null?'':h).replace(/<[^>]+>/g,'').replace(/[\t\r\n]+/g,' ').replace(/\s{2,}/g,' ').trim();
+function stampT(t){const d=new Date(t),z=n=>String(n).padStart(2,'0');return `${d.getFullYear()}/${z(d.getMonth()+1)}/${z(d.getDate())} ${z(d.getHours())}:${z(d.getMinutes())}`}
+function makeListRow(t,r,nth,at){
+  const no=TASKS.indexOf(t)+1;const cp=catPct(r.items);const row={'日時':stampT(at),'レベル':t.level,'課題':`No.${no} ${t.title}`,'得点':r.score,'ランク':r.rank,'判定':r.cleared?'合格':'再提出','回目':nth,'ファイル名':r.fileName,'作業時間':r.time!=null?fmtT(r.time):'','制限時間':r.time==null?'':r.limit?`${r.limit/60}分`:'なし'};
+  const pc={};for(const k in CAT_COL){row[CAT_COL[k]]=cp[k]&&cp[k][1]?Math.round(100*cp[k][0]/cp[k][1]):'';if(row[CAT_COL[k]]!=='')pc[k]=row[CAT_COL[k]]}
+  const tg={};r.items.forEach(i=>{if(!i.ok&&i.tag)tg[i.tag]=(tg[i.tag]||0)+1});
+  const tags=Object.entries(tg).sort((a,b)=>b[1]-a[1]);
+  row['つまずき']=tags.map(([k,v])=>`${TAG[k]?TAG[k][0]:k}（${v}）`).join('、')||'なし';
+  const ng=r.items.filter(i=>!i.ok&&i.msg).sort((a,b)=>(a.warn?1:0)-(b.warn?1:0));
+  row['直すところ']=ng.slice(0,3).map(i=>{const m=plainT(i.msg);return `${CAT[i.cat]} ${i.cell}：${m.length>70?m.slice(0,69)+'…':m}`}).join(' ／ ')+(ng.length>3?` ほか${ng.length-3}件`:'')||'なし';
+  const name=k=>EVAL_AX.find(x=>x[0]===k)[1];
+  const full=Object.keys(pc).filter(k=>pc[k]>=100).map(name),low=Object.keys(pc).filter(k=>pc[k]<100).sort((a,b)=>pc[a]-pc[b]);
+  const prev=[...(S.log||[])].reverse().find(l=>l.id===t.id);
+  const ins=[`【結果】${r.cleared?'合格':'再提出'}・${r.score}点（ランク${r.rank}）。`];
+  if(full.length)ins.push(`【できた】${full.join('・')}は100%です。`);
+  if(low.length)ins.push(`【課題】${low.slice(0,3).map(k=>`${name(k)} ${pc[k]}%`).join('、')}。`);
+  if(r.steps){const jd=r.steps.filter(x=>x.st!=='na');const ng=r.steps.map((x,i)=>x.st==='ng'?i+1:0).filter(Boolean);ins.push(`【手順】${jd.length}手順中${jd.length-ng.length}手順が指示どおり`+(ng.length?`（できていない手順：${ng.join('・')}）。`:'。'))}
+  ins.push(r.ime.length?`【英数】全角の入力が${r.ime.length}か所ありました。`:'【英数】英数字・数式は半角で入力できています。');
+  if(r.time!=null)ins.push(r.limit?(r.over?`【時間】制限時間${r.limit/60}分を${fmtT(r.time-r.limit)}こえました（作業時間${fmtT(r.time)}）。`:`【時間】制限時間${r.limit/60}分以内（作業時間${fmtT(r.time)}）。`):`【時間】作業時間${fmtT(r.time)}。`);
+  if(prev)ins.push(`【前回比】同じ課題の前回（${prev.sc}点）より${r.score-prev.sc>=0?'+':''}${r.score-prev.sc}点。`);
+  row['考察']=ins.join(' ');
+  const todo=[];
+  tags.slice(0,2).forEach(([k])=>{if(TAG[k])todo.push(TAG[k][1])});
+  if(r.cleared&&r.score===100){const nx=TASKS.slice(no).concat(TASKS.slice(0,no-1)).find(x=>!ts(x.id).cleared&&x.id!==t.id);todo.push(nx?`次の課題「No.${TASKS.indexOf(nx)+1} ${nx.title}」に進む。`:'全課題クリア。満点でない課題を仕上げる。')}
+  else if(r.cleared)todo.push('「仕上げ」の項目を直して、もう一度提出して満点をめざす。');
+  else todo.push('採点結果の「直すところ」を直し、上書き保存してから再提出する。');
+  if(r.over)todo.push('制限時間内に終えられるよう、指示書の手順を先に全部読んでから作業する。');
+  row['次にやること']=todo.map((x,i)=>`${i+1}. ${x}`).join(' ');
+  return row;
+}
+let listScope='now';
+function listRows(){const name=(S.name||'').trim();const rows=listScope==='all'?(S.log||[]).filter(l=>l.row).map(l=>l.row):((S.log||[]).filter(l=>l.row).slice(-1).map(l=>l.row));return rows.map(r=>({...r,'名前':name}))}
+const lcell=v=>plainT(v);
+function toTSV(rows,head){return (head?[LIST_COLS.join('\t')]:[]).concat(rows.map(r=>LIST_COLS.map(c=>lcell(r[c])).join('\t'))).join('\r\n')}
+function toCSV(rows){const q=v=>'"'+lcell(v).replace(/"/g,'""')+'"';return '﻿'+[LIST_COLS.map(q).join(',')].concat(rows.map(r=>LIST_COLS.map(c=>q(r[c])).join(','))).join('\r\n')+'\r\n'}
+function listMsg(t,cls){const m=$('listMsg');m.textContent=t;m.className='lmsg'+(cls?' '+cls:'')}
+function renderListCard(){
+  const has=(S.log||[]).some(l=>l.row);$('listCard').hidden=!has;if(!has)return;
+  const rows=listRows();const shown=rows.slice(-5);
+  $('listScope').querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.scope===listScope)));
+  $('listScope').querySelector('[data-scope="all"]').textContent=`これまでの全記録（${(S.log||[]).filter(l=>l.row).length}行）`;
+  $('listPreview').innerHTML='<thead><tr>'+LIST_COLS.map(c=>`<th>${esc(c)}</th>`).join('')+'</tr></thead><tbody>'+shown.map(r=>'<tr>'+LIST_COLS.map(c=>`<td title="${esc(lcell(r[c]))}">${esc(lcell(r[c]))||'<span style="color:var(--muted)">（空欄）</span>'}</td>`).join('')+'</tr>').join('')+'</tbody>';
+  $('listMore').textContent=rows.length>shown.length?`ほかに ${rows.length-shown.length} 行あります（表示は新しい5行）。`:`${rows.length}行・${LIST_COLS.length}列`;
+  $('listFallback').hidden=true;
+}
+function needName(){if((S.name||'').trim())return false;listMsg('上の「名前」欄に名前（出席番号）を入れてください。だれの結果か分かるようにします。','ng');$('stuName').focus();return true}
+function copyList(){
+  if(needName())return;const rows=listRows();if(!rows.length){listMsg('送る記録がありません。','ng');return}
+  const text=toTSV(rows,$('listHead').checked);
+  const fallback=()=>{const ta=$('listFallback');ta.hidden=false;ta.value=text;ta.focus();ta.select();listMsg('自動でコピーできませんでした。下の枠の中がすべて選ばれているので、Ctrl+C でコピーしてください。','ng')};
+  try{if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(text).then(()=>listMsg(`${rows.length}行をコピーしました。リストを「グリッドビューで編集」にして、空いた行の「名前」のセルに貼り付けてください。`,'ok'),fallback);else fallback()}catch(e){fallback()}
+}
+async function saveListCsv(){
+  if(needName())return;const rows=listRows();if(!rows.length){listMsg('送る記録がありません。','ng');return}
+  const d=new Date(),z=n=>String(n).padStart(2,'0');const nm=S.name.trim().replace(/[\\/:*?"<>|\s]+/g,'_');
+  const filename=`Excel指示書_結果_${nm}_${d.getFullYear()}${z(d.getMonth()+1)}${z(d.getDate())}.csv`;
+  const m=await saveFile(filename,toCSV(rows));listMsg(m.ok?m.msg+' Microsoft Lists の「新しいリスト」→「CSVから」で読み込めます（保存先は「自分のリスト」）。':m.msg+'「Lists用にコピー」を使ってください。',m.ok?'ok':'ng');
+}
+$('listScope').addEventListener('click',e=>{const b=e.target.closest('button[data-scope]');if(!b)return;listScope=b.dataset.scope;renderListCard();listMsg('')});
+$('btnListCopy').addEventListener('click',copyList);
+$('btnListCsv').addEventListener('click',saveListCsv);
+
+/* =========================================================
+   時間の設定（制限時間・作業時間）
+   ========================================================= */
+const fmtT=sec=>{sec=Math.max(0,Math.round(sec));return `${Math.floor(sec/60)}分${String(sec%60).padStart(2,'0')}秒`};
+const clock=sec=>{const a=Math.abs(Math.round(sec)),h=Math.floor(a/3600),m=Math.floor(a%3600/60),z=n=>String(n).padStart(2,'0');return h?`${h}:${z(m)}:${z(a%60)}`:`${m}:${z(a%60)}`};
+function tmElapsed(){return S.tm&&S.tm.id===S.cur?Math.floor((Date.now()-S.tm.start)/1000):null}
+function startTimer(force){if(!force&&S.tm&&S.tm.id===S.cur)return;S.tm={id:S.cur,start:Date.now(),lim:S.limit||0};S.tmUpShown=false;save();renderTimer()}
+function renderTimer(){
+  $('limRow').querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',String(+b.dataset.lim===(S.limit||0))));
+  const el=tmElapsed();const run=el!=null;const lim=run?S.tm.lim:0;
+  $('tStart').textContent=run?'時間をリセットして始め直す':'作業開始';$('tStart').classList.toggle('pri',!run);
+  $('tNote').textContent=run?(lim?`制限時間 ${lim/60}分で計っています。提出すると作業時間が記録され、合格すると止まります。`:'作業時間を計っています。提出すると記録され、合格すると止まります。'):(S.limit?`制限時間 ${S.limit/60}分。「作業開始」を押すと時間を計ります。データ入りファイルを受け取ったときも自動で始まります。`:'「作業開始」を押すと時間を計ります。データ入りファイルを受け取ったときも自動で始まります。');
+  const tm=$('tmr');tm.hidden=!run||S.view==='stats';$('tsEl').hidden=!run;if(!run){$('timeUp').hidden=true;return}
+  tm.classList.remove('warn','over');$('tsEl').classList.remove('warn','over');
+  $('tmrE').textContent=clock(el);$('tsElV').textContent=clock(el);$('tmrL').hidden=!lim;$('tsBar').hidden=!lim;
+  if(lim){const left=lim-el;$('tsBarI').style.width=Math.min(100,100*el/lim)+'%';
+    if(left>=0){$('tmrK').textContent='残り';$('tmrV').textContent=clock(left);$('tsElS').textContent=`／ 制限時間 ${lim/60}分（残り ${clock(left)}）`;if(left<=60){tm.classList.add('warn');$('tsEl').classList.add('warn')}$('timeUp').hidden=true}
+    else{$('tmrK').textContent='時間オーバー';$('tmrV').textContent='+'+clock(-left);$('tsElS').textContent=`／ 制限時間 ${lim/60}分（${clock(-left)} こえています）`;tm.classList.add('over');$('tsEl').classList.add('over');
+      $('timeUp').hidden=false;$('timeUp').textContent=`制限時間（${lim/60}分）になりました。いまの状態で上書き保存して、提出しましょう。`}}
+  else{$('tsElS').textContent='／ 制限時間なし';$('timeUp').hidden=true}
+}
+$('limRow').addEventListener('click',e=>{const b=e.target.closest('button[data-lim]');if(!b)return;S.limit=+b.dataset.lim;if(S.tm&&S.tm.id===S.cur)S.tm.lim=S.limit;save();renderTimer()});
+setInterval(()=>{if(S.tm)renderTimer()},500);
+
+/* 指示書のチェック欄 */
+function renderChecks(){
+  const t=TASKS.find(x=>x.id===S.cur);if(!t||!$('ckInfo'))return;const c=ts(t.id).chk||[];const n=t.steps.filter((_,i)=>c[i]).length;
+  $('ckInfo').innerHTML=`チェック ${n} / ${t.steps.length}`+(n?'<button type="button" class="linkbtn clr" data-act="ckclear">チェックを外す</button>':'');
+  $('ckDone').hidden=n<t.steps.length;
+}
+document.addEventListener('change',e=>{const c=e.target.closest&&e.target.closest('.ck[data-ck]');if(!c)return;const s=ts(S.cur);s.chk=s.chk||[];s.chk[+c.dataset.ck]=c.checked;save();renderChecks()});
+
+/* =========================================================
+   手順ごとの判定（指示書の各手順を、提出ファイルの採点項目と結びつける）
+   ========================================================= */
+function stepCells(html){
+  const txt=html.replace(/<code>[\s\S]*?<\/code>/g,' ').replace(/<[^>]+>/g,'');
+  const set=new Set();const singles=[];const re=/([A-Z]{1,2})(\d{1,3})(?:〜([A-Z]{1,2})(\d{1,3}))?(\s*まで)?/g;let m;
+  while((m=re.exec(txt))){const a=m[1]+m[2];
+    if(m[3]){rangeCells(a+':'+m[3]+m[4]).forEach(c=>set.add(c));continue}
+    if(m[5]){const e=pa(a);const st=[...singles].reverse().find(x=>{const q=pa(x);return q.c===e.c||q.r===e.r});
+      if(st){const q=pa(st);rangeCells(ad(Math.min(q.c,e.c),Math.min(q.r,e.r))+':'+ad(Math.max(q.c,e.c),Math.max(q.r,e.r))).forEach(c=>set.add(c));continue}}
+    set.add(a);singles.push(a)}
+  return {set,txt};
+}
+function judgeSteps(t,r){
+  const tg=new Set(t.targets.map(x=>x.a));
+  return t.steps.map(html=>{
+    const {set,txt}=stepCells(html);
+    if(/先に範囲選択/.test(txt))return{st:'na',msg:'操作の順番はファイルに残らないため、判定できません'};
+    let rel=[],cellStep=false;
+    if(/罫線/.test(txt))rel=r.items.filter(i=>i.cat==='border');
+    else if(/シート名/.test(txt))rel=r.items.filter(i=>i.tag==='sname');
+    else{
+      const fmtOnly=/スタイル/.test(txt)&&!/(求め|入れ|入力|取り出)/.test(txt);
+      if(/スタイル/.test(txt))rel=rel.concat(r.items.filter(i=>i.cat==='format'));
+      if(!fmtOnly){cellStep=true;const hasT=[...set].some(a=>tg.has(a));
+        rel=rel.concat(r.items.filter(i=>hasT?((i.cat==='value'||i.cat==='formula')&&set.has(i.cell)):(i.cat==='data'&&set.has(i.cell))));}
+    }
+    const imeNg=(r.ime||[]).filter(x=>(cellStep&&set.has(x.a))||(x.a==='シート名'&&/シート名/.test(txt)));
+    if(!rel.length&&!imeNg.length)return{st:'na',msg:'この手順はファイルからは判定できません'};
+    const bad=rel.filter(i=>!i.ok&&i.msg);
+    const grp=new Map();bad.forEach(i=>{const k=i.msg;const c=i.cell&&!/〜|・/.test(i.cell)&&!/シート名|ファイル名/.test(i.cell)?i.cell:'';if(!grp.has(k))grp.set(k,[]);if(c)grp.get(k).push(c)});
+    const msgs=[...grp.entries()].map(([m,cs])=>(cs.length?(cs.length>3?cs.slice(0,3).join('・')+' ほか':cs.join('・'))+'：':'')+m);
+    if(imeNg.length)msgs.push(`英数入力で打っていません：${imeNg.slice(0,2).map(x=>`${x.a}「${x.got}」→「${x.fix}」`).join('、')}`);
+    const uniq=[...new Set(msgs)];
+    return uniq.length?{st:'ng',msg:uniq.slice(0,2).join(' ／ ')+(uniq.length>2?` ほか${uniq.length-2}件`:'')}:{st:'ok',msg:''};
+  });
+}
+
+/* =========================================================
+   英数入力チェック（トレーナーの入力欄で打ち直し、日本語入力のオン・オフをキー入力から判定）
+   ========================================================= */
+function imeItems(t){
+  const out=[];const asc=f=>/^[\x20-\x7e]+$/.test(f);
+  const fs=t.targets.filter(x=>asc(x.f));const seen=new Set();
+  for(const x of fs){const key=x.label;if(seen.has(key))continue;seen.add(key);out.push({kind:'f',label:`${x.a} の数式（${x.label}）`,exp:x.f});if(out.length>=2)break}
+  const code=Object.entries(t.data).find(([a,v])=>typeof v==='string'&&/^[A-Z]\d{2,}$/.test(v));
+  if(code)out.push({kind:'s',label:`${code[0]} のコード`,exp:code[1]});
+  const nums=Object.entries(t.data).filter(([a,v])=>{const o=dval(v);return typeof o.v==='number'&&!o.skip&&o.v>=10});
+  if(nums.length){const [a,v]=nums[Math.floor(nums.length/2)];out.push({kind:'n',label:`${a} の数値`,exp:String(dval(v).v)})}
+  return out.slice(0,4);
+}
+const icCmp=(v,e,k)=>{const n=x=>String(x).normalize('NFKC').replace(/\s+/g,'').toUpperCase().replace(/,/g,'');return k==='f'?n(v).replace(/^=?/,'=')===n(e)||n(v).replace(/FALSE\)$/,'0)')===n(e).replace(/FALSE\)$/,'0)'):n(v)===n(e)};
+let icFlags={};
+function renderImeCheck(t){
+  const box=$('imeCheck');if(!box)return;const items=imeItems(t);if(!items.length){box.innerHTML='';return}
+  const st=ts(t.id).ic;const last=(S.log||[]).filter(l=>l.id===t.id).slice(-1)[0];const done=last&&last.ic;
+  if(done&&st){const okn=st.items.filter(x=>!x.ime).length;
+    box.innerHTML=`<section class="icbox"><h3>英数入力チェック（打ち直し）<span class="icsum ${okn===st.items.length?'ok':'ng'}">${okn} / ${st.items.length} 英数OK</span></h3>
+     <ul class="iclist">${st.items.map(x=>`<li class="${x.ime?'ng':'ok'}"><span class="icm">${x.ime?'あ':'A'}</span><span><b>${esc(x.label)}</b>：<code>${esc(x.val||'（空）')}</code> ${x.ime?'<b class="ngm">日本語入力がオンでした</b>':'<span class="okm">英数入力でした</span>'}${x.ok?'':` <span class="note">（正しくは <code>${esc(x.exp)}</code>）</span>`}</span></li>`).join('')}</ul>
+     <button type="button" class="linkbtn" data-act="icredo">もう一度チェックする</button></section>`;return}
+  icFlags={};
+  box.innerHTML=`<section class="icbox"><h3>英数入力チェック（打ち直し）</h3>
+   <p class="note">Excelで入力したときと同じように、下の欄に打ちこみます。キー入力から<b>日本語入力がオンかオフか</b>を判定します（貼り付けはできません）。</p>
+   <div class="icgrid">${items.map((x,i)=>`<label class="icrow"><span class="icl">${esc(x.label)}</span><input class="icin" data-ii="${i}" type="text" autocomplete="off" spellcheck="false"><span class="icbadge" id="icb${i}">A</span></label>`).join('')}</div>
+   <div class="tools" style="margin-top:8px"><button type="button" class="btn pri" data-act="icgo">判定する</button></div></section>`;
+}
+function icMark(i,on){if(on)icFlags[i]=true;const b=$('icb'+i);if(!b)return;const now=on;b.textContent=now?'あ':'A';b.classList.toggle('on',!!now)}
+document.addEventListener('compositionstart',e=>{const el=e.target.closest&&e.target.closest('.icin');if(el)icMark(el.dataset.ii,true)});
+document.addEventListener('compositionend',e=>{const el=e.target.closest&&e.target.closest('.icin');if(el){const b=$('icb'+el.dataset.ii);if(b){b.textContent='A';b.classList.remove('on')}}});
+document.addEventListener('keydown',e=>{const el=e.target.closest&&e.target.closest('.icin');if(el&&(e.isComposing||e.keyCode===229))icMark(el.dataset.ii,true)},true);
+document.addEventListener('input',e=>{const el=e.target.closest&&e.target.closest('.icin');if(el&&/[！-～　-ヿ]/.test(el.value))icMark(el.dataset.ii,true)});
+document.addEventListener('paste',e=>{const el=e.target.closest&&e.target.closest('.icin');if(el){e.preventDefault();const b=$('icb'+el.dataset.ii);if(b){b.textContent='貼付不可';setTimeout(()=>{b.textContent='A'},1500)}}},true);
+function icJudge(){
+  const t=TASKS.find(x=>x.id===S.cur);const items=imeItems(t);
+  const res=items.map((x,i)=>{const el=document.querySelector(`.icin[data-ii="${i}"]`);const v=el?el.value:'';
+    return{label:x.label,exp:x.exp,val:v,ime:!!icFlags[i]||/[！-～　-ヿ]/.test(v),ok:icCmp(v,x.exp,x.kind)}});
+  if(res.some(x=>!x.val.trim())){const b=document.querySelector('.icbox .note');if(b){b.innerHTML='<b class="ngm">すべての欄に入力してから「判定する」を押してください。</b>'}return}
+  const s=ts(t.id);s.ic={at:Date.now(),items:res};
+  const okn=res.filter(x=>!x.ime).length;const last=(S.log||[]).filter(l=>l.id===t.id).slice(-1)[0];
+  if(last){last.ic={n:res.length,ok:okn};if(last.row){last.row['英数チェック(%)']=Math.round(100*okn/res.length);
+    last.row['考察']=(last.row['考察']||'').replace(/ 【英数チェック】[^【]*/,'')+` 【英数チェック】打ち直し${res.length}問中${okn}問を英数入力で打てました`+(okn<res.length?`（日本語入力オン：${res.filter(x=>x.ime).map(x=>x.label.split(' ')[0]).join('・')}）。`:'。')}}
+  save();renderImeCheck(t);renderListCard();
+}
+function renderAll(){renderProg();renderList();renderTimer();const st=S.view==='stats';$('stats').hidden=!st;$('taskView').hidden=st;$('statBtn').setAttribute('aria-pressed',String(st));if(st)renderStats();else{renderDoc();renderChecks();renderHint();renderResult();renderListCard()}}
+
+/* =========================================================
+   操作
+   ========================================================= */
+function showErr(m){const e=$('subErr');e.textContent=m||'';e.hidden=!m}
+async function handleFile(file){
+  showErr('');if(!file)return;
+  const t=TASKS.find(x=>x.id===S.cur);
+  if(!/\.(xlsx|xlsm)$/i.test(file.name)){showErr('Excel ブック（.xlsx）のファイルを選んでください。');return}
+  if(typeof DecompressionStream==='undefined'){showErr('このブラウザではファイルを読み取れません。Chrome・Edge・Safari の新しいバージョンを使ってください。');return}
+  let sheets;
+  try{sheets=await readXlsx(await file.arrayBuffer())}
+  catch(e){showErr(e.message==='oldxls'?'このファイルは古い形式か、パスワードがかかっています。「Excel ブック（.xlsx）」で保存し直してください。':'ファイルを読み取れませんでした。Excelで保存したファイルか確認してください。');return}
+  const r=grade(sheets,t,file.name);if(r.error){showErr(r.error);return}
+  {const el=tmElapsed();r.time=el;r.limit=S.tm&&S.tm.id===t.id?S.tm.lim:0;r.over=!!(r.limit&&el!=null&&el>r.limit);if(r.cleared&&S.tm&&S.tm.id===t.id)S.tm=null}
+  {const pl=[...(S.log||[])].reverse().find(l=>l.id===t.id);r.prev=pl?pl.c:null}
+  r.steps=judgeSteps(t,r);
+  lastRes[t.id]=r;const s=ts(t.id);s.sj=r.steps;s.attempts++;s.hist.push(r.score);if(s.hist.length>20)s.hist.shift();
+  const cs={},tg={};r.items.forEach(i=>{const x=cs[i.cat]||(cs[i.cat]=[0,0]);x[1]++;x[0]+=i.ok?1:(i.part||0);if(!i.ok&&i.tag)tg[i.tag]=(tg[i.tag]||0)+1});
+  S.log=S.log||[];const at=Date.now();S.log.push({id:t.id,sc:r.score,ok:r.cleared,at,c:cs,g:tg,tm:r.time,lim:r.limit||0,row:makeListRow(t,r,s.attempts,at)});if(S.log.length>300)S.log.shift();listScope='now';
+  s.best=Math.max(s.best??0,r.score);if(r.cleared)s.cleared=true;else s.fails++;
+  save();renderAll();$('result').scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'start'});
+}
+document.addEventListener('click',ev=>{
+  const b=ev.target.closest('[data-act]');if(!b)return;const act=b.dataset.act;
+  if(act==='task'){S.cur=b.dataset.id;S.view='task';save();showErr('');renderAll();window.scrollTo({top:0})}
+  else if(act==='stats'){S.view=S.view==='stats'?'task':'stats';save();renderAll();window.scrollTo({top:0})}
+  else if(act==='filter'){S.filter=b.dataset.f;save();renderList()}
+  else if(act==='hint'){const s=ts(S.cur);s.hint=s.hint>=3?0:s.hint+1;save();renderHint()}
+  else if(act==='pick'){$('fileIn').click()}
+  else if(act==='xall'){const ds=[...document.querySelectorAll('#xcards details')];const open=!ds.every(d=>d.open);ds.forEach(d=>d.open=open);b.textContent=open?'すべて閉じる':'すべて開く'}
+  else if(act==='tstart'){startTimer(true)}
+  else if(act==='icgo'){icJudge()}
+  else if(act==='icredo'){const l=(S.log||[]).filter(x=>x.id===S.cur).slice(-1)[0];if(l)delete l.ic;delete ts(S.cur).ic;save();renderImeCheck(TASKS.find(x=>x.id===S.cur))}
+  else if(act==='ckclear'){ts(S.cur).chk=[];save();renderDoc();renderChecks()}
+  else if(act==='starter'){startTimer(false);const t=TASKS.find(x=>x.id===S.cur);saveFile(`課題${TASKS.indexOf(t)+1}_データ.xlsx`,buildStarter(t)).then(m=>{if(m.ok)return;showErr(m.msg)})}
+  else if(act==='reset1'){$('resetArea').innerHTML='<div class="reset-confirm"><span>本当に消しますか？</span><button type="button" class="danger" data-act="reset2">消す</button><button type="button" data-act="reset0">やめる</button></div>'}
+  else if(act==='reset0'){$('resetArea').innerHTML='<button type="button" class="linkbtn" data-act="reset1">記録をすべて消す</button>'}
+  else if(act==='reset2'){S.tasks={};S.log=[];for(const k in lastRes)delete lastRes[k];save();$('resetArea').innerHTML='<button type="button" class="linkbtn" data-act="reset1">記録をすべて消す</button>';renderAll()}
+});
+$('fileIn').addEventListener('change',e=>{const f=e.target.files[0];e.target.value='';handleFile(f)});
+const drop=$('drop');
+['dragenter','dragover'].forEach(n=>drop.addEventListener(n,e=>{e.preventDefault();drop.classList.add('over')}));
+['dragleave','drop'].forEach(n=>drop.addEventListener(n,e=>{e.preventDefault();drop.classList.remove('over')}));
+drop.addEventListener('drop',e=>handleFile(e.dataTransfer.files[0]));
+$('stuName').value=S.name||'';
+$('stuName').addEventListener('input',e=>{S.name=e.target.value;save();renderDoc();renderChecks();renderListCard()});
+if(!TASKS.some(t=>t.id===S.cur))S.cur='t1';
+renderAll();
+window.XT={imeItems,icCmp,judgeSteps,stepCells,startTimer,tmElapsed,TASKS,readXlsx,grade,buildStarter,shiftFormula,toTSV,toCSV,listRows,LIST_COLS,S:()=>S};
+</script>
+
+</body></html>
